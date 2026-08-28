@@ -13,9 +13,10 @@
 import { loadEngineData } from '../bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { onPlayer, withAbilities } from '@shared/types/scene-compose';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { consume } from '../output/consume';
-import { rhino, RHINO, rhinoRoar, TIBERON_PRIME } from '../fixtures/builds';
+import { rhino, RHINO, rhinoRoar, RHINO_ROAR, harrowPenance, HARROW_PENANCE, TIBERON_PRIME } from '../fixtures/builds';
+import { AbilityRepository } from '../resolve/hydration/AbilityRepository';
 import { SimulationEngine } from '../resolve/SimulationEngine';
 import type { SimulationEntity, AttributeNode, AccumulatorModifier, SimulationContext } from '../contracts';
 
@@ -188,6 +189,100 @@ describe('Rhino Fase 1b — Roar (hidratación real: AbilityRepository → pool 
     const noRoar = onPlayer(rhinoRoar(), p => withAbilities(p, []));
     const faction = consume(noRoar, { flags: {} }).weapon(TIBERON_PRIME).node('GAMEPLAY_MULT_FACTION_DAMAGE');
     expect(faction.final).toBe(100);
+  });
+});
+
+// ─── Fase 1c — la VENTANA del buff (el escalón de dato de G-a) ─────────────────────
+//
+// Roar publica `Duration: 30s` en el override desde siempre y no lo leía nadie: el stat cae en la
+// grieta entre los dos verbos —sin `upgrade_type` para `getModifiers`, sin `<DT_*>` para
+// `getEmissions`— y por eso el buff se trataba como asumido-activo teniendo su duración a la vista.
+//
+// ⚠️ ESTO NO CIERRA G-a. La ventana viaja en el modifier y **el motor no la lee**: `SimulationContext`
+// no lleva `t` y `resolveNode` no filtra por vigencia, así que el pool de facción sigue valiendo lo
+// mismo en todo instante (lo fija el último test de acá). Lo que cierra es el escalón previo — que el
+// dato exista en la estructura en vez de en un comentario.
+
+describe('Rhino Fase 1c — la ventana declarada de Roar (dato, sin consumidor todavía)', () => {
+  /** Octavia — grupo con dos duraciones y ningún `upgrade_type`. Sin fixture: se invoca el repo directo. */
+  const METRONOME = '/Lotus/Powersuits/PowersuitAbilities/BardJamAbility';
+
+  /**
+   * Las entidades YA RESUELTAS (post-`resolve()`), que es donde el nodo de duración vale 127.5.
+   *
+   * ⚠️ Estos tests ejercen el REPOSITORIO, no el flujo: en producción `getModifiers` corre en la
+   * hidratación, con las entidades todavía sin resolver. Se lo llama de nuevo sobre el snapshot
+   * porque la ventana sale del dato y no del resolve —da lo mismo el momento— y porque el factor
+   * `127.5%` sólo existe después. Lo que un test así NO puede afirmar es que el modifier del motor
+   * sea éste; eso lo cubre el tripwire del final por el otro lado (el pool no se movió).
+   */
+  const resolved = () => consume(rhinoRoar(), { flags: {} }).snapshot();
+  const roarMods = (entities: SimulationEntity[]) => {
+    const wf = entities.find(e => e.domain === 'warframe')!;
+    return AbilityRepository.getModifiers(RHINO_ROAR, wf.id, entities);
+  };
+
+  it('TODOS los modifiers de Roar llevan la misma ventana cruda + el nodo del que escala', () => {
+    // La ventana es del grupo y el fan-out la comparte: un solo `Duration: 30s` fecha por igual a
+    // cuantas armas alcance el ALL-scope. Se asertan todos, no `[0]` — con un solo elemento hoy, la
+    // aserción sobre el primero pasaría igual el día que el fan-out crezca y sólo uno la lleve.
+    const mods = roarMods(resolved());
+    expect(mods.length).toBeGreaterThan(0);
+    expect(mods.every(m => m.window?.duration_s === 30)).toBe(true);
+    expect(mods.every(m => m.window?.scale_attribute === 'AVATAR_ADD_ABILITY_DURATION')).toBe(true);
+  });
+
+  // EL DECIMAL. Mismo `final/base` que el grafo aplica a la magnitud (`source_attribute`), acá sobre
+  // el eje de duración: la build lleva Primed Continuity (+55) y Transient Fortitude (−27.5) → 127.5%.
+  // El producto lo hace el test porque **no hay consumidor** — cuando lo haya, esta línea se muda.
+  it('duración real de la build: 30s × duration(127.5%) = 38.25s', () => {
+    const entities = resolved();
+    const [roar] = roarMods(entities);
+    const wf = entities.find(e => e.domain === 'warframe')!;
+    const node = wf.attributes[roar.window!.scale_attribute!];
+
+    expect(node.final).toBeCloseTo(127.5, 5);
+    // `base || 1` es el mismo guard que `resolveAbilityStrength` y `SimulationEngine.resolveNode`
+    // aplican al escalar la MAGNITUD — el factor de la ventana no es una fórmula nueva, es la misma
+    // sobre otro eje, y escribirla distinta acá sería el primer paso de la divergencia que F3 cerró.
+    expect(roar.window!.duration_s * (node.final / (node.base || 1))).toBeCloseTo(38.25, 5);
+  });
+
+  // EL GATE, contra dato real. Penance declara DOS duraciones en segundos —`Base Duration: 4s` y
+  // `Duration / 100 Shields: 1.54s`— porque la suya es `f(escudos consumidos)`, la misma clase que el
+  // shield gate (`time-model.md` §3: ventana como función de estado, no como número). Con dos
+  // renglones y ninguna regla que diga cuál manda, elegir uno sería plausible y falso: se avisa y se
+  // omite, igual que un `base_value` en rango.
+  it('Penance: dos duraciones en el grupo → sin ventana, y avisa', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const entities = consume(harrowPenance(), { flags: {} }).snapshot();
+    const wf = entities.find(e => e.domain === 'warframe')!;
+    const mods = AbilityRepository.getModifiers(HARROW_PENANCE, wf.id, entities);
+
+    expect(mods.length).toBeGreaterThan(0);              // el buff SÍ se emite — lo que falta es su ventana
+    expect(mods.every(m => m.window === undefined)).toBe(true);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('2 duraciones en el mismo grupo'));
+    warn.mockRestore();
+  });
+
+  // EL AVISO ES DEL QUE EMITE. Metronome declara `Duration: 20s` + `Buff Duration: 15s` y ni un
+  // `upgrade_type`: 31 de los 32 grupos multi-duración del override están en ese caso, y avisar por
+  // ellos sería gritar por una ventana que nadie pidió. Se ejerce con dato real y sin fixture — el
+  // repositorio no exige que la ability esté en la escena, que es justo lo que lo vuelve aislable.
+  it('un grupo multi-duración que NO emite modifier no avisa (Metronome)', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const entities = resolved();
+    const wf = entities.find(e => e.domain === 'warframe')!;
+
+    expect(AbilityRepository.getModifiers(METRONOME, wf.id, entities)).toEqual([]);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  // TRIPWIRE de "nadie la lee todavía": si algún día el motor empieza a filtrar por vigencia, este
+  // test cae — y esa caída es la señal de que G-a se cerró, no una regresión.
+  it('la ventana NO cambia el resultado: el pool de facción sigue asumido-activo', () => {
+    expect(roarWeapon().node('GAMEPLAY_MULT_FACTION_DAMAGE').final).toBeCloseTo(227, 5);
   });
 });
 

@@ -5,9 +5,13 @@
  * El motor de habilidades — dos verbos, `getModifiers` (MUTA-STATE) y `getEmissions`
  * (EMITE-INSTANCIA, `arch-decisions §15`). Lee `ability-stats.override.json` (clave =
  * `uniqueName` de la ability); `getModifiers` toma cada stat con `upgrade_type`
- * poblado (**proyección estática del source-state**: un buff sin duración →
- * source-state = la entity estática de C1 → el modifier bakeado); `getEmissions` toma
- * los que declaran daño sin `upgrade_type` — ver su propio docblock.
+ * poblado (**proyección estática del source-state**: el modifier se bakea y rige
+ * siempre); `getEmissions` toma los que declaran daño sin `upgrade_type` — ver su
+ * propio docblock.
+ *
+ * ⚠️ *"Proyección estática"* ya no es *"sin duración"*: el stat `Duration` del grupo viaja
+ * en `ModifierBase.window` (ver `groupWindow`, al pie). Lo que falta para G-a no es el
+ * dato — es que el motor lo lea, y `SimulationContext` todavía no conoce `t`.
  *
  * Cross-entity (Fase 1a, `getModifiers`): el modifier escala leyendo un atributo del
  * WARFRAME (`source_entity`/`source_attribute`, arista del grafo) y aterriza en un
@@ -23,7 +27,7 @@
  * de lectura cross-entidad del grafo — F3 (`.working/refactor-engine-2-recomposicion.md`)
  * cerró la asimetría que tenían: sub-source (exaltadas, `OQ-ENGINE-11`) sigue sin construir.
  */
-import { makeModifier, type Modifier, type EntityId, type SimulationEntity } from "../../contracts";
+import { makeModifier, type Modifier, type ModifierBase, type EntityId, type SimulationEntity } from "../../contracts";
 import { resolveUpgradeEntry } from "@shared/types/modifier";
 import { resolveChannelEntities, resolveFamilyEntities } from "./channel-routing";
 import { makeInstance, type DamageInstance } from "../../simulate/combat/damage-instance";
@@ -133,6 +137,19 @@ export class AbilityRepository {
     const modifiers: Modifier[] = [];
 
     entry.groups.forEach((group, gIdx) => {
+      // La ventana es del GRUPO, no del stat: la carta declara una duración y N efectos que la
+      // comparten (Speed: 12 s sobre movement speed Y attack speed Y reload). Se resuelve una vez y
+      // se adjunta a todos los modifiers que salgan de acá.
+      //
+      // Sólo si el grupo PRETENDE emitir. Medido: 31 de los 32 grupos multi-duración del override no
+      // llevan un solo `upgrade_type`, así que evaluarlos igual gritaría el gate de `groupWindow` por
+      // una ventana que nadie iba a pedir — Metronome (`Duration` + `Buff Duration`) y Landslide
+      // avisando de un problema que no tienen. El aviso pertenece al grupo que emite y no puede
+      // fechar lo que emite; ése es exactamente Penance, y sigue sonando.
+      const window = (group.stats ?? []).some(s => s.upgrade_type)
+        ? groupWindow(abilityId, group)
+        : undefined;
+
       (group.stats ?? []).forEach((stat, sIdx) => {
         // Solo el verbo muta-state: sin `upgrade_type`, el stat es display (§15).
         if (!stat.upgrade_type) return;
@@ -194,6 +211,7 @@ export class AbilityRepository {
                   target_attribute: target.attr,
                   source_entity: sourceId,
                   ...(source_attribute ? { source_attribute } : {}),
+                  ...(window ? { window } : {}),
                 },
                 'ADD_FLAT',
                 (value / 100) * innateBaseTotal,
@@ -209,6 +227,7 @@ export class AbilityRepository {
                 target_attribute: target.attr,
                 source_entity: sourceId,
                 ...(source_attribute ? { source_attribute } : {}),
+                ...(window ? { window } : {}),
               },
               target.op,
               value,
@@ -363,6 +382,70 @@ export class AbilityRepository {
 
     return emissions;
   }
+}
+
+/**
+ * LA VENTANA DECLARADA DE UN GRUPO — el escalón de dato de G-a (`decision-frontier §4`).
+ *
+ * La duración de una habilidad **ya estaba en el override y no la leía nadie**: cae en la grieta
+ * entre los dos verbos —`getModifiers` la descarta por no tener `upgrade_type`, `getEmissions` por no
+ * declarar `<DT_*>`— y por eso Roar se trataba como asumido-activo aun teniendo su `30 s` publicados.
+ * No es un tercer verbo: es el **parámetro de la ventana del muta-state** (`time-model.md` §4, el
+ * emisor aporta *magnitud · duración · cap*), y por eso se adjunta al modifier en vez de fundar una
+ * salida propia.
+ *
+ * **Se reconoce por el sufijo del placeholder**, mismo mecanismo que `toAdditivePercent` usa para la
+ * magnitud: `|val1|s` es segundos. Eso excluye por construcción las 12 duraciones del override que
+ * NO son una ventana —`Duration: |val1|%` (Chaos, Sonar, Lull: multiplican la del portador),
+ * `Debuff Duration: |val1|x` (Piercing Roar)— sin listarlas a mano.
+ *
+ * 🔴 **Y es una heurística de ETIQUETA, no de semántica** — hay que saberlo antes de estirarla. Pedir
+ * la palabra *duration* deja afuera 38 stats en segundos que no la llevan, y esa lista mezcla dos
+ * cosas: cadencias que **no** son ventanas (`Pulse Interval`, `Respawn Time`, `Explosion Frequency`) y
+ * ventanas de verdad, de un hecho distinto del que el modifier expresa (`Time Invulnerable` de Iron
+ * Skin, `Globule Lifetime` de Sea Snares). Lo segundo está fuera de alcance por diseño: esto fecha
+ * **el buff que el modifier lleva**, no toda ventana del override.
+ *
+ * El caso que muestra el borde es **Warcry**, que trae `Time / Kill: 2s` junto a `Max Duration: 40s`
+ * en su grupo de kills. El filtro descarta el primero por no decir *duration* —correcto— y elegiría el
+ * segundo, que es el **techo** de una ventana extensible y no la ventana. No muerde porque ese grupo
+ * no emite modifier, y el gate de arriba ya ni lo evalúa; pero el día que la etiqueta y el concepto se
+ * separen en un grupo que sí emite, esto acierta por restricción y no por entender.
+ *
+ * ─── LOS DOS GATES, MEDIDOS SOBRE EL OVERRIDE ────────────────────────────────────────────────
+ *
+ * 237 duraciones en segundos, en 209 grupos; **5 grupos** las combinan con un stat que emite
+ * modifier, que es la población real de esta función: Warcry (20 s) · Nourish (25 s) · Roar (30 s) ·
+ * Speed (12 s) · **Penance**. Penance es el que parte el criterio y por eso el gate no es teórico:
+ *
+ *     "Duration / 100 Shields: <SHIELD> 1.54s"   +   "Base Duration: 4s"
+ *
+ * Su duración es `f(escudos consumidos)` — la misma clase que el shield gate, cuya ventana
+ * `time-model.md` §3 mide como función de estado y no como número. Con dos renglones y ninguna regla
+ * que diga cuál manda, elegir uno sería un número plausible y falso; **se avisa y se omite**, igual
+ * que un `base_value` en rango. Los 32 grupos multi-duración del corpus caen por lo mismo.
+ *
+ * ⚠️ **Devuelve la duración CRUDA.** Escalarla acá daría el número base disfrazado de final: esta
+ * función corre en la hidratación, antes de `resolve()`, y ahí `AVATAR_ADD_ABILITY_DURATION` todavía
+ * no compuso sus mods. Viaja igual que la magnitud —valor crudo + nodo de escala— y el factor lo
+ * aplica quien la consuma. Ver `ModifierBase.window`.
+ */
+function groupWindow(abilityId: string, group: AbilityGroupRaw): ModifierBase['window'] {
+  const durations = (group.stats ?? []).filter(s => /duration[^|]*\|val\d+\|\s*s\b/i.test(s.label ?? ''));
+  if (durations.length === 0) return undefined;
+  if (durations.length > 1) {
+    console.warn(`[Ventana] ${abilityId} — ${durations.length} duraciones en el mismo grupo (${durations.map(d => `"${d.label}"`).join(', ')}), ninguna regla dice cuál manda: sin ventana`);
+    return undefined;
+  }
+
+  const [stat] = durations;
+  if (typeof stat.base_value !== 'number') {
+    console.warn(`[Ventana] ${abilityId} — "${stat.label}": duración sin \`base_value\` numérico (${JSON.stringify(stat.base_value)}), sin ventana`);
+    return undefined;
+  }
+
+  const scale_attribute = stat.upgrade_by ? ABILITY_SCALE_NODE[stat.upgrade_by] : undefined;
+  return { duration_s: stat.base_value, ...(scale_attribute ? { scale_attribute } : {}) };
 }
 
 /** El motivo por el que un stat de daño no puede volverse instancia, o `null` si puede. */
