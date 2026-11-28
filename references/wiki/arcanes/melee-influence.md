@@ -4,7 +4,7 @@
 > Rol: arcano melee — un proc de Electricity concede un buff temporal que propaga los status elementales del melee a los enemigos alrededor del golpeado
 > Fuente de verdad de: escalado por rank, status propagables, cálculo del daño propagado, armas con proc eléctrico forzado, bugs
 > No usar para: catálogo de armas compatibles fuera de la lista de proc eléctrico forzado
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Melee_Influence
 > Fuente actualizada: 2026-08-02
 > Raw: melee-influence.wikitext
@@ -41,15 +41,22 @@ Knockdown, Stagger, Ragdoll, Lifted, Microwave.
 
 ## Daño propagado
 
-Además de transferir el status, **inflige daño** igual a la cantidad de **ese daño elemental
-presente en la pantalla de stats del melee**, ya **cuantizado**.
+Cuando un status elemental se propaga, los enemigos afectados también reciben **daño igual al de ese
+elemento en el ataque original**. Está basado en la cantidad de daño elemental coincidente **después
+de la cuantización**, incluidos efectos como Condition Overload y el multiplicador de crítico.
 
-Ejemplo base de la wiki: un melee de 100 de daño base con Shocking Touch; si Influence proccea,
-inflige **90 de Electricity extra** al objetivo primario.
+Ejemplo de la wiki: un ataque melee de 100 de daño físico base con Shocking Touch y Magnetic Rush
+que proccea Magnetic: cada otro enemigo en el rango de Melee Influence recibe **60 de daño Magnetic**
+y un status Magnetic.
 
-Procar **varios elementos a la vez** muestra la **suma** del daño propagado. Por eso conviene
-concentrar un solo tipo elemental: agregar más reduce la probabilidad de que dispare el de mayor
-daño del arma.
+Procar **varios elementos a la vez** muestra la **suma** del daño propagado.
+
+### Tips
+
+Puede convenir concentrar un solo tipo elemental, porque agregar más reduce la probabilidad de que
+dispare el elemento de mayor daño del arma. Pero también puede convenir usar varios: los procs de
+Viral pueden multiplicar el daño de procs Electricity posteriores, y más tipos de status significan
+más bonus de Condition Overload.
 
 ### Ejemplo desarrollado (Skana)
 
@@ -89,9 +96,10 @@ hacen **353** de daño.
 
 ## Sinergias
 
-- El daño está afectado por **Condition Overload** y por el **multiplicador de crítico**. El bonus de
-  CO se cuenta sobre los status del **objetivo original golpeado**; los status que tengan los enemigos
-  alcanzados por la propagación **no** entran en ese cálculo.
+- El daño propagado está afectado por **Condition Overload** y por el **multiplicador de crítico**. El
+  bonus de CO se cuenta sobre los status del **objetivo directamente golpeado** por el ataque que
+  causó la propagación; los status que tengan los enemigos que reciben el daño **no** entran en ese
+  cálculo.
 - El daño elemental ganado por habilidades (p. ej. Smite Infusion) **también se propaga**.
 
 ## Armas con proc eléctrico forzado
@@ -119,12 +127,11 @@ termine en slam.
 
 > Clasificados como **bugs** por la wiki, no como comportamiento diseñado.
 
-- Disparan el arcano sin ser melee: **Electro Pulse** y **Synergized Prospectus** (este último sólo
-  en clientes).
-- Con el arcano activo, un **Elemental Ward de Cold** cuenta el daño de bala reflejado como daño
-  melee, propagando procs de Cold a los enemigos que te disparan.
 - Los golpes que matan de un solo hit **no** activan el arcano ni se benefician de él.
-- Los **Decrees** pueden usar el efecto del arcano; en particular *Wyrmling's Aid*.
+- Melee Influence funciona con **Unattributed Damage Sources**: ciertas habilidades, decrees y armas
+  se benefician de él sin poder hacerlo normalmente. Ejemplos: **Electro Pulse**, **Synergized
+  Prospectus** (sólo en clientes), **Breach Surge** (sólo en clientes), **Elemental Ward** de Cold y
+  el Decree *Wyrmling's Aid*.
 
 ## Adquisición
 

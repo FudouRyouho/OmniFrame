@@ -1,3 +1,4 @@
+{{Navigation|Spores|Molt|Toxic Lash|Miasma}}
 <onlyinclude>{{AbilityU10.3
 | name = Toxic Lash
 | gameimage = SarynContagion.png
@@ -28,7 +29,7 @@
 ***Saryn is immune to crowd control during the cast animation.
 *Casting Toxic Lash is a [[One-Handed Action|one-handed action]] that can be done while performing many actions without interrupting them, including [[reload]]ing, charging, shooting, [[Maneuvers|maneuver]]ing, and while on a [[Maneuvers#Zipline|zipline]].
 **Can be recast to refresh its duration. 
-| synergies =
+| interactions =
 **Toxic Lash makes {{A|Spores}} burst with every attack, even without directly hitting the spore.
 **A Spore-afflicted enemy will take TWO Extra Hits from Toxic Lash, though the target will receive only one stack of Toxin status.
 | augment = [[File:ContagionCloudMod.png|200px|left]]
@@ -36,10 +37,15 @@
 {{#lst:Contagion Cloud|intro}}
 {{#lsth:Contagion Cloud|Stats}}
 {{clr}}
-| tips = *Toxic Lash's damage scales with ''all'' elemental mods (not just Toxin) and elemental buffs like {{M|Venom Dose}} and {{A|Nourish}}, even on damage instances normally unaffected by elemental mods. This includes the radial damage of slam attacks, explode on death mods such as {{M|Acid Shells}}, and mods like {{M|Concealed Explosives}}. This makes it possible for them to deal vastly more damage than normal through Toxic Lash, which is especially useful for {{Weapon|Arca Titron}}, {{Weapon|Tenet Exec}}, and {{Weapon|Sobek}}. 
-**Base damage bonuses from mods (e.g. {{M|Serration}}) and abilities (e.g. {{A|Eclipse}}) do not scale Toxic Lash in this way.
-| max = {{WFmax|main|saryn3}}
-</noinclude>|Toxic Lash
+| tips = 
+*All mods that boost weapon damage, such as base damage mods, elemental mods, and faction mods, will boost the damage of Toxic Lash and its {{D|Toxin}} Status. 
+**The {{M|Venom Dose}} Augment for Spores applies similarly to an elemental damage mod for {{D|Corrosive}}. {{A|Nourish}} applies similarly to an elemental mod for {{D|Viral}}.
+*Faction Mods and Roar will also apply to Toxic Lash damage on top of the base damage boost. 
+*Elemental Mods for {{D|Toxin}} will boost the damage of the {{D|Toxin}} Status an additional time due to how {{D|Toxin}} Status damage is calculated.
+*Faction Mods and {{A|Roar}} will apply an additional, third, time to the Toxin status effect. 
+* For status focused builds, Toxin mods will provide the most benefit, followed by Faction mods, then your main damage mods and lastly your other element mods. Primed mods will have stronger effects.
+*Weapon mods and features that cause additional hits will create additional instances of Toxic Lash Damage. This includes the radial damage of slam attacks, explode on death mods such as {{M|Acid Shells}}, and mods like {{M|Concealed Explosives}} and {{M|Nightwatch Napalm}}. This makes it possible for them to deal vastly more damage than normal through Toxic Lash, which is especially useful for {{Weapon|Arca Titron}}, {{Weapon|Tenet Exec}}, (Kuva) {{Weapon|Sobek}}, and (Kuva) {{Weapon|Ogris}}. 
+**Base damage bonuses from mods (e.g. {{M|Serration}}) and abilities (e.g. {{A|Eclipse}}) do not scale Toxic Lash directly on this kind of extra weapon hit, but they do scale the damage of mods like {{M|Nightwatch Napalm}}, which in turn scales the Toxic Lash hits triggered by the mod.
 | bugs = *While playing in a squad as a client (not as host), the use of Toxic Lash significantly reduces [[Critical Hit]] chance. As long as Toxic Lash is active, one will see only occasional yellow crits even with 400% crit chance (which should guarantee red crits).
 }}</onlyinclude>
 
