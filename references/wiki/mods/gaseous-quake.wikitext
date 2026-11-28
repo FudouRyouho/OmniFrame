@@ -1,0 +1,88 @@
+{{Successor
+|precededby=Resonating Quake
+|precededbysince={{ver|44}}
+}}
+{{ModBox}}
+<section begin=intro />
+'''Gaseous Quake''' is a [[Warframe Augment Mod]] for {{WF|Banshee}} that gives {{D|Gas}} Damage and [[Status Effect]] to {{A|Sound Quake}} with a damage multiplier that increases every second on [[Line of Sight|enemies in sight]].
+<section end=intro />
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Damage Multiplier
+! {{Stat|Ability Duration|icon=only}}Duration (after channel)
+! [[Mods#Mod Power Cost|Cost]]
+|-
+|0 || 2.0x || ? ||6
+|-
+|1 || 2.25x || ? || 7
+|-
+|2 || 2.50x || ? ||8
+|-
+|3 || 2.75x || 6.25s ||9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''Genius''' under {{Faction|Cephalon Suda}}, or the rank of '''Partner''' under {{Faction|The Perrin Sequence}}, and spending {{sc|25,000}} to purchase.
+**Prior to {{ver|44.0}}, this mod was [[Resonating Quake]]. All existing copies in players' inventories were replaced with the updated Gaseous Quake.
+
+==Notes==
+*Gaseous Quake changes {{A|Sound Quake}} into a [[Channeled Ability]]. While channeling, Banshee is invulnerable and unable to perform any other actions, including moving.
+*Functions very similarly to Sound Quake, creating a {{Stat|Ability Range|icon=only}}'''12 / 15 / 18 / 20''' meter area around the point of cast. 
+**Requires [[Line of Sight|line of sight]] to the target, unlike Sound Quake.
+***LoS requirement does '''not''' apply to [[Objects]].
+*Enemies within the zone initially take {{Stat|Ability Strength|icon=only}}'''125 / 150 / 175 / 200''' {{D|Gas}} damage per second, suffering {{D|Stagger}} and <u>'''1 - 5'''</u> {{D|Gas}} procs per hit (scaling with distance from the ability's center).
+**Number of {{D|Gas}} procs per hit diminishes as enemies get further from the zone's center, applying <u>'''5'''</u> procs per hit within roughly the first '''20%''' of the ability's max range, <u>'''4'''</u> per hit within '''20% - 40%''' of the range, etc. down to <u>'''1'''</u> per hit at '''80% - 100%''' of the range.
+**Once '''10''' {{D|Gas}} procs have been reached on an enemy, any further procs will overwrite the oldest procs, allowing them to be replaced with new procs with a higher damage multiplier.
+**Gaseous Quake's damage pulses cannot hit {{A|Sonar}} weakpoints, but the resulting {{D|Gas Cloud}}s can.
+*Current damage per second is multiplied by <u>'''2.75x'''</u> for each second the ability is channeled. 
+**This multiplier stacks multiplicatively with itself each second, up to a cap of <u>'''24,736x'''</u> after <u>'''10'''</u> seconds of channeling. This gives the ability a maximum base damage of {{Stat|Ability Strength|icon=only}}'''4,947,171''' per second (not including {{D|Gas}} procs).
+**Does '''not''' require line of sight to any targets in order to scale the damage.
+**Despite releasing one pulse per second and the damage multiplier also being increased once per second, the timing of the two are slightly offset from each other. Because of this, the damage multiplier may increase while the pulse is traveling, causing enemies further away from Banshee to receive '''2.75x''' more damage than enemies close to her, up until the multiplier cap is reached.
+*The augment increases the initial energy cost to '''100''' {{Stat|Energy}}, then drains '''16''' {{Stat|Energy}} per second while channeling, affected by {{Stat|Ability Duration}} and {{Stat|Ability Efficiency|Efficiency|icon=no}}. 
+**Current energy drain per second is multiplied by <u>'''1.2x'''</u> for each second the ability is channeled. 
+***The drain multiplier stacks with itself multiplicatively each second, however unlike the damage multiplier it has '''no cap''', eventually making the ability impossibly expensive to continue channeling regardless of your energy economy.
+*The zone remains for {{Stat|Ability Duration|icon=only}}'''? / ? / ? / 6.25''' seconds after Banshee stops channeling, continuing to deal damage in the area every second. 
+**Maintains the final damage multiplier that was reached during channeling.
+
+==Tips==
+* To reach the maximum damage multiplier, it costs '''100''' {{Stat|Energy}} for the initial cast plus approximately '''514''' {{Stat|Energy}} <!-- Summation of 16 * 1.2^n, with n from 0 to 10 -->  to channel for <u>'''10'''</u> seconds, for a total of '''614''' {{Stat|Energy}}. 
+** {{M|Primed Flow}} brings Banshee to '''641''' energy and Banshee Prime to '''755''', giving them just enough energy to reach the max multiplier even without {{Stat|Ability Duration}} or {{Stat|Ability Efficiency|Efficiency|icon=no}} mods to reduce the cost.
+
+==Bugs==
+*Damage stat in the [[Arsenal]] still shows the Blast icon, rather than Gas.
+
+==Media==
+<gallery position="center" widths="250" type="slideshow">
+ResonatingQuakeMod.png|''Prior to {{ver|44.0}}, Gaseous Quake was [[Resonating Quake]]''
+</gallery>
+
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44.1.1}}
+*Fixed Banshee becoming permanently invulnerable due to an interaction with Gaseous Quake.
+
+{{ver|44.0}}
+;Resonating Quake Augment
+
+*Renamed to “Gaseous Quake”.
+*Gaseous Quake is now a channelled Ability, which takes on the mechanic of Banshee’s old Sound Quake. 
+*Banshee is rooted in place to channel Gaseous Quake, which deals additional Gas Damage and Status Effects to enemies in the area of effect. 
+*Gaseous Quake’s damage is multiplied every second during cast, up to a cap.
+**Energy drain also increases every second during casting. 
+*Gaseous Quake's area of effect now persists for a short duration after channelling ends.    
+*Improved Line of Sight now applies to Gaseous Quake.
+*Updated VFX and SFX to reflect this new gassy styling of the Ability.
+}}
+
+{{AugmentNav}}
+
+[[Category:Augment Mods]]
+[[Category:Rare Mods]]
+[[Category:Warframe Mods]]
+[[Category:Banshee]]
+[[Category:Mods]]
+[[Category:Update 44]]
+[[Category:Syndicate Offerings]]
