@@ -64,3 +64,44 @@ test('VaultScraper rechaza una página sin las pestañas esperadas (falla en vez
     await assert.rejects(new VaultScraper().scrape(), /Vaulted Items: se esperaba una tabla/)
   } finally { respuesta = previa }
 })
+
+test('dos VaultScraper concurrentes reciben el resultado completo, piden dos veces y no tocan el prototipo', { timeout: 10_000 }, async () => {
+  calls.length = 0
+  const scrapeAntes = VaultScraper.prototype.scrape
+  const previa = respuesta
+  // Barrera: ninguna respuesta se entrega hasta que las dos instancias están dentro de `text()`;
+  // si las promesas no se solaparan, la barrera nunca abriría y el test caducaría por timeout.
+  let enVuelo = 0
+  let abrir!: () => void
+  const barrera = new Promise<void>(resolve => { abrir = resolve })
+  let referenciaDurante: unknown
+  respuesta = {
+    ok: true, status: 200, statusText: 'OK',
+    text: async () => {
+      enVuelo++
+      referenciaDurante = VaultScraper.prototype.scrape
+      if (enVuelo === 2) abrir()
+      await barrera
+      return html
+    },
+  }
+  try {
+    const a = new VaultScraper()
+    const b = new VaultScraper()
+    const [da, db] = await Promise.all([a.scrape(), b.scrape()])
+    assert.equal(enVuelo, 2)
+    assert.equal(referenciaDurante, scrapeAntes)
+    assert.equal(VaultScraper.prototype.scrape, scrapeAntes)
+    assert.equal(calls.length, 2)
+    assert.ok(calls.every(c => c.url === 'https://wiki.warframe.com/w/Prime_Vault'))
+    const esperado = [
+      ...['Excalibur Prime', 'Lato Prime', 'Skana Prime'].map(name => ({ name, vaulted: true })),
+      { name: 'Ash Prime', vaulted: true, vaultDate: '2017-05-30', estimatedVaultDate: '2017-05-30' },
+      { name: 'Nyx Prime', vaulted: true, vaultDate: '2016-08-23', estimatedVaultDate: '2016-08-23' },
+      { name: 'Citrine Prime', vaulted: false },
+      { name: 'Braton Prime', vaulted: false },
+    ]
+    assert.deepEqual(da, esperado)
+    assert.deepEqual(db, esperado)
+  } finally { respuesta = previa }
+})
