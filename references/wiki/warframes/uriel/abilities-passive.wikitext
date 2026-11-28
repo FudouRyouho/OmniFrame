@@ -1,0 +1,68 @@
+__NOTOC__
+<onlyinclude>
+Uriel commands the '''Legion''' comprised of three fiendish Demons: '''Catenach''', '''Gulphagor''', and '''Vythelas'''. '''Demons''' are flying [[Health]]-based intangible [[Summons]] unlocked by Uriel's abilities gaining [[Warframes#Leveling Up|Rank]], spawning with Uriel into the mission lasting <u>'''indefinitely'''</u> until killed, after which they automatically resurrect in <u>'''60'''</u> seconds. Demons draw enemy fire with their notable [[Threat Level]] whilst following Uriel wherever he roams, and perform specific devilish deeds to assist and amplify Uriel.
+
+Uriel's Legion possesses various unique and shared attributes highlighted in the tabs below:
+<div class="tabber-borderless" >{{#tag:tabber|
+{{!-!}}Demonkind= 
+*Demons' maximum [[Health]] scales with enemy levels in the mission.
+*'''Catenach''' and '''Gulphagor''' will deal many attacks when executing their moves, rapidly maxing out {{Arcane|Arcane Camisado}}. '''Vythelas''' does '''not''' attack.
+*Demons' alive or dead status, health bars and Brimstone gauge are displayed as a stylized triangular UI above Uriel's ability icons.
+**Unlike regular allies and enemy units, Demons' hitpoints bar and names are '''not''' shown above them when on the reticle.
+*When outside of combat, Demons dynamically orient and position themselves toward Uriel's reticle direction, while floating near his sides to avoid obstructing his sight. When engaged with enemies, they fly toward their targets.
+**Demons position in a triad formation in front of Uriel. Catenach on the left and Vythelas on the right, <u>'''3'''</u> meters outward, whilst Gulphagor hovers in the air to the right, <u>'''4'''</u> meters outward.
+**Demons will remain near Uriel during [[Transference]].
+**For the purposes of theorem arcanes (e.g. {{Arcane|Theorem Contagion}}) Uriel's demons are classified as Uriel, allowing them to stack the arcanes for Uriel even when he isn't standing in the zone, provided they are. 
+*If Demons are more than <u>'''30'''</u> meters away from Uriel, they teleport near him in a burst of hellfire when he is on the ground. Catenach's chain channeling and Gulphagor's latching are interrupted if Uriel moves out of range, whilst Vythelas will finish his rune ritual before he teleports.
+*Demons will disappear when entering [[Archwing]].
+**When exiting Archwing in [[Landscape]]s, Demons will reappear at ground level.
+*When Uriel is flying during {{A|Infernalis}} or otherwise airborne, Demons attempt to follow him from the ground below his current location, or teleport to him if too far away.
+*Replacing an ability with [[Helminth]] will '''not''' remove any respective Demon. However, if replaced, the Demon will no longer be affected by modded ability stats and will use their default values.
+**{{A|Gloom}} can heal the Demons, however only Gulphagor can be meaningfully healed.
+**{{Focus|Vazarin}}'s {{Focus|Protective Sling}} can heal the Demons even when {{A|Remedium}} is replaced.
+*Demons do not appear in [[Base of Operations]] and [[Hub]]s. They are also absent from missions where Uriel's passive is disabled, such as [[Dog Days]].
+*During any [[Emote]] by Uriel, Demons remain stationary to perform their own unique Emotes:
+**Catenach curls his spinal cord and shivers, then flicks his cord forward.
+**Gulphagor growls and angrily opens his maw.
+**Vythelas practices his ritual, raising his arms high then bows down.
+{{!-!}}Catenach=
+*'''Catenach''' the skeletal demon unlocks with {{A|Infernalis}} (Rank 0) and his stats display in its ability tooltip. His status icon is at the top of the triangle UI element.
+*When Catenach is within <u>'''6'''</u> meters of an enemy target, and at least <u>'''2'''</u> enemies are <u>'''15'''</u> meters from each other, he flicks a cursed chain attached to his spinal cord to shackle them together, enchaining total <u>'''5'''</u> enemies for {{Stat|Ability Duration|icon=only}}'''10''' seconds. Enchained enemies receive {{D|Stagger}} on chain contact, then {{Stat|Ability Strength|icon=only}}'''100''' damage per second and {{Stat|Ability Strength|icon=only}}'''50%'''{{D|Slow}}. Any damage dealt to an enchained enemy is spread to other enchained enemies at <u>'''100%'''</u> of the initial damage instance.
+**Slow is capped at <u>'''95%'''</u>, achievable with '''190%''' {{Stat|Ability Strength}}.
+**Catenach hovers in place several meters above his primary target while enchaining them. Catenach is still targetable by enemies and vulnerable to damage while enchained. While enchained, if teleported to Uriel from far away, Catenach is freed to move about and follow him.
+**Catenach will <u>'''not'''</u> target already enchained enemies. Enchain must end before Catenach casts it on a new group of enemies.
+**[[Status Effect]]s applied to enchained enemies will not transfer, however they will share any ongoing [[Status Damage]].
+**{{M|Summoner's Wrath}} will <u>'''not'''</u> increase transferred damage.
+{{!-!}}Gulphagor= 
+*'''Gulphagor''' the avian demon unlocks with {{A|Remedium}} (Rank 3) and his stats display in its ability tooltip. His status icon is at the left of the triangle UI element.
+*He spirals in mid-air to lunge at an enemy target within <u>'''12'''</u> meters, latching his tentacled maw onto the victim's face for {{Stat|Ability Duration|icon=only}}'''10''' seconds. Once latched, Gulphagor inflicts {{D|Stagger}} and {{Stat|Ability Strength|icon=only}}'''750''' damage per tick at <u>'''4'''</u> ticks per second, with a demonic mark shown above the enemy. Kill the marked enemy for {{Stat|Ability Strength|icon=only}}'''300%''' [[Health Orb]] and {{Stat|Ability Strength|icon=only}}'''100%''' [[Energy Orb]] drop chances, while leaving behind a circle of pain spanning a {{Stat|Ability Range|icon=only}}'''4''' meter radius lasting for {{Stat|Ability Duration|icon=only}}'''10''' seconds; enemies within are burned for {{Stat|Ability Strength|icon=only}}'''200''' {{D|Heat}} damage per <u>'''0.5'''</u> seconds with <u>'''500%'''</u> [[Status Chance]] per hit. Gulphagor targets an enemy once every <u>'''4'''</u> seconds.
+**Circle of pain damage is affected by [[Universal Weapon Bonuses]] applied to Uriel himself (not Gulphagor), such as {{Arcane|Arcane Arachne}} and {{A|Nourish}}.
+***Is incapable of critical hits even when buffed with flat critical bonuses like {{Arcane|Arcane Avenger}}.
+**Health and Energy Orb drop chances above '''100%''' guarantee an orb while granting a chance for extra orb(s).
+**Gulphagor is untargetable while latched onto an enemy.
+**Gulphagor prioritizes specialist enemies such as [[Eximus]], and can latch onto {{D|Overguard}}-protected enemies.
+{{!-!}}Vythelas= 
+*'''Vythelas''' the impish demon unlocks with {{A|Demonium}} (Rank 5) and his stats display in its ability tooltip. His status icon is at the right of the triangle UI element.
+*He approaches individual corpses to perform a ritual every <u>'''12'''</u> seconds, converting them into a floating collectible Demonium Rune that increases [[Fire Rate]] by {{Stat|Ability Strength|icon=only}}'''30%''' and grants an [[Extra Hit]] of {{Stat|Ability Strength|icon=only}}'''30%''' {{D|Heat}} damage with a guaranteed {{D|Heat}} status effect on every hit, lasting for {{Stat|Ability Duration|icon=only}}'''10''' seconds. Up to <u>'''3'''</u> Demonium Runes may be active at once. Uriel's allies may collect Demonium Runes to gain their buffs.
+**Rune buff is shown as a Demonium buff icon beside Uriel's hitpoints indicator.
+**Runes are tracked on the minimap using a unique runic icon.
+**The {{D|Heat}} damage is applied as an [[Extra Hit]].
+***'''This Extra Hit is exclusive to primary and secondary weapons.''' Weapons in [[Incarnon|Incarnon Form]] only receive the fire rate buff. Melee weapons, archguns and archmelees are unaffected.
+***{{M|Archon Vitality}} will '''not''' increase the number of Heat status effects applied by Demonium.
+***Most weapon hits will trigger an Extra Hit, including {{M|Acid Shells}} and {{M|Concealed Explosives}}.
+**If Demonium is replaced with another ability via [[Helminth]], Vythelas will still spawn Demonium Runes as normal. However, the Rune buff will no longer scale with your {{Stat|Ability Strength}} or {{Stat|Ability Duration}}, instead staying at its base '''30%''' damage increase and '''10s''' duration.
+**Elemental bonus does '''not''' override the {{D|Toxin}} damage bonus from {{WF|Oraxia}}'s {{A|Silken Stride}}.
+**Elemental bonus can be overwritten by the {{D|Heat}} damage bonus from {{WF|Cyte-09}}'s {{A|Resupply}}, and vice versa.
+***However, upon reloading to clear Resupply and Demonium is still active, Demonium's {{D|Heat}} bonus will be reapplied.
+}}</div>
+*'''Ability Synergy:'''
+**{{A|Infernalis}} also ignites the Demons and their Demonium split souls, surrounding them in a sphere of flames.
+**{{A|Remedium}} heals or revives all of Uriel's Demons. Health Orbs cannot heal Demons.
+**{{A|Demonium}} channels the souls of Uriel's Demons, splitting them by draining <u>'''10%'''</u> health from each Demon, then hurls the split souls at enemies. Demonium's health drain alone cannot kill Uriel's Demons. Number of split souls directly correspond to each living Demon. Cannot be cast without at least one living Demon.
+**{{A|Brimstone}} requires the full fury of Uriel's Demons to activate, tracked by the Passive's gauge below the Demons' status icons. Build the Demons' fury by killing enemies chained by Catenach and latched by Gulphagor, picking up Vythelas' runes, and striking enemies with Demonium's split souls.
+*'''Bugs:'''
+**When returning back to the Drifter after using the limited transference power in Duviri, Uriel's summons will remain and become permanently doubled. All the summons will remain where Uriel was last before returning back to the Drifter and will be unable to perform any actions aside the Gulphagors who can still latch and spawn circles of pain. The summons are fully functional in the Undercroft however and will follow Uriel.
+**In some missions, such as the railjack mission Scoria's Angel on Uranus or the Granum Void on Corpus tilesets, Uriel's summons will freeze and become stacked over one another resulting in Uriel's passive being almost entirely disabled (the demons will still draw aggro however). This can be fixed by letting the affected demons die and respawning them with {{A|Remedium}}.
+</onlyinclude>
+
+[[Category:Extra-hit Buffs]]

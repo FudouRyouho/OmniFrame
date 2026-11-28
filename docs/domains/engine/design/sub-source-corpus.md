@@ -4,7 +4,7 @@ Rol: "Corpus de materializaciones del juego, clasificado por verbo — tabla de 
 Impacto_ID: "E-SubSource"
 Fidelidad_Fisica: "references/wiki/warframes/"
 Fecha_de_creacion: "2026-08-27"
-Fecha_de_actualizacion: "2026-08-27"
+Fecha_de_actualizacion: "2026-11-27"
 Dependencias:
   - "docs/domains/engine/design/arch-decisions.md"
   - "references/wiki/arcanes/arcane-sculptor.wikitext"
@@ -178,7 +178,7 @@ history mezclado en la lista. Sin `.md` propio, la marca formal no aplica todav�
 | Hueco | Estado |
 |---|---|
 | **Follie** — `InkField` · `InkSketch` · `InkClone` · `InkBalloon` | las cuatro **sin entrada** en el override y sin `.md`. Sculptor nombra dos: *Shadowgraph* y *Self Portrait* |
-| **Uriel** — `DemonFrameCloneAbility` | `.md` stub (`// N - NAME`, sin stats). Sculptor nombra a sus demonios: Catenach · Gulphagor · Vythelas |
+| **Uriel** — `DemonFrameCloneAbility` (*Demonium*) | el override sólo declara `TEMPLATE STAT` (placeholder) y el `.md` de `game-ui/` es un stub sin stats. Los datos están en la wiki local ([`demonium.wikitext`](../../../../references/wiki/warframes/uriel/demonium.wikitext), [`infernalis.wikitext`](../../../../references/wiki/warframes/uriel/infernalis.wikitext) y la pasiva con los tres demonios en [`abilities-passive.wikitext`](../../../../references/wiki/warframes/uriel/abilities-passive.wikitext)), sin destilar. Sculptor nombra a sus demonios: Catenach · Gulphagor · Vythelas |
 | **Sevagoth's Shadow** — 4 `Reaper*` | en el override sin `.md` |
 | **Citrine *Prismatic Gem*** | el override declara sólo `Drain` |
 | **Oraxia *Widow's Brood*** | `TEMPLATE STAT` — placeholder |
