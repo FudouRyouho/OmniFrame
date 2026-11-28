@@ -4,7 +4,7 @@
 > Rol: cómo se compone el daño recibido — los seis tipos de DR, su apilamiento, y qué queda fuera de ella
 > Fuente de verdad de: la fórmula de daño recibido con armor y modificadores de tipo, la tabla de los 6 tipos de DR y a qué capa aplica cada uno, damage attenuation
 > No usar para: la fórmula de armor en sí (→ `armor.md`) · el detalle de cada capa (→ `health.md` · `shield.md` · `overguard.md`)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage_Reduction
 > Fuente actualizada: 2026-06-01
 > Raw: damage-reduction.wikitext · adaptation.wikitext
@@ -62,6 +62,8 @@ Slash:    25 × (1 − 90%) × (1 − 100/(100+300)) × (1 + 0%)
 > **Damage Redirection es el único que alcanza al Overguard** — por eso Link, Warding Halo y Shield
 > of Shadows sí lo protegen mientras que Adaptation o Splinter Storm no
 > (→ [`overguard.md`](overguard.md)).
+
+Entre las fuentes de pure DR figura *Light's Sanctuary* de Sirius.
 
 ## Qué queda fuera de la DR
 

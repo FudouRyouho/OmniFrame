@@ -4,7 +4,7 @@
 > Rol: la matemática de resolución de daño — cuantización a 1/32, la aplicación contra defensas, y las fórmulas derivadas del arsenal (total, disparo promedio, DPS burst y sostenido, DoT, lifetime)
 > Fuente de verdad de: la **cuantización a 1/32** y qué la sufre y qué no · `Arsenal Total Damage` · `Normal/Critical/Average Shot` y su tratamiento de crit chance >100% · **effective fire rate por trigger type** · DPS burst y sostenido · la matemática del DoT, incluido el **`+1` fijo del seed** · lifetime damage
 > No usar para: los multiplicadores por facción y parte del cuerpo (→ [`faction-damage.md`](faction-damage.md), [`enemy-body-parts.md`](enemy-body-parts.md)) · la DR por armadura en detalle (→ [`enemy-resistances.md`](enemy-resistances.md), [`armor.md`](armor.md))
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Calculation
 > Fuente actualizada: 2026-07-30
 > Raw: damage-calculation.wikitext
@@ -298,13 +298,27 @@ Unrounded Tick Damage = ( Σ Sᵢ + 1 ) × C × M
 | Toxin, seed 62, +225% Toxin, +55% facción | `(62+1) × 0.50 × 3.25 × 1.55 = 158.68` | **159** |
 | Gas, seed 40, sin bonus | `(40+1) × 0.50 = 20.50` | **21** |
 | Slash, seed 62, +55% facción | `(62+1) × 0.35 × 1.55 = 34.18` | **34** |
-| Electricity, seeds 40 **y** 60 consolidados, +150% | `(40+60+1) × 0.50 × 2.50 = 126.25` | — |
+| Electricity, seeds 40 y 80.0195389 consolidados, +150% | `(40+80.0195389+1) × 0.50 × 2.50 = 151.274429` | **151** |
+| Heat, las mismas seeds, +60% Heat | `(40+80.0195389+1) × 0.50 × 1.60 = 96.8156357` | **97** |
+| Gas, seis seeds críticas de 80.0195389 y tres de 40 | `(6 × 80.0195389 + 3 × 40 + 1) × 0.50 = 300.558594` | **301** |
+
+Heat agrupa los stacks activos en un tick; Electricity conserva duraciones individuales pero agrupa
+las contribuciones coincidentes en un número. Slash y Toxin tickean por separado, cada stack con su
+propio `+1`; se muestran hasta 10 números por tipo.
 
 El pop-up muestra `⌊Raw + 0.5⌋`. **Es una regla de formato de display**: no implica que el daño crudo
 ni el cambio de salud del objetivo se redondeen a entero.
 
 Los DoT críticos usan el multiplicador crítico **efectivo del impacto que los indujo**, con la
 cuantización del multiplicador crítico descrita en [`critical-hits.md`](critical-hits.md).
+
+### Blast
+
+La fuente distingue Blast del DoT: acumula y detona, sin `+1` de tick, y usa binary32 en las
+operaciones intermedias. Cada stack registra el daño `H` del hit y dura 1.5 s; el máximo es 10,
+o 4 en bosses. Si vence solo, inflige `max(1, 0.3 × H)`. Al llegar al máximo o morir el objetivo,
+los stacks activos se agrupan en una explosión radial de 5 m por `3 × ΣH`, sin caída por distancia;
+el multiplicador no depende del número de stacks y estos se consumen.
 
 ### DoT promedio
 

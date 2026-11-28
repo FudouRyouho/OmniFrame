@@ -260,7 +260,7 @@
 |
 |Amplified Damage to Health
 |-
-| rowspan="3" |<div class="text_rotate-270" style="width: 20px"><span style="margin-left: -18px">Special</span></div>
+| rowspan="4" |<div class="text_rotate-270" style="width: 20px"><span style="margin-left: -18px">Special</span></div>
 |{{D|Void}}
 |
 |
@@ -298,6 +298,24 @@
 |Status Vulnerability
 |-
 |{{D|True}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|{{D|Finisher}}
 |
 |
 |

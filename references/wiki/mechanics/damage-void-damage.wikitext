@@ -37,16 +37,45 @@ If the projectile has [[Punch Through]], the projectile will "orbit" in the fiel
 Afflicted enemies will also have their own projectiles redirected, preventing them from properly shooting the player.
 
 ==Void Sources==
-*{{D|Void}} damage can be found in the [[Operator]]'s Void powers, which include:
+===Weapons===
+{{Main|:Category:Void Damage Weapons}}
+{{DamageTypeTable|Void}}
+===Mods===
+*{{M|Astral Bond}} allows [[Companion]]s to deal {{D|Void}} damage.
+===Abilities===
+{{#tag:tabber|Operator =
+{{#tag:tabber|Void Beam =
+{{#section:Void Beam|VoidBeamBasics}}
+{{!}}-{{!}}Void Sling =
+{{#section:Void Sling|VoidSlingBasics}}
+}}
+{{!}}-{{!}}Xaku =
+{{#tag:tabber| Xata's Whisper (Helminth)=
+{{:Xata's Whisper}}
+{{!}}-{{!}}Grasp of Lohk =
+{{:Grasp of Lohk}}
+{{!}}-{{!}}The Lost =
+''<nowiki>*</nowiki>via Deny''
+{{:The Lost}}
+{{!}}-{{!}}The Vast Untime =
+{{:The Vast Untime}}
+}}
+}}
+===Environment===
+*{{Resource|Nonono}}
+**Upon pickup, player weapons inflict {{D|Void}} Damage for 90 seconds
+
+==Sentient Adaptation==
+Certain sources of {{D|Void}} damage have a second, hidden effect that can strip a {{Faction|Sentient}}'s damage adaptations, as well as change [[Profit-Taker Orb]]'s adaptation.
+*{{D|Void}} damage found in the [[Operator]]'s Void powers, which include:
 **[[Void Beam]]/[[Amp]] (Operator attack)
 **[[Void Sling]]
-*{{D|Void}} damage is part of Warframe {{WF|Xaku}}'s Abilities:
+*{{D|Void}} damage from {{WF|Xaku}}'s Abilities (Sentients only):
 **{{A|Xata's Whisper}} ([[Helminth]] subsumable)
-**{{A|Grasp of Lohk}}
 **{{A|The Lost}} (Deny sub-ability)
-**{{A|The Vast Untime}}
-*{{M|Astral Bond}} allows [[Companion]]s to deal {{D|Void}} damage.
-*{{Resource|Nonono}}
+*Rank 40 {{Weapon|Paracesis}}
+*{{Weapon|Shedu}}'s pulse on expending all ammo
+*{{A|Radial Howl}}
 
 {{DamageTypeTable|Void}}
 
@@ -88,10 +117,11 @@ Screenshot_519.png|An enemy affected by a void proc
 {{DamageNav}}
 
 [[es:Daño Vacío]]
+[[fr:Dégâts Néant]]
+[[ru:Урон/Бездна]]
 {{DISPLAYTITLE:Void Damage}}
 [[Category:Operator]]
 [[Category:Update 22]]
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]
-[[fr:Dégâts Néant]]

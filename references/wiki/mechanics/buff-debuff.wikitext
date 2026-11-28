@@ -16,6 +16,9 @@ Buffs={{:Buff_&_Debuff/Buffs}}
 
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|44.1.2}}
+*Fixed a script error related to buff notifications.
+
 {{ver|34}}
 ;Buffs and Debuffs in Pause Menu
 

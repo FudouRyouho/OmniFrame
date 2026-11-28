@@ -4,8 +4,7 @@
 > Rol: mecánicas de efectos de estado — aplicación y reparto, los status sin tipo de daño, fórmulas de DoT, stacks, duración, CC, y las tres defensas
 > Fuente de verdad de: comportamiento de procs — aplicación por pellet, **re-normalización del reparto por inmunidad del enemigo**, los **status independientes del daño** (y cuáles cuentan para CO), DoT, stacks, duración/ciclo de vida, CC, **Status Damage como stat**, y la partición inmunidad / cleansing / resistencia
 > No usar para: elección del tipo de proc por peso de daño — ver `damage-types.md` §Regla de elección de proc
-> Última actualización: 2026-08-20 (corregido §Disrupt: decía ×3.25 a 10 stacks; la propia fórmula
-> citada en la misma oración da ×4.25 — error de destilación, no de fuente)
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Status_Effect
 > Fuente actualizada: 2026-08-13
 > Raw: status-effect.wikitext
@@ -50,8 +49,7 @@ Un **efecto de estado** (proc) es independiente del tipo de daño que lo activa.
 
 ## Status que NO vienen de un tipo de daño
 
-> La wiki marca esta sección con **`{{Community}}`** y **`{{UpdateMe|Hidden status effects need more
-> research}}`**. Varias entradas llevan signo de interrogación de sus propios autores.
+> La wiki marca esta sección con **`{{Community}}`** y **`{{UpdateMe|PT_PARRIED needs more research}}`**.
 
 Existen en paralelo a la tabla de arriba: los aplican armas, habilidades o mecánicas, **sin pasar por
 la distribución de daño**.
@@ -60,24 +58,24 @@ la distribución de daño**.
 |---|---|---|
 | **Stagger** | `PT_STAGGERED` | *"Universal: players and enemies get staggered for a brief moment"* |
 | **Big Stagger** | `PT_BIG_STAGGER` | stagger más largo. Opticor, Opticor Vandal, Vulkar, Vulkar Wraith — y el techo de **5+ stacks de Impact** |
-| **Knockdown** | `PT_KNOCKED_DOWN` | jugadores y enemigos caen al suelo |
+| **Countered** | `PT_COUNTERED` | parry del Drifter en Duviri; abre al enemigo a finishers |
+| **Knockdown** | `PT_KNOCKED_DOWN` | derriba enemigos y permite ground finishers; el jugador rueda hacia atrás |
 | **Lifted** | `PT_LIFT_HIT` | suspende brevemente en el aire |
 | **Ragdoll** | `PT_RAGDOLL` | lanza el cuerpo por el aire, incapacitando |
 | **Microwave** | `PT_MICROWAVE_BURN` | agranda una parte del cuerpo al dispararle. **Duración infinita.** Exclusivo de **Nukor** y **Kuva Nukor** |
 | **Stun** | `PT_STUNNED` | inmoviliza y bloquea disparo; en enemigo, **abre a finishers de melee 3 s** |
 | **Sleep** | `PT_SLEEP` | duerme al enemigo temporalmente |
 | **Silence** | `PT_SILENCED` | desactiva habilidades activas e impide castear |
-| **Slow** | `PT_GLUE` | *(la wiki no lo describe)* |
-| **Disarmed** | `PT_DISARMED` | desarma al objetivo. Halikar y Halikar Wraith *(la wiki duda)* |
-| **Parried** | `PT_PARRIED` | abre a finishers *(la wiki duda; ¿vía Parry?)* |
+| **Slow** | `PT_GLUE` | en jugador, −5% de velocidad durante 5 s, hasta −20% |
+| **Disarmed** | `PT_DISARMED` | desarma al objetivo y lo fuerza a melee. Halikar y Halikar Wraith |
+| **Parried** | `PT_PARRIED` | la wiki lo deja sin describir |
 | **Impair** | `PT_ROOTS` | **sólo Conclave** — bloquea saltos y baja velocidad **2 s**; después, 2 s de inmunidad a lo mismo y a knockdowns |
-| ? | `PT_VOID` | sin describir |
+| Void | `PT_VOID` | reinicia la adaptación Sentient; no es exclusivo del daño Void |
 
-> ### Tres de ellos cuentan para Condition Overload
+> ### Cuatro de ellos cuentan para Condition Overload
 >
-> **Knockdown, Lifted y Microwave** cuentan como *"individual status"* para **Condition Overload,
-> Galvanized Aptitude, Galvanized Savvy y Galvanized Shot** — la wiki lo declara **en la fila de cada
-> uno**, y `Condition Overload (Mechanic)` lo repite en su propia lista. Dos páginas coincidiendo.
+> **Knockdown, Lifted, Microwave y Stun** cuentan como *"individual status"* para la mecánica
+> de Condition Overload, según la fila de cada uno en esta página.
 >
 > **Microwave es el caso extremo:** duración **infinita** y exclusivo de la familia Nukor — un stack
 > permanente para el multiplicador de CO.
@@ -211,7 +209,9 @@ tornado**, que después proca sobre los enemigos el status con el que quedó afe
   excepción: la detonación ocurre igual aunque la duración total sea <0%), **Heat** (alarga
   los *intervalos* del ramp de armor strip — +100% duración = strip cada 1 s en vez de 0.5 s),
   y **Electricity** (el stun de ~3 s **NO** escala — cita textual; el DoT no está especificado).
-  El resto de tipos: **no especificado en su subpágina** — dudoso abierto.
+  La tabla actual de la página general también indica duración ampliada para Bleed, Freeze,
+  Poison, Gas Cloud, Corrosion, Weakened, Confusion y Virus, y para la vulnerabilidad y bloqueo
+  de recarga de Disrupt; la congelación completa y el Cold posterior también se prolongan.
 - ✅ **Gate de Magnetic resuelto (2026-07-30, con el raw en mano).** La frase que sonaba anómala
   —*"status duration mods … are a final multiplier to the **total** damage"*— **no es un error**:
   no habla del status de Magnetic sino del **proc forzado de Electricity** que se dispara al
@@ -571,7 +571,7 @@ Electricity, Gas — y Blast**.
 
 Fuentes: los cinco **Elementalist** (Galvanized, Melee, Pistol, Rifle, Shotgun) · Burning Hate ·
 Empowered Blades · Immunity Resistance · Boreal's Contempt · Conductive Sphere · Emerald Archon Shard
-· Ash.
+· Ash · Riven Splicer (trait de 90% base, sujeto a la fórmula de valor del atributo).
 
 Tres son **de un solo tipo**: Emerald Archon Shard sólo **Toxin**, Ash sólo **Slash**, Conductive
 Sphere sólo **Electricity**.
@@ -603,7 +603,7 @@ hacen daño instantáneo, ocurren igual"*.
 | **Gas** | la nube de Toxin | — |
 | **Magnetic** · **Viral** | el daño extra a escudos / salud | sólo los **efectos visuales** |
 
-> ⚠️ La wiki declara que esta tabla sale de **un post de foro** (EDFScout) y *"may need further
+> ⚠️ La wiki marca esta tabla como desactualizada y declara que sale de **un post de foro** (EDFScout) y *"may need further
 > confirmation"*, y que ella misma ajustó las observaciones inconsistentes *"a lo más probable"*. Es
 > el bloque menos asentado de la página.
 
@@ -640,7 +640,7 @@ Es lo que aplica el proc de Tau (+10% por stack, hasta +100% a 10 stacks).
 ## Fuentes
 
 - https://wiki.warframe.com/w/Status_Effect (página general; su tabla de duración está
-  marcada "outdated" por la propia wiki — los valores de este doc vienen de las subpáginas).
+  cuya tabla de duración negativa está marcada "outdated" por la propia wiki).
   **Captura cruda completa (1006 líneas, `?action=raw`) en `raw/status-effect.wikitext`
   (2026-07-11)** — usada para citas literales de §Aplicación; incluye nota de parche
   `{{ver|27.2}}` con el diseño original del mecanismo >100% y de "Forced Procs".
