@@ -194,24 +194,28 @@ Players can press the jump or roll key within the span of 70ms when the Warframe
 {{Combo|In Air + Aim Downwards + Melee}}
 All melee weapons are capable of a [[Melee#Slam_Attack|Slam Attack]] while airborne, causing a downwards plummet towards the target. This can be used to quickly reach the ground, or as a traversal maneuver to cross large distances with a diagonal plunge. The player must have their reticle below a certain angle to do a slam attack, or they will simply do an [[Melee#Aerial_Attack|Aerial Attack]] instead. 
 
+Slam attacks and heavy slam attacks cause the user to accelerate downwards towards their target for about 2 seconds. If the slam has not completed by about 5 seconds, normal falling gravity applies instead, though the user is still in the slam attack. Rate of fall is not affected by Attack Speed or by Parkour Velocity, although higher jumps before a slam attack will increase the distance traveled. 
+
+Slam attacks cannot be cancelled by rolling unless the user is on the ground or close to it. Slam attacks can be cancelled by casting an ability. 
+
 ===Heavy Slam Attack===
 {{Combo|In Air + Melee Equipped + Heavy Attack}}
 {{Combo|Middle Mouse {{Keybind|MMB}}|ps4={{Keybind|R3}}}}
-A Heavy Slam Attack is similarly useful for traversal, but can be performed while the reticle is pointed in any direction. This allows heavy slam attacks to be used at their maximum angle reliably, thereby maximizing horizontal distance traveled per slam, without risk of doing an aerial attack by accident.
-
-Heavy slam attacks are also capable of triggering {{M|Dispatch Overdrive}}, further improving the mobility of the weapon's user. 
+A Heavy Slam Attack is basically the same as a slam attack for traversal purposes, but has the advantage of avoiding accidental aerial attacks. This allows heavy slam attacks to be used at their maximum angle reliably, thereby maximizing horizontal distance traveled per slam. Heavy slam attacks are also capable of triggering {{M|Dispatch Overdrive}}, further improving the mobility of the weapon's user. 
 
 ===Forward Blocking Combo===
-[[File:BlindJusticeCombo2.gif|thumb|Banshee performing the forward blocking combo of Blind Justice at regular speed.|right]]
+[[File:BlindJusticeCombo2.gif|thumb|Banshee performing the forward blocking combo of {{M|Blind Justice}} at regular speed.|right]]
 {{Combo|Forward + Block/Aim + Melee}}
 [[Stance]]s used by melee weapons provide them with a list of moves, some of which are useful for traversal. In particular, the first move of the forward blocking combo often provides a gap closer, such as the long forward slide of {{M|Blind Justice}} for [[Nikanas]], or the leaping overhead attack of {{M|Gaia's Tragedy}} for [[Fist]] weapons. Increasing the weapon's [[Attack Speed|attack speed]] will cause these moves to complete faster with more velocity, though too much will shorten their distance. 
 
 Other stances with useful gap closers in their forward blocking combo:
 *[[Claws (Melee)|Claws]]: {{M|Malicious Raptor}} and {{M|Four Riders}}
 *[[Dagger|Daggers]] - {{M|Stinging Thorn}}
-*[[Dual Daggers]]: {{M|Spinning Needle}}
-*[[Dual Swords]]: All three {{M|Swirling Tiger}}, {{M|Crossing Snakes}} and {{M|Carving Mantis}}
+*[[Dual Daggers]] - {{M|Spinning Needle}}
+*[[Dual Swords]] - All three {{M|Swirling Tiger}}, {{M|Crossing Snakes}} and {{M|Carving Mantis}}
+*[[Fist]] - {{M|Gaia's Tragedy}} and {{M|Seismic Palm}}
 *[[Heavy Blade]] - {{M|Cleaving Whirlwind}}
+*[[Nikana]] - All three {{M|Blind Justice}}, {{M|Decisive Judgement}} and {{M|Tranquil Cleave}}
 *[[Rapier|Rapiers]] - {{M|Vulpine Mask}}
 *[[Scythe]] - {{M|Reaping Spiral}}
 *[[Sparring]] - {{M|Brutal Tide}}
@@ -222,9 +226,21 @@ Other stances with useful gap closers in their forward blocking combo:
 *[[Two-Handed Nikana|Two-Handed Nikanas]] - {{M|Wise Razor}}
 *[[Whip|Whips]] - {{M|Burning Wasp}}
 
-During these attacks, the horizontal orientation of the attack curves towards the reticle. This allows the attacks to be actively steered during the move, providing a flexibility of motion that parkour maneuvers do not have. These moves can also useful in situations where the other parkour options are not available, such as while using {{WF|Ivara}}'s {{A|Prowl}}, or {{WF|Nyx}}'s {{M|Assimilate}}.
+During these attacks, the horizontal orientation of the attack curves towards the reticle. This allows the attacks to be actively steered during the move, providing additional flexibility of motion. These moves can also useful in situations where the other parkour options are not available, such as while using {{WF|Ivara}}'s {{A|Prowl}}, or {{WF|Nyx}}'s {{M|Assimilate}}.
 
-==Advanced Tech==
+Like most melee attacks, the forward blocking combo can be cancelled by rolling, even while in the air.
+
+===Slide Attacks===
+[[File:SparringComboSlide.gif|thumb|Excalibur performing the slide attack of [[Sparring]] weapons with {{Weapon|Kogake}}.|right]]
+{{Combo|While Sliding + Melee}}
+Air variation:
+{{Combo|While Air Sliding + Melee}}
+
+[[Melee#Slide_Attack|Slide attacks]] are initiated from a slide or air-slide. Slide attacks are stanceless attacks, meaning that they are given by weapon's type rather than a stance mod. Lighter weapons tend to have faster slide attacks, and can increase the velocity of the weapon's user significantly when modded with attack speed. Heavy weapons can use sliding attacks for movement as well, but require a larger modifier to attack speed. Air-slide attacks can be used multiple times in the air without limit. 
+
+Slide attacks can be useful for stances that have limited movement on their forward blocking combo, like {{M|Hysteria}} and {{M|Brutal Tide}}. It can also be used to reset the forward blocking combo, allowing for the first move of the combo to be used immediately after the slide attack.
+
+==Advanced Techniques==
 {{Community}}
 {{UpdateMe|Can include any movement tech seen in Conclave matches; valid place for stuff like chaining movement or momentum cancellation}}
 
@@ -261,7 +277,11 @@ A '''Slam Jump''' (also known as Slam Flight and Melee Flight) is performed by j
 
 ===Slam Cancel===
 {{Combo|In Air + Melee Slam + Tap {{Keybind|Shift}}}}[[File:MovementSlamCancel.gif|right]]
-A '''Slam Cancel''' can be performed by melee slamming and timing a roll to exit out of the slamming animation. Best used when the map requires players to head downwards.
+A '''Slam Cancel''' can be performed by melee slamming and timing a roll to exit out of the slamming animation. This avoids the ending frames of the slam animation, which removes all player momentum. Best used when the map requires players to head downwards.
+
+The roll can be done at any point between the slam reaching the ground and the ending frames of the slam animation. The roll input can be delayed until after the attack lands while still successfully cancelling out of the end frames. 
+
+If the end of the attack animation is reached before the roll begins, the ending frames of the slam attack will zero out the player's momentum, resulting in a failed roll cancel. Any roll initiated during these frames will be very slow or stationary. The input window for this maneuver narrows with attack speed, since the ending frames will occur sooner at faster speeds.
 {{clr}}
 
 ===Roll Slide===
@@ -332,6 +352,10 @@ Movement Speed is an [[Upgrade]] type that increases the animation speed of cert
 ===Parkour Velocity===
 Parkour Velocity (also localized as "Bullet Jump") is an [[Upgrade]] type that increases the player's Bullet Jump speed as well as double jump, rolling, sidespring, and backspring speed.
 
+The elemental parkour mods ({{M|Firewalker}}, {{M|Lightning Dash}}, {{M|Ice Spring}}, and {{M|Toxic Flight}}), physical damage parkour mods ({{M|Battering Maneuver}},{{M|Piercing Step}} and {{M|Rending Turn}}), and {{M|Mobilize}} offer the largest individual increases to parkour velocity, but each are restricted by [[Mod/Compatibility|mod incompatibility]], meaning only one can be equipped at a time.
+
+{{M|Nira's Anguish}} and {{M|Amar's Anguish}} have compatibility with the above mods. 
+
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
 MobilizeMod.png|link=Mobilize|{{M|Mobilize}}
 RendingTurnMod.png|link=Rending Turn|{{M|Rending Turn}}
@@ -354,6 +378,7 @@ AmberArchonShard.png|link=Amber Archon Shard|{{Resource|Amber Archon Shard}}<br>
 TauforgedAmberArchonShard.png|link=Tauforged Amber Archon Shard|{{Resource|Tauforged Amber Archon Shard}}<br>(+22.5% Parkour Velocity)
 Voruna.png|link=Voruna/Abilities|{{A|Shroud of Dynar}} passive<br>(+50% Parkour Velocity)
 IncreasedBulletJump(xWhite).png|link=Ascension|Uplift Buff during [[Ascension]]<br>(+75% Parkour Velocity)
+Praedos.png|link=Praedos|{{Weapon|Praedos}} Evolution IV Evolved Ascension <br>(+30% Parkour Velocity)
 </gallery>
 
 ===Slide & Friction===
@@ -395,6 +420,11 @@ AviatorMod.png|link=Aviator|{{M|Aviator}}
 RollingGuardMod.png|link=Rolling Guard|{{M|Rolling Guard}}
 GaleKickMod.png|link=Gale Kick|{{M|Gale Kick}}
 </gallery>
+{{!}}-{{!}}Companion Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+OdomedicMod.png|link=Odomedic|{{M|Odomedic}}
+SurvivalInstinctMod.png|link=Survival Instinct|{{M|Survival Instinct}}
+</gallery>
 {{!}}-{{!}}Arcanes=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
 ArcaneArachne.png|link=Arcane Arachne|{{Arcane|Arcane Arachne}}
@@ -417,6 +447,13 @@ MeleeCareen.png|link=Melee Careen|{{Arcane|Melee Careen}}
 
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|44.0.2}}
+*Fixed an issue when attempting to use a Zipline.
+
+{{ver|44}}
+*Fixed held jump inputs causing Wall Jumping to break.
+**This bug has in the past caused confusion for some players during the Advanced Movement tutorial.
+
 {{ver|43}}
 *Made small adjustments to camera movement when mantling so you can see better.
 

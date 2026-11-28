@@ -4,7 +4,7 @@
 > Rol: los tres tipos físicos en detalle — a qué facción pegan, qué status producen y cómo se computa ese status
 > Fuente de verdad de: el proc de cada físico con sus stacks y duración · la **fórmula del tick de Bleed** y qué la escala · el umbral de Parazon por stack de Impact · el buff de crit recibido de Puncture · las condiciones de desmembramiento · los contrapartes Railjack · el índice de qué se engancha a cada status y qué entidad lo resiste
 > No usar para: la taxonomía y los códigos `DT_*`/`PT_*` — ver [`damage-types.md`](damage-types.md) · la ley general de DoT — ver [`damage-over-time.md`](damage-over-time.md) · el comportamiento genérico de un proc — ver [`status-effects.md`](status-effects.md) · el catálogo de armas/mods/habilidades que aplican cada tipo (son cientos de líneas en cada raw)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Impact_Damage · https://wiki.warframe.com/w/Damage/Puncture_Damage · https://wiki.warframe.com/w/Damage/Slash_Damage
 > Fuente actualizada: 2026-08-12
 > Raw: damage-impact-damage.wikitext · damage-puncture-damage.wikitext · damage-slash-damage.wikitext
@@ -41,6 +41,8 @@ wiki declara su propia ambigüedad de nombre; la partición en tres códigos dis
 
 - El enemigo se tambalea hacia atrás; cada proc adicional **alarga** el tambaleo.
 - **Inmunes al tambaleo:** Ospreys, Bosses y Tenno.
+- Un enemigo **ya ragdolleado no puede recibir status de Impact**: un proc que tire Impact no aplica
+  ningún status. Hemorrhage e Internal Bleeding **igual se disparan**, aunque no se aplique el Impact.
 - Enemigos muertos por un proc de Impact quedan ragdolleados y salen volando **sin importar la
   fuerza del arma**.
 
@@ -63,6 +65,9 @@ sólo declara el techo ("*lowers the Parazon Mercy Kill threshold to 80%*"), no 
 
 **10 segundos, hasta 5 stacks**, con aura amarilla en el afectado. El stack 6 reemplaza al más
 viejo **aunque a ese le quede más duración que a otros**.
+
+En la lista de habilidades que aplican Puncture, la wiki ahora incluye la pasiva de **Banshee** y ya
+no lista Decoy (Loki) ni Smite (Oberon).
 
 Dos efectos que corren en paralelo:
 
@@ -119,7 +124,7 @@ Tick               = 0.35 × 344.5 × (1 + 0.3) × (1 + 0.9)
 |---|---|
 | Base Damage mods (Serration) | mods **elementales** |
 | Faction Damage mods (**dos veces**) | mods **físicos** — Buzz Kill, Sawtooth Clip, Contagious Spread |
-| Status Damage mods (Pressure Point, Melee Elementalist) | weakspots de Sonar / Detect Vulnerability (sólo el hit inicial) |
+| Status Damage mods (Melee Elementalist) | weakspots de Sonar / Detect Vulnerability (sólo el hit inicial) |
 | Críticos y multiplicadores de parte del cuerpo | mods de Finisher (Finishing Touch, Savage Silence) — no tocan daño Cinematic |
 | | **la armadura del enemigo**, en ninguna dirección |
 
@@ -129,7 +134,8 @@ Tick               = 0.35 × 344.5 × (1 + 0.3) × (1 + 0.9)
 ### Stacking
 
 Instancias ilimitadas, **cada una con su timer**. La única cota es de presentación: **sólo se
-muestran 10 números de tick a la vez**, el resto se ocultan por rendimiento. No es un cap mecánico.
+muestran 10 números de tick a la vez**, el resto se ocultan por rendimiento, y esos 10 suman el daño
+por segundo total de todos los stacks activos. No es un cap mecánico.
 
 ### Procs de enemigo
 

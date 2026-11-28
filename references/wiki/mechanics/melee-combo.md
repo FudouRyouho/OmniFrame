@@ -4,7 +4,7 @@
 > Rol: el sistema de combo melee — cómo se gana el contador, qué escala con el multiplicador y qué no, duración y decay, Heavy Attack Efficiency, Initial Combo y el Ability Combo Counter
 > Fuente de verdad de: que el multiplicador **no** multiplica el ataque normal · la tabla 2x–12x y sus dos excepciones por arma · ganancia de combo ∝ multiplicador de stance · duración base 5 s y su piso de 0.1 s · HAE aditivo con cap 90% · Initial Combo y su regeneración de 40/s · qué es y qué no es el Ability Combo Counter
 > No usar para: catálogo de mods por build (la wiki los agrupa por dimensión mecánica) · el multiplicador fijo por clase y la velocidad de wind-up del heavy — ver [`heavy-attack.md`](heavy-attack.md)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Melee_Combo
 > Fuente actualizada: 2026-08-06
 > Raw: melee-combo.wikitext
@@ -71,7 +71,8 @@ Arranca en **2.0x a los 20 hits** consecutivos y sube **+1.0x cada 20 hits**, ha
 **Dos excepciones por arma:**
 
 - **Venka Prime** — pasiva que le permite llegar a **240 hits para 13.0x**.
-- **Dex Nikana** — pasiva que baja los hits requeridos a **110**, a costa de un cap de **11.0x**.
+- **Dex Nikana** — pasiva que baja los hits requeridos por escalón a **11**, a costa de un cap de
+  **11.0x** a los **110** hits.
 
 ## Duración y decay
 
@@ -102,6 +103,7 @@ mods de duración lo alargan mucho, porque aplican **a cada tick**.
 | **Vitrica** | base **10 s** |
 | **Tenet Livia**, **Tenet Grigori** | **pausan** el timer enfundadas |
 | **Anku**, **Ack & Brunt**, **Furax** (las tres), **Okina** (y Prime) | pausan enfundadas **con su Incarnon Genesis**, vía un perk de Evolution III |
+| **Obex** (y Prisma) | pausa enfundada **con su Incarnon Genesis**, vía EVO III Perk 3 *Standoff* |
 | **Glaive** con Combo Killer | matar con la **secundaria** resetea su timer |
 
 > **Truco de la wiki:** sin enemigos cerca, un heavy attack refresca la duración — **el timer se
@@ -110,16 +112,39 @@ mods de duración lo alargan mucho, porque aplican **a cada tick**.
 
 ## Heavy Attack Efficiency
 
-Antes llamada *Combo Efficiency*. **Reduce el costo** del heavy por debajo del 100% del contador: con
-**40% de HAE** el heavy gasta **60%**.
+Antes llamada *Combo Efficiency*. Un heavy normalmente consume **todo** el combo; la HAE aumenta el
+combo que **se conserva** después del ataque, medido como porcentaje del combo actual. Ejemplo textual
+de la wiki: con **40% de HAE** y un heavy a **160 puntos (9x)**, el arma conserva el 40% → **64 puntos
+(4x)**.
 
-> **Stackea aditivamente y está capeado en 90%.** Con Focus Energy **y** Reflex Coil juntos, el heavy
-> sigue consumiendo el **10%**.
+> **Stackea aditivamente y está capeada en 90%.**
 
-**Kullervo** da **75% de HAE** por pasiva a cualquier melee que empuñe.
+En builds de heavy con **Initial Combo**, la HAE permite lanzar heavies a pleno poder con más
+frecuencia: tras un heavy, el combo se reconstruye a **40 puntos por segundo**.
 
-Fuentes: Focus Energy · Focus Radon · Galvanized Reflex · Reflex Coil · Lycath's Hunt (mantenido) ·
-Rivens.
+| HAE | Reconstruir 7x | Reconstruir 12x |
+|---|---|---|
+| 0% | 3 s | 5.5 s |
+| 50% | 1.5 s | 2.75 s |
+| 90% | 0.3 s | 0.55 s |
+
+| Fuente | HAE |
+|---|---|
+| Focus Energy · Focus Radon | +40% |
+| Galvanized Reflex | +50% |
+| Reflex Coil | +60% |
+| Rivens | +27.5% a +136% |
+| **Kullervo** (pasiva) | **75%** a cualquier melee que empuñe |
+| Lycath's Hunt (Voruna, mantenido) | — |
+| Bo Incarnon Genesis | +50% en Incarnon Form · +20% en EVO 3 Overhand |
+| Destreza Incarnon Genesis | +30% en EVO 3 Overhand |
+| Furax Incarnon Genesis | +90% **sólo** en heavy slams, en Incarnon Form · +20% en EVO 3 Overhand |
+| Skana Incarnon Genesis | +80% con Overshields, EVO 2 Guardian's Promise |
+| Innodem | +40% en finisher, EVO 5 Blood Anointed |
+| Praedos | +50% en Slide Kill, EVO 5 Transfigured Momentum |
+| Ruvox | +40% al empalar 5 enemigos, EVO 5 Brutal Efficiency |
+| Corufell | +20% con Citrine (Prime) |
+| Dual Keres (y Prime) | +20% con Khora (Prime) |
 
 ## Initial Combo
 
@@ -130,6 +155,26 @@ Los Rivens pueden dar Initial Combo **positivo, nunca negativo**. Innato por arm
 20**, **Furax Wraith 20**, **Fragor Prime 30**.
 
 Mods: Corrupt Charge · Covert Lethality · Galvanized Reflex · Ready Steel · arcano Melee Crescendo.
+
+Las armas melee **Incarnon** también reciben Initial Combo por sus Evolutions:
+
+| Arma | Evolución | Efecto |
+|---|---|---|
+| Magistar Incarnon Genesis | EVO 1 Incarnon Form | +30 |
+| Ceramic Dagger Incarnon Genesis | EVO 2 Gun and Blade | al matar con primaria, +1 (hasta 100×) |
+| Ceramic Dagger Incarnon Genesis | EVO 3 Adept Reflexes | +20 |
+| Destreza Incarnon Genesis · Praedos · Ruvox · Thalys | EVO 3 Adept Reflexes | +20 |
+| Hate Incarnon Genesis | EVO 3 Stalker's Legacy | con Dread y Despair equipadas, +30 |
+| Sibear Incarnon Genesis | EVO 4 Mounting Avalanche | al matar con 3+ stacks de Cold: +15 por 10 s, hasta 4× |
+
+## Armas melee Incarnon
+
+La forma Incarnon se activa con un heavy a **6x o más** de Combo Tier (**5x** en Innodem y Praedos, o
+**3x** con ciertas Evolutions). Transformar no resetea el combo (salvo lo gastado en el heavy), y el
+arma puede volver a Incarnon al instante si el combo sigue alto. Las armas naturalmente tocadas por el
+Void (Zariman, Sanctum Anatomica, Isleweaver) reciben +3 de rango y +40 de attack speed, con
+transformación de **90 s**; las que usan un Incarnon Genesis Adapter reciben, durante **180 s**:
++100% Melee Damage, +20% Sprint Speed y +20% Parkour Velocity.
 
 ## Qué escala con el combo
 
