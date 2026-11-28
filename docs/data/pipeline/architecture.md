@@ -12,7 +12,7 @@ Fecha_de_actualizacion: "2026-07-22"
 ## 1. Flujo del dato
 
 ```text
-fuente canónica (Public Export → warframe-items → omniframe-items)
+fuentes remotas (Public Export + wiki → omniframe-items)
   → build pipeline (generate-data.ts, normalización)
   → overrides (manual SSoT en public/data/*.override.json)
   → JSON estático (Project/public/data/*.json)
@@ -55,8 +55,9 @@ el JSON apunta al vacío y la UI muestra un hueco sin que nada avise — ya pas�
 upstream pristino, y duró un mes. Por eso `generate-data` corre `reportImageAssetCoverage`, que
 distingue *falta el asset en upstream* (gap de fuente) de *falta correr `get:img`*.
 
-⚠️ `public/images` está gitignored. En un clon nuevo hace falta `npm run generate:data`, que corre
-las dos mitades; `generate:data:json` escribe los JSON y **no** sincroniza imágenes.
+⚠️ `public/images` está gitignored. `npm run generate:data` corre las dos mitades y necesita el clon
+`warframe-items/data/img` para sincronizar imágenes (#93); `generate:data:json` escribe los JSON sin
+el clon y **no** sincroniza imágenes.
 
 ### Comandos
 
@@ -68,7 +69,10 @@ las dos mitades; `generate:data:json` escribe los JSON y **no** sincroniza imág
 | `npm run audit:data` | salud de los 4 pilares taxonómicos en los artefactos |
 | `npm run verify:abilities` · `verify:polarity` | conformidad de `ability-stats.override.json` / normalización de polaridad |
 
-Corren en **host**, no en Docker: necesitan salida a `origin.warframe.com`, a la wiki y a GitHub.
+Corren en **host**, no en Docker. La cosecha de fuentes necesita salida a `origin.warframe.com`,
+a la wiki y a GitHub; la instalación y la generación de JSON no requieren el clon. El script
+opcional `Project/scripts/archive/generate-mod-overrides.mjs` y las pruebas históricas de paridad sí
+lo requieren.
 
 ## 2. Reglas centrales
 
@@ -97,7 +101,7 @@ Implementado y verificado en `Project/scripts/normalization/entities.ts`. Cada i
 
 ## 4. Build pipeline (`generate-data.ts`)
 
-El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw de `omniframe-items` en datasets consumibles por el Resolver.
+El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw de `omniframe-items` en datasets consumibles por el Resolver. El build raw usa código local derivado de upstream y copia el fósil de enemigos desde `omniframe-items/snapshots/Enemy.json`; su procedencia y SHA-256 constan en `omniframe-items/THIRD_PARTY_NOTICES.md` y su reemplazo queda en #99. Los tipos de compatibilidad también son locales: `@wfcd/items` no es dependencia instalada del workspace.
 
 ### Responsabilidades
 
@@ -120,7 +124,7 @@ El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw d
 - **`sourceFingerprint`** — hash sha256 del contenido canónico → detecta cambios de valor (independiente del formato de escritura).
 - **`delta`** entre el run anterior y el actual: `newItems`, `changedFingerprint`, `changedLastSourceUpdate`, `unchangedItems`. Responde *"¿se tocó algo viejo o solo se añadió nuevo?"* — `changedFingerprint === 0 && newItems > 0` = solo altas.
 
-**Cobertura:** el audit cubre **7 de los 8** artefactos generados (warframes, weapons, mods, arcanes, companions, archwing-weapons, vehicles). `passives.json` queda **deliberadamente fuera**: `passivesDb` es un `Record` keyed por path, no un array de ítems con `sourceFingerprint`, y no encaja en `buildAuditEntries`. Un cambio en passives **no lo detecta el delta** — punto ciego conocido y aceptado.
+**Cobertura:** el audit cubre **8 de los 9** artefactos generados (warframes, weapons, mods, arcanes, companions, archwing-weapons, vehicles, enemies). `passives.json` queda **deliberadamente fuera**: `passivesDb` es un `Record` keyed por path, no un array de ítems con `sourceFingerprint`, y no encaja en `buildAuditEntries`. Un cambio en passives **no lo detecta el delta** — punto ciego conocido y aceptado.
 
 **Rol:** es la mitad-fuente de la detección de **staleness override↔pipeline** — cuando la fuente actualiza un ítem que tiene override manual, ese override queda sospechoso de estar viejo. El **puente a overrides no existe** aún (los `*.override.json` no llevan sello de versión) → es el gate vivo de `OQ-DATA-9`. Es **detección, no mutación**: señala qué revisar, nunca toca overrides automáticamente.
 

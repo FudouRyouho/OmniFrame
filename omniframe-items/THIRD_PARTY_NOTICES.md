@@ -2,6 +2,10 @@
 
 ## WFCD/warframe-items (MIT)
 
+`snapshots/Enemy.json` es una copia byte a byte de `data/json/Enemy.json` del clon local de WFCD/warframe-items que usaba el build; SHA-256: `4583d4bd324e717c381a8a144d33e0d44c96f616fbfa12d8e7aab88d07cfde59`. El archivo de datos no está versionado en el clon, por lo que su procedencia se identifica por ruta y hash, no por commit. La revisión de sus datos queda en #99.
+
+`types/catalogo-compat.d.ts` conserva las declaraciones de `index.d.ts` de WFCD/warframe-items (commit `5056d7f30`) como módulo local, sin el envoltorio ambiental. No cambia el contrato expuesto por `omniframe-items`.
+
 Los archivos de `harvest/` derivan de [WFCD/warframe-items](https://github.com/WFCD/warframe-items), commit `5056d7f30`. `harvest/build/parser.ts`, `scraper.ts` y `hashManager.ts` son derivados recortados: no cosechan components, ducats ni drops. Los demás se copian sin cambios salvo la cabecera de procedencia (líneas que empiezan con `// [omniframe] `), que `harvest/fidelity.test.ts` descarta antes de comparar con el original:
 
 - `harvest/build/`: `readJson.ts`, `stringify.ts`, `dedupe.ts`, `objectsort.ts`, `progress.ts`, `proxyAgent.ts`, `network.ts`, `sleep.ts`, `tradable.ts` y `types/shared.ts`.

@@ -23,7 +23,7 @@ import { withPrimeVaultScraper } from './wikia/prime-vault.mjs'
 import { bootstrapHarvestData } from './harvest-data.ts'
 import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
-import readJson from '../harvest/build/readJson.ts'
+import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
 import type {
   ApiCategory,
   CategoryData,
@@ -241,16 +241,12 @@ async function saveJson(
  * código muerto, y su `Enemy.json` es un **fósil sin tocar desde 2019-12-04**: el contenido corta en
  * Orb Vallis (54 de Eidolon, 52 de Vallis, **0** de Deimos/Narmer/Zariman/Duviri/1999).
  *
- * Se copia tal cual para que el árbitro de esta fase sea diff-vacío y el problema del enemigo se
- * ataque con su propio diff explicado. **Es deuda con fecha de vencimiento**: el eje enemigo del
- * engine corre sobre datos de 2019, y la fuente viva es el wiki (`Module:Enemies/data`, ya cosechado:
- * 1000 enemigos con facción, BaseLevel, EximusHealth y Multis). Ver OQ-DATA-16 fase-3.
+ * Se conserva el contenido y la serialización histórica del raw. El eje enemigo del engine sigue
+ * usando datos de 2019; su reemplazo queda diferido al issue #99.
  */
-// TEMPORAL: el fósil sigue leyéndose del clon hasta que se decida su reemplazo por la cosecha de la wiki.
-async function passthroughFossilEnemies(): Promise<Item[]> {
-  const fossil = await readJson<Item[]>(new URL('../../warframe-items/data/json/Enemy.json', import.meta.url))
-  await fs.writeFile(new URL('Enemy.json', jsonDir), JSON.stringify(fossil))
-  return fossil
+// El snapshot local conserva el fósil; su reemplazo está diferido a #99.
+async function passthroughFossilEnemies(): Promise<void> {
+  await copyFossilEnemies(new URL('Enemy.json', jsonDir))
 }
 
 /**
