@@ -1,0 +1,82 @@
+{{Navigation|Sonic Boom|Sonar|Silence|Sound Quake}}
+<onlyinclude>{{AbilityU10.3
+| name = Silence
+| gameimage = BansheeSilence.png
+| cardimage = SilenceModU15.jpeg
+| hotkey = 3
+| energy = 75
+| description = Using Silence surrounds Banshee in an aura that stuns enemies, limits their perception and tactical response to gunfire and Warframe attacks, and renders them unable to activate their abilities.
+| cost = 6 / 7 / 8 / 9
+| strength = N/A
+| range = 10 / 13 / 15 / 20 m
+| duration = 10 / 15 / 20 / 30 s
+| misc = 2 s (stun duration)<br/>Enemy abilities disabled
+| subsumable = true
+| cardonly = {{{1|}}}
+| info = *Banshee expends {{Stat|Ability Efficiency|icon=only}}'''75''' [[energy]] to emit a sound dampening aura within {{Stat|Ability Range|icon=only}}'''10 / 13 / 15 / 20''' meters around her for {{Stat|Ability Duration|icon=only}}'''10 / 15 / 20 / 30''' seconds. Enemies entering the aura will initially experience a sonic disturbance, becoming momentarily {{D|Stun|Stunned}} for <u>'''2'''</u> seconds, then becoming {{D|Silence|Silenced}} for as long as they are within range; affected enemies are deafened to sounds which alert them to the direction of nearby combat, as well as becoming unable to perform special abilities while within Silence's influence.
+**Unaware enemies will not become alerted when affected by the aura and will resume normal behavior after recovering from the stun.
+**The ability can be recast to reset the duration and reapply the stun.
+**Enemies exiting then reentering the aura can repeatedly experience the stun again.
+**Silence will also deafen the caster, muffling all gunfire from friend, foe, and self alike.
+**Enemies immune to crowd control, such as {{D|Overguard}} or bosses, will '''not''' experience the stun effect, but will be affected by the {{D|Silence}} status effect.
+*Enemies under the effect of the aura will not respond to sounds such as gunfire, alarms and death screams, and generally become unable to detect players and other enemies by means other than sight or touch.
+**Unaware enemies will still become alerted when sighting players or taking damage.
+**Taking damage will not inform enemies to the location of the attacking player, but they are still likely to investigate in the direction the attack came from.
+**Enemies that are alert before entering Silence's aura will remain alerted, but may still lose track of players if line of sight is broken.
+**After a brief delay, enemies that do not have line of sight with a player will become susceptible to [[Stealth#Stealth Damage Bonus|Stealth Damage Multipliers]] from melee attacks as long as line of sight remains broken and the player does not come into direct physical contact with the enemy.
+**The ability does '''not''' change a weapon's [[Noise Level]] from "Alarming" to "Silent".
+*The {{D|Silence}} status effect is applied to all enemies in range, which renders them unable to use abilities, special attacks, or [[Eximus]] effects.
+**Enemies with Overguard are still affected by the Silence debuff.
+**Affected enemies will glow with Banshee's energy color.
+*For interactions with specific enemies, see [[Silence (Status Effect)]].
+*Has a cast delay of about '''0.4''' seconds.
+*Subsuming Banshee to the [[Helminth]] will offer Silence and its augments to be used by other Warframes.
+| augment = [[File:SavageSilenceMod.png|200px|left]]
+{{main|Savage Silence}}
+{{#lst:Savage Silence|intro}}
+{{#lsth:Savage Silence|Stats}}
+{{clr}}
+| interactions = *Enemies within <u>'''20'''</u> meters of Banshee when she casts Silence [[Banshee/Abilities/Passive|passively]] receive <u>'''5'''</u> {{D|Puncture}} [[Status Effect]]s.
+| tips = *Silence can be used as a form of crowd control due to the momentary stun dealt to enemies entering its field. This is most useful for Banshees engaging in melee combat, as they can stun ranged enemies simply by approaching them, giving them time to close the distance and engage.
+*Silence can also be used to keep [[Infested]] enemies at bay, giving more time to attack them from range.
+*With a [[Maximization#Maximized Ability Range|maximized range]] build, Silence can be used to clear a room of enemies using firearms without alerting enemies in adjacent rooms. Keep in mind however, that enemies will still react if they see you, or if they see one of their own killed.
+*Despite the excellent utility provided, Silence can also render Banshee deaf, preventing her from anticipating nearby enemies or enemies from behind while attacking enemies.
+*Too much range may reduce the potency of this ability as a crowd control tool, as enemies are only stunned when they initially enter the aura and may be out of attack range (behind walls, etc.), allowing them to recover.
+*Enemies are more likely to target the player's [[Sentinels|Sentinel]] when Silence is active, which can prove to be harmful for weaker Sentinels.
+*[[Blind]]ed enemies under the effect of Silence will not react to most things aside from direct contact and wander around aimlessly.
+*Staying on the move and frequently breaking line of sight with affected enemies can result in taking much fewer hits as they cannot use the sound of gunfire to find players or other enemies that are in combat.
+| bugs = *At times, Silence can be cast yet be unable to affect enemies, indicated by the lack of an energy glow on them. The sound reduction for the player and energy ripples on Banshee will remain until mission ends, however.
+**The skill can most likely not be recast while this bug is in active.
+*If two players have Silence, 1st player casts it first then 2nd player casts it and the 1st player's Silence ends first, enemies that were in range of both Silences will ignore the 2nd Silence until any of them is recast.
+*Silence ability block can sometimes prevent triggers coded as abilities that activate after certain animations and scripts, including [[Lieutenant Lech Kril]] from becoming vulnerable after using his hammer slam by preventing the backpack coolant freeze, [[Raptors]] power cell explosion if the Osprey was silenced from spawn to death and pipe within range and [[General Sargas Ruk]] opening his heatskin during Eruption in phase 2.
+|localization = {{AutoLocalizationTable|path=/Lotus/Language/Suits/SilenceAbilityDesc}}
+}}</onlyinclude>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44}}
+;BANSHEE REWORK 
+
+Silence is a powerful Ability, but its impact on the battlefield is not always clear to players. The following changes help improve the visibility of its effects, with a few quality of life touches!
+
+*Silence can now be recast to reset its duration and reapply the Stun.
+*Casting Silence no longer roots Banshee in place. 
+*Improved VFX on enemies to make it clearer they are affected by Silence. 
+
+{{ver|33.0.7}}
+*Banshee’s Silence no longer stuns CC immune enemies (VIPs/bosses, Overguard, etc.). While they will no longer be stunned, enemies under its effects will still be stopped from casting their abilities.
+**''The main motivation was to fix Thrax Legatus enemies falling through the map and going invisible due to Silence - causing a progression halt in Spiral/Circuit Stages. It also brings Silence in line with other stun, stagger, knockdown, etc. abilities and how they are intended to be ignored when CC immunities are present.''
+}}
+
+==See Also==
+*{{WF|Banshee}} 
+__NOTOC__
+[[de:Stille]]
+[[es:Silencio]]
+[[ru:Тишина]]
+[[fr:Silence]]
+[[Category:Warframe Abilities]]
+[[Category:Banshee]]
+[[Category:Update 7]]
+[[Category:Stealth Abilities]]
+[[uk:Тиша]]
