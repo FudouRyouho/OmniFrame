@@ -4,7 +4,7 @@ Rol: "Entry point operativo del dominio data/ — estado de overrides, pipeline 
 Impacto_ID: "D-Data-Status"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-22"
-Fecha_de_actualizacion: "2026-08-15"
+Fecha_de_actualizacion: "2026-11-27"
 ---
 
 # Data Domain — Estado Operativo
@@ -208,7 +208,7 @@ grep -rl "UPDATE NEEDED" references/game-ui/
 - `data:debt:schema data:debt` Condición de grupo — perks con múltiples stats bajo una sola condición (ej: Stalwart Oak, Bo). Schema soporta un token de condition por stat. Patrón actual: cabecera display + repetir condition en cada stat hijo. Deuda: diseñar soporte nativo para bloques condicionales (análogo a stacking, duration). Cross-schema: posiblemente aplica en mods y arcanes `[empirical]`
 - `data:debt:schema data:debt` Familia proc-on-proc (Flashing Bleed, Internal Bleeding, Hunter Munitions family) — sin upgrade_type ni token hasta definir la familia. Pendiente de debate transversal mods↔incarnon `[empirical]`
 - `data:debt:schema data:debt` Regla 1 label = 1 stat — labels con 2+ efectos distintos deben hacer split en stats separados bajo la misma condition. Aplicado en Hunter's Mantra (Boltor). Audit en progreso: aplicar a casos similares encontrados `[empirical]`
-- `[SEM data:debt` Ammo Efficiency stacking on-kill (Crimson Overture, Boltor) — multi-efecto + engine:class:c2/stack + duration 5s + stack cap variant-specific. Sin token WEAPON_ADD_AMMO_EFFICIENCY. data:class:cat/e hasta definir familia `[empirical]`
+- `data:debt:schema` Ammo Efficiency stacking on-kill (Crimson Overture, Boltor) — existe `WEAPON_ADD_AMMO_EFFICIENCY`; el stacking C2 y la duración de 5 s siguen pendientes de modelado `[empirical]`.
 
 **Mantenimiento:** SSoT manual — verificación de labels contra juego/wiki a cargo del usuario.
 

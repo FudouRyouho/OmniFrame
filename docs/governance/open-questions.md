@@ -49,7 +49,7 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-ENGINE-11` | Exaltadas: intención estructural en A1 | engine / Capa A | abierta — diferida |
 | `OQ-ENGINE-12` | Puncture (crit condicional) no aplica a AoE/habilidades de warframe | engine / C2 | gateada — sin AoE modelado, gancho cerrado (`DC-OQ-ENGINE-12`) |
 | `OQ-ENGINE-14` | Alcance del modelado melee | engine / C1 + C2 | promovida a diseño |
-| `OQ-ENGINE-15` | DR de armor enemigo: conflicto de 3 vías | engine / C2 | abierta — `√3a/100` provisional |
+| `OQ-ENGINE-15` | DR de armor enemigo: validación in-game | engine / C2 | abierta — `√3a/100` provisional |
 | `OQ-ENGINE-16` | N-declarado vs timers reales de stacks | engine / C1 + C2 | abierta — no bloquea |
 | `OQ-ENGINE-18` | Status Duration en DoT: ¿más ticks o estirados? | engine / C1-timeline | abierta — gated por test in-game |
 | `OQ-ENGINE-19` | Generador discreto de N proc-slots a SC >100% | engine / C1-población | abierta — gated por dato in-game |
@@ -595,47 +595,16 @@ hits de arma y no hay AoE modelado todavía. Se gatea cuando exista AoE.
 **Vínculo:** [`../domains/engine/design/melee-combo.md`](../domains/engine/design/melee-combo.md), `../domains/engine/design/arch-decisions.md` §8/§9/§10, `references/wiki/mechanics/melee-combo.md`.
 **Fuente:** pausa teórica 2026-07-04 + estrés/promoción 2026-07-05.
 
-## OQ-ENGINE-15 — Fórmula de DR de armor enemigo: conflicto de 3 vías — **ABIERTO (2026-07-06)**
+## OQ-ENGINE-15 — Fórmula de DR de armor enemigo: validación in-game — **ABIERTO**
 **Dominio:** engine / C2 (mitigación del target)
 
-**Contexto.** Al modelar el escalado de enemigo (contraste #0, Arid Butcher), la fuente que trae los stats escalados —el **gadget del calculador del wiki** (`references/temp/ext.gadget.enemyinfoboxslider-script-0.js`)— computa la DR de armor como `DR = √(3·AR)/100`. Eso **contradice** dos capturas previas de `references/*`, que a su vez se contradicen entre sí:
+El engine usa provisionalmente `DR = √(3·AR)/100` para enemigos. El calculador de la wiki y `enemy-resistances.md` coinciden con `damage-calculation.wikitext`, cuya expresión `0.9·√(AR/2700)` es algebraicamente equivalente. La fórmula del jugador `AR/(AR+300)` corresponde a Tenno, no a enemigos: `damage-reduction.md` la muestra junto a la de enemigo y no hay que confundirlas.
 
-| Fórmula | Fuente | DR @AR 200 | @2700 |
-|---|---|---|---|
-| `√(3·AR)/100` | gadget del calculador (adoptada) | 24,49% | 90% |
-| `0.9·AR/2700` (lineal U36) | `enemy-resistances.md` (SSoT declarada) + decisión provisional 2026-07-02 | 6,67% | 90% |
-| `AR/(AR+300)` (era vieja) | pre-U36 | 40% | 90% |
+**En código:** el CLI oráculo (lente `enemy`) usa la DR adoptada vía `formulas/enemy/effective-health.ts`. `formulas/enemy/ehp.ts` (`EHP = Health×(Armor+300)/300`) computa la DR de Tenno bajo `enemy/`, no tiene consumidor y queda para cuando exista EHP de jugador.
 
-Las tres coinciden en el cap (90% @2700) pero divergen fuerte abajo. La propia wiki está **auto-desincronizada** entre sus páginas y su gadget — no es un problema nuestro de resolver, sino de **normalizar** cuál adoptar.
+**Pendiente:** contrastar la mitigación con un popup de daño real contra Arid Butcher; la coincidencia entre fuentes de la wiki no sustituye la medición in-game (#82). La pregunta permanece abierta hasta ese contraste.
 
-**Decisión provisional (usuario, 2026-07-06):** el engine adopta **`√(3·AR)/100`** (`damageReductionFromArmor`, `EnemyRepository.ts`) — es la fuente más honesta HOY: la que usa el calculador del wiki y la comunidad como referencia. **NO se deprecan** las otras capturas ni se toca `references/*` por ahora (la reconciliación queda para este OQ). El #0 valida contra el calculador (health exacto; DR/EHP reproducen el calculador, cuya DR es esta fórmula provisional).
-
-**Condición para resolver:** contraste **#1** (un popup de daño real contra Arid Butcher) — el primer número de mitigación que el juego SÍ muestra. Ahí se confirma o se tira `√(3·AR)/100` contra el juego, y recién entonces se normaliza `references/*` (reconciliar `enemy-resistances.md` ↔ `enemy-level-scaling.md`) y se cierra este OQ.
-
-**Precisión añadida (verificación de estabilidad, 2026-07-09):** la fila `AR/(AR+300)` de la tabla NO es
-"era vieja" en abstracto — `references/wiki/mechanics/{armor.md,damage-reduction.md}` confirman que es
-la fórmula **vigente y correcta para Tenno** (jugador), coeficiente 300 explícitamente descrito como
-"escala estándar para Tenno". El conflicto de 3 vías es exclusivamente sobre DR de **enemigo**; no hay
-conflicto en la fórmula de jugador. Esto re-diagnostica (no resuelve) el checkpoint 2 de la
-reconciliación de `resolveHit` (`damage-status-model.md`): la fórmula vieja que tenía `resolveHit` no
-era "una DR incorrecta" sin más — era la fórmula de Tenno aplicada a un target enemigo.
-
-**Manifestación en código:** `formulas/enemy/ehp.ts` (`EHP = Health×(Armor+300)/300`, huérfana) computa exactamente la DR "era vieja"/Tenno de esta tabla, mal ubicada bajo `enemy/`. El CLI oráculo (lente `enemy`) usa la DR adoptada vía la primitiva correcta `formulas/enemy/effective-health.ts`. `ehp.ts` queda disponible (sin consumidor) para cuando exista EHP de jugador, con docstring corregido para no confundir.
-
-**⭐ Cuarta fuente, y coincide con la adoptada.** `references/wiki/mechanics/damage-calculation.wikitext`
-da el damage modifier canónico como `DM = 1 − 0.9·√(AR/2700)`, que es **algebraicamente idéntica** a
-`√(3·AR)/100` (`0.9/√2700 = √3/100 = 0.017320`). No es una cuarta vía del conflicto: es la misma ley
-escrita de otra forma, en una página que ninguna de las tres capturas previas citaba.
-
-**Qué cambia y qué no.** La adoptada deja de ser *"la del gadget"* y pasa a estar respaldada por la
-**página de cálculo de daño de la wiki**, que es fuente de mecánica y no herramienta de comunidad —
-sube el piso de confianza sin cerrar la OQ. **La condición para resolver sigue siendo el contraste #1**
-(popup de daño real): dos fuentes que coinciden entre sí no son el juego, y `enemy-resistances.md`
-sigue sosteniendo la lineal. Lo que sí queda descartado es que la adoptada fuera la opción *menos*
-respaldada de las tres.
-
-**Vínculo:** `references/wiki/mechanics/{enemy-level-scaling.md §Armor, enemy-resistances.md §DR, armor.md, damage-reduction.md}`, `references/temp/ext.gadget.enemyinfoboxslider-script-0.js`, `Project/src/core/engine/formulas/enemy/{armor-mitigation.ts (movido de EnemyRepository.ts en P1, 2026-07-09), effective-health.ts, ehp.ts}`.
-**Fuente:** eje enemigo / contraste #0 (2026-07-06); verificación de estabilidad pre-C1 (2026-07-09).
+**Vínculo:** `references/wiki/mechanics/{enemy-level-scaling.md, enemy-resistances.md, armor.md, damage-reduction.md, damage-calculation.wikitext}`, `Project/src/core/engine/formulas/enemy/{armor-mitigation.ts, effective-health.ts, ehp.ts}`.
 
 ---
 
