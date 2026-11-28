@@ -18,8 +18,6 @@
 import fs from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
-import { get } from '../harvest/build/network.ts'
-import { withPrimeVaultScraper } from './wikia/prime-vault.mjs'
 import { bootstrapHarvestData } from './harvest-data.ts'
 import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
@@ -41,7 +39,6 @@ const harvestData = new URL('../harvest/data/', import.meta.url)
 
 await bootstrapHarvestData(harvestData, new URL('.export.json', cacheDir))
 const { default: scraper } = await import('../harvest/build/scraper.ts')
-const { default: VaultScraper } = await import('../harvest/build/wikia/scrapers/VaultScraper.ts')
 const { default: parser } = await import('../harvest/build/parser.ts')
 const { default: hashManager } = await import('../harvest/build/hashManager.ts')
 
@@ -309,11 +306,7 @@ async function main(): Promise<void> {
     manifest: (await scraper.fetchImageManifest()) as ImageManifest,
     drops: [],
     patchlogs: (await scraper.fetchPatchLogs()) as unknown as PatchlogWrap,
-    wikia: await withPrimeVaultScraper(
-      VaultScraper,
-      () => get('https://wiki.warframe.com/w/Prime_Vault', true, true),
-      () => scraper.fetchWikiaData(),
-    ),
+    wikia: await scraper.fetchWikiaData(),
     relics: ((await scraper.generateRelicData()) ?? []) as never,
     i18n: resources,
   }
