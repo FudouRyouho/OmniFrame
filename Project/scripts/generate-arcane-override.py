@@ -487,10 +487,13 @@ def main():
         print(f'\nSin cambios: archivo no reescrito ({OUTPUT_PATH})')
         return 0
 
-    if dup_uids:
-        sys.stderr.write(f'Conflictos: {len(dup_uids)} — no se escribió nada.\n')
-        for uid in dup_uids:
-            sys.stderr.write(f'  - {uid}: entrada duplicada en arcanes.json\n')
+    conflicts = [f'{uid}: entrada duplicada en arcanes.json' for uid in dup_uids]
+    for uid in sorted(output):
+        _labels(output[uid]['stats'], 'generado', uid, conflicts)
+    if conflicts:
+        sys.stderr.write(f'Conflictos: {len(conflicts)} — no se escribió nada.\n')
+        for c in conflicts:
+            sys.stderr.write(f'  - {c}\n')
         return 1
 
     try:

@@ -221,6 +221,23 @@ class MergeCli(unittest.TestCase):
         self.assertIn(f'{A}: stat duplicado en generado: label="Extra effect 10 thing"', stderr)
         self.assertEqual(self.out.read_bytes(), before)
 
+    def test_duplicate_label_in_generated_without_existing_file_blocks_creation(self):
+        arc = copy.deepcopy(ARCANES[0])
+        for lv in arc["level_stats"]:
+            lv["stats"].append("Extra effect 10 thing")
+        self.set_arcanes([arc, ARCANES[1]])
+        _, dry_stdout, _ = self.run_gen()
+        report = dry_stdout.split("\n[DRY RUN]")[0]
+        code, stdout, stderr = self.run_gen("--write")
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, report)
+        self.assertEqual(
+            stderr,
+            "Conflictos: 1 — no se escribió nada.\n"
+            f'  - {A}: stat duplicado en generado: label="Extra effect 10 thing"\n',
+        )
+        self.assertEqual(sorted(p.name for p in self.data.iterdir()), ["arcanes.json"])
+
     def generated_for_b(self):
         saved = (self.data / "arcanes.json").read_text()
         self.set_arcanes(ARCANES)
