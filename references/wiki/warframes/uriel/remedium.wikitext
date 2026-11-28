@@ -1,0 +1,68 @@
+{{Navigation|Infernalis|Remedium|Demonium|Brimstone}}
+<onlyinclude>{{AbilityU10.3
+| name           = Remedium
+| gameimage      = 
+| cardimage      = 
+| hotkey         = 2
+| energy         = 50
+| description    = Uriel heals himself and his demons. If his demons are dead, they are resurrected.
+| strength       = 35% / 40% / 45% / 50% {{Stat|Health}} Restore<br>750 Gulphagor damage per tick<br>300% Gulphagor [[File:IconHealth.gif|class=icon]][[Health Orb]] Drop Chance<br>100% Gulphagor [[File:IconEnergy.gif|class=icon]][[Energy Orb]] Drop Chance<br>200 Gulphagor {{D|Heat}} Field Damage per half second
+| range          = 4m Gulphagor {{D|Heat}} Field Range
+| duration       = 10s Gulphagor {{D|Heat}} Field Duration
+| misc           = [[Invulnerable]] and [[Status Effect]] cleanse<br>12m Gulphagor Range<br>4 Gulphagor latch damage ticks per second<br>500% Gulphagor {{D|Heat}} Field [[Status Chance]]<br>0.5s Gulphagor {{D|Heat}} damage ticks<br>4s Gulphagor target cooldown
+| subsumable     = true
+| cardonly       = {{{1|}}}
+|info = 
+*{{WF|Uriel}} expends {{Stat|Ability Efficiency|icon=only}}'''50''' [[energy]] to channel demonic power from Hell to become [[Invulnerable]] during cast, cleansing himself of [[Status Effect]]s while restoring his {{Stat|Health}} by {{Stat|Ability Strength|icon=only}}'''35% / 40% / 45% / 50%''', with excess healing overflowing into {{Stat|Shield}}s and then [[Overshields]].
+**The in-game ability stats are slightly misleading. The ability does '''not''' restore both 50% of max {{Stat|Health}} ''and'' 50% of max {{Stat|Shield}}s. It only restores {{Stat|Health}}, with excess healing turning into {{Stat|Shield}}s once {{Stat|Health}} is full.
+**Restore amount is based on max {{Stat|Health}} value. 
+**Invulnerability duration scales with cast time, being shortened with increased casting speed.
+*When casting this ability, Uriel says "'''''TARAT!'''''" ([[Voidtongue]]).
+| helminth =
+Subsuming Uriel to the [[Helminth]] will offer Remedium and its augments to be used by other Warframes.
+*However, Subsumed Remedium's healing is reduced to {{Stat|Ability Strength|icon=only}}'''24% / 28% / 31% / 35%''' and does not summon Uriel's Demons.
+<hr/>
+| interactions =
+**Remedium unlocks his [[Uriel/Abilities/Passive|Passive]] demon '''Gulphagor'''. He spirals in mid-air to lunge at an enemy target within <u>'''12'''</u> meters, latching his tentacled maw onto the victim's face for {{Stat|Ability Duration|icon=only}}'''10''' seconds. Once latched, Gulphagor inflicts {{D|Stagger}} and {{Stat|Ability Strength|icon=only}}'''750''' damage per tick at <u>'''4'''</u> ticks per second that bypasses shields but not armor or overguard, with a demonic mark shown above the enemy. Kill the marked enemy for {{Stat|Ability Strength|icon=only}}'''300%''' [[File:IconHealth.gif|class=icon]][[Health Orb]] and {{Stat|Ability Strength|icon=only}}'''100%''' [[File:IconEnergy.gif|class=icon]][[Energy Orb]] drop chances, while leaving behind a circle of pain spanning a {{Stat|Ability Range|icon=only}}'''4''' meter radius lasting for {{Stat|Ability Duration|icon=only}}'''10''' seconds; enemies within are burned for {{Stat|Ability Strength|icon=only}}'''200''' {{D|Heat}} damage per <u>'''0.5'''</u> seconds with <u>'''500%'''</u> [[Status Chance]] per hit. Gulphagor targets an enemy once every <u>'''4'''</u> seconds.
+***Circle of pain damage is affected by [[Universal Weapon Bonuses]] applied to Uriel himself (not Gulphagor), such as {{Arcane|Arcane Arachne}}, {{A|Nourish}}, and weapon swap mods like {{M|Holster Amp}}.
+****Is incapable of critical hits even when buffed with flat critical bonuses like {{Arcane|Arcane Avenger}}.
+***Health and Energy Orb drop chances above '''100%''' guarantee an orb while granting a chance for extra orb(s).
+***Gulphagor is untargetable while latched onto an enemy.
+***Only Gulphagor's latch damage bypasses shields, the circle of pain when killing a marked enemy does not. Furthermore, only the latch damage is affected by Summoner's Wrath.
+***Replacing Remedium through the [[Helminth]] will '''not''' remove Gulphagor. However, if Remedium is replaced, Gulphagor will no longer be affected by modded ability stats and will use the default values.
+**Living Demons from his Passive are healed by Remedium, while deceased Demons are fully resurrected.
+*Remedium can trigger [[Archon Intensify]] by healing the Demons, even if Uriel himself is not injured.
+*Remedium visually washes Void energy over Uriel and his Demons, as Uriel clasps his claws to unleash the revitalizing power.
+| augment = 
+| tips = 
+*Inputting Remedium slightly before equipping something with a restricted animation like an archgun will allow Uriel to remain invincible for most of the equip animation. 
+| max = 
+| bugs = 
+*Gulphagor's latch DoT does not inflict status when he is buffed with a status buff such as Nourish despite Gulphagor visibly receiving the buff and his circle of pain applying status buffs properly.
+*Gulphagor's latch damage over time does half the damage listed in the tooltip (e.g. 375 at base instead of 750). It can also hit body multipliers aside heads.
+*[[Archon Vitality]] only adds 1 heat proc to Gulphagor's circle of pain despite the ability adding 5, leading to a total of 6 heat procs per hit rather than the expected 10.
+*If Uriel dies while Remedium is casting, he will enter [[bleedout]] then instantly stand back up.
+| localization =
+{{AutoLocalizationTable
+| path=/Lotus/Language/Suits/DemonFrameRemediumAbilityName
+| ja_roman =
+| ko_roman = Lemedium
+| ru_roman = Remedium
+| tc_roman = Yīshù
+| th_roman =
+| uk_roman = Tsilytelʹ
+| zh_roman = Èmó zàishēng
+}}
+{{AutoLocalizationTable|path=/Lotus/Language/Suits/DemonFrameRemediumAbilityDesc}}
+}}
+</onlyinclude>
+
+==See Also==
+*{{WF|Uriel}}
+
+__NOTOC__
+[[Category:Warframe Abilities]]
+[[Category:Update 41]]
+[[Category:Heat Damage]]
+[[Category:Healing]]
+[[Category:Shield Restoration]]
