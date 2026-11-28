@@ -4,7 +4,7 @@
 > Rol: arcano warframe — los ataques de invocaciones acumulan Ability Strength, que se consume en el próximo cast
 > Fuente de verdad de: escalado por rank, lista canónica de qué cuenta y qué no cuenta como invocación
 > No usar para: catálogo de fuentes de invocación fuera de la lista de la wiki
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Arcane_Camisado
 > Fuente actualizada: 2026-07-21
 > Raw: arcane-camisado.wikitext
@@ -56,7 +56,7 @@ stacks. Las invocaciones ganan además **+20% de velocidad de movimiento** (sól
 - **Excalibur Umbra** — su pasiva
 - **Hydroid** — Tentacle Swarm
 - **Mirage** — Hall of Mirrors
-- **Nokko** — Stinkbrain y Sporespring
+- **Nokko** — Stinkbrain, Sporespring y los Sprodlings invocados por Reroot Rampage
 - **Nyx** — Mind Control
 - **Octavia** — Mallet y Resonator
 - **Protea** — Blaze Artillery

@@ -4,7 +4,7 @@
 > Rol: arcano warframe — cada proc de Radiation aplicado por habilidades sube permanentemente la chance de que el enemigo suelte un Universal Orb al morir; además otorga revives
 > Fuente de verdad de: chance por rank, revives por rank, cap y persistencia del bonus, qué habilidades lo disparan
 > No usar para: qué pasa si una habilidad aplica varios procs de Radiation en el mismo instante — la wiki no lo dice
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Arcane_Universal_Fallout
 > Fuente actualizada: 2026-01-06
 > Raw: arcane-universal-fallout.wikitext
@@ -14,14 +14,14 @@
 Cada **status de Radiation aplicado por una habilidad** sube **permanentemente** la chance de que
 ese enemigo suelte un **Universal Orb** al morir.
 
-| Rank | Chance por status | Revives del arcano |
-|---|---|---|
-| 0 | 1% | — |
-| 1 | 2% | — |
-| 2 | 3% | — |
-| 3 | 4% | +1 |
-| 4 | 5% | +1 |
-| 5 | **6%** | **+1** |
+| Rank | Chance por status | Chance con 10 stacks | Revives del arcano |
+|---|---|---|---|
+| 0 | 1% | 10% | — |
+| 1 | 2% | 20% | — |
+| 2 | 3% | 30% | — |
+| 3 | 4% | 40% | +1 |
+| 4 | 5% | 50% | +1 |
+| 5 | **6%** | **60%** | **+1** |
 
 Los **revives** son un segundo efecto del arcano, no una consecuencia del primero: aparecen a partir
 del rank 3.

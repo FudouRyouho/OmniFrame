@@ -1,3 +1,4 @@
+{{Navigation|Metamorphosis|Rest & Rage|Pacify & Provoke|Mend & Maim}}
 {{For|the [[Helminth]] rank|Helminth#Metamorphosis}}
 <onlyinclude>{{AbilityU10.3
 | cardonly = {{{1|}}}
@@ -46,10 +47,8 @@
 {{#lst:Duality|intro}}
 {{#lsth:Duality|Stats}}
 {{clr}}
-| tips = <noinclude>
-| max            = {{WFmax|equinox|equinox1}}
-</noinclude>
-| bugs = |
+| tips =
+| bugs =
 }}</onlyinclude>
 [[Category:One-Handed Abilities]]
 [[de:Metamorphose]]

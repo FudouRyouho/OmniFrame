@@ -1,3 +1,4 @@
+{{Navigation|Spectral Scream|Elemental Ward|Vex Armor|Effigy}}
 <onlyinclude>{{AbilityU10.3
 | name = Vex Armor
 | gameimage = VexArmorIcon.png
@@ -26,21 +27,20 @@
 **Hits on [[Shields#Overshields|overshields]] count towards Scorn accumulation.
 **Shield drain from a [[Hijack]] payload counts towards Scorn accumulation.
 **Multiple Chromas' Scorn and Fury buffs will stack together.
+*Applies once additively with {{M|Pressure Point}} effects and once multiplicitively on {{Arcane|Exodia Contagion}} and glaive explosions.
 * Casting Vex Armor is a [[One-Handed Action]]. As such, it can be used while performing various maneuvers and actions without interruption.
 * Vex Armor can be recast while active, retaining the existing buffs.
 ** When recast with a higher power strength than the current active buff, the max Scorn and Fury limits will only be increased if Chroma has not already reached their respective limits.
 **E.g., If Vex Armor is casted with 100% power strength, then recast while it's still active with the Energy Conversion buff, the Scorn and Fury buffs max limit will be increased to 525% (350 * 1.5) and 412% (275 * 1.5) only if the buffs weren't at the existing limit of 350% and 275% respectively. If Scorn has reached the limit but Fury has not when recast with a higher power strength, then only Fury will benefit from the increased power strength, and vice versa.
-*'''Ability Synergy:''' 
-**{{A|Spectral Scream}} and other abilities will increase the '''Scorn''' buff on kills. The '''Fury''' aspect of Vex Armor boosts the damage output of {{A|Spectral Scream}}, {{A|Effigy}}, and other abilities that scale from weapon damage increases.
-**{{A|Effigy}} will only maintain the damage increase from '''Fury''' so long as Chroma's {{A|Effigy}} is within range of Vex Armor.
+| interactions = 
+* {{A|Spectral Scream}} and other abilities will increase the '''Scorn''' buff on kills. The '''Fury''' aspect of Vex Armor boosts the damage output of {{A|Spectral Scream}}, {{A|Effigy}}, and other abilities that scale from weapon damage increases.
+* {{A|Effigy}} will only maintain the damage increase from '''Fury''' so long as Chroma's {{A|Effigy}} is within range of Vex Armor.
 | tips = *Equipping a rank 4 or higher {{M|Vigor}} mod will allow you to maximize Scorn armor bonus without requiring shields to recharge, as well as provide additional health.
 *Using an electric element {{A|Elemental Ward}} will allow you to maximize the Scorn armor bonus without having to equip any mods increasing your shields.
 *Equipping a [[Decaying Dragon Key]] to lower your shields can increase the likelihood of health damage at the loss of some of the Scorn Armor bonus due to the reduction of your shields.
 *Using Energy to Shield conversion mods, like {{M|Brief Respite}} and [[Set_Mods#Augur_Mod_Set|Augur]] mod set effect, to generate shields/overshields when casting Vex Armor will help you maximize the Scorn armor bonus without having to equip any mods increasing your shields.
 *Armor increase applies to defense objectives.
-<noinclude>
-|max = {{WFmax|main|chroma3}}
-</noinclude>
+*To take full advantage of bonuses to Ability Strength that you gain after stacking Fury and Scorn to their respective maximums (e.g. {{Arcane|Molt Augmented}}) while using the {{M|Guardian Armor}} augment (which can make it impossible for Vex Armor to end naturally), try jumping into a pit, entering a [[Nullifier Crewman]] bubble, or intentionally dying and reviving. This will remove all of your buffs, allowing you to recast Vex Armor with the higher maximum values provided by your increased Ability Strength.
 | bugs = 
 | augment = [[File:VexingRetaliationMod.png|200px|left]]
 {{main|Vexing Retaliation}}

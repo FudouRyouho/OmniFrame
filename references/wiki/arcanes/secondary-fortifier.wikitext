@@ -43,8 +43,10 @@
 ==Bugs==
 *Damage dealt during {{WF|Hildryn}}'s {{A|Aegis Storm}} can steal {{D|Overguard}} at the end of the ability.
 *{{WF|Mirage}}'s {{A|Hall of Mirrors}} ability doesn't activate Secondary Fortifier, but seems to take priority making you receive zero {{D|Overguard}} whilst the ability is active.
-*Damage dealt by [[Aim Glide]] and [[Bullet Jump]] can steal {{D|Overguard}}.
-*Damage dealt by dying {{E|Arbitration Shield Drone}}s can steal {{D|Overguard}}.
+* Secondary Foritifer works with [[Unattributed Damage|Unattributed Damage Sources]] causing certain abilities, decrees and weapons to benefit from it whilst not usually being able to. Some examples are:
+**[[Aim Glide]] and [[Bullet Jump]].
+**{{E|Arbitration Shield Drone}} On Kill explosion.
+**{{D|Void|Void Status}} Bubble reflect damage.
 
 ==Patch History==
 {{Scrollbox/Article|

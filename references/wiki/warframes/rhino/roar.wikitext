@@ -1,3 +1,4 @@
+{{Navigation|Rhino Charge|Iron Skin|Roar|Rhino Stomp}}
 <onlyinclude>{{AbilityU10.3
 | gameimage = RadialBlast.png
 | name = Roar
@@ -24,6 +25,7 @@
 | helminth =
 *Subsuming Rhino to the [[Helminth]] will offer Roar and its augments to be used by other Warframes.
 **However, Subsumed Roar's damage bonus is reduced to {{Stat|Ability Strength|icon=only}}'''2% / 9% / 15% / 30%'''.
+**For example, With 253%{{Stat|Ability Strength|icon=only}} Can only get 75.9% bonus
 **When placed on {{WF|Chroma}}, {{WF|Cyte-09}}, {{WF|Mirage}}, {{WF|Octavia}}, {{WF|Temple}}, {{WF|Xaku}}, {{WF|Oraxia}}, and {{WF|Uriel}}, Subsumed Roar can only replace {{A|Vex Armor}}, {{A|Resupply}}, {{A|Eclipse}}, {{A|Amp}}, {{A|Ripper's Wail}}, {{A|Xata's Whisper}}, {{A|Silken Stride}}, and {{A|Demonium}} respectively.
 | augment = [[File:PiercingRoarMod.png|200px|left]]
 {{main|Piercing Roar}}
@@ -38,9 +40,6 @@
 *Multiple Roars do not stack.
 **A stronger Roar will overwrite a weaker one.
 **However if a weaker is cast, so that it last longer than a stronger (i.e., it is cast right before the stronger ran out or has higher duration due to increased Ability Duration) it will boost the damage after the stronger ran out.
-<noinclude>
-|max = {{WFmax|main|rhino3}}
-</noinclude>|
 }}</onlyinclude>
 
 ==See Also==

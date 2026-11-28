@@ -1,7 +1,7 @@
 # Final Verse — Dante (habilidad 4, modo Triumph)
 
 > No usar para: los otros modos de Final Verse — Tragedy, Wordwarden y Pageflight son mecánicas de daño/copia sin relación con Overguard
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Final_Verse
 > Fuente actualizada: 2026-06-20
 > Raw: final-verse.wikitext

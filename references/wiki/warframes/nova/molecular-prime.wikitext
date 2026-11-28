@@ -1,3 +1,4 @@
+{{Navigation|Null Star|Antimatter Drop|Wormhole|Molecular Prime}}
 <onlyinclude>{{AbilityU10.3
 | cardonly = {{{1|}}}
 | name = Molecular Prime
@@ -21,16 +22,26 @@
 **Slow/speed-up debuff is capped at <u>'''75%'''</u>, achievable with 150% {{Stat|Ability Strength}}.
 **Explosion damage has <u>'''60%'''</u> linear [[Damage Falloff]].
 **Each explosion can cause the subsequent death and detonation of nearby enemies, resulting in a chain reaction.
-*'''Ability Synergy:''' Enemies killed by Nova while slowed [[Nova/Abilities#Passive|passively]] have a <u>'''15%'''</u> chance to drop a [[Pickup#Orbs|Health Orb]], while enemies killed while sped-up have a <u>'''15%'''</u> chance to drop an [[Pickups#Orb|Energy Orb]].
 *Molecular Prime does '''not''' stack from multiple Novas.
 <div class="mw-collapsible mw-collapsed">
 <div style="font-weight:bold;line-height:2;">Unique Interactions With Explosions</div>
 <div class="mw-collapsible-content">
 *Due to Molecular Prime explosions counting as a [[Weapons|Weapon Hit]],  it can cause the ability to inherit certain traits from the [[Weapon]]/[[Ability]] that dealt the killing blow to the primed enemy which can all be propagated through chain reactions of explosions. Some such effects are:
-**Killing a primed enemy with {{A|Demonium}} Runes, {{A|Resupply}} Ammo Packs, {{A|Silken Stride}}, {{A|Toxic Lash}}, {{A|Xata's Whisper}} active will cause the explosion to do another instance of damage.
+**Anything that provides an [[Extra Hit]] will apply to Molecular Prime, these are as follows:
+***Weapons:
+****{{Weapon|Reconifex}}'s passive, giving a {{D|Heat}} Magazine on perfect reload.
+***Warframes:
+****{{WF|Uriel}}'s {{A|Demonium}} Runes
+****{{WF|Grendel}}'s {{M|Gastroparesis}} Augment.
+****{{WF|Cyte-09}}'s {{A|Resupply}}
+****{{WF|Narin}}'s [[Narin/Abilities/Passive|Sangodae]]
+****{{WF|Garuda}}'s {{A|Seeking Talons}}
+****{{WF|Oraxia}}'s {{A|Silken Stride}}
+****{{WF|Saryn}}'s {{A|Toxic Lash}}
+****{{WF|Xaku}}'s {{A|Xata's Whisper}}
 **Molecular Prime explosions from Melee Kills will be able to [[Stealth|Stealth Hit]], thus benefitting from the [[Stealth|Stealth Damage Bonus]] (+700%)
 **Killing a primed enemy can cause the explosion to trigger equipped [[Arcanes|Weapon Arcanes]].
-***On melee kill, the explosion benefits from {{Arcane|Melee Influence}} while it is active.
+***On melee kill, the explosion benefits from {{Arcane|Melee Influence}} while it is active, and {{Arcane|Melee Careen}} while the enemy is {{D|Cold|Frozen}}.
 ***On secondary kill, the explosion can deal increased Overguard Damage if {{Arcane|Secondary Fortifier}} is equipped.
 ***On Molecular Prime hit that causes Status with {{Arcane|Secondary Encumber}} equipped, you have a 24% chance to proc another random Status Effect.
 ***The explosion from killing a primed enemy with a your Primary/Secondary/Melee will cause Molecular Prime kills to stack Merciless Arcanes ({{Arcane|Primary Merciless|Primary}}/{{Arcane|Secondary Merciless|Secondary}}) as well as Dexterity Arcanes({{Arcane|Primary Dexterity|Primary}}/{{Arcane|Secondary Dexterity|Secondary}}) Respectively.
@@ -53,7 +64,7 @@
 **[[Passives/Weapon|Weapon Passives]]:
 ***{{Weapon|Enkaus}}: Molecular Prime hits on enemies within the insta-kill threshold will instakill them. Additionally, when Molecular Prime hits inked enemies, {{Weapon|Enkaus}} will regain ammo.
 ***{{Weapon|Pathocyst}}({{Weapon|Coda Pathocyst|Coda}}): Molecular Prime Hits spawn Maggots/Miasmites respectively.
-***{{Weapon|Reconifex}}: Perfectly timed reloads give a {{D|Heat}} Magazine, allowing Molecular Prime to additionally proc {{D|Heat}} Status.
+***{{Weapon|Reconifex}}: Perfectly timed reloads grant a {{D|Heat}} Magazine
 ***{{Weapon|Venato Prime}}: Molecular Prime Status Effects will inflict {{D|Tau}} Status.
 ***{{Weapon|Spinnerex}}: Molecular Prime hits grant the enemies a 10% chance per {{D|Toxin}} Stack to detonate on death.
 ***{{Weapon|Rakta Dark Dagger}}: Damage on enemies affected by {{D|Radiation}} status generates shields.
@@ -75,7 +86,7 @@
 **** Kills with Evolution V (Devouring Attrition) equipped will cause the explosion to have a 50% chance to deal +2000% damage on non-critical hits.
 **** Hits with Evolution V (Overwhelming Attrition) equipped will stack the perk.
 ***{{Weapon|Felarx}}:
-**** Kills with Evolution V (Devastating Attrition) equipped will cause the explosions ot have a 50% chance to deal +2000% damage on non-critical hits.
+**** Kills with Evolution V (Devastating Attrition) equipped will cause the explosions to have a 50% chance to deal +2000% damage on non-critical hits.
 ***{{Weapon|Dual Ichor}}:
 **** Evolution I will cause the explosions to create a Toxin Damage field while Incarnon Form is active.
 **** Evolution II will cause the explosions to generate combo if hitting enemies affected by {{D|Toxin}}.
@@ -89,6 +100,8 @@
 *Misc:
 **Explosion radius is '''not''' affected by mods such as {{M|Fulmination}}.
 </div></div>|}
+| interactions =
+*Enemies killed by Nova while slowed [[Nova/Abilities#Passive|passively]] have a <u>'''15%'''</u> chance to drop a [[Pickup#Orbs|Health Orb]], while enemies killed while sped-up have a <u>'''15%'''</u> chance to drop an [[Pickups#Orb|Energy Orb]].
 | augment = [[File:MolecularFissionMod.png|200px|left]]
 {{main|Molecular Fission}}
 {{#lst:Molecular Fission|intro}}
@@ -105,9 +118,6 @@
 *Synergizes well with {{WF|Loki}}'s augment mod {{M|Irradiating Disarm}} for his fourth ability {{A|Radial Disarm}} which creates an AoE disarm and {{D|Radiation}} proc as units will attack each other dealing double damage, weakening every individual until someone dies and causes a series of chain explosions that can kill the entire group.
 *Primed enemies' bodies visibly dissolve after death by detonation, but they are actually hidden and not yet removed, thus allowing {{WF|Nekros}} to cast {{A|Desecrate}}.
 *Speed alteration does not affect the interval between tick damage of status effect nor their duration. 
-<noinclude>
-| max = {{WFmax|main|nova4}}
-</noinclude>
 | bugs = *Casting Molecular Prime then having a {{WF|Trinity}} cast {{A|Blessing}} before executing a target will cause the explosion to be the color of the Trinity's energy, rather than your own.|
 }}
 

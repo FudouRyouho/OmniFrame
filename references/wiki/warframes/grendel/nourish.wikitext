@@ -1,3 +1,4 @@
+{{Navigation|Feast|Nourish|Pulverize|Regurgitate}}
 <onlyinclude>{{AbilityU10.3
 | name = Nourish
 | gameimage = Nourish130xWhite.png
@@ -24,8 +25,8 @@
 **Other Warframes are omitted from the swallowed enemy requirement, due to their inability to cast {{A|Feast}}.
 **However, Subsumed Nourish does not provide healing, the explosion only applies <u>'''1'''</u> {{D|Viral}} stack, the energy multiplier is reduced to {{Stat|Ability Strength|icon=only}}'''1.3 / 1.39 / 1.48 / 1.6x''', and {{D|Viral}} weapon bonus damage is reduced to {{Stat|Ability Strength|icon=only}}'''+24% / +30% / +36% / +45%'''.
 ***Subsumed energy bonus is calculated with the following formula: {{MathText|1 + ((0.3 / 0.39 / 0.48 / 0.6) {{mul}} {{Stat|Ability Strength}})}}
-| synergies =
-Nourish requires at least '''1''' enemy swallowed by {{A|Feast}} to be alive in Grendel's gut to cast.
+| interactions =
+* Nourish requires at least '''1''' enemy swallowed by {{A|Feast}} to be alive in Grendel's gut to cast.
 | augment = [[File:HeartyNourishmentMod.png|200px|left]]
 {{main|Hearty Nourishment}}
 {{#lst:Hearty Nourishment|intro}}

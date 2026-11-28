@@ -44,11 +44,13 @@
 **{{A|Pyrotechnics}}
 **{{A|Airburst}} Direct hit
 **{{A|Breach Surge}} sparks
+***Rift torrent effectively applies twice to the Breach surge sparks; Once on the initial hit and again on the sparks themselves.
 
 ==Bugs==
-*In the circuit the buff is not removed when moving onto the next stage, allowing it to stack infinitely.
+*In [[The Circuit]], the buff is not removed when moving onto the next stage, allowing it to stack infinitely.<sup>''[Last Verified 2026-10-08]''</sup>
+
 ==Maximization==
-{{WFmax|target|limbo3_aug}}
+{{MaximizationCalculator|Rift Surge}}
 
 ==Media==
 {{VideoGallery

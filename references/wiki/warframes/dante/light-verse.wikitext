@@ -1,3 +1,4 @@
+{{Navigation|Noctua|Light Verse|Dark Verse|Final Verse}}
 <onlyinclude>{{AbilityU10.3
 | name = Light Verse
 | gameimage = LightVerseIcon.png
@@ -29,3 +30,5 @@
 *{{WF|Dante}}
 __NOTOC__
 [[Category:Dante]]
+[[Category:Healing]]
+[[Category:Invulnerability]]

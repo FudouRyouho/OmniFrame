@@ -4,7 +4,7 @@
 > Rol: Warframe Augment Mod de *Link* — reduce la armadura de todos los enemigos enlazados
 > Fuente de verdad de: los valores por rank · el umbral de Ability Strength que quita la armadura por completo · que la reducción es **temporal** y se revierte al perder el enlace
 > No usar para: los stats base ni las habilidades de Trinity · la ley de armadura (ver [`../mechanics/armor.md`](../mechanics/armor.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Abating_Link
 > Fuente actualizada: 2026-02-12
 > Raw: abating-link.wikitext

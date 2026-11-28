@@ -5,25 +5,32 @@
 {| class="emodtable"
 |-
 ! Rank
-!Chance
+!Chance per {{D|Radiation}} status
+!Chance (10 {{D|Radiation}} stacks)
 !Arcane Revives
 |-
 | 0 || 1%
+|10%
 |
 |-
 | 1 || 2%
+|20%
 |
 |-
 | 2 || 3%
+|30%
 |
 |-
 | 3 || 4%
+|40%
 | +1
 |-
 | 4 || 5%
+|50%
 | +1
 |-
 | 5 || 6%
+|60%
 | +1
 |-
 |}

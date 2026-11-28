@@ -33,7 +33,7 @@
 *The image of the mod depicts {{WF|Trinity}} surrounded by basic {{Faction|Corpus}} units that don't have armor to begin with.
 
 ==Maximization==
-{{WFmax|main|trinity3_aug}}
+{{MaximizationCalculator|Link}}
 
 ==Patch History==
 {{Scrollbox/Article|

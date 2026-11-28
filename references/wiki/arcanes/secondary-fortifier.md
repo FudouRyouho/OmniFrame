@@ -1,6 +1,6 @@
 # Secondary Fortifier — Arcano secundario
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Secondary_Fortifier
 > Fuente actualizada: 2026-06-11
 > Raw: secondary-fortifier.wikitext
@@ -27,6 +27,12 @@ anotado en `arcane-stats.override.json:3756-3774` con `engine:note` de una sesi�
   probablemente el cap "estándar" de Overguard-de-jugador en el juego, no coincidencia).
 - El steal-effect no es heredable por Heat Inherit; el multiplicador de daño sí, con matices (ver
   wikitext para el detalle completo, no relevante para C1).
+
+## Bugs conocidos
+
+La wiki indica que fuentes de daño sin atribuir pueden activar el arcano, incluidos Aim Glide,
+Bullet Jump, la explosión al morir de Arbitration Shield Drones y el daño reflejado por la burbuja
+del status de Void.
 
 ## Fuentes
 
