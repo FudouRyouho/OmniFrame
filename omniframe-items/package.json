@@ -17,7 +17,7 @@
     "diff:raw": "node build/diff-raw.mjs",
     "census": "node build/census-fields.mjs",
     "images:pilot": "node build/image-assets.mjs",
-    "test:images": "node --test build/image-assets.test.mjs"
+    "test:images": "node --test build/image-assets.test.mjs build/image-cache.test.mjs"
   },
   "dependencies": {
     "@wfcd/items": "link:../warframe-items",

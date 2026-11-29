@@ -1,6 +1,6 @@
 // Pruebas offline de build/image-assets.mjs (#100, S1–S5). Fixtures sintéticos en memoria; sin red
 // externa (fetch inyectado o servidor HTTP en 127.0.0.1). Uso: node --test build/image-assets.test.mjs
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { mkdir, mkdtemp, readdir, readFile, writeFile, rm } from 'node:fs/promises';
@@ -10,6 +10,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { planImageAssets, produceImageAssets } from './image-assets.mjs';
+
+// Límite por prueba y cierre garantizado de servidores locales (aunque falle una aserción).
+const test = (name, fn) => nodeTest(name, { timeout: 60_000 }, fn);
+const closeServer = (server) => new Promise((r) => { server.closeAllConnections?.(); server.close(() => r()); });
 
 const solid = (w, h, [r, g, b], fmt = 'png') =>
   sharp({ create: { width: w, height: h, channels: 3, background: { r, g, b } } })[fmt]().toBuffer();
@@ -183,10 +187,11 @@ test('produce: nombre ambiguo por faltante no se descarga', async () => {
 
 const CLI = join(fileURLToPath(new URL('.', import.meta.url)), 'image-assets.mjs');
 const cli = (args) =>
-  new Promise((resolve) => execFile(process.execPath, [CLI, ...args], (err, stdout, stderr) => resolve({ code: err ? err.code : 0, stdout, stderr })));
+  new Promise((resolve) => execFile(process.execPath, [CLI, ...args], { timeout: 30_000 }, (err, stdout, stderr) => resolve({ code: err ? err.code : 0, stdout, stderr })));
 
-test('CLI: snake_case, no sobrescribe, omite Sonar, reporta; sin descargas innecesarias', async () => {
+test('CLI: snake_case, no sobrescribe, omite Sonar, reporta; sin descargas innecesarias', async (t) => {
   const dir = await mk();
+  t.after(() => rm(dir, { recursive: true, force: true }));
   const out = join(dir, 'out');
   await mkdir(out);
   await writeFile(join(out, 'a.png'), 'previo');
@@ -201,9 +206,9 @@ test('CLI: snake_case, no sobrescribe, omite Sonar, reporta; sin descargas innec
   ]));
   let hits = 0;
   const server = http.createServer((req, res) => { hits++; res.statusCode = 500; res.end(); });
+  t.after(() => closeServer(server));
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const r = await cli(['--manifest', join(dir, 'm.json'), '--dataset', join(dir, 'd.json'), '--out', out, '--base-url', `http://127.0.0.1:${server.address().port}`]);
-  server.close();
   assert.equal(r.code, 0);
   assert.equal(r.stderr, '');
   const rep = JSON.parse(r.stdout);
@@ -234,16 +239,17 @@ test('CLI: --help exit 0', async () => {
 // Cadena real sharp/imagemin: sin skip. Si faltan los binarios nativos (jpegtran/pngquant) el fallo
 // es visible a propósito; se ejecuta en Docker, donde sí están.
 for (const [fmt, name] of [['jpeg', 'J.jpg'], ['png', 'P.png']]) {
-  test(`CLI: cadena sharp/imagemin real contra HTTP local (${fmt})`, async () => {
+  test(`CLI: cadena sharp/imagemin real contra HTTP local (${fmt})`, async (t) => {
     const dir = await mk();
+    t.after(() => rm(dir, { recursive: true, force: true }));
     const out = join(dir, 'out');
     const img = await solid(16, 12, [90, 90, 90], fmt);
     await writeFile(join(dir, 'm.json'), JSON.stringify([{ uniqueName: '/J', textureLocation: tex(name) }]));
     await writeFile(join(dir, 'd.json'), JSON.stringify([{ unique_name: '/J', image_name: name }]));
     const server = http.createServer((req, res) => res.end(img));
+    t.after(() => closeServer(server));
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     const r = await cli(['--manifest', join(dir, 'm.json'), '--dataset', join(dir, 'd.json'), '--out', out, '--base-url', `http://127.0.0.1:${server.address().port}/PublicExport`]);
-    server.close();
     assert.equal(r.stderr, '');
     const rep = JSON.parse(r.stdout);
     assert.deepEqual(rep.failed, []);
