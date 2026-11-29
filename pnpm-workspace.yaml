@@ -4,3 +4,5 @@ packages:
 
 allowBuilds:
   esbuild: true
+  jpegtran-bin@7.0.0: true
+  pngquant-bin@9.0.0: true
