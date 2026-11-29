@@ -31,6 +31,7 @@ PRECISION = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamage
 LOGISTICS = "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnVoidSlingAmpAmmoEfficiency"
 PRIMARY_DEADHEAD = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee"
 SECONDARY_DEADHEAD = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee"
+AKIMBO = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding"
 PISTOLEER = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot"
 
 
@@ -44,8 +45,8 @@ def load_generator():
 class ArcaneU44Corrections(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.arcanes = {a["unique_name"]: a for a in json.load(open(DATA / "arcanes.json"))}
-        cls.override = json.load(open(DATA / "arcane-stats.override.json"))
+        cls.arcanes = {a["unique_name"]: a for a in json.loads((DATA / "arcanes.json").read_text(encoding="utf-8"))}
+        cls.override = json.loads((DATA / "arcane-stats.override.json").read_text(encoding="utf-8"))
         cls.gen = load_generator()
 
     def texts(self, uid):
@@ -115,6 +116,40 @@ class ArcaneU44Corrections(unittest.TestCase):
         )
         self.assertIn("60% chance for +17% Ammo Efficiency", self.texts(PISTOLEER)[0])
         self.assertEqual(self.override[PISTOLEER]["stats"][0]["values"][0]["base_value"], [17, 34, 51, 68, 85, 102])
+
+    # ── S2: Akimbo Slip Shot + Zazvat-Kar (Hotfix 44.1.3, ≈:284-288: tope 75% por múltiples fuentes) ──
+    def test_akimbo_nota_zazvat_kar_respeta_tope_75(self):
+        stat = self.override[AKIMBO]["stats"][0]
+        notes = stat["notes"]
+        self.assertEqual(len(notes), 2)
+        self.assertNotIn("100%", " ".join(notes))
+        synergy = notes[1]
+        self.assertIn("Zazvat-Kar", synergy)
+        self.assertIn("75%", synergy)
+        self.assertNotIn("alcanzan", synergy)
+        self.assertTrue(synergy.startswith("engine:note — "))
+        # nada más cambia en la entrada
+        self.assertEqual(stat["condition"], {"any": ["while_sliding", "while_aim_gliding"]})
+        self.assertEqual(stat["values"][0]["base_value"], [15, 25, 35, 45, 55, 65])
+        self.assertEqual(stat["values"][0]["upgrade_type"], "WEAPON_ADD_AMMO_EFFICIENCY")
+        self.assertTrue(notes[0].startswith("engine:note — arcano de Warframe con weapon-type gate"))
+
+    def test_generador_conserva_notas_manuales_sin_escribir(self):
+        """Dry-run sobre copia: no escribe y no reporta conflicto por las notas manuales de Akimbo."""
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            dst = tmp / "Project" / "public" / "data"
+            dst.mkdir(parents=True)
+            for n in ("arcanes.json", "arcane-stats.override.json"):
+                shutil.copy(DATA / n, dst / n)
+            before = (dst / "arcane-stats.override.json").read_bytes()
+            res = subprocess.run([sys.executable, str(GENERATOR)], cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual((dst / "arcane-stats.override.json").read_bytes(), before)
+            self.assertIn("[DRY RUN]", res.stdout)
+            self.assertNotIn("onflict", res.stdout + res.stderr)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
     def test_generador_dry_run_no_escribe(self):
         """Sin --write el generador no toca el override (copia temporal; los datos reales no se tocan)."""

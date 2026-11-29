@@ -20,7 +20,7 @@
         "condition": { "any": ["while_sliding", "while_aim_gliding"] },
         "notes": [
           "engine:note — arcano de Warframe con weapon-type gate: WEAPON_ADD_AMMO_EFFICIENCY sólo activa cuando el arma equipada es un Dual Pistol. Restricción no modelable en el schema actual (no existe campo weapon_type_gate). Candidato a OQ cross-domain cuando el engine consuma arcanes de Warframe.",
-          "engine:note — sinergia conocida con Zazvat-Kar (mod exclusivo Akstilleto): juntos alcanzan 100% ammo efficiency. Dato relevante para tests de stacking cuando se modele."
+          "engine:note — sinergia conocida con Zazvat-Kar (mod exclusivo Akstilleto): el Ammo Efficiency de múltiples fuentes queda limitado al tope de 75% desde Hotfix 44.1.3 (references/wiki/sources/update-44.wikitext:284-288). La contribución conjunta exacta no está confirmada. Dato relevante para tests de stacking cuando se modele."
         ]
       }
     ]
