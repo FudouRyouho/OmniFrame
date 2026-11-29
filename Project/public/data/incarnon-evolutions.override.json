@@ -1474,11 +1474,11 @@
           "stats": [
             {
               "label": "+|val1|% Ammo Efficiency when 6 enemies are within 6m.",
-              "base_value": 80
+              "base_value": 75
             }
           ],
           "notes": [
-            "engine:note — Sin upgrade_type — Ammo Efficiency sin token en modifier.ts (ver deuda status.md). Sin condition — token de proximidad/conteo 'with_6_enemies_within_6m' no definido, requiere debate L3, hasta resolver ambas deudas."
+            "engine:note — Sin upgrade_type aún (el token WEAPON_ADD_AMMO_EFFICIENCY existe; no se asigna aquí). Sin condition — token de proximidad/conteo 'with_6_enemies_within_6m' no definido, requiere debate L3; deuda de condición abierta."
           ]
         },
         "commodores_fortune": {
