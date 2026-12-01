@@ -3,6 +3,8 @@
 // Layout (todo propio, bajo el directorio explícito `--cache`):
 //   index.json      { version: 1, entries: { <imageName>: { textureLocation, source, processor, sha256, bytes } } }
 //   blobs/<sha256>  bytes ya procesados, direccionados por su huella
+//   Niveles de identidad (T9, L37): cada blob NUEVO guarda `pixels: { sha256, width, height }` = píxeles decodificados del ORIGEN (RGBA), calculados
+//   antes del procesador; el hash de salida (sha256 del blob) sólo es integridad. Un índice v1 sin `pixels` se respeta tal cual (no se migra).
 //   Entradas de respaldo wiki: textureLocation `wiki:File:<archivo>`, source = API de la wiki y, además, origin: 'wiki' e
 //   identityAtCapture ('id-exacto' | 'no-confirmada'): cómo se identificó el blob al guardarlo; no cambia aunque cambie la evidencia
 //   posterior (ésta, `currentEvidence`, y el fallo DE de la ejecución sólo van en el reporte). Campos opcionales: el índice sigue siendo
@@ -23,6 +25,11 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, rename, realpath, lstat } from 'node:fs/promises';
 import { join, resolve, dirname, basename, relative, isAbsolute, sep } from 'node:path';
+
+/** ÚNICA validación de `pixels` (píxeles de origen): sha256 de 64 hex en minúscula y ancho/alto enteros positivos. Cualquier otra cosa no se
+ *  trata como pixels (ni se compara): lo usan metaOf/store/peek aquí y el productor para `change` y la revalidación. */
+export const validPixels = (p) => !!p && typeof p === 'object' && typeof p.sha256 === 'string' && /^[0-9a-f]{64}$/.test(p.sha256)
+  && Number.isInteger(p.width) && p.width > 0 && Number.isInteger(p.height) && p.height > 0;
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
@@ -87,7 +94,7 @@ export async function openCache(dir) {
     }
     // Metadata opcional de procedencia (respaldo wiki, #100 T7/S12): origin e identityAtCapture (cómo se identificó el blob AL GUARDARLO).
     // Un índice v1 anterior con el campo `identity` se conserva tal cual (se lee como esa evidencia al capturar; no se migra ni se reescribe).
-    const metaOf = (e) => ({ ...(typeof e.origin === 'string' ? { origin: e.origin } : {}), ...(typeof e.identityAtCapture === 'string' ? { identityAtCapture: e.identityAtCapture } : {}), ...(typeof e.identity === 'string' ? { identity: e.identity } : {}) });
+    const metaOf = (e) => ({ ...(typeof e.origin === 'string' ? { origin: e.origin } : {}), ...(typeof e.identityAtCapture === 'string' ? { identityAtCapture: e.identityAtCapture } : {}), ...(typeof e.identity === 'string' ? { identity: e.identity } : {}), ...(validPixels(e.pixels) ? { pixels: e.pixels } : {}) });
     const get = (name) => (Object.hasOwn(index.entries, name) ? index.entries[name] : undefined);
     const blobPath = (h) => join(dir, 'blobs', h);
     // Devuelve { buffer } válido o { invalid: motivo } o null si no hay entrada.
@@ -108,6 +115,14 @@ export async function openCache(dir) {
         if (v?.buffer) return { hit: { buffer: v.buffer, sha256: entry.sha256, textureLocation: entry.textureLocation, ...metaOf(entry) } };
         return { invalid: v?.invalid };
       },
+      /** Entrada previa del índice (copia superficial; sin verificar el blob; `pixels` sólo si son válidos) o undefined. Sirve para comparar referencia y píxeles antes de guardar. */
+      peek(imageName) {
+        const e = get(imageName);
+        if (!e) return undefined;
+        const copy = { ...e };
+        if (!validPixels(copy.pixels)) delete copy.pixels; // pixels malformados/corruptos no existen para la comparación (igual que en reuse)
+        return copy;
+      },
       /** Última copia válida, con cualquier clave. null si no hay o no verifica. */
       async previous(imageName) {
         const entry = get(imageName);
@@ -122,7 +137,7 @@ export async function openCache(dir) {
         const tmpBlob = join(dir, 'blobs', `.${h}.tmp`);
         await writeFile(tmpBlob, buffer);
         await rename(tmpBlob, blobPath(h));
-        const next = { version: 1, entries: { ...index.entries, [imageName]: { textureLocation, source, processor, sha256: h, bytes: buffer.length, ...(typeof meta.origin === 'string' ? { origin: meta.origin } : {}), ...(typeof meta.identityAtCapture === 'string' ? { identityAtCapture: meta.identityAtCapture } : {}) } } };
+        const next = { version: 1, entries: { ...index.entries, [imageName]: { textureLocation, source, processor, sha256: h, bytes: buffer.length, ...(typeof meta.origin === 'string' ? { origin: meta.origin } : {}), ...(typeof meta.identityAtCapture === 'string' ? { identityAtCapture: meta.identityAtCapture } : {}), ...(validPixels(meta.pixels) ? { pixels: { sha256: meta.pixels.sha256, width: meta.pixels.width, height: meta.pixels.height } } : {}) } } };
         const tmpIndex = join(dir, '.index.json.tmp');
         await writeFile(tmpIndex, JSON.stringify(next, null, 2) + '\n');
         await rename(tmpIndex, join(dir, 'index.json'));

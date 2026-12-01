@@ -44,7 +44,7 @@ import { readFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { openCache, assertDisjointDirs, sourceId, assertDecodable } from './image-cache.mjs';
+import { openCache, assertDisjointDirs, sourceId, assertDecodable, validPixels } from './image-cache.mjs';
 
 // Versiones fijadas en package.json/lock; una prueba las contrasta con package.json. Si cambia la cadena, cambia el id.
 export const DEFAULT_PROCESSOR_ID = 'sharp@0.35.3+imagemin@7.0.1+imagemin-jpegtran@8.0.0(defaults)+imagemin-pngquant@10.0.0(quality=0.2-0.4)';
@@ -191,6 +191,24 @@ async function fetchWikiImage(api, title, fetchImpl) {
   return { url: u.href, buffer: Buffer.from(await img.arrayBuffer()) };
 }
 
+/** Píxeles de ORIGEN: RGBA decodificado (independiente del contenedor, los metadatos y el procesador). null si no decodifica. */
+async function pixelsOf(buffer) {
+  try {
+    const { default: sharp } = await import('sharp');
+    const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { sha256: createHash('sha256').update(data).digest('hex'), width: info.width, height: info.height };
+  } catch { return null; }
+}
+const samePixels = (a, b) => a.sha256 === b.sha256 && a.width === b.width && a.height === b.height;
+/** `change` respecto a la entrada previa de caché del mismo imageName. Nunca compara el hash de SALIDA ni el procesador. */
+function changeOf(prevEntry, reference, pixels) {
+  if (!prevEntry) return { reference: 'sin-previa', pixels: 'sin-previa' };
+  return {
+    reference: prevEntry.textureLocation === reference ? 'igual' : 'nueva',
+    pixels: validPixels(prevEntry.pixels) && validPixels(pixels) ? (samePixels(prevEntry.pixels, pixels) ? 'identicos' : 'distintos') : 'no-comprobado',
+  };
+}
+
 /** Escribe sin sobrescribir. true si escribió, false si el destino ya existía. */
 async function writeNew(target, data) {
   try { await writeFile(target, data, { flag: 'wx' }); return true; } catch (err) { if (err.code === 'EEXIST') return false; throw err; }
@@ -198,8 +216,9 @@ async function writeNew(target, data) {
 
 /** Descarga y procesa las entradas inequívocas hacia `outDir`. Devuelve el reporte completo.
  *  `cacheDir` (opcional): caché del productor; añade `cached`, `fallback` y `cacheInvalid` al reporte. */
-export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API }) {
+export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API, revalidate = false }) {
   if (!outDir) throw new Error('outDir es obligatorio (salida explícita y aislada)');
+  if (revalidate && !cacheDir) throw new Error('--revalidate requiere --cache (revalida las copias guardadas)');
   let processor, source;
   if (cacheDir) {
     // Todo se valida antes de crear o escribir nada, y antes de cualquier red.
@@ -224,6 +243,30 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
       Object.assign(report, { wiki: [], wikiUnresolved: [], wikiCandidates: [] });
       for (const c of plan.collisions) for (const u of [...c.uniqueNames, ...c.unresolvedUniqueNames]) report.wikiUnresolved.push({ imageName: c.imageName, uniqueName: u, reason: 'colision' });
     }
+    const cacheErr = (imageName, reason, err) => (report.cacheErrors ??= []).push({ imageName, reason, error: String(err?.message ?? err) });
+    const deUrl = (textureLocation) => `${baseUrl.replace(/\/$/, '')}/${textureLocation.replace(/^\//, '')}`;
+    // Acierto de caché (S14): sin --revalidate no se afirma vigencia ('no-comprobada'). Con --revalidate se descarga igualmente y se comparan
+    // los píxeles de ORIGEN con los guardados: iguales → se reutiliza el blob previo ('revalidada', identicos); distintos → la descarga NUEVA es la
+    // verdad actual: se procesa, se guarda con sus pixels y se entrega ('revalidada', distintos). Si la descarga falla → copia de caché,
+    // 'no-comprobada' y `revalidationError`. Sin pixels guardados (índice v1) no hay con qué comparar → 'no-comprobado'.
+    const settleHit = async ({ imageName, key, source: src, hit, storeMeta, fetchOrigin }) => {
+      const base = { buffer: hit.buffer, sha256: hit.sha256, freshness: 'no-comprobada', change: { reference: 'igual', pixels: 'no-comprobado' }, recaptured: false };
+      if (!revalidate) return base;
+      try {
+        const origin = await fetchOrigin();
+        const pixels = await pixelsOf(origin);
+        // Respuesta OK pero el origen no decodifica (p. ej. HTML de mantenimiento): no se revalida nada; se entrega el blob previo sin afirmar vigencia.
+        if (!validPixels(pixels)) return { ...base, revalidationError: 'el origen descargado no decodifica como imagen: no se pudo revalidar' };
+        if (!validPixels(hit.pixels)) return base; // sin pixels válidos guardados (índice v1 o corrupto) no hay con qué comparar
+        if (samePixels(hit.pixels, pixels)) return { ...base, freshness: 'revalidada', change: { reference: 'igual', pixels: 'identicos' } };
+        const out = await proc(origin, imageName);
+        await assertDecodable(out);
+        try { await cache.store(imageName, key, processor, src, out, { ...storeMeta, pixels }); } catch (err) { cacheErr(imageName, 'copia-no-guardada', err); }
+        return { buffer: out, sha256: createHash('sha256').update(out).digest('hex'), freshness: 'revalidada', change: { reference: 'igual', pixels: 'distintos' }, recaptured: true };
+      } catch (err) {
+        return { ...base, revalidationError: String(err?.message ?? err) };
+      }
+    };
     // ---- Registros separados (S12, L31) -------------------------------------------------------------------------------------
     // 1) REGISTRO ENTREGADO (written / cached / fallback): se construye SÓLO desde el blob guardado (entrada de caché, o el blob recién
     //    capturado): wikiTitle, sha256, identityAtCapture, origin. Nunca recibe campos del candidato de esta ejecución.
@@ -267,22 +310,30 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
           // Registro desde la entrada de caché (el blob), no desde el candidato.
           const deliveredTitle = wikiTitleOf(r.hit);
           // El estado de entrega sale de la escritura real: si el destino ya existía, esta ejecución no entregó nada.
-          const delivered = await writeNew(target, r.hit.buffer);
-          if (delivered) report.cached.push({ imageName, textureLocation: r.hit.textureLocation, sha256: r.hit.sha256, origin: 'wiki', wikiTitle: deliveredTitle, identityAtCapture: capturedOf(r.hit), ...deSignalField });
+          let revalUrl;
+          const h = await settleHit({ imageName, key, source: wiki.source, hit: r.hit, storeMeta: { origin: 'wiki', identityAtCapture: pick.capture }, fetchOrigin: async () => { const w = await fetchWikiImage(wiki.api, title, fetchImpl); revalUrl = w.url; return w.buffer; } });
+          const delivered = await writeNew(target, h.buffer);
+          if (delivered && h.recaptured) {
+            // La revalidación entregó un blob NUEVO (píxeles distintos): es una captura nueva → `written` (+ `wiki`), no `cached`.
+            report.written.push({ imageName, textureLocation: r.hit.textureLocation, origin: 'wiki', wikiTitle: deliveredTitle, sha256: h.sha256, identityAtCapture: pick.capture, change: h.change, freshness: h.freshness, ...deSignalField });
+            report.wiki.push({ imageName, uniqueName, match: pick.match, identityAtCapture: pick.capture, wikiTitle: deliveredTitle, url: revalUrl, ...deSignalField });
+          } else if (delivered) report.cached.push({ imageName, textureLocation: r.hit.textureLocation, sha256: h.sha256, origin: 'wiki', wikiTitle: deliveredTitle, identityAtCapture: capturedOf(r.hit), change: h.change, freshness: h.freshness, ...(h.revalidationError ? { revalidationError: h.revalidationError } : {}), ...deSignalField });
           else report.existing.push({ imageName });
           return { ok: true, delivered, cands: [{ ...cand, outcome: delivered ? 'descargado' : 'no-escrito' }], deliveredTitle: delivered ? deliveredTitle : null };
         }
       }
       try {
         const { url, buffer } = await fetchWikiImage(wiki.api, title, fetchImpl);
+        const prevEntry = cache ? cache.peek(imageName) : undefined;
+        const pixels = cache ? await pixelsOf(buffer) : null; // píxeles de ORIGEN, antes del procesador
         const out = await proc(buffer, imageName);
         await assertDecodable(out); // la salida del procesador se valida ANTES de escribir o guardar
         // Blob recién capturado: de aquí salen el registro y lo que se guarda (identidad AL CAPTURAR, inmutable).
         const captured = { wikiTitle: title, sha256: createHash('sha256').update(out).digest('hex'), identityAtCapture: pick.capture };
-        if (cache) { try { await cache.store(imageName, key, processor, wiki.source, out, { origin: 'wiki', identityAtCapture: captured.identityAtCapture }); } catch (err) { cacheError('copia-no-guardada', err); } } // no es un fallo de descarga
+        if (cache) { try { await cache.store(imageName, key, processor, wiki.source, out, { origin: 'wiki', identityAtCapture: captured.identityAtCapture, pixels }); } catch (err) { cacheError('copia-no-guardada', err); } } // no es un fallo de descarga
         const delivered = await writeNew(target, out); // estado de entrega = escritura real
         if (delivered) {
-          report.written.push({ imageName, textureLocation: key, origin: 'wiki', ...captured, ...deSignalField });
+          report.written.push({ imageName, textureLocation: key, origin: 'wiki', ...captured, ...(cache ? { change: changeOf(prevEntry, key, pixels) } : {}), ...deSignalField });
           report.wiki.push({ imageName, uniqueName, match: pick.match, identityAtCapture: captured.identityAtCapture, wikiTitle: captured.wikiTitle, url, ...deSignalField });
         } else report.existing.push({ imageName });
         return { ok: true, delivered, cands: [{ ...cand, outcome: delivered ? 'descargado' : 'no-escrito' }], deliveredTitle: delivered ? captured.wikiTitle : null };
@@ -301,6 +352,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
           imageName, requestedTextureLocation: requested, usedTextureLocation: entry.textureLocation, usedSource: entry.source, processor: entry.processor, sha256: entry.sha256,
           ...(wikiCopy ? { usedOrigin: 'wiki' } : entry.origin ? { usedOrigin: entry.origin } : {}),
           ...(wikiCopy ? { wikiTitle: wikiTitleOf(entry), identityAtCapture: capturedOf(entry) } : {}),
+          change: { reference: requested == null ? 'sin-referencia' : requested === entry.textureLocation ? 'igual' : 'nueva', pixels: 'no-comprobado' }, // sin referencia pedida no hay con qué comparar; si no, se pidió otra y no se compararon píxeles
           error,
         });
         return { wikiTitle: wikiCopy ? wikiTitleOf(entry) : null };
@@ -315,19 +367,31 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         const r = await cache.reuse(e.imageName, e.textureLocation, processor, source);
         if (r.invalid) report.cacheInvalid.push({ imageName: e.imageName, reason: r.invalid });
         if (r.hit) {
-          if (await writeNew(target, r.hit.buffer)) report.cached.push({ imageName: e.imageName, textureLocation: e.textureLocation, sha256: r.hit.sha256 });
-          else report.existing.push({ imageName: e.imageName });
+          const h = await settleHit({ imageName: e.imageName, key: e.textureLocation, source, hit: r.hit, storeMeta: {}, fetchOrigin: async () => {
+            const url = deUrl(e.textureLocation);
+            const res = await fetchImpl(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+            return Buffer.from(await res.arrayBuffer());
+          } });
+          if (await writeNew(target, h.buffer)) {
+            // `cached` sólo cuando el archivo entregado es el blob previo; si la revalidación entregó un blob NUEVO, es `written`.
+            if (h.recaptured) report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation, change: h.change, freshness: h.freshness });
+            else report.cached.push({ imageName: e.imageName, textureLocation: e.textureLocation, sha256: h.sha256, change: h.change, freshness: h.freshness, ...(h.revalidationError ? { revalidationError: h.revalidationError } : {}) });
+          } else report.existing.push({ imageName: e.imageName });
           continue;
         }
       }
       try {
-        const url = `${baseUrl.replace(/\/$/, '')}/${e.textureLocation.replace(/^\//, '')}`;
+        const url = deUrl(e.textureLocation);
         const res = await fetchImpl(url);
         if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
-        const out = await proc(Buffer.from(await res.arrayBuffer()), e.imageName);
+        const origin = Buffer.from(await res.arrayBuffer());
+        const prevEntry = cache ? cache.peek(e.imageName) : undefined;
+        const pixels = cache ? await pixelsOf(origin) : null; // píxeles de ORIGEN, antes del procesador
+        const out = await proc(origin, e.imageName);
         await assertDecodable(out); // salida del procesador validada antes de escribir o guardar (también sin caché)
-        if (cache) await cache.store(e.imageName, e.textureLocation, processor, source, out); // valida y escribe blob antes del índice
-        if (await writeNew(target, out)) report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation });
+        if (cache) await cache.store(e.imageName, e.textureLocation, processor, source, out, { pixels }); // valida y escribe blob antes del índice
+        if (await writeNew(target, out)) report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation, ...(cache ? { change: changeOf(prevEntry, e.textureLocation, pixels) } : {}) });
         else report.existing.push({ imageName: e.imageName });
       } catch (err) {
         const error = String(err.message ?? err);
@@ -366,7 +430,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
 }
 
 const HELP = `Uso: node build/image-assets.mjs --manifest <json> --dataset <json> [--dataset <json>…] --out <dir> [--base-url <url>] [--cache <dir>]
-  [--wiki-data <json>] [--wiki-api <url>]
+  [--revalidate] [--wiki-data <json>] [--wiki-api <url>]
 
 Piloto #100: descarga de DE las imágenes de los ítems de los datasets ya generados y las procesa
 (sharp + imagemin) hacia <dir>/<imageName>. Sin valores por defecto para entradas ni salida.
@@ -379,6 +443,15 @@ Piloto #100: descarga de DE las imágenes de los ítems de los datasets ya gener
               y versión del procesador se verifican; --cache y --out no pueden ser iguales ni anidarse; si
               la fuente falla usa la última copia válida y la reporta en "fallback" (respaldo previo, sin
               afirmar antigüedad). Un único productor a la vez (.lock). Nunca limpia ni borra.
+              Niveles de identidad (T9): cada entrega añade "change" respecto a la entrada previa del mismo imageName:
+              reference = sin-previa | igual | nueva (textureLocation o título wiki) | sin-referencia (no se pidió ninguna con la cual comparar) y pixels = sin-previa | identicos | distintos | no-comprobado,
+              comparando los PÍXELES DE ORIGEN (RGBA decodificado, calculado antes del procesador y guardado en la caché); el hash de salida es sólo
+              integridad: un cambio de hash, de sufijo DE o de procesador NO es un cambio de imagen. Un índice v1 sin pixels da no-comprobado.
+              Un acierto de caché no consulta la fuente: "cached" lleva freshness = no-comprobada (no se afirma vigencia).
+  --revalidate  (requiere --cache) descarga igualmente los aciertos de caché y compara los píxeles de origen: freshness = revalidada y
+              change.pixels = identicos (se entrega el blob previo: "cached") o distintos (se entrega y guarda la descarga nueva: "written", nunca
+              "cached"). Si la descarga falla se
+              entrega la copia de caché con freshness = no-comprobada y revalidationError (sin afirmar vigencia).
   --wiki-data respaldo wiki opcional: array JSON explícito de candidatos {uniqueName, name, icon|image} (nombre de archivo de la
               wiki). Sólo se usa si DE no tiene entrada del ítem o su descarga falla (DE primero; con --cache, una copia DE previa válida va antes que la wiki). Los nombres de archivo no pueden contener "|". Si la wiki sustituye a una descarga DE fallida, el reporte lleva "deFailure" (sin URL) sólo con el fallo de ESTA ejecución; el de ejecuciones anteriores no se repite. Sin entrada en el manifest, una copia DE previa válida también va antes que la wiki (se informa en "fallback" con requestedTextureLocation null). Sin entrada DE, si la wiki no aporta imagen nueva (falla, sin candidato, ambigua o contradictoria) se conserva la última copia wiki validada en "fallback" (registro con usedOrigin, wikiTitle, sha256 e identityAtCapture del blob guardado; sin afirmar antigüedad). Si la caché no puede guardar algo, se informa en "cacheErrors" y no se trata como descarga fallida. Se elige el uniqueName exacto
               (coincidencia de ID, no prueba de identidad) o, si no, el name exacto ÚNICO (identidad no confirmada;
@@ -401,16 +474,18 @@ async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') { console.log(HELP); return 0; }
+    if (a === '--revalidate') { opts.revalidate = true; continue; }
     const k = a.replace(/^--/, '');
     if (!['manifest', 'dataset', 'out', 'base-url', 'cache', 'wiki-data', 'wiki-api'].includes(k) || argv[i + 1] === undefined) { console.error(`Argumento no válido: ${a}\n\n${HELP}`); return 2; }
     const v = argv[++i];
     if (k === 'dataset') opts.dataset.push(v); else opts[k] = v;
   }
+  if (opts.revalidate && !opts.cache) { console.error(`--revalidate requiere --cache.\n\n${HELP}`); return 2; }
   if (!opts.manifest || !opts.dataset.length || !opts.out) { console.error(`Faltan --manifest, --dataset y/o --out.\n\n${HELP}`); return 2; }
   const m = JSON.parse(await readFile(opts.manifest, 'utf8'));
   const datasets = await Promise.all(opts.dataset.map(async (f) => JSON.parse(await readFile(f, 'utf8'))));
   const wikiCandidates = opts['wiki-data'] === undefined ? undefined : JSON.parse(await readFile(opts['wiki-data'], 'utf8')); // antes de cualquier red o escritura
-  const report = await produceImageAssets({ manifest: Array.isArray(m) ? m : m.Manifest, datasets, outDir: opts.out, cacheDir: opts.cache, baseUrl: opts['base-url'], wikiCandidates, wikiApi: opts['wiki-api'] });
+  const report = await produceImageAssets({ manifest: Array.isArray(m) ? m : m.Manifest, datasets, outDir: opts.out, cacheDir: opts.cache, baseUrl: opts['base-url'], wikiCandidates, wikiApi: opts['wiki-api'], revalidate: !!opts.revalidate });
   console.log(JSON.stringify(report, null, 2));
   for (const f of report.fallback ?? []) console.error(`Aviso: ${f.imageName}: se usa respaldo previo de la caché (${f.usedTextureLocation}); la fuente falló: ${f.error}`);
   return report.failed.length ? 1 : 0;

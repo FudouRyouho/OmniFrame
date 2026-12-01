@@ -802,12 +802,12 @@ const ACTUAL = {
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 // O4: lista blanca de claves EXACTAS de los registros entregados (no sólo lista negra).
 const KEYS = {
-  'written-wiki': ['identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'],
-  'cached-wiki': ['identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'],
-  'fallback-wiki': ['error', 'identityAtCapture', 'imageName', 'processor', 'requestedTextureLocation', 'sha256', 'usedOrigin', 'usedSource', 'usedTextureLocation', 'wikiTitle'],
-  'written-de': ['imageName', 'textureLocation'],
-  'cached-de': ['imageName', 'sha256', 'textureLocation'],
-  'fallback-de': ['error', 'imageName', 'processor', 'requestedTextureLocation', 'sha256', 'usedSource', 'usedTextureLocation'],
+  'written-wiki': ['change', 'identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'],
+  'cached-wiki': ['change', 'freshness', 'identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'],
+  'fallback-wiki': ['change', 'error', 'identityAtCapture', 'imageName', 'processor', 'requestedTextureLocation', 'sha256', 'usedOrigin', 'usedSource', 'usedTextureLocation', 'wikiTitle'],
+  'written-de': ['change', 'imageName', 'textureLocation'],
+  'cached-de': ['change', 'freshness', 'imageName', 'sha256', 'textureLocation'],
+  'fallback-de': ['change', 'error', 'imageName', 'processor', 'requestedTextureLocation', 'sha256', 'usedSource', 'usedTextureLocation'],
 };
 const exactKeys = (rec, tipo, extra = []) => assert.deepEqual(Object.keys(rec).sort(), [...KEYS[tipo], ...extra].sort(), `claves exactas de ${tipo}`);
 const dominante = async (buf) => { const { data } = await sharp(buf).raw().toBuffer({ resolveWithObject: true }); return data[2] > data[1] ? 'A' : 'B'; };

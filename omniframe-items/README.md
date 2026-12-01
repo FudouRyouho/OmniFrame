@@ -72,6 +72,18 @@ pnpm run images:pilot -- --help
   procesador se valida (decodificación) antes de escribir o guardar. La URL del archivo (imageinfo) debe
   tener el mismo origen que el API, sin credenciales ni fragmento, y no se siguen redirecciones. La fecha de
   carga de la wiki no se interpreta como antigüedad. Sin estas opciones el comportamiento no cambia.
+- **Niveles de identidad y vigencia (T9; S13, S14):** el hash de salida (sha256 del blob procesado) sólo es **integridad**: cambia entre
+  entornos aunque la imagen sea la misma y no prueba que la imagen cambiara. La identidad usa **referencia + píxeles de origen**: cada blob nuevo
+  guarda en la caché `pixels: { sha256, width, height }` (RGBA decodificado del origen, calculado antes del procesador; independiente del procesador,
+  del contenedor y de los metadatos). Con `--cache`, cada entrega (`written`/`cached`/`fallback`) añade `change` respecto a la entrada previa del mismo
+  `imageName`: `reference` = `sin-previa` | `igual` | `nueva` (textureLocation DE o título wiki) | `sin-referencia` (no se pidió ninguna referencia con la cual comparar) y `pixels` = `sin-previa` | `identicos` | `distintos` |
+  `no-comprobado`. Un sufijo DE nuevo con los mismos píxeles es `nueva`/`identicos`; un cambio de procesador con el mismo origen es `igual`/`identicos`;
+  un índice v1 sin `pixels` da `no-comprobado` y no se migra (sólo se guardan `pixels` en blobs nuevos). Un acierto de caché no consulta la fuente:
+  `cached` lleva `freshness: "no-comprobada"` (no se afirma vigencia; DE puede servir otro contenido bajo el mismo sufijo). Un `fallback` lleva
+  `change: { reference: "nueva", pixels: "no-comprobado" }` (se pidió otra referencia y no se compararon píxeles), o `reference: "sin-referencia"` si no se pidió ninguna (p. ej. el ítem ya no está en el manifest).
+  **`--revalidate`** (requiere `--cache`) descarga igualmente los aciertos y compara los píxeles de origen: `freshness: "revalidada"` y `change.pixels` =
+  `identicos` (se entrega el blob previo: registro `cached`) o `distintos` (la descarga nueva es la verdad actual: se procesa, se guarda con sus
+  `pixels` y se entrega: registro `written` con `freshness: "revalidada"` y `change: { reference: "igual", pixels: "distintos" }`, nunca `cached`). Si la descarga de revalidación falla, o responde OK pero el origen **no decodifica** como imagen (p. ej. una página HTML), se entrega la copia de caché con `freshness: "no-comprobada"` y `revalidationError` (sin afirmar vigencia). Los `pixels` guardados solo cuentan si son válidos (sha256 de 64 hex en minúscula y ancho/alto enteros positivos); si no, la comparación es `no-comprobado`.
 - **Snapshot del manifest DE (T8):** `pnpm run snapshot:manifest [-- --out <archivo> --index-url <url> --base-url <url>]` descarga
   `index_en.txt.lzma`, localiza `ExportManifest.json!<hash>`, descarga el manifest y guarda en `sources/de-export-manifest.json`
   la lista `uniqueName → textureLocation`. Sirve de **trazabilidad histórica en git**: permite ver cuándo cambió realmente el
@@ -89,7 +101,7 @@ pnpm run images:pilot -- --help
 
 ### Pruebas
 
-`pnpm run test:images` ejecuta las pruebas del productor, de la caché, del respaldo wiki y del snapshot del manifest: offline, con imágenes sintéticas generadas en memoria, `fetch`
+`pnpm run test:images` ejecuta las pruebas del productor, de la caché, del respaldo wiki, del snapshot del manifest y de los niveles de identidad: offline, con imágenes sintéticas generadas en memoria, `fetch`
 inyectado y un servidor HTTP en `127.0.0.1`; verifican dimensiones y píxeles decodificados. Incluye pruebas
 de la CLI pública (salida, stderr, exit code, no sobrescribir, Sonar omitida). Las dos pruebas de la
 cadena real (jpeg/png) **fallan visiblemente** si faltan los binarios nativos de `imagemin`
