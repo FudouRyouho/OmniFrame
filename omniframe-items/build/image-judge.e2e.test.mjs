@@ -91,12 +91,13 @@ async function world(t) {
   w.point = (uniqueName, path, buffer) => { w.refs.set(uniqueName, path); if (buffer) w.tex.set(path, buffer); }; // la referencia del manifest y/o el contenido servido
   w.manifestEntries = () => w.items.filter((i) => w.refs.has(i.unique_name)).map((i) => ({ uniqueName: i.unique_name, textureLocation: w.refs.get(i.unique_name) }));
   // Prepara archivos y argumentos de una corrida de la CLI.
-  w.prepare = async (label, { revalidate = false, wiki = null, cache = w.cache, out = label } = {}) => {
+  w.prepare = async (label, { revalidate = false, wiki = null, exceptions = null, cache = w.cache, out = label } = {}) => {
     w.hits = []; w.textureCalls = 0; w.wikiApiHits = 0; w.wikiImgHits = 0;
     await writeFile(join(dir, 'd.json'), JSON.stringify(w.items));
     await writeFile(join(dir, 'm.json'), JSON.stringify({ Manifest: w.manifestEntries() }));
     const args = ['--manifest', join(dir, 'm.json'), '--dataset', join(dir, 'd.json'), '--out', join(dir, out), '--base-url', w.de, '--cache', cache];
     if (wiki) { await writeFile(join(dir, 'w.json'), JSON.stringify(wiki)); args.push('--wiki-data', join(dir, 'w.json'), '--wiki-api', w.wikiApi); }
+    if (exceptions) { await writeFile(join(dir, 'exceptions.json'), JSON.stringify(exceptions)); args.push('--exceptions', join(dir, 'exceptions.json')); }
     if (revalidate) args.push('--revalidate');
     return { args, outDir: join(dir, out) };
   };
@@ -139,7 +140,8 @@ const VOCAB = {
   reference: ['nueva', 'igual', 'sin-previa', 'sin-referencia'],
   pixels: ['identicos', 'distintos', 'no-comprobado', 'sin-previa'],
   freshness: ['no-comprobada', 'revalidada'],
-  identityAtCapture: ['id-exacto', 'no-confirmada', 'desconocida'],
+  identityAtCapture: ['id-exacto', 'no-confirmada', 'desconocida', 'declarada'],
+  origin: ['de', 'wiki', 'excepcion'],
   evidence: ['id-exacto', 'nombre-unico-no-confirmado', 'ambigua-o-contradictoria', 'sin-datos'],
 };
 const SEEN = Object.fromEntries(Object.keys(VOCAB).map((k) => [k, new Set()]));
@@ -147,7 +149,7 @@ const BAD_WORDS = /anticuad|obsolet|desactualiz|stale|outdated/i;
 const keysFor = (kind, T) => {
   const wiki = T.source === 'wiki';
   const k = {
-    written: wiki ? ['change', 'identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'] : ['change', 'imageName', 'textureLocation'],
+    written: T.source === 'excepcion' ? ['change', 'identityAtCapture', 'imageName', 'origin', 'provenance', 'sha256'] : wiki ? ['change', 'identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'] : ['change', 'imageName', 'textureLocation'],
     cached: wiki ? ['change', 'freshness', 'identityAtCapture', 'imageName', 'origin', 'sha256', 'textureLocation', 'wikiTitle'] : ['change', 'freshness', 'imageName', 'sha256', 'textureLocation'],
     fallback: wiki
       ? ['change', 'error', 'identityAtCapture', 'imageName', 'processor', 'requestedTextureLocation', 'sha256', 'usedOrigin', 'usedSource', 'usedTextureLocation', 'wikiTitle']
@@ -203,6 +205,15 @@ async function judge(w, run, truth, { tol = 3 } = {}) {
     }
     if (T.delivers === 'previous' && T.prevOut) assert.deepEqual(bytes, T.prevOut, where(`${name}: se entrega el blob previo byte a byte`));
     if ('sha256' in rec) assert.equal(rec.sha256, sha(bytes), where(`${name}: el sha256 del registro es el del archivo entregado`));
+    const origin = T.source ?? 'de';
+    if (origin === 'excepcion') {
+      assert.equal(rec.origin, 'excepcion');
+      assert.equal(rec.identityAtCapture, 'declarada');
+      assert.equal(rec.provenance, T.provenance);
+      pend.push(['identityAtCapture', rec.identityAtCapture]);
+    } else if (origin === 'wiki') assert.equal(rec.origin ?? rec.usedOrigin, 'wiki');
+    else assert.ok(!('origin' in rec) && !('usedOrigin' in rec), where(`${name}: DE no debe inventar otro origen`));
+    pend.push(['origin', origin]);
     // change: sólo se afirma lo que se observó.
     const ch = rec.change;
     if (!T.prev) assert.deepEqual(ch, { reference: 'sin-previa', pixels: 'sin-previa' }, where(`${name}: sin entrada previa`));
@@ -777,6 +788,80 @@ test('extra B: DE falla y la wiki cubre (deFailure HTTP 503, sólo de esta corri
   // La entrada previa es la copia wiki (ROJA); el origen DE actual es AZUL: referencia distinta y píxeles distintos de verdad.
   await judge(w, r2, { 'A.png': CHG(BLUE, { refChanged: true, pixChanged: true }) });
   assert.deepEqual(r2.rep.wikiCandidates, []); // DE sirvió: la wiki no se consulta ni se afirma nada de ella
+});
+
+// Excepciones declaradas por el ejecutor: bytes sintéticos, procedencia no verificada por el hash.
+async function exceptionInput(w, color) {
+  const bytes = await png(color);
+  const file = join(w.dir, 'declarada.png');
+  await writeFile(file, bytes);
+  return { bytes, declarations: [{ imageName: 'A.png', file, sha256: sha(bytes), provenance: 'copia declarada' }] };
+}
+const checkedCli = (r) => { assert.equal(r.code, 0); assert.equal(r.stderr, ''); assert.equal(r.stdout, JSON.stringify(r.rep, null, 2) + '\n'); };
+
+test('T11 S17: wiki fresca y luego caché wiki ganan a excepción declarada y reportan resuelto-por-wiki', async (t) => {
+  const w = await wikiItem(t);
+  const x = await exceptionInput(w, GREEN);
+  const r1 = await w.run('v1', { wiki: ID_CAND, exceptions: x.declarations });
+  checkedCli(r1);
+  await judge(w, r1, { 'A.png': { ...NEW(RED), ...WIKI_T(RED), cand: CAND() } });
+  assert.deepEqual(r1.rep.exceptionsUnused, [{ imageName: 'A.png', reason: 'resuelto-por-wiki' }]);
+  assert.notDeepEqual(await w.outBytes(r1, 'A.png'), x.bytes);
+  const index = await readFile(join(w.cache, 'index.json'));
+  const r2 = await w.run('v2', { wiki: ID_CAND, exceptions: x.declarations });
+  checkedCli(r2);
+  await judge(w, r2, { 'A.png': { ...CACHED(RED, r1, { prevOut: await w.outBytes(r1, 'A.png') }), ...WIKI_T(RED), cand: CAND() } });
+  assert.deepEqual(r2.rep.exceptionsUnused, [{ imageName: 'A.png', reason: 'resuelto-por-wiki' }]);
+  assert.deepEqual(await readFile(join(w.cache, 'index.json')), index);
+});
+
+test('T11 S17: DE fresca y luego caché DE ganan a excepción declarada y reportan resuelto-por-de', async (t) => {
+  const w = await single(t);
+  const x = await exceptionInput(w, GREEN);
+  const r1 = await w.run('v1', { exceptions: x.declarations });
+  checkedCli(r1);
+  await judge(w, r1, { 'A.png': NEW(RED) });
+  assert.deepEqual(r1.rep.exceptionsUnused, [{ imageName: 'A.png', reason: 'resuelto-por-de' }]);
+  assert.notDeepEqual(await w.outBytes(r1, 'A.png'), x.bytes);
+  const index = await readFile(join(w.cache, 'index.json'));
+  const r2 = await w.run('v2', { exceptions: x.declarations });
+  checkedCli(r2);
+  await judge(w, r2, { 'A.png': CACHED(RED, r1, { prevOut: await w.outBytes(r1, 'A.png') }) });
+  assert.deepEqual(r2.rep.exceptionsUnused, [{ imageName: 'A.png', reason: 'resuelto-por-de' }]);
+  assert.deepEqual(await readFile(join(w.cache, 'index.json')), index);
+});
+
+test('T11 S4 S13 S17: wiki falla con copia previa; excepción gana, declara procedencia y compara píxeles sin contaminar caché ni evidencia', async (t) => {
+  const w = await wikiItem(t);
+  const r1 = await w.run('v1', { wiki: ID_CAND });
+  checkedCli(r1);
+  await judge(w, r1, { 'A.png': { ...NEW(RED), ...WIKI_T(RED), cand: CAND() } });
+  const index = await readFile(join(w.cache, 'index.json'));
+  const x = await exceptionInput(w, GREEN);
+  w.wikiFiles.set('Beta_Icon.png', await png(BLUE));
+  w.wikiFail.add('Beta_Icon.png');
+  const r2 = await w.run('v2', { wiki: B_CAND, exceptions: x.declarations });
+  checkedCli(r2);
+  await judge(w, r2, { 'A.png': { ...CHG(GREEN, { refChanged: true, pixChanged: true }), source: 'excepcion', provenance: 'copia declarada', cand: CAND(BETA_T, 'id-exacto', 'descarga-fallida') } });
+  assert.deepEqual(await w.outBytes(r2, 'A.png'), x.bytes);
+  assert.deepEqual(r2.rep.exceptionsUnused, []);
+  assert.deepEqual(await readFile(join(w.cache, 'index.json')), index);
+  assert.deepEqual(r2.rep.fallback, []);
+  assert.equal(r2.rep.wikiCandidates[0].relation, 'otro-archivo');
+});
+
+test('T11 S17: destino existente con excepción no tiene origen inferible y se reporta destino-existente', async (t) => {
+  const w = await wikiItem(t);
+  const x = await exceptionInput(w, GREEN);
+  await mkdir(join(w.dir, 'v1'));
+  const old = Buffer.from('origen desconocido');
+  await writeFile(join(w.dir, 'v1', 'A.png'), old);
+  const r = await w.run('v1', { wiki: ID_CAND, exceptions: x.declarations });
+  checkedCli(r);
+  await judge(w, r, { 'A.png': { kind: 'existing' } });
+  assert.deepEqual(r.rep.exceptionsUnused, [{ imageName: 'A.png', reason: 'destino-existente' }]);
+  assert.deepEqual(await w.outBytes(r, 'A.png'), old);
+  assert.equal(r.wikiApiHits + r.wikiImgHits, 0);
 });
 
 // ======================================== COBERTURA DE VOCABULARIO (debe ir al final) ========================================

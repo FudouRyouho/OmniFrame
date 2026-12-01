@@ -99,6 +99,12 @@ pnpm run images:pilot -- --help
 - **Alcance:** corte parcial. No afirma paridad con el corpus completo, no cubre los iconos de
   habilidades (#101) ni la entrega conjunta de JSON e imágenes hacia `Project/`.
 
+### Excepciones locales
+
+`--exceptions <json>` acepta un array o `{"exceptions":[{"imageName","file","sha256","provenance"}]}`. Las declaraciones se verifican antes de escribir o usar red: archivo legible, SHA-256 coincidente, imagen decodificable y formato compatible. Sonar sigue excluida. El hash acredita solo integridad frente al valor aportado, no autenticidad, derechos ni identidad; la procedencia es declarada.
+
+El orden es DE, caché DE válida, wiki, excepción declarada y copia previa. Las excepciones entregadas llevan `origin: "excepcion"`, `identityAtCapture: "declarada"` y procedencia; no se guardan en caché. Las no usadas se reportan en `exceptionsUnused` con `resuelto-por-de`, `resuelto-por-wiki` o `destino-existente`. Este último también cubre una carrera al escribir: se conserva el destino sin atribuirle procedencia.
+
 ### Pruebas
 
 `pnpm run test:images` ejecuta las pruebas del productor, de la caché, del respaldo wiki, del snapshot del manifest y de los niveles de identidad: offline, con imágenes sintéticas generadas en memoria, `fetch`

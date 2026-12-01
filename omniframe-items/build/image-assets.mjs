@@ -209,6 +209,43 @@ function changeOf(prevEntry, reference, pixels) {
   };
 }
 
+const EXCEPTIONS_NOTICE = 'El SHA-256 verifica la integridad del archivo contra el valor aportado por el ejecutor; no prueba autenticidad, derechos de uso ni coincidencia con el clon. El ejecutor debe establecer la evidencia de referencia. Además se exige imagen decodificable, dimensiones válidas y formato compatible con el nombre.';
+
+/** Verifica todas las declaraciones antes de abrir la caché, crear salida o usar red. */
+async function verifyExceptions(declared, datasets) {
+  if (!Array.isArray(declared)) throw new Error('excepciones: se esperaba un array o {"exceptions":[…]}');
+  const known = new Set(datasets.flatMap((ds) => [...walk(ds)].map((it) => it.imageName ?? it.image_name)));
+  const seen = new Set();
+  const verified = new Map();
+  const excluded = [];
+  for (const [i, d] of declared.entries()) {
+    const at = `excepciones[${i}]`;
+    if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error(`${at}: entrada no válida`);
+    const { imageName, file, sha256, provenance } = d;
+    if (!safeName(imageName)) throw new Error(`${at}: imageName no es un basename seguro`);
+    if (typeof file !== 'string' || !file) throw new Error(`${at} (${imageName}): falta file`);
+    if (typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(sha256)) throw new Error(`${at} (${imageName}): sha256 debe ser SHA-256 hexadecimal de 64 caracteres`);
+    if (typeof provenance !== 'string' || !provenance.trim()) throw new Error(`${at} (${imageName}): falta provenance`);
+    if (seen.has(imageName)) throw new Error(`${at}: ${imageName} declarada más de una vez`);
+    seen.add(imageName);
+    if (EXCLUDED.has(imageName)) { excluded.push({ imageName, reason: 'excluida' }); continue; }
+    if (!known.has(imageName)) throw new Error(`${at}: ${imageName} no está en los datasets`);
+    let bytes;
+    try { bytes = await readFile(file); } catch (err) { throw new Error(`${at} (${imageName}): no se pudo leer ${file}: ${err.message}`); }
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    if (hash !== sha256.toLowerCase()) throw new Error(`${at} (${imageName}): SHA-256 no coincide`);
+    const { default: sharp } = await import('sharp');
+    let meta;
+    try { await assertDecodable(bytes); meta = await sharp(bytes).metadata(); } catch (err) { throw new Error(`${at} (${imageName}): imagen decodificable requerida: ${err.message}`); }
+    if (!meta.width || !meta.height) throw new Error(`${at} (${imageName}): dimensiones no válidas`);
+    const ext = imageName.slice(imageName.lastIndexOf('.') + 1).toLowerCase();
+    const format = ext === 'jpg' || ext === 'jpeg' ? 'jpeg' : ext === 'png' ? 'png' : null;
+    if (!format || meta.format !== format) throw new Error(`${at} (${imageName}): formato ${meta.format} no es compatible con el nombre`);
+    verified.set(imageName, { imageName, bytes, sha256: hash, provenance });
+  }
+  return { verified, excluded };
+}
+
 /** Escribe sin sobrescribir. true si escribió, false si el destino ya existía. */
 async function writeNew(target, data) {
   try { await writeFile(target, data, { flag: 'wx' }); return true; } catch (err) { if (err.code === 'EEXIST') return false; throw err; }
@@ -216,7 +253,7 @@ async function writeNew(target, data) {
 
 /** Descarga y procesa las entradas inequívocas hacia `outDir`. Devuelve el reporte completo.
  *  `cacheDir` (opcional): caché del productor; añade `cached`, `fallback` y `cacheInvalid` al reporte. */
-export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API, revalidate = false }) {
+export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API, revalidate = false, exceptions }) {
   if (!outDir) throw new Error('outDir es obligatorio (salida explícita y aislada)');
   if (revalidate && !cacheDir) throw new Error('--revalidate requiere --cache (revalida las copias guardadas)');
   let processor, source;
@@ -234,11 +271,33 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
     wiki = { cands: validateCandidates(wikiCandidates), api, source: cacheDir ? sourceId(api.href) : null };
   }
   const plan = planImageAssets({ manifest, datasets });
+  const exc = exceptions === undefined ? null : await verifyExceptions(exceptions, datasets);
   const cache = cacheDir ? await openCache(cacheDir) : null; // falla antes de tocar nada si está en uso o ilegible
   try {
     await mkdir(outDir, { recursive: true });
     const report = { written: [], existing: [], failed: [], collisions: plan.collisions, missing: plan.missing, skipped: plan.skipped, rejected: plan.rejected };
     if (cache) Object.assign(report, { cached: [], fallback: [], cacheInvalid: [] });
+    if (exc) {
+      Object.assign(report, { exceptionsNotice: EXCEPTIONS_NOTICE, exceptionsExcluded: exc.excluded, exceptionsUnused: [] });
+      for (const item of exc.excluded) if (!report.skipped.some((s) => s.imageName === item.imageName)) report.skipped.push(item);
+    }
+    const unused = (imageName, reason) => {
+      if (exc?.verified.has(imageName)) { report.exceptionsUnused.push({ imageName, reason }); exc.verified.delete(imageName); }
+    };
+    const existing = (imageName) => { report.existing.push({ imageName }); unused(imageName, 'destino-existente'); };
+    const useException = async (imageName, target) => {
+      const x = exc?.verified.get(imageName);
+      if (!x) return null;
+      const pixels = cache ? await pixelsOf(x.bytes) : null;
+      const previous = cache ? cache.peek(imageName) : undefined;
+      if (await writeNew(target, x.bytes)) {
+        exc.verified.delete(imageName);
+        report.written.push({ imageName, origin: 'excepcion', identityAtCapture: 'declarada', provenance: x.provenance, sha256: x.sha256, ...(cache ? { change: changeOf(previous, `excepcion:${imageName}`, pixels) } : {}) });
+        return { wikiTitle: null };
+      }
+      existing(imageName);
+      return { existing: true };
+    };
     if (wiki) {
       Object.assign(report, { wiki: [], wikiUnresolved: [], wikiCandidates: [] });
       for (const c of plan.collisions) for (const u of [...c.uniqueNames, ...c.unresolvedUniqueNames]) report.wikiUnresolved.push({ imageName: c.imageName, uniqueName: u, reason: 'colision' });
@@ -318,7 +377,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
             report.written.push({ imageName, textureLocation: r.hit.textureLocation, origin: 'wiki', wikiTitle: deliveredTitle, sha256: h.sha256, identityAtCapture: pick.capture, change: h.change, freshness: h.freshness, ...deSignalField });
             report.wiki.push({ imageName, uniqueName, match: pick.match, identityAtCapture: pick.capture, wikiTitle: deliveredTitle, url: revalUrl, ...deSignalField });
           } else if (delivered) report.cached.push({ imageName, textureLocation: r.hit.textureLocation, sha256: h.sha256, origin: 'wiki', wikiTitle: deliveredTitle, identityAtCapture: capturedOf(r.hit), change: h.change, freshness: h.freshness, ...(h.revalidationError ? { revalidationError: h.revalidationError } : {}), ...deSignalField });
-          else report.existing.push({ imageName });
+          else existing(imageName);
           return { ok: true, delivered, cands: [{ ...cand, outcome: delivered ? 'descargado' : 'no-escrito' }], deliveredTitle: delivered ? deliveredTitle : null };
         }
       }
@@ -335,7 +394,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         if (delivered) {
           report.written.push({ imageName, textureLocation: key, origin: 'wiki', ...captured, ...(cache ? { change: changeOf(prevEntry, key, pixels) } : {}), ...deSignalField });
           report.wiki.push({ imageName, uniqueName, match: pick.match, identityAtCapture: captured.identityAtCapture, wikiTitle: captured.wikiTitle, url, ...deSignalField });
-        } else report.existing.push({ imageName });
+        } else existing(imageName);
         return { ok: true, delivered, cands: [{ ...cand, outcome: delivered ? 'descargado' : 'no-escrito' }], deliveredTitle: delivered ? captured.wikiTitle : null };
       } catch (err) {
         report.wikiUnresolved.push({ imageName, uniqueName, reason: 'descarga-fallida', error: String(err.message ?? err) });
@@ -357,12 +416,12 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         });
         return { wikiTitle: wikiCopy ? wikiTitleOf(entry) : null };
       }
-      report.existing.push({ imageName });
+      existing(imageName);
       return null; // el destino ya existía: esta ejecución no entregó nada
     };
     for (const e of plan.entries) {
       const target = join(outDir, e.imageName);
-      if (await access(target).then(() => true, () => false)) { report.existing.push({ imageName: e.imageName }); continue; } // sin red ni caché
+      if (await access(target).then(() => true, () => false)) { existing(e.imageName); continue; } // sin red ni caché
       if (cache) {
         const r = await cache.reuse(e.imageName, e.textureLocation, processor, source);
         if (r.invalid) report.cacheInvalid.push({ imageName: e.imageName, reason: r.invalid });
@@ -377,7 +436,8 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
             // `cached` sólo cuando el archivo entregado es el blob previo; si la revalidación entregó un blob NUEVO, es `written`.
             if (h.recaptured) report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation, change: h.change, freshness: h.freshness });
             else report.cached.push({ imageName: e.imageName, textureLocation: e.textureLocation, sha256: h.sha256, change: h.change, freshness: h.freshness, ...(h.revalidationError ? { revalidationError: h.revalidationError } : {}) });
-          } else report.existing.push({ imageName: e.imageName });
+            unused(e.imageName, 'resuelto-por-de');
+          } else existing(e.imageName);
           continue;
         }
       }
@@ -391,8 +451,8 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         const out = await proc(origin, e.imageName);
         await assertDecodable(out); // salida del procesador validada antes de escribir o guardar (también sin caché)
         if (cache) await cache.store(e.imageName, e.textureLocation, processor, source, out, { pixels }); // valida y escribe blob antes del índice
-        if (await writeNew(target, out)) report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation, ...(cache ? { change: changeOf(prevEntry, e.textureLocation, pixels) } : {}) });
-        else report.existing.push({ imageName: e.imageName });
+        if (await writeNew(target, out)) { report.written.push({ imageName: e.imageName, textureLocation: e.textureLocation, ...(cache ? { change: changeOf(prevEntry, e.textureLocation, pixels) } : {}) }); unused(e.imageName, 'resuelto-por-de'); }
+        else existing(e.imageName);
       } catch (err) {
         const error = String(err.message ?? err);
         const prev = cache ? await cache.previous(e.imageName) : null;
@@ -401,27 +461,40 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         let res = null;
         if (!(prev && !isWikiEntry(prev.entry)) && wiki) {
           res = await fromWiki(e.imageName, e.uniqueNames, target, deSignal(err));
-          if (res.ok) { noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); continue; }
+          if (res.ok) { if (res.delivered) unused(e.imageName, 'resuelto-por-wiki'); noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); continue; }
         }
+        if (prev && !isWikiEntry(prev.entry)) { const delivered = await useFallback(prev, e.imageName, target, e.textureLocation, error); if (delivered) unused(e.imageName, 'resuelto-por-de'); if (res) noteCandidates(res.cands, delivered); continue; }
+        const exception = await useException(e.imageName, target);
+        if (exception) { if (res) noteCandidates(res.cands, exception.existing ? null : exception); continue; }
         if (!prev) { if (res) noteCandidates(res.cands, null); report.failed.push({ imageName: e.imageName, textureLocation: e.textureLocation, error }); continue; }
         const delivered = await useFallback(prev, e.imageName, target, e.textureLocation, error);
         if (res) noteCandidates(res.cands, delivered);
       }
     }
-    if (wiki) {
+    if (wiki || exc) {
       for (const g of plan.wikiOnly) {
         const target = join(outDir, g.imageName);
-        if (await access(target).then(() => true, () => false)) { report.existing.push({ imageName: g.imageName }); continue; } // sin red ni caché
+        if (await access(target).then(() => true, () => false)) { existing(g.imageName); continue; } // sin red ni caché
         // Caché DE antes que wiki (S11) también sin entrada en el manifest: una copia DE previa válida se conserva, sin consultar la wiki.
         const prev = cache ? await cache.previous(g.imageName) : null;
-        if (prev && !isWikiEntry(prev.entry)) { await useFallback(prev, g.imageName, target, null, 'sin-entrada-en-manifest'); continue; }
-        const res = await fromWiki(g.imageName, g.uniqueNames, target);
-        if (res.ok) { noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); report.missing = report.missing.filter((m) => m.imageName !== g.imageName); continue; }
+        if (prev && !isWikiEntry(prev.entry)) { const delivered = await useFallback(prev, g.imageName, target, null, 'sin-entrada-en-manifest'); if (delivered) unused(g.imageName, 'resuelto-por-de'); continue; }
+        const res = wiki ? await fromWiki(g.imageName, g.uniqueNames, target) : null;
+        if (res?.ok) { if (res.delivered) unused(g.imageName, 'resuelto-por-wiki'); noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); report.missing = report.missing.filter((m) => m.imageName !== g.imageName); continue; }
+        const exception = await useException(g.imageName, target);
+        if (exception) { if (res) noteCandidates(res.cands, exception.existing ? null : exception); continue; }
         // La wiki no aporta imagen nueva (falla, sin candidato, ambigua o contradictoria): se conserva la última copia wiki validada.
         // Su registro sale de la entrada guardada; la causa vive en `wikiCandidates`/`wikiUnresolved`, no en el registro entregado.
         const delivered = prev ? await useFallback(prev, g.imageName, target, null, 'sin-entrada-en-manifest') : null;
-        noteCandidates(res.cands, delivered);
+        if (res) noteCandidates(res.cands, delivered);
       }
+    }
+    if (exc) for (const c of plan.collisions) {
+      const target = join(outDir, c.imageName);
+      if (!exc.verified.has(c.imageName)) continue;
+      if (await access(target).then(() => true, () => false)) { existing(c.imageName); continue; }
+      const prev = cache ? await cache.previous(c.imageName) : null;
+      if (prev && !isWikiEntry(prev.entry)) { const delivered = await useFallback(prev, c.imageName, target, null, 'colision'); if (delivered) unused(c.imageName, 'resuelto-por-de'); continue; }
+      await useException(c.imageName, target);
     }
     return report;
   } finally {
@@ -430,7 +503,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
 }
 
 const HELP = `Uso: node build/image-assets.mjs --manifest <json> --dataset <json> [--dataset <json>…] --out <dir> [--base-url <url>] [--cache <dir>]
-  [--revalidate] [--wiki-data <json>] [--wiki-api <url>]
+  [--revalidate] [--wiki-data <json>] [--wiki-api <url>] [--exceptions <json>]
 
 Piloto #100: descarga de DE las imágenes de los ítems de los datasets ya generados y las procesa
 (sharp + imagemin) hacia <dir>/<imageName>. Sin valores por defecto para entradas ni salida.
@@ -463,6 +536,10 @@ Piloto #100: descarga de DE las imágenes de los ítems de los datasets ya gener
               por comparación de títulos; sin-entrega = hay candidato y no se entregó nada). Con --cache se guarda origin e identityAtCapture y la copia se reutiliza sin red. La salida del procesador se
               valida (decodificación) antes de escribir o guardar. Sonar sigue excluida.
               La fecha de carga en la wiki no se interpreta como antigüedad.
+  --exceptions JSON del ejecutor: array o {"exceptions":[{"imageName","file","sha256","provenance"}]}.
+              Validación previa a red y escritura: SHA-256, imagen decodificable y formato. El hash sólo prueba integridad,
+              no autenticidad ni derechos; la procedencia es declarada. Orden: DE, caché DE, wiki, excepción declarada, copia previa.
+              Las no usadas se reportan en exceptionsUnused (resuelto-por-wiki, resuelto-por-de o destino-existente sin atribuir origen); Sonar siempre excluida.
   --wiki-api  endpoint api.php de MediaWiki (sólo para pruebas; por defecto la wiki inglesa de Warframe, ${DEFAULT_WIKI_API}).
               La URL del archivo debe tener el mismo origen que el API, sin credenciales ni fragmento; no se siguen redirecciones.
               Sin --wiki-data no tiene efecto.
@@ -476,7 +553,7 @@ async function main(argv) {
     if (a === '--help' || a === '-h') { console.log(HELP); return 0; }
     if (a === '--revalidate') { opts.revalidate = true; continue; }
     const k = a.replace(/^--/, '');
-    if (!['manifest', 'dataset', 'out', 'base-url', 'cache', 'wiki-data', 'wiki-api'].includes(k) || argv[i + 1] === undefined) { console.error(`Argumento no válido: ${a}\n\n${HELP}`); return 2; }
+    if (!['manifest', 'dataset', 'out', 'base-url', 'cache', 'wiki-data', 'wiki-api', 'exceptions'].includes(k) || argv[i + 1] === undefined) { console.error(`Argumento no válido: ${a}\n\n${HELP}`); return 2; }
     const v = argv[++i];
     if (k === 'dataset') opts.dataset.push(v); else opts[k] = v;
   }
@@ -485,7 +562,15 @@ async function main(argv) {
   const m = JSON.parse(await readFile(opts.manifest, 'utf8'));
   const datasets = await Promise.all(opts.dataset.map(async (f) => JSON.parse(await readFile(f, 'utf8'))));
   const wikiCandidates = opts['wiki-data'] === undefined ? undefined : JSON.parse(await readFile(opts['wiki-data'], 'utf8')); // antes de cualquier red o escritura
-  const report = await produceImageAssets({ manifest: Array.isArray(m) ? m : m.Manifest, datasets, outDir: opts.out, cacheDir: opts.cache, baseUrl: opts['base-url'], wikiCandidates, wikiApi: opts['wiki-api'], revalidate: !!opts.revalidate });
+  let exceptions;
+  if (opts.exceptions !== undefined) {
+    try {
+      const declared = JSON.parse(await readFile(opts.exceptions, 'utf8'));
+      exceptions = Array.isArray(declared) ? declared : declared?.exceptions;
+      if (!Array.isArray(exceptions)) throw new Error('se esperaba un array o {"exceptions":[…]}');
+    } catch (err) { console.error(`Excepciones no válidas: ${err.message}`); return 1; }
+  }
+  const report = await produceImageAssets({ manifest: Array.isArray(m) ? m : m.Manifest, datasets, outDir: opts.out, cacheDir: opts.cache, baseUrl: opts['base-url'], wikiCandidates, wikiApi: opts['wiki-api'], revalidate: !!opts.revalidate, exceptions });
   console.log(JSON.stringify(report, null, 2));
   for (const f of report.fallback ?? []) console.error(`Aviso: ${f.imageName}: se usa respaldo previo de la caché (${f.usedTextureLocation}); la fuente falló: ${f.error}`);
   return report.failed.length ? 1 : 0;
