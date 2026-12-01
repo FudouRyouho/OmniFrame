@@ -51,13 +51,33 @@ pnpm run images:pilot -- --help
   - Sólo se reutilizan copias hechas por el propio productor; un `--out` con archivos previos sigue sin tocarse ni
     consultarse. Un `index.json` ilegible o desconocido (`entries` debe ser un objeto de objetos) aborta sin reescribirlo.
   - Un único productor por caché: `.lock` (mkdir atómico). Si existe, se aborta sin tocar nada; tras un cierre
-    brusco hay que revisarlo y retirarlo a mano. No hay sincronización de overrides ni integración con el audit o la wiki.
+    brusco hay que revisarlo y retirarlo a mano. No hay sincronización de overrides ni integración con el audit.
+- **Respaldo wiki (opcional):** `--wiki-data <json>` (array explícito de candidatos `{uniqueName, name, icon|image}`) y
+  `--wiki-api <url>` (sólo para pruebas; por defecto la wiki inglesa de Warframe). DE va primero; la wiki sólo se usa si
+  el ítem no tiene entrada DE o su descarga/procesado falla, y con `--cache` una copia DE previa válida se conserva
+  **antes** que la wiki (la wiki ni se consulta). Si la wiki sustituye a una descarga DE fallida, el reporte
+  lleva `deFailure` (p. ej. `HTTP 503`, sin URL) **solo** con el fallo DE de esa ejecución (no se repite el de ejecuciones anteriores). Sin entrada en el manifest, una copia DE previa válida también va antes que la wiki (reporte `fallback` con `requestedTextureLocation: null`). Sin entrada DE, si la wiki no aporta imagen nueva (falla, sin candidato, ambigua o contradictoria) se conserva la última copia wiki validada en `fallback` (registro con `usedOrigin`, `wikiTitle`, `sha256` e `identityAtCapture` del blob guardado; no se afirma antigüedad ni un fallo DE inexistente) y la causa sigue en `wikiUnresolved`; un archivo ya existente en `--out` no se sobrescribe. Si la caché no puede guardar algo, se informa en `cacheErrors` sin tratarlo como descarga fallida. Los nombres de archivo con `|` se rechazan. Se elige el `uniqueName` exacto
+  (igualdad de ID, no prueba de identidad semántica) o, si no, el `name` exacto **único** (identidad no confirmada);
+  por nombre no se usa un candidato cuyo ID es de otro ítem del dataset ni un nombre compartido por varios ítems; con 2+ candidatos o una colisión de `imageName` no se elige ninguno y se informa en `wikiUnresolved`. Sonar sigue
+  excluida y la salida conserva `image_name`. El reporte añade `wiki` y `wikiUnresolved`; el reporte
+  separa **dos registros**: el *registro entregado* (`written`/`cached`/`fallback`) describe solo el blob guardado (`wikiTitle`, `sha256`,
+  `identityAtCapture` = `id-exacto` | `no-confirmada` | `desconocida`, histórica e inmutable) y se construye desde la entrada de caché, sin evidencia
+  actual; `wikiCandidates[]` describe solo el candidato de esa ejecución (`candidateTitle`, `evidence` = `id-exacto` |
+  `nombre-unico-no-confirmado` | `ambigua-o-contradictoria` | `sin-datos`, `outcome` = `descargado` | `no-escrito` (el destino ya existía: no se entregó nada y `relation` es `sin-entrega`) | `descarga-fallida` | `ambiguo` | `sin-candidato`,
+  `relation` = `mismo-archivo` | `otro-archivo` | `sin-candidato` | `sin-entrega`, por comparación de títulos; `sin-entrega` = hay candidato y no se entregó nada; con colisión de varios `uniqueName` sin entrada DE hay un elemento por `uniqueName`). Una entrada de caché con clave `wiki:` y sin `origin` (índice v1 antiguo) se trata como wiki con `identityAtCapture: desconocida` (salvo `identity` heredado), sin reescribir el índice, de modo que la evidencia de un candidato nuevo nunca
+  se atribuye a la copia previa. Con `--cache` la entrada del
+  índice (v1) guarda `origin: "wiki"` e `identityAtCapture` y se reutiliza sin red; un índice anterior con `identity` se lee como esa
+  evidencia al capturar, sin migrarlo ni reescribirlo, y sin información queda `desconocida`. Si la evidencia actual es ambigua,
+  contradictoria o falta, se conserva la copia previa verificada y se reportan ambos registros; no se elige imagen nueva. La salida del
+  procesador se valida (decodificación) antes de escribir o guardar. La URL del archivo (imageinfo) debe
+  tener el mismo origen que el API, sin credenciales ni fragmento, y no se siguen redirecciones. La fecha de
+  carga de la wiki no se interpreta como antigüedad. Sin estas opciones el comportamiento no cambia.
 - **Alcance:** corte parcial. No afirma paridad con el corpus completo, no cubre los iconos de
   habilidades (#101) ni la entrega conjunta de JSON e imágenes hacia `Project/`.
 
 ### Pruebas
 
-`pnpm run test:images` ejecuta las pruebas del productor y de la caché: offline, con imágenes sintéticas generadas en memoria, `fetch`
+`pnpm run test:images` ejecuta las pruebas del productor, de la caché y del respaldo wiki: offline, con imágenes sintéticas generadas en memoria, `fetch`
 inyectado y un servidor HTTP en `127.0.0.1`; verifican dimensiones y píxeles decodificados. Incluye pruebas
 de la CLI pública (salida, stderr, exit code, no sobrescribir, Sonar omitida). Las dos pruebas de la
 cadena real (jpeg/png) **fallan visiblemente** si faltan los binarios nativos de `imagemin`

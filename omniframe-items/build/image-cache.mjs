@@ -3,6 +3,10 @@
 // Layout (todo propio, bajo el directorio explícito `--cache`):
 //   index.json      { version: 1, entries: { <imageName>: { textureLocation, source, processor, sha256, bytes } } }
 //   blobs/<sha256>  bytes ya procesados, direccionados por su huella
+//   Entradas de respaldo wiki: textureLocation `wiki:File:<archivo>`, source = API de la wiki y, además, origin: 'wiki' e
+//   identityAtCapture ('id-exacto' | 'no-confirmada'): cómo se identificó el blob al guardarlo; no cambia aunque cambie la evidencia
+//   posterior (ésta, `currentEvidence`, y el fallo DE de la ejecución sólo van en el reporte). Campos opcionales: el índice sigue siendo
+//   v1; un `identity` anterior se respeta sin migrar.
 //   .lock/          candado exclusivo (mkdir atómico) mientras dura la ejecución
 //
 // Reglas:
@@ -81,6 +85,9 @@ export async function openCache(dir) {
       if (!plain(parsed.entries) || !Object.values(parsed.entries).every(plain)) throw new Error(`index.json de la caché ${dir} tiene un formato desconocido (entries debe ser un objeto de objetos); no se descarta ni se reescribe.`);
       index = parsed;
     }
+    // Metadata opcional de procedencia (respaldo wiki, #100 T7/S12): origin e identityAtCapture (cómo se identificó el blob AL GUARDARLO).
+    // Un índice v1 anterior con el campo `identity` se conserva tal cual (se lee como esa evidencia al capturar; no se migra ni se reescribe).
+    const metaOf = (e) => ({ ...(typeof e.origin === 'string' ? { origin: e.origin } : {}), ...(typeof e.identityAtCapture === 'string' ? { identityAtCapture: e.identityAtCapture } : {}), ...(typeof e.identity === 'string' ? { identity: e.identity } : {}) });
     const get = (name) => (Object.hasOwn(index.entries, name) ? index.entries[name] : undefined);
     const blobPath = (h) => join(dir, 'blobs', h);
     // Devuelve { buffer } válido o { invalid: motivo } o null si no hay entrada.
@@ -98,7 +105,7 @@ export async function openCache(dir) {
         const entry = get(imageName);
         if (!entry || entry.textureLocation !== textureLocation || entry.processor !== processor || entry.source !== source) return {};
         const v = await verified(entry);
-        if (v?.buffer) return { hit: { buffer: v.buffer, sha256: entry.sha256 } };
+        if (v?.buffer) return { hit: { buffer: v.buffer, sha256: entry.sha256, textureLocation: entry.textureLocation, ...metaOf(entry) } };
         return { invalid: v?.invalid };
       },
       /** Última copia válida, con cualquier clave. null si no hay o no verifica. */
@@ -108,14 +115,14 @@ export async function openCache(dir) {
         return v?.buffer ? { buffer: v.buffer, entry } : null;
       },
       /** Valida, escribe el blob y sólo entonces reemplaza el índice. */
-      async store(imageName, textureLocation, processor, source, buffer) {
+      async store(imageName, textureLocation, processor, source, buffer, meta = {}) {
         await assertDecodable(buffer);
         const h = sha256(buffer);
         await mkdir(join(dir, 'blobs'), { recursive: true });
         const tmpBlob = join(dir, 'blobs', `.${h}.tmp`);
         await writeFile(tmpBlob, buffer);
         await rename(tmpBlob, blobPath(h));
-        const next = { version: 1, entries: { ...index.entries, [imageName]: { textureLocation, source, processor, sha256: h, bytes: buffer.length } } };
+        const next = { version: 1, entries: { ...index.entries, [imageName]: { textureLocation, source, processor, sha256: h, bytes: buffer.length, ...(typeof meta.origin === 'string' ? { origin: meta.origin } : {}), ...(typeof meta.identityAtCapture === 'string' ? { identityAtCapture: meta.identityAtCapture } : {}) } } };
         const tmpIndex = join(dir, '.index.json.tmp');
         await writeFile(tmpIndex, JSON.stringify(next, null, 2) + '\n');
         await rename(tmpIndex, join(dir, 'index.json'));
