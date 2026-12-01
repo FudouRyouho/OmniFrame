@@ -72,12 +72,24 @@ pnpm run images:pilot -- --help
   procesador se valida (decodificación) antes de escribir o guardar. La URL del archivo (imageinfo) debe
   tener el mismo origen que el API, sin credenciales ni fragmento, y no se siguen redirecciones. La fecha de
   carga de la wiki no se interpreta como antigüedad. Sin estas opciones el comportamiento no cambia.
+- **Snapshot del manifest DE (T8):** `pnpm run snapshot:manifest [-- --out <archivo> --index-url <url> --base-url <url>]` descarga
+  `index_en.txt.lzma`, localiza `ExportManifest.json!<hash>`, descarga el manifest y guarda en `sources/de-export-manifest.json`
+  la lista `uniqueName → textureLocation`. Sirve de **trazabilidad histórica en git**: permite ver cuándo cambió realmente el
+  manifest y qué cambió (`git log`/`git diff` sobre ese archivo). Formato: línea 1 `{"manifestHash":"!00_…","source":"<url>","entries":N}`
+  y una entrada `{"uniqueName","textureLocation"}` por línea, ordenadas por `uniqueName` por unidades de código (no por locale),
+  LF y newline final; no lleva fechas ni nada no determinista, así que el mismo manifest en otro orden da un archivo byte-idéntico.
+  Si el contenido no cambia **no se reescribe** (mtime e inode intactos; reporte `unchanged`); si cambia, escritura atómica y reporte
+  `updated` con `added`/`removed`/`changed` (mismo `uniqueName` con otro `textureLocation`) y `previousUnreadable` (líneas
+  ilegibles del snapshot previo que el diff no pudo comparar: los conteos no las ocultan). Un manifest que no parsea como JSON
+  (p. ej. caracteres de control sueltos) se rechaza; nunca se limpia para forzar el parseo. Entradas inválidas (sin
+  `uniqueName`/`textureLocation` string, `uniqueName` repetido con `textureLocation` distinto) o descarga fallida → exit 1 y el
+  archivo previo queda intacto. Es un registro del manifest, no una afirmación sobre las imágenes.
 - **Alcance:** corte parcial. No afirma paridad con el corpus completo, no cubre los iconos de
   habilidades (#101) ni la entrega conjunta de JSON e imágenes hacia `Project/`.
 
 ### Pruebas
 
-`pnpm run test:images` ejecuta las pruebas del productor, de la caché y del respaldo wiki: offline, con imágenes sintéticas generadas en memoria, `fetch`
+`pnpm run test:images` ejecuta las pruebas del productor, de la caché, del respaldo wiki y del snapshot del manifest: offline, con imágenes sintéticas generadas en memoria, `fetch`
 inyectado y un servidor HTTP en `127.0.0.1`; verifican dimensiones y píxeles decodificados. Incluye pruebas
 de la CLI pública (salida, stderr, exit code, no sobrescribir, Sonar omitida). Las dos pruebas de la
 cadena real (jpeg/png) **fallan visiblemente** si faltan los binarios nativos de `imagemin`
