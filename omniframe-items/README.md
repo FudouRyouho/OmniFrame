@@ -55,14 +55,16 @@ El reporte compara el corpus completo: IDs añadidos/quitados, ataques añadidos
 
 ## Probar (Docker offline, entradas readonly)
 
-La suite **sólo corre en este contenedor** (usa `/input-project`, `/input-items` y `/workspace/Project/node_modules`); por eso no hay script `npm test` en `package.json`: en el host fallaría.
+La suite usa `/input-project`, `/input-items` y `/workspace/Project/node_modules`; por eso debe ejecutarse en Docker y no hay un script `npm test` para el host. Desde la raíz del checkout, indicá la ruta absoluta de un `omniframe-items` con cosecha local y una imagen ya construida con las dependencias del `Dockerfile` del proyecto. La cosecha no está versionada.
 
 ```bash
+ITEMS_CON_COSECHA=/ruta/absoluta/a/omniframe-items
+IMAGEN=imagen-local-con-dependencias
 docker run --rm --network none --read-only --tmpfs /tmp:exec,size=3g \
-  --mount type=bind,src=$PWD/odd/worktrees/102-piloto-armas/omniframe-items,dst=/pilot,readonly \
-  --mount type=bind,src=$PWD/odd/worktrees/102-piloto-armas/Project,dst=/input-project,readonly \
-  --mount type=bind,src=$PWD/omniframe-items,dst=/input-items,readonly \
-  omniframe-pnpm-local:91 node --test /pilot/build/weapons-pilot.test.mjs
+  --mount "type=bind,src=$PWD/omniframe-items,dst=/pilot,readonly" \
+  --mount "type=bind,src=$PWD/Project,dst=/input-project,readonly" \
+  --mount "type=bind,src=$ITEMS_CON_COSECHA,dst=/input-items,readonly" \
+  "$IMAGEN" node --test /pilot/build/weapons-pilot.test.mjs
 ```
 
 Cubre éxito, pérdida protegida, referencia ausente, candidato obsoleto, interrupción (SIGKILL), política/symlinks/`--out-root` rechazados y el generador real sobre `/input-project`, con las entradas intactas en cada caso.
