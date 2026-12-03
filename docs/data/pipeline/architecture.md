@@ -4,7 +4,7 @@ Rol: "Arquitectura del pipeline de datos: flujo, modelo de 4 pilares y build pip
 Impacto_ID: "D-Pipeline-Arch"
 Fidelidad_Fisica: "Project/scripts/"
 Fecha_de_creacion: "2026-03-21"
-Fecha_de_actualizacion: "2026-07-22"
+Fecha_de_actualizacion: "2026-12-03"
 ---
 
 # Pipeline — Arquitectura
@@ -12,11 +12,11 @@ Fecha_de_actualizacion: "2026-07-22"
 ## 1. Flujo del dato
 
 ```text
-fuente canónica (Public Export → warframe-items → omniframe-items)
-  → build pipeline (generate-data.ts, normalización)
+Public Export + wiki + Enemy.json fósil (del clon)
+  → omniframe-items (raw en disco + enriquecimiento al cargar)
+  → Project/scripts/generate-data.ts (normalización)
   → overrides (manual SSoT en public/data/*.override.json)
-  → JSON estático (Project/public/data/*.json)
-  → tipado (shared/types/*)
+  → JSON estático (Project/public/data/*.json; contrato en shared/types/*)
   → carga + hidratación (puerto "0" → DataRegistry)
   → UI (domains/*)
 ```
@@ -24,7 +24,7 @@ fuente canónica (Public Export → warframe-items → omniframe-items)
 Trail concreto en código:
 
 ```
-omniframe-items (raw propio + cosecha wiki en runtime)
+omniframe-items (cosecha previa; enriquecimiento con datos locales al cargar)
   → generate-data.ts (orquesta normalization/* + pipeline/runtime-data-artifacts.ts)
   → JSON (public/data/*.json) + overrides (public/data/*.override.json)
   → puerto "0" DataSource (BrowserAdapter fetch / NodeAdapter fs; instancia compartida browserSource)
@@ -42,7 +42,7 @@ y el motor vía `loadEngineData`. Detalle del puerto y sus decisiones en OQ-DATA
 Corre por fuera del trail de arriba y **se rompe en silencio**, así que tiene su propia vigilancia:
 
 ```
-imageName (upstream, mutado por dedupImageNames)
+imageName (cosecha propia, mutado por dedupImageNames)
   → image_name en public/data
   → get-img.mjs --clean  copia de warframe-items/data/img a public/images (flat)
   → resolveLocalImageUrl(image_name) = /images/<image_name>   ← la URL la produce la presentación
@@ -55,20 +55,20 @@ el JSON apunta al vacío y la UI muestra un hueco sin que nada avise — ya pas�
 upstream pristino, y duró un mes. Por eso `generate-data` corre `reportImageAssetCoverage`, que
 distingue *falta el asset en upstream* (gap de fuente) de *falta correr `get:img`*.
 
-⚠️ `public/images` está gitignored. En un clon nuevo hace falta `npm run generate:data`, que corre
+⚠️ `public/images` está gitignored. En un clon nuevo hace falta `pnpm run generate:data`, que corre
 las dos mitades; `generate:data:json` escribe los JSON y **no** sincroniza imágenes.
 
 ### Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `npm run generate:data` | pipeline completo: JSON + sincronización de imágenes |
-| `npm run generate:data:json` | sólo los JSON — **no** toca `public/images` |
-| `npm run get:img` | sólo las imágenes, contra los JSON ya generados |
-| `npm run audit:data` | salud de los 4 pilares taxonómicos en los artefactos |
-| `npm run verify:abilities` · `verify:polarity` | conformidad de `ability-stats.override.json` / normalización de polaridad |
+| `pnpm run generate:data` | normalización y JSON + copia de imágenes desde el clon |
+| `pnpm run generate:data:json` | sólo los JSON — **no** toca `public/images` |
+| `pnpm run get:img` | sólo las imágenes, contra los JSON ya generados |
+| `pnpm run audit:data` | salud de los 4 pilares taxonómicos en los artefactos |
+| `pnpm run verify:abilities` · `verify:polarity` | conformidad de `ability-stats.override.json` / normalización de polaridad |
 
-Corren en **host**, no en Docker: necesitan salida a `origin.warframe.com`, a la wiki y a GitHub.
+Los comandos de la tabla se ejecutan desde `Project/` y **no vuelven a cosechar**. La cosecha se ejecuta antes, desde `omniframe-items/`, con `pnpm run build:raw` (raw) y `pnpm run build` (wiki complementaria). Esa etapa corre en el host y consulta el Public Export y la wiki. Para los requisitos que todavía aporta el clon, ver [OQ-DATA-16](../../governance/open-questions.md#oq-data-16).
 
 ## 2. Reglas centrales
 
@@ -120,7 +120,7 @@ El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw d
 - **`sourceFingerprint`** — hash sha256 del contenido canónico → detecta cambios de valor (independiente del formato de escritura).
 - **`delta`** entre el run anterior y el actual: `newItems`, `changedFingerprint`, `changedLastSourceUpdate`, `unchangedItems`. Responde *"¿se tocó algo viejo o solo se añadió nuevo?"* — `changedFingerprint === 0 && newItems > 0` = solo altas.
 
-**Cobertura:** el audit cubre **7 de los 8** artefactos generados (warframes, weapons, mods, arcanes, companions, archwing-weapons, vehicles). `passives.json` queda **deliberadamente fuera**: `passivesDb` es un `Record` keyed por path, no un array de ítems con `sourceFingerprint`, y no encaja en `buildAuditEntries`. Un cambio en passives **no lo detecta el delta** — punto ciego conocido y aceptado.
+**Cobertura:** el audit cubre **8 de los 9** artefactos generados (warframes, weapons, mods, arcanes, companions, archwing-weapons, vehicles, enemies). `passives.json` queda **deliberadamente fuera**: `passivesDb` es un `Record` keyed por path, no un array de ítems con `sourceFingerprint`, y no encaja en `buildAuditEntries`. Un cambio en passives **no lo detecta el delta** — punto ciego conocido y aceptado.
 
 **Rol:** es la mitad-fuente de la detección de **staleness override↔pipeline** — cuando la fuente actualiza un ítem que tiene override manual, ese override queda sospechoso de estar viejo. El **puente a overrides no existe** aún (los `*.override.json` no llevan sello de versión) → es el gate vivo de `OQ-DATA-9`. Es **detección, no mutación**: señala qué revisar, nunca toca overrides automáticamente.
 
