@@ -15,7 +15,8 @@
     "build": "node build/build.mjs",
     "build:raw": "tsx build/raw-build.ts",
     "diff:raw": "node build/diff-raw.mjs",
-    "census": "node build/census-fields.mjs"
+    "census": "node build/census-fields.mjs",
+    "pilot:weapons": "node build/weapons-pilot.mjs"
   },
   "dependencies": {
     "@wfcd/items": "link:../warframe-items",
