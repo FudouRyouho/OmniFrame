@@ -63,6 +63,8 @@ La regla general: **si algo afectó al hit inicial, también beneficia al efecto
 
 ### Las excepciones que no son obvias
 
+> ⚠️ Desactualizado → [`../warframes/banshee/sonar.md`](../warframes/banshee/sonar.md)
+
 - **Weakspots de Sonar / Detect Vulnerability**: aumentan **sólo el hit inicial**, **no** el daño del
   proc. Es la diferencia con los multiplicadores de parte del cuerpo, que sí escalan el DoT.
 - **Los mods físicos no buffean el DoT físico**: Sawtooth Clip no aumenta el daño de un status de
