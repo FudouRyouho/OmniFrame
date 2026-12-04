@@ -4,7 +4,7 @@
 > Rol: ley general de los efectos de daño sobre tiempo — cuántos ticks hay, qué buffs escalan el tick y cuáles no, y qué los detona
 > Fuente de verdad de: fórmula de conteo de ticks, la lista de qué escala un DoT (y las excepciones que sorprenden), detonación anticipada
 > No usar para: el efecto de cada status por separado (→ `status-effects.md`) · el double-dip de facción en particular (→ `faction-damage.md`)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage_over_Time
 > Fuente actualizada: 2026-08-04
 > Raw: damage-over-time.wikitext
@@ -27,7 +27,7 @@ Total Damage over Time = Damage per Tick × Total Ticks
 >
 > ⚠️ Conflicto ↔ [`damage-elemental-combined.md`](damage-elemental-combined.md) §Gas
 
-La fórmula reproduce cuatro de los seis DoT documentados, y **falla exactamente en los dos que no
+La fórmula reproduce cuatro de los seis DoT de la tabla de ticks, y **falla exactamente en los dos que no
 tienen retardo**:
 
 | DoT | Retardo | Duración declarada | Fórmula | Tabla de su subpágina | |
@@ -35,6 +35,13 @@ tienen retardo**:
 | Slash · Toxin · Heat | 1 s | 6 s | 6 | 6 · s1..s6 | ✓ |
 | **Electricity · Gas** | 0 s | **6 s** | **7** | **6 · s0..s5** | ✗ |
 | Sear (Heat/Railjack) | 0 s | **5 s** | 6 | 6 · s0..s5 | ✓ |
+| Blast | 1.5 s | 1.5 s | 1 | 1 · marcado en s2 | ✓ |
+
+La página ahora suma **Blast** a su tabla de DoT: duración 1.5 s, retardo 1.5 s, **el último tick sí hace
+daño**, hasta **10 stacks**, no refrescable. Ella misma aclara que **no es un DoT verdadero**: cada proc
+de Blast es daño diferido. En Empyrean, Blast y Gas figuran como *no disponibles*. La tabla también
+lista el máximo de stacks por status (sin límite en Slash, Heat, Toxin y Electricity; 10 en Blast y
+Gas) y que Electricity y Gas son de área.
 
 **El desacuerdo no está en la fórmula, está en la duración declarada.** Sear tiene la *misma
 ventana* que Electricity y Gas —seis ticks en s0..s5— pero su página la llama **5 s** y las de
@@ -65,13 +72,14 @@ La regla general: **si algo afectó al hit inicial, también beneficia al efecto
 
 > ⚠️ Desactualizado → [`../warframes/banshee/sonar.md`](../warframes/banshee/sonar.md)
 
-- **Weakspots de Sonar / Detect Vulnerability**: aumentan **sólo el hit inicial**, **no** el daño del
-  proc. Es la diferencia con los multiplicadores de parte del cuerpo, que sí escalan el DoT.
+- **Weakspots de Sonar / Detect Vulnerability**: la página aún dice que aumentan **sólo el hit
+  inicial**, **no** el daño del proc (sin cambios en la captura del 2026-11-27, aunque `Sonar` ya lo
+  contradice). Es la diferencia con los multiplicadores de parte del cuerpo, que sí escalan el DoT.
 - **Los mods físicos no buffean el DoT físico**: Sawtooth Clip no aumenta el daño de un status de
   Slash. La regla elemental aplica sólo a status **elementales**.
 - **Los DoT de status combinados (Gas, Blast) NO se buffean con los mods de sus componentes.**
   Thermite Rounds + Infected Clip no aumentan el DoT de Gas. La única forma es con daño elemental
-  **literal**: Leaded Gas, Valence Formation, Thermal Transfer.
+  **literal**: Leaded Gas, Valence Formation (la página ya no nombra Thermal Transfer).
 - **Y funciona al revés:** usar Toxic Lash con mods de Corrosive (Infected Clip + Stormbringer)
   **sí** buffea el DoT de Toxin forzado.
 

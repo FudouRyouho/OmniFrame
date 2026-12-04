@@ -22,6 +22,8 @@ For heavy units such as Eximus, it also lowers the Parazon Mercy Kill threshold 
 The status effect of {{D|Impact}} damage is '''[[Stagger]]'''. It lasts '''6''' seconds and stacks to a maximum of '''5''' times. Any stacks applied after the 5th will replace the oldest stack.
 *It causes enemies to flinch and recoil backwards. Subsequent procs increase the stagger duration. However, [[Osprey]]s, [[Bosses]] and [[Tenno]] are immune to the stagger.
 *Against heavy units (all humanoid [[Eximus]], [[Heavy Gunner]], [[Bombard]], [[Scrambus]] and [[Comba]], [[Nullifier Crewman]], [[Ancient Disruptor]], [[Ancient Healer]], and [[Toxic Ancient]]), {{D|Impact}} additionally increases the health threshold at which they can be [[Parazon]] Mercy Killed by '''8%''' per proc, allowing them to be vulnerable at up to '''80%''' ('''100%''' on Corpus and Eximus with all their shields removed) of their total health.
+* Enemies that are currently {{D|Ragdoll|ragdolled}} cannot be inflicted with {{D|Impact}} statuses. Any status proc that rolls the Impact damage type will instead inflict no status.
+** {{M|Hemorrhage}} and {{M|Internal Bleeding}} can still trigger, despite no Impact status actually being inflicted.
 
 Enemies killed by an {{D|Impact}} proc will have their corpse ragdolled and flown away, regardless of the amount of force behind the weapon.
 
@@ -46,13 +48,17 @@ These weapons are guaranteed to inflict {{D|Impact}} status on hit, not dependen
 <tabber>Primary=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
 Acceltra.png|link=Acceltra|{{Weapon|Acceltra}}<br/>(direct hit)
+AcceltraPrime.png|link=Acceltra Prime|{{Weapon|Acceltra Prime}}<br/>(direct hit)
+AfentisPrime.png|link=Afentis Prime|{{Weapon|Afentis Prime}}<br/>(direct hit)
 Astilla.png|link=Astilla|{{Weapon|Astilla}}<br/>(direct hit)
 AstillaPrime.png|link=Astilla Prime|{{Weapon|Astilla Prime}}<br/>(direct hit)
 ArcaPlasmor.png|link=Arca Plasmor|{{Weapon|Arca Plasmor}}<br/>(within 14m)
 TenetArcaPlasmor.png|link=Tenet Arca Plasmor|{{Weapon|Tenet Arca Plasmor}}<br/>(within 28m)
+CodaBassocyst.png|link=Coda Bassocyst|{{Weapon|Coda Bassocyst}}<br/>(alt fire mites inflict 6 ticks)
 Corinth.png|link=Corinth|{{Weapon|Corinth}}<br/>(alt fire direct hit)
 CorinthPrime.png|link=Corinth Prime|{{Weapon|Corinth Prime}}<br/>(alt fire direct hit)
 Daikyu.png|link=Daikyu|{{Weapon|Daikyu}}
+DaikyuPrime.png|link=Daikyu Prime|{{Weapon|Daikyu Prime}}
 Fulmin.png|link=Fulmin|{{Weapon|Fulmin}}<br/>(within 9m)
 FulminPrime.png|link=Fulmin Prime|{{Weapon|Fulmin Prime}}<br/>(within 9m)
 Javlok.png|link=Javlok|{{Weapon|Javlok}}<br/>(fully charged alt fire explosion)
@@ -75,6 +81,7 @@ Stahlta.png|link=Stahlta|{{Weapon|Stahlta}}<br/>(alt fire direct hit)
 |-|Secondary=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
 Epitaph.png|link=Epitaph|{{Weapon|Epitaph}}<br/>(direct hit)
+EpitaphPrime.png|link=Epitaph Prime|{{Weapon|Epitaph Prime}}<br/>(direct hit)
 LexIncarnonGenesis.png|link=Lex_Incarnon_Genesis|{{Resource|Lex Incarnon Genesis}}<br/>(Incarnon Form Only)
 Sonicor.png|link=Sonicor|{{Weapon|Sonicor}}
 TenetSpirex.png|link=Tenet Spirex|{{Weapon|Tenet Spirex}}<br/>(direct hit)
@@ -91,7 +98,7 @@ Halikar.png|link=Halikar|{{Weapon|Halikar}}<br/>(thrown and explosion)
 Kestrel.png|link=Kestrel|{{Weapon|Kestrel}}<br/>(thrown and explosion)
 Redeemer.png|link=Redeemer|{{Weapon|Redeemer}}<br/>(heavy attack)
 RedeemerPrime.png|link=Redeemer Prime|{{Weapon|Redeemer Prime}}<br/>(heavy attack)
-Stropha.png|link=Stropha|{{Weapon|Stropha}}
+WarPrime.png|link=War Prime|{{Weapon|War Prime}}
 Xoris.png|link=Xoris|{{Weapon|Xoris}}<br/>(thrown)
 </gallery>
 |-|Archgun=
@@ -353,6 +360,7 @@ NOTE: These changes should not affect the functionality of Impact Stacks for Mod
 {{DISPLAYTITLE:Impact Damage}}
 [[es:Daño Impacto]]
 [[fr:Dégâts/Dégâts d'Impact]]
+[[ru:Урон/Удар]]
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]

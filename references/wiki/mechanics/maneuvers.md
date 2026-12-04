@@ -4,7 +4,7 @@
 > Rol: mecánica de movimiento — el catálogo de maniobras, sus constantes duras (duraciones, velocidades, umbrales) y qué eje de mejora gobierna a cada una
 > Fuente de verdad de: la duración del Aim Glide (3 s) y del Wall Latch (6 s) y su timer compartido · el umbral de Hard Landing (20 m/s) · la fórmula de daño del Jump Kick · la velocidad inicial del Bullet Jump · la velocidad sobre zipline · qué maniobras resetea cada superficie · qué gobierna cada eje de mejora (Parkour Velocity, Dodge Speed, Mobility, Slide/Friction)
 > No usar para: la lista completa de mods por eje (galerías del raw) · la **velocidad base de movimiento y su composición** (`movement-speed.md`, que la publica con tabla y fórmula) · la velocidad de sprint por warframe (`sprint-speed.wikitext`) · las leyes de Knockdown en sí (`knockdown.wikitext`) · movimiento de Necramech — la página lo declara pendiente con `{{UpdateMe}}`
-> Última actualización: 2026-07-31
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Maneuvers · https://wiki.warframe.com/w/Knockdown
 > Fuente actualizada: 2026-08-13
 > Raw: maneuvers.wikitext · knockdown.wikitext
@@ -157,18 +157,30 @@ knockdown, lo que **encoge** la ventana disponible.
 
 **Slam Attack.** Cualquier melee puede ejecutarlo en el aire, provocando una caída en picada hacia el
 objetivo. Sirve para bajar rápido o para cruzar distancias en diagonal. La retícula debe estar por
-debajo de cierto ángulo; si no, sale un Aerial Attack.
+debajo de cierto ángulo (**~20°** bajo el horizonte, o 70° sobre el nadir); si no, sale un Aerial
+Attack. Un slam acelera al jugador hacia abajo durante **~2 s**; si no terminó a los **~5 s**, rige la
+gravedad normal, aunque sigue en el slam. La velocidad de caída **no** la afectan Attack Speed ni
+Parkour Velocity —sí la altura previa del salto, que aumenta la distancia—. **No se cancela rodando**
+salvo que el jugador esté en el suelo o cerca; **sí se cancela casteando una habilidad**.
 
-**Heavy Slam Attack.** Igual de útil para desplazarse, pero funciona **con la retícula en cualquier
-dirección**, lo que permite usarlo siempre en su ángulo máximo —máxima distancia horizontal por
+**Heavy Slam Attack.** Básicamente lo mismo para desplazarse, pero con la ventaja de evitar aerial
+attacks accidentales: funciona **con la retícula en cualquier dirección**, lo que permite usarlo siempre en su ángulo máximo —máxima distancia horizontal por
 slam— sin arriesgar un aerial attack accidental.
 
 **Forward Blocking Combo.** El primer movimiento del combo de bloqueo hacia adelante de muchas
 stances es un cierra-distancias. Aumentar la velocidad de ataque los completa más rápido y con más
 velocidad, **aunque demasiada acorta su alcance**. A diferencia del parkour, **estos ataques se pueden
 dirigir durante la ejecución**: su orientación horizontal se curva hacia la retícula. Por eso sirven
-donde el parkour no está disponible (*Prowl* de Ivara, *Assimilate* de Nyx). El catálogo de stances
-con cierra-distancias está en el raw.
+donde el parkour no está disponible (*Prowl* de Ivara, *Assimilate* de Nyx). Como casi todo ataque
+melee, el forward blocking combo **se puede cancelar rodando, incluso en el aire**. El catálogo de
+stances con cierra-distancias está en el raw; ahora incluye también las tres de Nikana (Blind
+Justice, Decisive Judgement, Tranquil Cleave) y las de Fist (Gaia's Tragedy, Seismic Palm).
+
+**Slide Attack.** Se inicia desde un slide o air-slide, y es un ataque **sin stance**: lo da el tipo de
+arma, no el mod. Las armas livianas tienen slide attacks más rápidos y, con attack speed, aumentan
+mucho la velocidad del usuario; las pesadas necesitan más attack speed. Los air-slide attacks se
+pueden usar varias veces en el aire. Sirven en stances con poco movimiento en el forward blocking
+combo (Hysteria, Brutal Tide), y para **resetear** ese combo.
 
 ## Técnicas avanzadas
 
@@ -181,7 +193,11 @@ con cierra-distancias está en el raw.
   pura de un bullet jump. El passive de Chroma permite dos seguidos.
 - **Slam Jump** — melee slam con un giro rápido de cámara hacia abajo, que proyecta al jugador hacia
   su orientación inicial a ~**50 m/s**. **No funciona con Glaives**; sí desde un Necramech.
-- **Slam Cancel** — rodar para salir de la animación de slam.
+- **Slam Cancel** — rodar para salir de la animación de slam, evitando los cuadros finales, que
+  **anulan todo el momentum** del jugador. El roll puede hacerse en cualquier punto entre que el slam
+  toca el suelo y esos cuadros finales, e incluso demorarse hasta después del impacto. Si la animación
+  llega a su final antes del roll, el roll falla (lento o estacionario). La ventana se **estrecha con
+  la attack speed**.
 - **Roll Slide** — deslizarse durante un roll para ajustar su dirección.
 - **Roll Pickup** — recoger objetos durante un roll, sin bloqueo de animación.
 
@@ -198,3 +214,12 @@ Qué gobierna cada eje. **La lista completa de mods por eje vive en las galería
 | **Sprint Speed** | la velocidad de animación del sprint |
 | **Slide** / **Friction** | la velocidad de deslizamiento / la resistencia a frenar deslizándose |
 | **Mobility** | **exclusivo de Conclave** — multiplicador de velocidad de Bullet Jump, de slide y de fricción de slide |
+
+Los mods elementales de parkour (Firewalker, Lightning Dash, Ice Spring, Toxic Flight), los físicos
+(Battering Maneuver, Piercing Step, Rending Turn) y Mobilize dan los mayores aumentos individuales de
+Parkour Velocity, pero son **mutuamente incompatibles**: sólo uno a la vez. Nira's Anguish y Amar's
+Anguish **sí** son compatibles con ellos. Praedos suma **+30% de Parkour Velocity** con su Evolution
+IV *Evolved Ascension*, y los mods de compañero Odomedic y Survival Instinct figuran entre las fuentes.
+
+Historial de la página: en la **44.0** se arregló que un salto sostenido rompiera el Wall Jump, y en la
+**44.0.2** un problema al usar una Zipline.

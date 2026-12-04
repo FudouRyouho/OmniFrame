@@ -22,13 +22,76 @@ The status effect of {{D|Cold}} damage is '''Freeze'''. It lasts '''6''' seconds
 **A {{Weapon|Paris Prime}} with {{M|Point Strike}} (112.5% final Critical Chance) will land a [[Critical Hit#Critical Tiers|Tier 1 Critical Hit]] 87.5% of the time for 1x + 1 {{Mul}} (2x + {{D|Cold|0.5x}} - 1) = 2.5x Critical Damage, and 1x + 2 {{Mul}} (2x + {{D|Cold|0.5x}} - 1) = 4x Critical Damage 12.5% of the time.
 *On the 10th stack, enemies become '''Frozen''' for '''3''' seconds, preventing all action, negating [[shield]] recharge, and increasing the Critical Damage Multiplier bonus to {{D|Cold|+1.0x}}. After the Frozen effects wears off, 3 {{D|Cold}} stacks will remain. 
 **Frozen enemies cannot receive additional {{D|Cold}} stacks, meaning that effects like {{Arcane|Primary Frostbite}} will not stack further or refresh their duration when applying Cold to Frozen enemies.
+**Both the initial {{D|Cold}} duration of 6 seconds and the 3 second Frozen status can be affected by Status Duration mods. 
 
 Bosses, as well as enemies with active {{D|Overguard}}, can receive a maximum of '''4''' Cold stacks.
+{| class="wikitable"
+|+{{D|Cold}} Status Enemy Effects
+!{{D|Cold}} Status 
+Effects
+!Slow 
+Effects
+!Bonus 
+[[Critical Hit#Critical Damage|Critical Damage]] 
+
+Multiplier
+!Notes
+|-
+|1
+|50%
+| +0.10x
+|
+|-
+|2
+|55%
+| +0.15x
+|
+|-
+|3
+|60%
+| +0.20x
+|
+|-
+|4
+|65%
+| +0.25x
+|Boss/Overguard Cap
+|-
+|5
+|70%
+| +0.30x
+|
+|-
+|6
+|75%
+| +0.35x
+|
+|-
+|7
+|80%
+| +0.40x
+|
+|-
+|8
+|85%
+| +0.45x
+|
+|-
+|9
+|90%
+| +0.50x
+|
+|-
+|10
+|'''Freeze'''
+| +1.0x
+|{{D|Cold}} Status Cap
+|}
 
 ====On Players====
 Getting afflicted by {{D|Cold}} status will slow players down by -'''10%''' and can stack up to '''4''' times, capping player slow at -'''40%'''.
 
-* The only current exception to this is the [[:de:Temporal_Archimedea#Optimism|Optimism Peely Pix]], which can accumulate up to 10 stacks with progressively more extreme slowing, along with the Frozen effect at 10 stacks.
+* The only current exception to this is the [[Temporal_Archimedea#Optimism|Optimism Peely Pix]], which can accumulate up to 10 stacks with progressively more extreme slowing, along with the Frozen effect at 10 stacks.
 
 ===Railjack===
 {{Quote|Railjack {{D|Cold}} Damage results in an Immobilize Status Effect which disables enemy ship flight controls and slows them to a halt.|In-Game Description}}
@@ -69,6 +132,13 @@ JunoTech.png|link=Corpus Tech|Artic [[Eximus]] Juno [[Corpus Tech]] wielding a {
 KosmaSupressor.png|link=Supressor|[[Supressor]]
 </gallery>
 
+===Arcanes===
+
+<gallery captionposition="below" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF" captionalign="center">
+SecondaryCryogenic.png|link=Secondary Cryogenic|{{Arcane|Secondary Cryogenic}}|alt=Secondary Cryogenic
+File:MeleeCareen.png|link=Melee Careen|{{Arcane|Melee Careen}}|alt=Melee Careen
+</gallery>
+
 ===Mods===
 <tabber>
 |-|Primary =
@@ -102,6 +172,7 @@ ViciousFrostMod.png|link=Vicious Frost|{{M|Vicious Frost}}
 |-|Archgun =
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
 PolarMagazineMod.png|link=Polar Magazine|{{M|Polar Magazine}}
+PrimedPolarMagazineMod.png|link=Primed Polar Magazine|{{M|Primed Polar Magazine}}
 HypothermicShellMod.png|link=Hypothermic Shell|{{M|Hypothermic Shell}}
 </gallery>
 |-|Archmelee =
@@ -180,6 +251,19 @@ Lavos =
 {{#tag:tabber|
 Vial Rush=
 {{:Vial Rush}}
+}}
+{{!}}-{{!}}
+Narin =
+{{#tag:tabber|
+Neote =
+{{:Neote}}
+{{!}}-{{!}}
+Hakchum =
+{{:Hakchum}}
+{{!}}-{{!}}
+Nurinarim =
+{{:Nurinarim}}
+{{!}}-{{!}}
 }}
 {{!}}-{{!}}
 Yareli =
@@ -312,6 +396,7 @@ Final result of the above is an overall increase in the Max Slow from 70% to 85%
 [[de:Schaden 2.0/Kälteschaden]]
 [[es:Daño Frío]]
 [[fr:Dégâts/Dégâts Glace]]
+[[ru:Урон/Холод]]
 {{DISPLAYTITLE:Cold Damage}}
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]

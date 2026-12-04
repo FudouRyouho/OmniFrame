@@ -4,7 +4,7 @@
 > Rol: los cuatro elementales primarios en detalle — su status, sus stacks y la fórmula de tick de los que hacen DoT
 > Fuente de verdad de: la **fórmula del tick** de Heat, Electricity y Toxin con su coeficiente 0.5 · **Heat Inherit** y la captura de bonus en el primer proc · la **rampa del armor strip de Heat** y su interacción con Status Duration · la escala de stacks de Cold y su bonus de crit damage **previo al tier** · el radio y el stun de Tesla Chain · los contrapartes Railjack · el índice de qué se engancha a cada status y qué entidad lo resiste
 > No usar para: la ley general de DoT y qué lo escala — ver [`damage-over-time.md`](damage-over-time.md) · la taxonomía y las combinaciones — ver [`damage-types.md`](damage-types.md) · el catálogo de fuentes y de resistencias por tipo (son cientos de líneas en cada raw)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Heat_Damage · https://wiki.warframe.com/w/Damage/Cold_Damage · https://wiki.warframe.com/w/Damage/Electricity_Damage · https://wiki.warframe.com/w/Damage/Toxin_Damage
 > Fuente actualizada: 2026-08-13
 > Raw: damage-heat-damage.wikitext · damage-cold-damage.wikitext · damage-electricity-damage.wikitext · damage-toxin-damage.wikitext
@@ -82,25 +82,44 @@ Un solo status hace **tres cosas a la vez**: DoT, control de masas y armor strip
 
 ### Heat Inherit — por qué Heat no stackea como los demás
 
-> `{{Community}}` — el término es de la comunidad, y la página lleva un `{{UpdateMe}}` pidiendo
-> aclarar la mecánica.
+> `{{Community}}` — el término es de la comunidad. La página ya no lleva el `{{UpdateMe}}` que pedía
+> aclarar esta mecánica.
 
-**Heat no acumula instancias independientes.** Un proc nuevo hace dos cosas a la vez: **agrega un
-stack** y **refresca la duración de todos los stacks activos**. Y todos se consolidan en **un solo
-tick por segundo**.
+**Heat no acumula instancias independientes.** Todos los procs sobre un objetivo se **combinan en un
+solo tick de daño por segundo**. Un proc nuevo **suma** su daño por segundo al DoT existente y
+**refresca la duración de todos los stacks previos**. El tick **escala linealmente sin techo** mientras
+se aplique un proc nuevo antes de que venzan los 6 s.
 
-La consecuencia es que el tick **escala linealmente sin techo** mientras se mantenga refrescado
-dentro de la ventana de 6 s (modificada por Status Duration).
+**Status Duration funciona distinto:** al sumar un stack, la duración se reinicia a la **mayor** de los
+stacks existentes. Aplicar Heat desde una fuente con más Status Duration refresca **todos los stacks
+actuales** a esa duración, y los stacks **futuros** también la usan aunque su fuente no la tenga.
 
-> ⚠️ **Los bonus se capturan en el primer proc.** Si el primer Heat sobre ese enemigo viene de una
-> fuente **sin** modificadores de Heat —una habilidad de warframe, Manifold Bond— los bonus de
-> Hellfire y de facción **se pierden para toda la cadena**. Para evitarlo, el primer proc tiene que
-> venir del arma que sí los tiene.
->
-> Los **Status Damage mods** (Rifle Elementalist) son la excepción: cuentan siempre, sin importar de
-> dónde vino el primer proc.
->
-> Un Ember en el escuadrón, que aplica Heat por todos lados, vuelve esto difícil de controlar.
+**Heat Inherit** describe lo que pasa al sumar stacks a un enemigo que ya tiene Heat: ciertos bonus se
+**heredan del primer stack** y **sobrescriben** los de la fuente del stack nuevo, para **todos los procs
+siguientes** hasta que el status se limpie o venza. Sólo afecta al **DoT** del status; el golpe inicial
+que dispara el proc no cambia.
+
+- Los bonus heredables son el **daño de Heat** (Heated Charge) y el **bonus de facción** (Bane of
+  Grineer).
+- **El bonus de facción heredado se aplica una sola vez** en los procs siguientes, no dos como
+  siempre. Si el primer proc no trae facción, un proc posterior puede usar la suya, también **una
+  sola vez**. Si ambos la traen, **cada bonus se aplica una vez** al daño del proc nuevo.
+- Los bonus de **daño base** (Serration) y de **Status Damage** (Rifle Elementalist) **no** se heredan:
+  cada proc usa los de su propia fuente.
+- **Toda** fuente de Heat se beneficia, aun las que casi no tienen vías de bonus (habilidades,
+  preceptos de compañero).
+
+Ejemplo textual de la wiki: Panthera con Hellfire + Primed Bane of Corpus (100 de daño base) →
+`(100 / 2) × (1 + 0.9) × (1 + 0.55)² = 228/s`. Luego Silva & Aegis Prime sin mods (318 base) suma un
+stack que hereda +90% Heat y +55% facción: `159 × (1 + 0.9) × (1 + 0.55) = 468/s`; total **696/s**. En
+el orden inverso —Silva primero, 159/s— el proc de la Panthera no recibe Hellfire y Bane se aplica una
+vez: `(100 / 2) × (1 + 0.55) = 78/s`; total **237/s**.
+
+> ⚠️ Si el primer Heat sobre el enemigo viene de una fuente **sin** bonus de Heat ni de facción —una
+> habilidad como Fire Blast, Manifold Bond— las armas con esos mods quedan severamente debilitadas
+> sobre esos enemigos. Para evitarlo, el primer proc tiene que venir del arma que sí los tiene.
+> Manifold Bond puede ser contraproducente en builds de Heat status. Los Sentinel (Tazicor, Helstrum)
+> sirven para habilitar la estrategia.
 
 ### Control de masas
 
@@ -116,22 +135,26 @@ nuevos.
 
 ### Armor strip — tiene rampa de subida y de bajada
 
-No es instantáneo. **Cada 0.5 s después del proc inicial:**
+No es instantáneo. **Cada 0.5 s después del proc inicial** la armadura *actual* se multiplica por
+⁴√0.5 (≈16%), de modo que tras 2 s el strip es exactamente **50%**:
 
 | t | 0.5 s | 1.0 s | 1.5 s | 2.0 s |
 |---|---|---|---|---|
-| Armadura removida | 15% | 30% | 40% | **50%** |
+| Armadura removida | 15.9% | 29.3% | 40.5% | **50.0%** |
 
 Tarda **2 segundos** en llegar al máximo, y **proccear más Heat no lo acelera**.
 
-Al terminar el proc, la armadura vuelve **cada 1.5 s durante 6 s**: 50% → 40% → 30% → 15% → 0%.
+Al terminar el proc, la armadura vuelve **cada 1.5 s durante 6 s**: 50.0% → 40.5% → 29.3% → 15.9% → 0%.
+
+Heat sobre el **jugador** quita armadura a la Warframe igual que a un enemigo: 0% / 15.9% / 29.3% /
+40.5% / 50.0% en 2 s, y lo revierte en 6 s al terminar el proc.
 
 > **Status Duration ralentiza la rampa** en vez de acelerarla. Con +100% de Status Duration el paso
 > pasa a ser cada 1 s y el strip completo tarda **4 s**; con −50% de un Riven, cada 0.25 s y el strip
 > completo tarda **1 s**. Un Riven con duración negativa es, para esta faceta, un buff.
 
 Contra un enemigo con armadura capada (90% de DR, tipo Heavy Gunner nivel 57) cada escalón vale
-aproximadamente ×1.7, ×2.5, ×3 y ×3.6 de daño efectivo.
+aproximadamente ×1.7, ×2.5, ×3.1 y ×3.6 de daño efectivo.
 
 ### El armor strip es multiplicativo entre fuentes
 
@@ -174,6 +197,10 @@ separado hasta el 9º stack, y un tercero que se dispara en el 10º.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Movement / Fire Rate / Attack Speed | −50% | −55% | −60% | −65% | −70% | −75% | −80% | −85% | **−90%** | **Frozen** |
 | Crit Damage recibido | +0.1x | +0.15x | +0.2x | +0.25x | +0.3x | +0.35x | +0.4x | +0.45x | **+0.50x** | **+1.0x** |
+
+La tabla de efectos de Cold sobre enemigos, tal como la publica la wiki ahora: el 4º stack es el **cap
+de Bosses/Overguard** y el 10º el **cap del status**. La duración inicial de 6 s **y** los 3 s de
+Frozen los afecta Status Duration.
 
 ### El bonus de crit damage
 
@@ -270,7 +297,7 @@ el Railjack propio, **Electricity Hazard**: desordena el minimapa y bloquea el T
 **Ignora los escudos —de enemigos y de jugadores— y pega directo a la salud. No ignora el Overguard.**
 
 Instancias ilimitadas, cada una con su timer. Igual que Slash, **sólo se muestran 10 números de tick
-a la vez** por rendimiento.
+a la vez** por rendimiento; esos 10 suman el daño por segundo total de todos los stacks activos.
 
 ### Railjack — Intoxicate
 

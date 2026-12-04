@@ -4,7 +4,7 @@
 > Rol: las tres fórmulas de recarga (normal, por cartucho, batería), qué parte del ciclo escala con Reload Speed y cuál no, y el peso real del reload en el DPS sostenido
 > Fuente de verdad de: `Total Reload Time` en sus tres formas, el escalado inverso, que en batería el bonus toca **sólo el delay** y no el recharge rate, que la recarga enfundada **no** escala con mods, la equivalencia magazine capacity ↔ reload speed para DPS sostenido
 > No usar para: valores de reload por arma (están en el arsenal) · los bonus por mod y por habilidad (viven en la página de cada uno)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Reload
 > Fuente actualizada: 2026-08-10
 > Raw: reload.wikitext
@@ -45,6 +45,11 @@ manteniendo el gatillo (o repicando, en semiautomáticas).
 
 **En las armas de batería este retardo no se puede evitar.**
 
+### Armas sin retardo de recarga
+
+Las armas con **cargador de 1** no tienen este retardo: cualquier arco, Exergis, Epitaph, Epitaph
+Prime y Vectis.
+
 Con el ajuste *"Context Action Includes Reload"* activado, intentar disparar sin munición recarga.
 La animación bloquea el disparo, pero **se puede cancelar** rodando.
 
@@ -59,7 +64,7 @@ Total Reload Time =   Reload Start and End Delay / (1 + Bonus)
 > recarga.
 
 La recarga parcial **se puede interrumpir** —volviendo a pulsar recargar o disparando el arma a medio
-llenar—. Armas: Corinth, Felarx, Mk1-Strun, Strun, Strun Wraith, Zarr.
+llenar—. Armas: Corinth, Felarx, Strun y sus variantes, y Zarr (incluida Kuva Zarr).
 
 ## Armas de batería
 
@@ -72,6 +77,8 @@ Total Reload Time = Recharge Delay / (1 + Bonus) + Magazine Capacity / Recharge 
 
 > **El bonus de Reload Speed afecta sólo el `Recharge Delay`. El `Recharge Rate` no se puede
 > cambiar.**
+
+El `Recharge Delay` de una batería **no baja de 0.5 s**.
 
 También acá subir la capacidad de cargador aumenta el tiempo total, y también se puede interrumpir
 disparando. Ejemplos: Flux Rifle, Plinx.
@@ -112,6 +119,7 @@ declarada de la habilidad.
 | Archgun | Archgun Ace · Quick Reload |
 | Augments | Precision Strike · Blood Forge |
 | **Negativos** | Burdened Magazine · Tainted Mag · Tainted Clip |
+| Rivens | Riven Splicer: *Reload* de 90% del cargador por segundo como rasgo spliced posible (el valor base lo modifica luego la fórmula de atributo de Riven Mods) |
 | Arcanos | Fractalized Reset y Primary Merciless (primarias) · Shotgun Vendetta · Arcane Momentum (snipers) · Secondary Merciless y Conjunction Voltage (secundarias) |
 | Habilidades | Elemental Ward/Toxin (Chroma) · Redline (Gauss) · Penance (Harrow) · pasiva de Mesa · Speed (Volt) |
 | Conclave | Loose Hatch / Chamber / Magazine · Maximum / Loaded / Full Capacity |
@@ -124,8 +132,7 @@ conviven en la misma secundaria; Fast Hands y Primed Fast Hands **no** pueden co
 El DPS **burst** ignora la recarga; el **sostenido** promedia sobre disparar *y* recargar. La wiki es
 tajante:
 
-> *"modding for reload speed is a poor choice on almost every weapon […] due to the opportunity cost
-> of using the same mod slot for elemental damage or the like."*
+> *"For the majority of weapons however, reload speed is rarely considered worth its opportunity cost"*
 
 ### Reload Speed vs Fire Rate
 
@@ -139,8 +146,8 @@ disparar (0.97 s) y recargar (1.1 s) duran casi lo mismo— y 7 de capacidad:
 
 Pero la Viper es la excepción. En casi todas las armas el tramo de disparo domina, y a rango máximo un
 Gunslinger r5 (+72% cadencia) supera de largo a Quickdraw (+48% recarga). **Sólo tiene sentido elegir
-reload por encima de cadencia cuando la recarga domina el ciclo** — la Tigris dispara 1 s y recarga
-1.8 s.
+reload por encima de cadencia cuando la recarga domina el ciclo** — la wiki nombra a la Tigris y la
+Tonkor; el reload suele llegar mejor como bonus lateral (Radiated Reload, Primary Merciless o un Riven).
 
 ### Reload Speed vs Magazine Capacity
 

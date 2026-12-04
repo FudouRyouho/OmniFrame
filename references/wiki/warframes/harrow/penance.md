@@ -1,10 +1,10 @@
 # Penance — Harrow (habilidad 2)
 
 > Estado: activo
-> Rol: habilidad 2 de Harrow — sacrifica el shield entero a cambio de fire rate, reload y life steal en área
-> Fuente de verdad de: los valores por rank de fire rate, reload y life steal · el costo en shields y la curación inicial · la fórmula de duración por shield drenado y su tope · a quién alcanza el life steal · que el valor del melee attack speed **no existe en la fuente**
+> Rol: habilidad 2 de Harrow — sacrifica el shield entero a cambio de fire rate y attack speed, reload y life steal en área
+> Fuente de verdad de: los valores por rank de fire rate y attack speed, reload y life steal · el costo en shields y la curación inicial · la fórmula de duración por shield drenado y su tope · a quién alcanza el life steal
 > No usar para: los stats base de Harrow · el resto de sus habilidades · qué mods de shield convienen
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Penance
 > Fuente actualizada: 2026-08-12
 > Raw: penance.wikitext
@@ -22,17 +22,13 @@ animación de casteo **no** se drenan.
 
 | Stat | Valor (rank 0 → 3) | Escala con |
 |---|---|---|
-| Fire Rate (arma) | 20 / 25 / 30 / **35%** | Ability Strength |
+| Fire Rate (arma) y Attack Speed | 20 / 25 / 30 / **35%** | Ability Strength |
 | Reload Speed | 40 / 50 / 60 / **70%** | Ability Strength |
-| Melee Attack Speed | **`??%`** — ver abajo | Ability Strength |
 | Curación inicial | **50%** de los shields sacrificados | Ability Strength |
 | Life steal | **5%** del daño hecho **por Harrow** | Ability Strength |
 
-**El valor del melee attack speed no existe en la fuente.** La página lo consigna literalmente como
-`??% / ??% / ??% / ??%` en los cuatro rangos, y la **descripción oficial de la habilidad no lo
-menciona**: dice sólo *"boost reload, and fire rate"*. La UI del juego tampoco lo publica
-(`references/game-ui/Harrow.md` trae Fire Rate y Reload Speed, nada más). Es un hueco de la fuente,
-no de la captura.
+La página consigna **un solo valor** para *"Fire Rate and Attack Speed"* (20 / 25 / 30 / 35%): el
+mismo porcentaje vale para el fire rate del arma y la velocidad de ataque melee.
 
 ## Duración
 

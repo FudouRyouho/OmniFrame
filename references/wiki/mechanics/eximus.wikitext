@@ -7,7 +7,8 @@
 |Box title    = Eximus
 |image        = EliteLancerEximus.png
 }}
-{{Quote|Stay focused, there's a Heavy Unit approaching.|[[Lotus]]}}<section begin=intro />'''Eximus''' (version 2.0), also known as '''Heavy Units''', are a category of special elite variants of standard enemies introduced in {{ver|12.0}} and reworked in {{ver|31.5}} that can appear in any mission type. They come in several varieties, each with unique abilities (some of which are similar to [[Tenno]] abilities) and are usually much stronger than an average member of their [[Factions|faction]], although effects vary from type to type. Compared to normal units, Eximus have increased stats, resistances, and possession of {{D|Overguard}}, posing a reasonable challenge for under-equipped or inexperienced Tenno.<section end="intro" />
+{{Quote|Stay focused, there's a Heavy Unit approaching.|[[Lotus]]}}
+<section begin="intro" />'''Eximus''' (version 2.0), also known as '''Heavy Units''', are a category of special elite variants of standard enemies introduced in {{ver|12.0}} and reworked in {{ver|31.5}} that can appear in any mission type. They come in several varieties, each with unique abilities (some of which are similar to [[Tenno]] abilities) and are usually much stronger than an average member of their [[Factions|faction]], although effects vary from type to type. Compared to normal units, Eximus have increased stats, resistances, and possession of {{D|Overguard}}, posing a reasonable challenge for under-equipped or inexperienced Tenno.<section end="intro" />
 ==Overview==
 Eximus are normal enemies that have been empowered with special abilities, while their visuals and audio cues have been amplified to make them stand out amongst their peers. Their durability has been dramatically increased in the form of {{D|Overguard}}, a special health buffer that renders them immune to most crowd control until removed. Overall, Eximus pose a significant threat to Tenno, making them high priority targets.
 
@@ -27,12 +28,13 @@ Eximus will normally start appearing only after '''60''' seconds have elapsed in
 * in [[Descendia]] Infernums with the Eximus Cabal penance
 
 ==Eximus Types==
-Almost any base unit type ([[Osprey]], [[Lancer]], [[MOA]], etc.) can spawn as an Eximus, though certain units can only spawn as a particular Eximus type, e.g. [[Charger]]s can only spawn as Parasitic Types. They can easily be identified by their special auras and larger sizes, and frequently have unique textures/skins to make them more visually distinctive.
+Almost any base unit type ([[Osprey]], [[Lancer]], [[MOA]], etc.) can spawn as an Eximus, though certain units can only spawn as a particular Eximus type, e.g. [[Charger]]s can only spawn as Parasitic Types. They can easily be identified by their special auras and larger sizes, and frequently have unique textures/skins to make them more visually distinctive. Unless stated otherwise, the majority of Eximus types listed here were introduced in {{ver|12.0}}.
 
-{{Faction|Sentient}} and {{Faction|Wild}} are the only factions that do not have Eximus units.
+{{Faction|Sentient}} and {{Faction|Wild}} (except {{Faction|Duviri}} [[Dax]] units) are the only factions that do not have Eximus units. 
 
 ===Arctic / Cryonic / Frozen===
 [[File:ArcticEximus.png|thumb|200px|right|Arctic Eximus]]
+{{Codex|Protected by a destructible barrier , slowing down enemies that enter it and inflict {{D|Cold}} damages and status .|[[Codex|Quick Facts]]}}
 '''Arctic''', '''Cryonic''', or '''Frozen''' Eximus units generate a {{A|Snow Globe}}-like barrier with '''10,000''' [[Damage/Object|object]]-based health that lasts for '''20''' seconds. This barrier appears as a white/blue transparent sphere and will follow the Eximus. The barrier protects all units inside from ranged attacks and area of effects. Players inside the barrier become afflicted with {{D|Cold}} status effect every second, but all stacks are removed upon leaving the barrier. Due to the barrier's object-based health, it is not affected by [[Critical Hit|critical]] damage, meaning crit-focused weapons are less effective than raw damage weapons. Barrier health does not scale with enemy level.
 
 All factions can become Arctic Eximus. [[Infested]] are referred to as Frozen. [[Rogue_Culverin#Variants|Elementa Culverins]] are referred to as Cryonic, and possess a unique mortar attack that leaves a lingering cloud of {{D|Cold}}, which will inflict a {{D|Cold}} proc to anyone inside it.
@@ -42,29 +44,35 @@ In [[Höllvania]], Arctic Eximus are significantly more common in the [[Höllvan
 
 ===Arson===
 [[File:ArsonEximus.png|thumb|200px|right|Arson Eximus]]
+{{Codex|Capable of emiting an expending ring of fire . Dealing {{D|Heat}} damage and status also {{D|Knockdown|Knocking Down}} enemies .|[[Codex|Quick Facts]]}}
 '''Arson''' Eximus units have the ability to release a '''30''' meter radius {{A|Fire Blast}}-like attack that deals '''400''' {{D|Heat}} damage, not scaled by enemy level, and inflicts {{D|Knockdown}} and a {{D|Heat}} status effect. Rolling through the Fire Blast prevents all damage and status effects from it.
 
 These Eximus units will release their fire wave when enemies are close to them and are capable of dealing significant damage to [[Sentinel]]s at higher levels; caution is advised when engaging them at close range.
 
-Only [[Grineer]], [[Scaldra]], [[Rogue Arcocanid]]s and [[Vapos Shield Osprey]]s can become Arson Eximus. In [[Höllvania]], Arson Eximus are significantly more common in the [[Höllvania#Weather|Summer season]].
+Only [[Grineer]], [[Scaldra]], [[Rogue Arcocanid]]s and [[Vapos Shield Osprey]]s can become Arson Eximus.
+
+In [[Höllvania]], Arson Eximus are significantly more common in the [[Höllvania#Weather|Summer season]].
 {{clr}}
 
 ===Bioelectric / Galvanic / Shock===
 [[File:ShockEximus.png|thumb|200px|right|Shock Eximus]]
-'''Bioelectric''', '''Galvanic''', or '''Shock''' Eximus units release '''3''' orbs dealing '''10''' {{D|Electricity}} damage; slowly move toward Tenno within '''20m'''. The orbs lasts '''8''' seconds and can be destroyed by shooting them or killing the Eximus.
+{{Codex|{{D|Electricity}} based attacks and auras|[[Codex|Quick Facts]]}}
+'''Bioelectric''', '''Galvanic''', or '''Shock''' Eximus units release '''3''' orbs dealing '''10''' {{D|Electricity}} damage; slowly move toward Tenno within '''20m'''. The orbs lasts '''8''' seconds and can be destroyed by shooting them or killing the Eximus. Shock Eximus were added in {{ver|31.5}}.
 
 All factions can become Shock Eximus. [[Infested]] are referred to as Bioelectric. [[Rogue_Culverin#Variants|Elementa Culverins]] are referred to as Galvanic, and possess a unique mortar attack that leaves a lingering cloud of {{D|Electricity}}, which will inflict an {{D|Electricity}} status effect to anyone inside it.
 {{clr}}
 
 ===Blitz / Volatile===
 [[File:VolatileEximus.png|thumb|200px|right|Volatile Eximus]]
-'''Blitz''' or '''Volatile''' Eximus units can punch the ground to release a shockwave that travels in a forward line, dealing '''250''' {{D|Blast}} damage scaled by [[Enemy Level Scaling#Damage|enemy level]] with a guaranteed {{D|Knockdown}} and {{D|Blast}} status effect. The shockwave deals one instance of damage; getting knocked back into the shockwave's path does not deal consecutive hits.
+{{Codex|Attack using a {{D|Blast}} shockwave in a line|[[Codex|Quick Facts]]}}
+'''Blitz''' or '''Volatile''' Eximus units can punch the ground to release a shockwave that travels in a forward line, dealing '''100''' {{D|Blast}} damage scaled by [[Enemy Level Scaling#Damage|enemy level]] with a guaranteed {{D|Knockdown}} and {{D|Blast}} status effect. The shockwave deals one instance of damage; getting knocked back into the shockwave's path does not deal consecutive hits. [[Defense Objects]] have '''90%''' [[Damage Reduction]] against the shockwave.
 
 All factions can become Blitz Eximus. [[Infested]] are referred to as Volatile.
 {{clr}}
 
 ===Energy Leech / Parasitic===
 [[File:EnergyLeechEximus.png|thumb|200px|right|Energy Leech Eximus]]
+{{Codex|Drains {{Stat|Energy}} from nearby enemies.|[[Codex|Quick Facts]]}}
 '''Energy Leech''' or '''Parasitic''' Eximus units spawn a small purple Energy Leech Zone under visible players within line of sight, which collapses after '''3''' seconds, dealing '''50''' {{D|Magnetic}} damage and a {{D|Magnetic}} status effect to Tenno that remain in the zone when it collapses. {{D|Magnetic}} status effects from Energy Leech / Parasitic only do '''1''' tick. Sources of Magnetic status effect resistance, such as {{Arcane|Arcane Nullifier}}, will entirely negate the status effect but not the damage.
 
 Energy Leech Eximus that are allied to Tenno will restore their energy at a rate of '''3''' units per second over '''3''' seconds upon hitting enemies.
@@ -74,9 +82,38 @@ All factions can become Energy Leech Eximus. [[Infested]] are referred to as Par
 In [[Höllvania]], Energy Leech Eximus are significantly more common in the [[Höllvania#Weather|Autumn season]].
 {{clr}}
 
+===Entropic===
+[[File:EntropicEximus.png|thumb|200px|right|Entropic Eximus]]
+{{Codex|Protects themselves and nearby allies from <b>all</b> ranged attacks, vulnerable to [[File:IconMelee(xWhite).png|20px|link=Melee]] [[melee]]|[[Codex|Quick Facts]]}}
+
+'''Entropic''' Eximus units are protected by a large red orb that blocks most incoming projectiles from both weapons and [[Amp]]s, and cannot be targeted or damaged by most Warframe abilities whether players are inside or outside the orb. Entropic Eximus also have passive [[Damage Reduction]] against many of the player's weapons;
+*All damage from [[Primary]] and [[Secondary]] weapons is reduced by '''90%'''.
+*All [[Amp]] damage is reduced by '''75%'''.
+*All Entropic Eximus units have a base Armor value of 50, regardless of the standard value for the enemy.
+*All ranged melee attacks from [[Glaive (Weapon Type)|Glaives]] and [[Gunblade]]s are reduced by '''90%'''.
+*[[Area of Effect|Radial attacks]] and melee [[Slam Attack|slam attack]] shockwaves cannot travel through the orb in either direction.
+*Excluding [[Sonic Boom]] cast from inside the orb, they are immune to all [[Abilities]] while their orb is active, including AoE abilities such as {{WF|Uriel|Uriel's}} {{A|Brimstone}} and armor-reducing abilities such as {{WF|Caliban|Caliban's}}{{A|Fusion Strike}}.
+*[[Companions]] will not target Entropic Eximus units. This also prevents [[Hound (Companion)|Hounds]] from copying their abilities via {{M|Null Audit}}.
+This leaves standard [[melee]] attacks the only reliable option in damaging Entropic Eximus.
+
+Their orb can be broken in two ways;
+*Dealing melee damage with the [[Yuvan Peak#The Iceblade|Iceblade of Narin blessing]] from the trapped Iceblade on [[Yuvan Peak]] will break the bubble if either the bubble or the Entropic Eximus is struck.
+**This blessing can be granted to ''all players'' in a [[Yuvan Peak]] hub instance whenever a player of [[Mastery Rank]] 30 or higher chooses to grant it, similar to other [[True Master's Font]] blessings. It does ''not'' require the "Prophecy" puzzle for pulling the Iceblade to be completed.
+*[[Tauron Strike]]s will break the bubble upon contact.
+
+Breaking the orb will also allow Warframe abilities to target the Eximus. 
+
+Breaking the orb does not disable nor reduce the damage reduction.
+
+In addition to their standard weaponry, they can launch a fan of destructive projectiles, indicated by them using {{A|Shadows of the Dead}}'s casting animation. The projectiles deal '''100''' damage with guaranteed {{D|Impact}} proc ''on direct hit'' and '''120'''  ''Radial Damage'' (distributed evenly between {{D|Impact}}, {{D|Puncture}} and {{D|Slash}}). While players are inside this orb, audio becomes muffled, and the unit remains vulnerable to damage, though they will cast their projectiles and launch them towards the ground. Defeating these units yields {{Resource|Entropic Kuva}}. Entropic Eximus were introduced in {{ver|44.0}}.
+
+They are found exclusively aboard the [[Zariman]], where they spawn more frequently than other Eximus types, and are thus limited to [[Kuva Grineer]] and ground-bound [[Juno Corpus]]. However, [[Nullifier Crewman]] and airborne units such as [[Hellion]]s and [[Osprey]]s cannot spawn as Entropic Eximus.
+{{clr}}
+
 ===Guardian===
 [[File:GuardianEximus.png|thumb|200px|right|Guardian Eximus]]
-'''Guardian''' Eximus units, when alerted, are surrounded by three rotating shields which are invulnerable to [[Punch Through]] and give the Guardian Eximus '''90%''' damage reduction to area of effect attacks. The shields have small gaps in between them and do not provide any protection from above or below. They also provide '''90%''' damage reduction to all attacks to their allies in range, but not for themselves or special units such as [[Demolisher]]s, [[Capture]] targets, and [[Bosses]], and the damage reduction does not stack with other nearby Guardian Eximus.
+{{Codex|Reinforce himself with a rotating shield and charge {{stat|Shield}} of his allies.|[[Codex|Quick Facts]]}}
+'''Guardian''' Eximus units, when alerted, are surrounded by three rotating shields which are invulnerable to [[Punch Through]] and give the Guardian Eximus '''90%''' [[Damage Reduction]] to [[Area of Effect]] attacks. The shields have small gaps in between them and do not provide any protection from above or below. They also provide '''90%''' damage reduction to all attacks to their allies in range, but not for themselves or special units such as [[Demolisher]]s, [[Capture]] targets, and [[Bosses]], and the damage reduction does not stack with other nearby Guardian Eximus.
 
 Damage reduction does not apply to {{D|Overguard}} of nearby units. However, the damage reduction against area of effect attacks <u>does</u> apply to the Overguard of the Guardian Eximus.
 
@@ -86,7 +123,8 @@ Only [[Corpus]], [[The Murmur|The Murmur (Necramechs)]], and [[Techrot]] ''groun
 ===Jade Light===
 {{for|the Orokin execution method|Jade Light}}
 [[File:JadeLightEximus.png|thumb|200px|right|Jade Light Eximus]]
-'''Jade Light''' Eximus release satellite lasers above up to '''2''' players that follow them for '''8''' seconds, dealing '''30''' {{D|Heat}} damage with a guaranteed {{D|Heat}} status effect every '''0.5''' seconds; with each subsequent tick doubling its damage. Heat status effects have a '''2''' second duration. On [[Defense Objects]], the laser instead deals a flat '''100''' damage per tick.
+{{Codex|Capable of summoning tracking and destroyable orbs over the head of his enemies . Orbs then create a laser dealing {{D|Heat}} damage and status to the target beneath it.|[[Codex|Quick Facts]]}}
+'''Jade Light''' Eximus release satellite lasers above up to '''2''' players that follow them for '''8''' seconds, dealing '''30''' {{D|Heat}} damage with a guaranteed {{D|Heat}} status effect every '''0.5''' seconds; with each subsequent tick doubling its damage. Heat status effects have a '''2''' second duration. On [[Defense Objects]], the laser instead deals a flat '''100''' damage per tick. Jade Light Eximus were introduced in {{ver|36.0}}.
 
 On non-Defense Objects, sequential hits by the laser deal ''double'' the damage of the previous hit. For example, getting hit by three ticks of the laser in a row will cause the first hit to deal 30 damage, the second 60 damage, and the third 120 damage, totaling 210 damage.
 
@@ -97,6 +135,7 @@ In [[Höllvania]], Jade Light Eximus are significantly more common in the [[Höl
 
 ===Leech / Sanguine===
 [[File:LeechEximus.png|thumb|200px|right|Leech Eximus]]
+{{Codex|Units with improved health , vampirizing enemies {{stat|Health}} to heal himself and his allies.|[[Codex|Quick Facts]]}}
 '''Leech''' or '''Sanguine''' Eximus units spawn a persistent '''3''' meter spherical Health Leech Zone under visible players within line of sight before dissipating after a few seconds. Tenno in the zone are drained of '''5%''' of max health per hit at a rate of '''2''' hit per second, healing the Eximus and its allies by '''10%''' of their max health per hit. Leech Zones can spawn in mid-air. The leech zones will not damage (and thus will not trigger the heal effect) enemies that have friendly fire enabled (e.g. being afflicted with {{D|Radiation}} status effects) or companions.
 
 All factions can become Leech Eximus. [[Infested]] are referred to as Sanguine.
@@ -104,21 +143,30 @@ All factions can become Leech Eximus. [[Infested]] are referred to as Sanguine.
 
 ===Septic / Venomous===
 [[File:VenomousEximus.png|thumb|200px|right|Venomous Eximus]]
+{{Codex|{{D|Toxin}} based attacks and auras|[[Codex|Quick Facts]]}}
 '''Septic''' or '''Venomous''' Eximus units emit a potent {{D|Toxin}} aura in a '''3.5''' meter radius that deals '''10''' {{D|Toxin}} damage scaled by [[Enemy Level Scaling#Damage|enemy level]] with a guaranteed {{D|Toxin}} status effect. {{D|Toxin}} status effect has a reduced duration of '''4''' seconds.
 
 Only [[Infested]] and [[Techrot]] ''melee units'' can become Venomous Eximus. [[Rogue_Arcocanid#Variants|Elementa Arcocanids]] and [[Rogue_Culverin#Variants|Elementa Culverins]] are referred to as Septic. Septic Elementa Culverins also possess a unique mortar attack that leaves a lingering cloud of {{D|Toxin}}, which will inflict a {{D|Toxin}} status effect to anyone inside it. Interestingly, the aura of Septic Eximus units is much more vibrant than the aura of Venomous Eximus units.
+{{clr}}
+
+===Surge===
+[[File:SurgeEximus.png|thumb|200px|right|Surge Eximus]]
+{{Codex|Units capable of dashing at high speed and to summon {{D|Electricity}} strike on his enemies .<!-- Also boosts the speed of neaby allies-->|[[Codex|Quick Facts]]}}
+'''Surge''' Eximus units possess increased movement speed, and will periodically dash to either avoid incoming fire or pursue targets. Surge Eximus units will spawn an electric current beneath visible players within '''50''' meters, which will unleash a burst of '''3''' lightning bolts after a ~'''6'''-second delay, each dealing {{D|Electricity}} damage to any entity in a '''2'''-meter radius with a guaranteed status effect. Currents will follow player movements, but will lose tracking just before the lightning strikes, giving players time to avoid its effects or place it between enemy forces. Surge Eximus were introduced in {{ver|43.5}}.
+
+All factions except [[Anarch]]s can become Surge Eximus.
 {{clr}}
 
 ==Special Eximus Types==
 ===Prosecutors===
 [[File:ToxicProsecutor.png|thumb|200px|right|Toxic Prosecutor]]
 {{main|Guardsman#Prosecutor_Variant{{!}}Prosecutor}}
-Unique to '''Guardsmen''' in the [[Grineer Shipyard]] tileset, these variants project an aura which grants resistance to nearly all damage types, but lowers resistance to their corresponding damage type. Unlike typical Eximus, Prosecutors have 10x base Health rather than Overguard.
+Unique to '''Guardsmen''' in the [[Grineer Shipyard]] tileset, these variants project an aura which grants resistance to nearly all damage types, but lowers resistance to their corresponding damage type. Unlike typical Eximus, Prosecutors have 10x base Health rather than Overguard. Prosecutors were added alongside regular Guardsmen in {{ver|13.0}}.
 {{clr}}
 ===Warden Eximus===
 [[File:CorpusWardenEximus.png|thumb|200px|right|Corpus Warden Eximus]]
 {{main|Warden}}
-Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these variants possess '''50%''' life leech, '''1.5x''' movement speed, and '''1.5x''' shield recharge rate. Unlike typical Eximus, Warden Eximus have +1.2 base Health rather than Overguard.
+Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these variants possess '''50%''' life leech, '''1.5x''' movement speed, and '''1.5x''' shield recharge rate. Unlike typical Eximus, Warden Eximus have +1.2 base Health rather than Overguard. Warden Eximus were added in {{ver|13.2}}. 
 {{clr}}
 
 ==Unit/Eximus Compatibilities==
@@ -133,6 +181,7 @@ Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these
 *Any [[Hound (Companion)|Hound]] with {{M|Null Audit}} equipped will be able to copy an Eximus's ability use it for themselves for a set duration, benefiting their master by proxy. It also damages their Overguard by 50%.
 *{{WF|Banshee}}'s {{A|Silence}} can disable Eximus special abilities. However, Guardian's damage reduction cannot be disabled.
 *Eximus special abilities bypass {{WF|Limbo}}'s [[Rift Plane]]. However, their gunfire still behaves normally, being incapable of crossing planes and disabled by {{A|Stasis}}.
+**However Entropic Eximus ability does not cross {{WF|Limbo}}'s [[Rift Plane]]. They also can't be send into  {{WF|Limbo}}'s [[Rift Plane]] through any means.
 *The special abilities of Tenno-aligned Eximus are colored bluish-white. However, allied Eximus still possess their respective colored auras around their bodies.
 *Eximus units also appear in the [[Codex]] since {{ver|13.0}}, separate from their normal entry. They are classified according to their unit type (i.e. [[Lancer]] Eximus rather than Arson Eximus), with all possible Eximus variations of that particular unit being available within their entry.
 **When scanning for Eximus, one scan counts as their Unit type, not their Eximus type. For example, scanning 3 Lancer Arson Eximus and 3 Lancer Arctic Eximus counts as 6 scans out of 20 in the Lancer Eximus entry. It is thus unnecessary to scan each Eximus type individually.
@@ -151,7 +200,7 @@ Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these
 *Another way to circumvent this mechanic is to use Ivara's sleep after taking down the overguard as it resets alert level after the duration is over, letting you maintain your stealth multiplier and getting enormous amounts of affinity for a single eximus kill (A Sedna/Adaro eximus unit will for example give over 80k affinity in a single kill with 5x stealth multiplier and an affinity booster)
 
 == Trivia == 
-*According to the Nightwave task Eximus Executioner ''(Kill x Eximus)'', the plural of Eximus is Eximus.
+*According to the Nightwave task Eximus Executioner ''(Kill x Eximus)'', the plural of Eximus is Eximus. Despite this, the community often refers to Eximus units in the plural as Eximi.
 * Before {{ver|13.0}}, most Eximus had different prefixes; Blitz used to be called Blast; Arson used to be called Fire; Arctic used to be called Ice; Leech used to be called Lifesteal; and Shock used to be called Mag.
 **For that matter, Shock Eximus used to emit a {{D|Magnetic}} aura, draining the energy and shields of any Warframe that got too close. This feature was rendered inert from the Cold Revenge [[Tactical Alert]] to {{ver|18.5.1}}, before the developers changed the aura to {{D|Electricity}} instead.
 *Before {{ver|13.0}}, Eximus were referred to as '''Leader '''units.
@@ -162,13 +211,15 @@ Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these
 ***Although no explanation was given for [[Roller]] Eximus, it's likely they are produced much like MOA and Osprey Eximus.
 **{{Faction|Corrupted}} Eximus are simply corrupted and possessed versions of the above units, respectively.
 **Jade Light Eximus, or at least, Corpus Eximus, are a result of imbuing units with Jade's Volatile and Vestigial Motes. Meanwhile, how exactly the Grineer or Infested were able to grant their Eximus units the Jade Light is unknown.
+**Surge Eximus were created due to [[Amir]]'s trauma of being trapped in the [[1999]] loop and having an emotional breakdown over it in [[Fables & Frontiers]]. {{Faction|Scaldra}} Surge Eximus also has voicelines of Amir to reflect their creation.
+*In Fables & Frontiers, the Eximus is portrayed as a program titled "E.X.I.M.U.S." (Exalted Xenotype Imbued Meaty Undying Skeleton), created by [[Alad V|Lord Alan V]] to remove free will and save the world from Entropy.
 
 ==Bugs== 
 *Some Eximus units require the same amount of Codex scans as their original variant to complete their entry, as opposed to only requiring three Codex scans. This usually occurs when new enemies are put into the game and is usually fixed shortly afterward.
-*Some Eximus units have a visual bug that renders their texture wrongly. This can most notably be seen on Elite Crewmen Eximus, Terra Sniper Crewmen, and Terra Mankers.
+*Some Eximus units have a visual bug that renders their texture incorrectly. This can most notably be seen on Elite Crewmen Eximus, Terra Sniper Crewmen, and Terra Mankers.
 
 ==Media==
-{{YouTube|https://www.youtube.com/watch?v=OS4f5tn6vb8}}
+{{YouTube|https://www.youtube.com/watch?v{{=}}OS4f5tn6vb8}}
 *{{D|Overguard}} gone: 
 **{{Audio|EximusOverguardDepletedA.ogg}}
 **{{Audio|EximusOverguardDepletedB.ogg}} 
@@ -176,6 +227,95 @@ Unique to '''Wardens''', who are in turn exclusive to [[Rescue]] missions, these
 
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|44.1.2}}
+*Fixed a script crash at the end of the Surge Eximus' speed ability.
+
+{{ver|44.1}}
+*Excavators and Defense Objectives (ex: Mobile Defense terminals, Defense Targets, etc.) now have a 90% damage reduction against Blitz Eximus shockwave attacks.
+*Entropic Eximus can no longer spawn as Helions, as their flying behaviour can make them difficult to target with melee weapons.
+*Updated the Entropic Kuva's resource description to specify it drops from Entropic Eximus.
+*Fixed a script error when attempting to destroy an Entropic Eximus’ shield.
+
+{{ver|44.0.3}}
+*Reduced the Blitz Eximus' shockwave attack's base damage from 250 to 100.
+**''This attack was a common mission killer at higher levels if it targeted an objective like a Defense Target or Mobile Defense Terminal. Now their attacks should be less likely to one-shot a defensible objective.''
+*Removed the ability for Entropic Eximus to spawn as Nullifier units.
+*Restored Entropic Eximus bubble hit SFX as it no longer triggers squad-wide.
+*Fixed Hildryn's Balefire being able to bypass Entropic Eximus bubbles.
+
+{{ver|44.0.2}}
+*Fixed the Entropic Eximus' damage reduction being applied twice.
+*Fixed Entropic Eximus spawning in The Descendia missions.
+**These specific Eximus only spawn in the Zariman for narrative reasons!
+**'''Known Issue:''' Entropic Eximus can spawn in Sanctuary Onslaught.
+*Fixed Entropic Eximus killed by Mirage's Hall of Mirrors not dropping Entropic Kuva.
+**This also fixes Eximus not dropping Riven Slivers if killed by Mirage's clones.
+
+{{ver|44.0.1}}
+;Entropic Eximus Clarifications
+With the introduction of our new Entropic Eximus units, we kept our initial patch note description intentionally vague to encourage players to discover the best ways to take them down. An unintended result was player confusion about some of the mechanics and we apologize for any frustration this decision caused. 
+
+To help you in your hunt for Entropic Eximus (and their Entropic Kuva), we’re offering more information on how these enemies work so you can understand a) how to kill them and b) what behaviours are intended. We are also adding this information to the original Update Notes.
+
+Entropic Eximus have a resistance to non-melee attacks, forcing you to get in close and use your melee weapon. Breaking the bubble will enable abilities to target the Eximus, but will not change the Eximus’s damage resistance.
+
+*Damage from non-melee sources is reduced by 90%.
+**For Operators, damage is instead reduced by 75%.
+*Companions do not target Entropic Eximus
+
+Entropic Eximus bubbles prevent projectiles from entering, and prevent Warframe abilities from dealing damage to the Entropic Eximus, from both inside and outside the bubble! The bubble can be broken two ways:
+*Dealing melee damage with the Iceblade of Narin buff from Neote on Yuvan Peak will break the bubble if either the bubble or the Entropic Eximus is struck.
+*Tauron strikes will break the bubble upon contact.
+
+We hope this clears up confusion around how to best approach taking on Entropic Eximus. If you’re hunting them down, don’t forget to check Void Angels for a few guaranteed spawns!
+
+*Removed the hit SFX on Entropic Eximus shields as it was being played squad-wide. This is a temporary change until we can fix the issue.
+
+{{ver|44.0}}
+;New Enemy&#58; Entropic Eximus
+
+A new batch of Eximus have invaded the Zariman! '''Entropic Eximus''' can spawn in any mission on the Zariman, with a higher spawn rate over other types of Eximus units! A few even show up when fighting Void Angels, so be extra careful when starting that fight! 
+
+Entropic Eximus come equipped with a ''nearly'' impenetrable shield bubble, tossing destructive orbs at those who are too afraid to get close.The best counter is to slip inside their bubble and take them out from the inside, just be wary as they bring their destructive orbs crashing down around them.
+
+Entropic Eximus are more than just a new Eximus type - they are also the only method for obtaining '''Entropic Kuva'''!
+
+;PERFORMANCE & OPTIMIZATIONS
+*Improved performance issues related to Surge Eximus’ electricity attacks on lower-performance machines.
+
+FIXES
+
+'''Top Fixes'''
+*Fixed Arctic Eximus not using their base abilities like other Eximus.
+
+'''Miscellaneous Fixes'''
+*Fixed Surge Eximus missing ground and lightening VFX after the first attack.
+
+'''Crashes & Script Error Fixes'''
+*Introduced a more robust fix for Surge Eximus causing Clients to crash if spawned as certain units.
+
+{{ver|43.5.4}}
+*Fixed Surge Eximus becoming braindead after being Silenced mid-sprint.
+*Fixed performance issues related to Surge Eximus electricity attacks.
+
+{{ver|43.5.3}}
+*Surge Eximus' electricity ability now has a maximum casting range of 50m. 
+*Fixed additional cases of Surge Eximus units causing Clients to crash in Uranus Proxima and Deep Mines missions.
+*Fixed the Surge Eximus' electricity ability not being affected by Banshee's Silence.
+*Fixed the Surge Eximus' electricity ability dealing damage across two ticks instead of one.
+**The actual damage output from the electric shocks is unchanged.
+*Fixed Surge Eximus being able to target invisible players. 
+
+{{ver|43.5.2}}
+*Fixed more Surge Eximus units causing Clients to crash, notably in missions in the Albrecht's Laboratories tileset.
+*Fixed Clients not hearing the Surge Eximus' ability SFX.
+
+{{ver|43.5.1}}
+*Fixed Clients crashing when encountering certain Surge Eximus units.
+
+{{ver|43.5}}<br/>
+Somewhere along the way in your adventure with the Hex, you will encounter a new enemy... the '''Surge Eximus'''! This speedy Eximus unit targets foes with a triple strike of devastating Electric Damage. But where oh where did it come from...
+
 {{ver|43}}
 *Fixed Jade’s Glory on High and Hildryn’s Balefire being unable to damage the following: 
 **Arctic Eximus Bubbles
@@ -720,7 +860,7 @@ Caution Tenno, there’s a heavy unit approaching...
 
 {{ver|25.1.1}}
 *Fixed most Auras not reacting to changes in Rift-Status:
-**Banishing an Eximus enemy will remove its Aura from enemies out of the Rift, eg: if you Banish a Venomous Eximus and stay out of the Rift it won't be able to hit you with its Toxin Aura, or if you Banish an Ancient Healer it won't be abl﻿e to protect its allies left behind.
+**Banishing an Eximus enemy will remove its Aura from enemies out of the Rift, eg: if you Banish a Venomous Eximus and stay out of the Rift it won't be able to hit you with its Toxin Aura, or if you Banish an Ancient Healer it won't be able to protect its allies left behind.
 
 {{ver|24.6}}
 *Reduced the visual thickness of the Arctic Eximus’ Snow Globe barrier.

@@ -136,18 +136,32 @@ For most enemies, each roll of their drop table will only result in a maximum of
 
 {{clr}}
 
-===Increasing Ammo From Pickups===
-All ammo types have a corresponding [[Aura]] mod; these are the ''scavenger'' mods, which can be equipped to increase the amount of ammo received when picking up an ammo pack.
+===Ammo Recovery===
+All ammo types have a corresponding [[Aura]] mod; these are the ''scavenger'' mods, which can be equipped to increase the amount of ammo received when picking up an ammo pack. If the resulting ammo pickup is not a whole number, the pickup will randomly round up or down.
 
+====Sources of Ammo Recovery====
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 RifleScavengerMod.png|link=Rifle Scavenger|{{M|Rifle Scavenger}}|alt=Rifle Scavenger
 ShotgunScavengerMod.png|link=Shotgun Scavenger|{{M|Shotgun Scavenger}}|alt=Shotgun Scavenger
 SniperScavengerMod.png|link=Sniper Scavenger|{{M|Sniper Scavenger}}|alt=Sniper Scavenger
 PistolScavengerMod.png|link=Pistol Scavenger|{{M|Pistol Scavenger}}|alt=Pistol Scavenger
 </gallery>
-====Ammo Mutations====
+
+===Ammo Mutation===
 All weapons can equip a ''mutation'' mod for their respective ammo type. Ammo mutation mods convert the ammo packs of other weapon types into those for the active weapon, as long as the other ammo pool is full.
 
+====Mutated Pickups====
+{{MathText|1=Ammo Mutated = ROUND([Ammo Pickup - 1] {{mul}} Ammo Mutation) + 1}}
+
+* [[#Ammo Mutation|Ammo Mutation]] cannot exceed '''100%''', even when combining multiple sources.
+* The minimum amount that can be generated is '''1''', provided with any source of [[#Ammo Mutation|Ammo Mutation]].
+** This means that on weapons with an [[#Ammo Pickup|Ammo Pickup]] of '''1''' there is no benefit to running more than the minimum amount of [[#Ammo Mutation|Ammo Mutation]].
+* The actual yield from [[#Ammo Mutation|Ammo Mutation]] is always either the intuitively expected amount or exactly 1 higher.
+** [[#Ammo Mutation|Ammo Mutation]] is applied before [[#Ammo Recovery|Ammo Recovery]], allowing Ammo Recovery to amplify any extra gain.
+** Weapons with low [[#Ammo Pickup|Ammo Pickup]] values can benefit significantly more from any extra gain.
+*** For example, a weapon with an [[#Ammo Pickup|Ammo Pickup]] of '''4''' and '''50%''' [[#Ammo Mutation|Ammo Mutation]] will mutate '''3''' ammo from a pickup instead of '''2''', an increase of '''50%'''.
+
+====Ammo Mutation Sources====
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 AmmoCaseMod.png|link=Ammo Case|{{M|Ammo Case}}|alt=Ammo Case
 RifleAmmoMutationMod.png|link=Rifle Ammo Mutation|{{M|Rifle Ammo Mutation}}|alt=Rifle Ammo Mutation
@@ -185,39 +199,128 @@ Certain weapons use an auto-recharging [[Battery Weapon|battery]] instead of mag
 While they still benefit from magazine capacity, ammo maximum and ammo pickup have no effect on battery weapons.
 
 ==Ammo Efficiency==
-'''Ammo Efficiency''' determines the number of shots that occur before consuming ammo, hence being more "ammo efficient". For example, if a weapon has 75% ammo efficiency and each shot originally costs one ammo, every four shots will use one ammo. Sources that grant no ammo consumption for the duration of its buff can essentially be treated as 100% ammo efficiency.
+'''Ammo Efficiency''' reduces the amount of ammo consumed per shot fired. The resulting ammo cost after applying ammo efficiency does '''not''' have to be a whole number. For example at '''+50%''' ammo efficiency, a standard weapon will have its ammo consumption reduced from '''1''' ammo per shot down to '''0.5'''. 
 
-:{{MathText|Number of shots per ammo consumption {{eql}} 1 / (1 - Ammo Efficiency Bonus)}}
+:{{MathText|Modified Ammo Cost {{eql}} Base Ammo Cost * (1 - Ammo Efficiency Bonus)}} 
 
-Sources of ammo efficiency stack additively with each other except for {{A|Energized Munitions}}, which stacks multiplicatively.
+While the player's current values for their magazine and reserve ammo will always be displayed as whole numbers on the HUD, these are '''rounded values'''; internally, the game tracks both values to decimal accuracy, but displays the [https://en.wikipedia.org/wiki/Floor%20and%20ceiling%20functions ceiling] of the true values on the HUD. 
 
+If the amount of ammo remaining in the magazine is ever between '''0''' and '''1''', it will be rounded up to '''1''' and allow for another shot, even if the current ammo cost is higher than the true amount of ammo remaining in the magazine. In this scenario, the true ammo count will be negative after the final shot. When reloading, the remaining negative ammo, or "'''ammo debt'''," will be subtracted off from the new magazine in order to keep track of the true amount of ammo consumed, even between reloads or completely emptying the ammo reserves. 
+
+Take the example of {{Weapon|Vectis}} (magazine size of '''1''') with '''+25%''' ammo efficiency:
+* The modified ammo cost will be 1 - 0.25 = 0.75 ammo per shot. 
+* The 1st shot will reduce the magazine from 1 to 0.25, displaying a magazine of 1 in the HUD after the remaining 0.25 is rounded up. Another shot can be fired before reloading.
+* The 2nd shot will reduce the mag from 0.25 to -0.5, emptying the mag and leaving an ammo debt of 0.5. After reloading, the debt of 0.5 will be subtracted from the new mag of 1, leaving 0.5 in the resulting mag, which will be rounded up and displayed as 1 ammo.
+* The 3rd shot will reduce the mag from 0.5 to -0.25, emptying the mag and leaving an ammo debt of 0.25. After reloading, the debt of 0.25 will be subtracted from the new mag of 1, leaving 0.75 in the resulting mag, which will be rounded up and displayed as 1 ammo. 
+* The 4th shot will reduce the mag from 0.75 to 0, perfectly emptying the mag and resetting the weapon back to its initial state after reloading.
+
+When taking ammo efficiency into account, the number of shots in a magazine can be expressed as follows:
+:{{MathText|Modified Magazine Size {{eql}} Magazine / Modified Ammo Cost}} 
+:''The number of shots in the magazine will be equal to either the Floor '''or''' the Ceiling of this value, switching between the two values depending on the "ammo debt" leftover from the previous magazine.''
+:''For example with '''+65%''' ammo efficiency, a weapon with a magazine of '''8''' will have a modified magazine of 8 / (1 - 0.65) = '''22.86''', so the weapon will be able to shoot '''22''' or '''23''' shots before the magazine is emptied.''
+
+Sources of ammo efficiency stack '''additively''' with each other and '''ammo efficiency is hard capped at +75%'''. However, there are some sources that instead grant '''Infinite Ammo''' (effectively '''+100%''' ammo efficiency), indicated below with an asterisk (*). Ammo efficiency and infinite ammo buffs do '''not''' affect the ammo usage of transformed [[Incarnon]] weapons.
+
+=== Weapons ===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-AkmagnusPrime.png|link=Amagnus Prime|{{Weapon|Akmagnus Prime}}<br />On hit, 4% chance for 100% ammo efficiency for 4 seconds|alt=Akmagnus PrimeOn hit, 4% chance for 100% ammo efficiency for 4 seconds
-Athodai.png|link=Athodai|{{Weapon|Athodai}}<br />On headshot kill, 100% ammo efficiency for 8 seconds|alt=AthodaiOn headshot kill, 100% ammo efficiency for 8 seconds
-AthodaiPrime.png|link=Athodai Prime|{{Weapon|Athodai Prime}}<br />On headshot kill, 100% ammo efficiency for 12 seconds|alt=Athodai PrimeOn headshot kill, 100% ammo efficiency for 12 seconds
-AX-52.png|link=AX-52|{{Weapon|AX-52}}<br />60% ammo efficiency from hip-fire|alt=AX-5260% ammo efficiency from hip-fire
-DualToxocyst.png|link=Dual Toxocyst|{{Weapon|Dual Toxocyst}}<br />On headshot, 100% ammo efficiency for 3 seconds|alt=Dual ToxocystOn headshot, 100% ammo efficiency for 3 seconds
-Knell.png|link=Knell|{{Weapon|Knell}}<br />On headshot, 100% ammo efficiency for 2 seconds|alt=KnellOn headshot, 100% ammo efficiency for 2 seconds
-KnellPrime.png|link=Knell Prime|{{Weapon|Knell Prime}}<br />On headshot, 100% ammo efficiency for 2 seconds|alt=Knell PrimeOn headshot, 100% ammo efficiency for 2 seconds
-MagnusPrime.png|link=Magnus Prime|{{Weapon|Magnus Prime}}<br />On hit, 4% chance for 100% ammo efficiency for 4 seconds|alt=Magnus PrimeOn hit, 4% chance for 100% ammo efficiency for 4 seconds
-Perigale.png|link=Perigale|{{Weapon|Perigale}}<br />On 4 consecutive headshots or headshot kill, 100% ammo efficiency for 4 seconds|alt=PerigaleOn 4 consecutive headshots or headshot kill, 100% ammo efficiency for 4 seconds
-Velox.png|link=Velox|{{Weapon|Velox}}<br />20% passive ammo efficiency (40% with {{WF|Protea}}/{{WF|Protea Prime}})|alt=Velox20% passive ammo efficiency (40% with  Protea/ Protea Prime)
-VeloxPrime.png|link=Velox Prime|{{Weapon|Velox Prime}}<br />20% passive ammo efficiency (40% with {{WF|Protea}}/{{WF|Protea Prime}})|alt=Velox Prime20% passive ammo efficiency (40% with  Protea/ Protea Prime)
-BrainStormMod.png|link=Brain Storm|{{M|Brain Storm}}|alt=Brain Storm
-SkullShotsMod.png|link=Skull Shots|{{M|Skull Shots}}|alt=Skull Shots
-Zazvat-KarMod.png|link=Zazvat-Kar|{{M|Zazvat-Kar}}|alt=Zazvat-Kar
-Vikla-SaforMod.png|link=Vikla-Safor|{{M|Vikla-Safor}}|alt=Vikla-Safor
-AkimboSlipShot.png|link=Akimbo Slip Shot|{{Arcane|Akimbo Slip Shot}}|alt=Akimbo Slip Shot
-PrimaryCompression.png|link=Primary Compression|{{Arcane|Primary Compression}}|alt=Primary Compression
-PrimaryCrux.png|link=Primary Crux|{{Arcane|Primary Crux}}|alt=Primary Crux
-ArcanePistoleer.png|link=Arcane Pistoleer|{{Arcane|Arcane Pistoleer}}|alt=Arcane Pistoleer
-EternalLogistics.png|link=Eternal Logistics|{{Arcane|Eternal Logistics}}|alt=Eternal Logistics
-Zid-AnHaras.png|link=Zid-An Haras|{{Arcane|Zid-An Haras}}|alt=Zid-An Haras
-VoidTearIcon b.png|link=Void Fissure#Reactant Buff|[[Void Fissure#Reactant Buff|Reactant buff]]
-FocusVoidFuel.png|link=Void Fuel|{{Focus|Void Fuel}}|alt=Void Fuel
+File:AkmagnusPrime.png|link=Amagnus_Prime|{{Weapon|Akmagnus Prime}}*<br />On hit, 4% chance for Infinite Ammo for 4 seconds
+File:Athodai.png|link=Athodai|{{Weapon|Athodai}}*<br />On headshot kill, Infinite Ammo for 8 seconds
+File:AthodaiPrime.png|link=Athodai_Prime|{{Weapon|Athodai Prime}}*<br />On headshot kill, Infinite Ammo for 12 seconds
+File:AX-52.png|link=AX-52|{{Weapon|AX-52}}<br />75% Ammo Efficiency from hip-fire
+File:DualToxocyst.png|link=Dual_Toxocyst|{{Weapon|Dual Toxocyst}}*<br />On headshot, Infinite Ammo for 3 seconds
+File:Knell.png|link=Knell|{{Weapon|Knell}}*<br />On headshot, Infinite Ammo for 2 seconds
+File:KnellPrime.png|link=Knell_Prime|{{Weapon|Knell Prime}}*<br />On headshot, Infinite Ammo for 2 seconds
+File:MagnusPrime.png|link=Magnus_Prime|{{Weapon|Magnus Prime}}*<br />On hit, 4% chance for Infinite Ammo for 4 seconds
+File:Perigale.png|link=Perigale|{{Weapon|Perigale}}*<br />On 4 consecutive headshots or headshot kill, Infinite Ammo for 4 seconds
+File:PerigalePrime.png|link=Perigale Prime|{{Weapon|Perigale Prime}}*<br />On 4 consecutive headshots or headshot kill, Infinite Ammo for 4 seconds
+File:Velox.png|link=Velox|{{Weapon|Velox}}<br />20% passive Ammo Efficiency (40% with {{WF|Protea}}/{{WF|Protea Prime}})
+File:VeloxPrime.png|link=Velox_Prime|{{Weapon|Velox Prime}}<br />20% passive Ammo Efficiency (40% with {{WF|Protea}}/{{WF|Protea Prime}})
 </gallery>
 
+=== Mods ===
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+File:BrainStormMod.png|link=Brain_Storm|alt=Brain Storm|{{M|Brain Storm}}*<br />On headshot, Infinite Ammo for 2 seconds
+File:SkullShotsMod.png|link=Skull_Shots|alt=Skull Shots|{{M|Skull Shots}}*<br />On headshot, Infinite Ammo for 2 seconds
+File:Zazvat-KarMod.png|link=Zazvat-Kar|alt=Zazvat-Kar|{{M|Zazvat-Kar}}<br />75% Ammo Efficiency while Airborne
+File:Vikla-SaforMod.png|link=Vikla-Safor|alt=Vikla-Safor|{{M|Vikla-Safor}}<br />30% passive Amp Ammo Efficiency
+File:RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />45% passive Ammo Efficiency as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]]) 
+</gallery>
+
+
+=== Arcanes ===
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+File:AkimboSlipShot.png|link=Akimbo_Slip_Shot|alt=Akimbo Slip Shot|{{Arcane|Akimbo Slip Shot}}<br />While sliding or aim gliding: 65% Ammo Efficiency with Dual Pistols
+File:PrimaryCompression.png|link=Primary_Compression|alt=Primary Compression|{{Arcane|Primary Compression}}<br />On aim: 0.2x explosion radius and +5.5% Ammo Efficiency per 1m radius lost
+File:PrimaryCrux.png|link=Primary_Crux|alt=Primary Crux|{{Arcane|Primary Crux}}<br />On weak point hit: 6% Ammo Efficiency for 10s. Stacks up to 10x.
+File:ArcanePistoleer.png|link=Arcane_Pistoleer|alt=Arcane Pistoleer|{{Arcane|Arcane Pistoleer}}*<br />On pistol weak point kill: 60% chance for Infinite Ammo for 12s.
+File:EternalLogistics.png|link=Eternal_Logistics|alt=Eternal Logistics|{{Arcane|Eternal Logistics}}<br />On Void Sling: 75% Ammo Efficiency for 8s.
+File:Zid-AnHaras.png|link=Zid-An_Haras|alt=Zid-An Haras|{{Arcane|Zid-An Haras}}<br />48% Warframe Ammo Efficiency for 30s after using Tauron Strike. 18% Amp Ammo Efficiency.
+</gallery>
+
+=== Abilities ===
 {{:Energized Munitions}}
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+File:FocusVoidFuel.png|link=Void_Fuel|alt=Void Fuel|{{Focus|Void Fuel}}<br />40% Ammo Efficiency for Operator and Warframe while Void Strike is active.
+</gallery>
+
+=== Incarnon Evolutions ===
+{| class="wikitable sortable" width="100%"
+|-
+! Incarnon
+! Evolution
+! Effect
+! Notes
+|-
+| {{Resource|Braton Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Daring Reverie''' [[File:DamageAmmoEfficiencyDuringActiveChannelledAbility.png|64px|center]]
+| With [[Channeled Abilities|Channeled Ability]] active: '''+50%''' Ammo Efficiency
+| style="text-align:center" | -
+|-
+| {{Resource|Boltor Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Crimson Overture''' [[File:DamageAmmoEfficiencyOnKill(xWhite).png|64px|center]]
+| On Kill: '''+25%''' Ammo Efficiency for '''5''' seconds. Stacks up to '''3x'''.
+| style="text-align:center" | -
+|-
+| {{Resource|Bronco Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Enough for Everyone''' [[File:AmmoEffWhenAimGlidingOrSliding(xWhite).png|64px|center]]
+| '''+75%''' Ammo Efficiency when '''6''' enemies are within '''6m'''
+| style="text-align:center" | -
+|-
+| {{Resource|Dera Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Crimson Overture''' [[File:DamageAmmoEfficiencyOnKill(xWhite).png|64px|center]]
+| On Kill: '''+25%''' Ammo Efficiency for '''5''' seconds. Stacks up to '''3x'''.
+| style="text-align:center" | -
+|-
+| rowspan="2" | {{Weapon|Felarx}}
+| style="white-space: nowrap; text-align:center;" | '''Ruptured Plentitude''' [[File:Hit3EnemiesAmmoEff.png|64px|center]]
+| On Punch Through '''3''' enemies: '''+70%''' [[Ammo Efficiency]] for '''20s'''
+| style="text-align:center" | -
+|-
+| style="white-space: nowrap; text-align:center;" | '''Agile Executor''' [[File:MultishotWhileGlidingAndSliding.png|64px|center]]
+| Gain '''50%''' Ammo Efficiency while Aim Gliding and Sliding
+| style="text-align:center" | -
+|-
+| {{Resource|Lex Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Trusty Sidearm''' [[File:DamageAndMultishotWithActiveChanneledAbility(xWhite).png|64px|center]]
+| With [[Channeled Abilities|Channeled Ability]] active: '''+60%''' Ammo Efficiency
+| style="text-align:center" | -
+|-
+| {{Resource|Lato Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Marksman's Gain''' [[File:OnHeadshotKillAmmoEff(xWhite).png|64px|center]]
+| On Headshot: '''20%''' chance for '''+50%''' Ammo Efficiency for '''6s'''
+| style="text-align:center" | -
+|-
+| {{Resource|Vasto Incarnon Genesis}}
+| style="white-space: nowrap; text-align:center;" | '''Reaper's Plenty'''* [[File:OnHeadshotAmmoEfficiency(xWhite).png|64px|center]]
+| On Headshot: Infinite Ammo for '''2s'''
+| style="text-align:center" | -
+|}
+
+=== Misc ===
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+File:LohkSurge.png|link=Lohk Surge|Potential [[Lohk Surge]] buff*<br />Infinite Ammo and 50% fire rate for all equipped Weapons.
+File:VoidTearIcon b.png|link=Void_Fissure#Gameplay|Potential [[Void Fissure#Gameplay|Reactant Buff]]*<br />Infinite Ammo and 25% extra Damage for your Primary or Secondary Weapon.
+</gallery>
 
 ==Ammo Economy==
 '''Ammo Economy''' is a [[Wikipedia:Metagaming|metagame]] measurement of how effective a weapon is in using its ammo to damage enemies. In many cases, ammo economy is considered irrelevant because a sufficient amount of ammo packs drop from fallen enemies—but there are a number of weapons with poor ammo economy which can easily cause a player to run out of ammo faster than they can replenish their stocks. It can be derived from the following calulations:
@@ -252,6 +355,60 @@ Ammo economy is most relevant on weapons with high [[Fire Rate]]. Modding a weap
 
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|44.1.3}}
+;Ammo Efficiency Changes
+Our recent introduction of Ammo Efficiency traits to Riven mods via Riven Splicers has made this stat more accessible to players, and led to much discussion internally on how the availability of infinite ammo builds affects Warframe’s game balance. 
+
+Warframe is about the power fantasy, and infinite ammo is the epitome of that. Shooting endlessly into hordes of enemies can feel incredible, and we want players to be able to experience that — sometimes. The recent introduction of Riven Splicers has changed that “sometimes” for infinite ammo into a much more guaranteed thing, which has brought around this the following changes:
+
+*Ammo Efficiency is now capped at 75%. 
+**For those unfamiliar with the Ammo Efficiency mechanic, this means only 1 in 4 shots will consume ammo. 
+**This applies to Ammo Efficiency increases from multiple sources — they will only increase the stat up to this cap. 
+**The Ammo Efficiency cap applies to all equipment that uses Ammo, including Necramechs and Amps.
+*Sources that intentionally gave 100% Ammo Efficiency (ex: Void Relic cracking buffs) have now been rephrased to indicate they give Infinite Ammo.
+*There are other Mods, Arcanes, and Incarnon Evolutions that come with their own edge-cases, which we’ll explain in detail below.
+
+'''Sources of Infinite Ammo'''<br/>
+''These mechanics remain unchanged, but their buff descriptions have been updated to specify that they give Infinite Ammo''
+
+*Void Relic Cracking Buffs
+*Akmagnus Prime and Magnus Prime unique trait: Chamber Cascade
+*Athodai (Prime) unique trait: Overdrive
+*Dual Toxocyst unique trait: Frenzy
+*Knell (Prime) unique trait: Death Knell
+*Perigale (Prime) unique trait: Gale Force
+*Vasto Incarnon evolution: Reaper’s Plenty
+
+'''Changes to Sources of Ammo Efficiency'''
+
+*AX-52:
+**<u>Was:</u> Hip-fired shots have +60% Ammo Efficiency.
+**<u>Now:</u> Hip-fired shots have +75% Ammo Efficiency.
+*Eternal Logistics: 
+**Note: ''the following change is a minor buff to the Arcane as its max rank Ammo Efficiency value was just below the cap.''
+**<u>Was:</u> On Void Sling: +72% Amp Ammo Efficiency for 8s
+**<u>Now:</u> On Void Sling: +75% Amp Ammo Efficiency for 8s 
+*Arcane Pistoleer
+**<u>Was:</u> On Pistol Weak Point Kill: 60% chance for +102% (+17% at Unranked) Ammo Efficiency for 12s
+**<u>Now:</u> On Pistol Weak Point Kill: 60% (10% at Unranked) Chance for Infinite Ammo for 12s
+*Brain Storm Augment (Grakata)
+*<u>Was:</u> On Headshot: +100% (25% at Unranked) Ammo Efficiency for 0.5s (0.125s at Unranked)
+*<u>Now:</u> On Headshot: 40% (10% at Unranked) Chance for Infinite Ammo for 2s (0.5s at Unranked)
+*Skull Shots Augment (Viper)
+**<u>Was:</u> On Headshot: 100% Ammo Efficiency (25% at Unranked) for 2.0s (0.5s at Unranked)
+**<u>Now:</u> On Headshot: 40% Chance for Infinite Ammo (10% chance at Unranked) for 2.0s (0.5s at Unranked)
+*Incarnon Evolution “Enough for Everyone” (Bronco)
+**<u>Was:</u> +80% Ammo efficiency when 6 enemies are within 6m.
+**<u>Now:</u> +75% Ammo efficiency when 6 enemies are within 6m.
+*Incarnon Evolution “Crimson Overture” (Dera and Boltor)
+**<u>Was:</u> On Kill: +20% Ammo Efficiency for 5 seconds. Stacks up to 4x.
+**<u>Now:</u> On Kill: +25% Ammo Efficiency for 5 seconds. Stacks up to 3x.
+*Note: ''the increase to Base Damage is unchanged.''
+*Lyon’s “Flowing Slayer” blessing in The Descendia
+**<u>Was:</u> Gain +90% Ammo Efficiency while Sliding or Crouching, but receive -30% Ammo Efficiency otherwise.
+**<u>Now:</u> Gain +75% Ammo Efficiency while Sliding or Crouching, but receive -25% Ammo Efficiency otherwise.
+**Also fixed this Blessing not applying properly in-mission.
+
 {{ver|33.5}}
 *Fixed the ammo pickup SFX playing repeatedly due to an interaction between Vacuum and Soma’s alt-fire.
 

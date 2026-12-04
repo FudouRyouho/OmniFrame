@@ -4,7 +4,7 @@
 > Rol: los seis elementales combinados en detalle — su status, sus stacks y las fórmulas de los tres que hacen daño
 > Fuente de verdad de: la **doble fórmula de Blast** (single-target vs radial) y su triple-dip con Xata's Whisper · el escalón de armor strip de Corrosive y el cap ampliado por Emerald Shard · el radio creciente de Gas · la fórmula de vulnerabilidad de Viral y Magnetic · el **proc forzado de Electricity al romper escudos** y qué mods lo escalan · los caps de Confusion en unidades especiales · el índice de qué se engancha a cada status y qué entidad lo resiste · las **dos listas de inmunes a Viral** que la misma página no unifica
 > No usar para: la ley general de DoT — ver [`damage-over-time.md`](damage-over-time.md) · la taxonomía y jerarquía de combinación — ver [`damage-types.md`](damage-types.md) · el catálogo de fuentes por tipo (son cientos de líneas en cada raw)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Blast_Damage · https://wiki.warframe.com/w/Damage/Corrosive_Damage · https://wiki.warframe.com/w/Damage/Gas_Damage · https://wiki.warframe.com/w/Damage/Magnetic_Damage · https://wiki.warframe.com/w/Damage/Radiation_Damage · https://wiki.warframe.com/w/Damage/Viral_Damage
 > Fuente actualizada: 2026-08-06
 > Raw: damage-blast-damage.wikitext · damage-corrosive-damage.wikitext · damage-gas-damage.wikitext · damage-magnetic-damage.wikitext · damage-radiation-damage.wikitext · damage-viral-damage.wikitext
@@ -40,13 +40,14 @@ El único status con **dos daños distintos y dos disparadores distintos**.
 
 ### Single-target — la mecha de 1.5 s
 
-Cada stack tiene su **propia mecha de 1.5 segundos**; al vencer, detona sobre el objetivo por **30%
+Cada stack tiene su **propia mecha de 1.5 segundos** (la mueve Status Duration); al vencer, detona sobre el objetivo por **30%
 del daño base del arma**. Llegar a **10 stacks** detona todos de golpe: 10 hits de 30% = **300%**.
 
 ### AoE — sólo por 10 stacks o por muerte
 
 Al llegar a 10 stacks **o al morir el objetivo**, todos los stacks vigentes detonan temprano y
-producen **una sola explosión de 5 m** por **300% del daño base por stack** (máx. **3000%**).
+producen **una sola explosión de 5 m** por **300% del daño base por stack** (**10×** el daño
+single-target), en una sola instancia de daño.
 
 > **El objetivo inicial no recibe el AoE**, sólo su parte single-target. Y el daño radial de todos
 > los procs **se combina en una única instancia de daño**.
@@ -65,6 +66,7 @@ Radial Damage     = 3   × Modded Base Damage × (1 + Faction) × (1 + Status Da
 - **Es el status de daño más débil contra un solo objetivo**, y con diferencia. Su valor está entero
   en el AoE — que sólo se cobra si el arma mata o llega a 10 stacks dentro de la mecha de 1.5 s.
 - **El AoE de 5 m no tiene falloff**, y el radio **no lo mueven** Firestorm ni Fulmination.
+- **El daño de los status de Blast puede disparar** los ataques de *Wordwarden* de Dante (Final Verse).
 - **Los mods elementales no lo escalan.** Heat y Cold no aumentan el daño del proc de Blast — sólo
   la probabilidad de que el proc *sea* de Blast. Valence Formation y Thermal Transfer **tampoco**.
 - **El bonus de facción sí entra dos veces**, como en todo status de daño.
@@ -112,7 +114,9 @@ detonación no lo tenga.
 El primer stack vale **26%** (20% innato + 6%) y cada uno después suma **6%**.
 
 - **Emerald Archon Shard** sube el máximo de stacks **+2** (**+3** el Tauforged). Con **14 stacks se
-  remueve toda la armadura** mientras dure el status.
+  remueve toda la armadura** mientras dure el status. Un Tauforged Emerald con +3 de máximo de
+  Corrosive llega a **98%** de reducción de armadura a su máximo de **13** stacks contra la mayoría
+  de los enemigos.
 - **La pasiva de Hydroid** hace que los enemigos que él dañó sean permanentemente más vulnerables:
   el primer proc degrada **50%**, lo que le da **100% de strip a 10 stacks**. Sirve con procs de
   **cualquier fuente**, no sólo suyos, mientras él haya dañado al enemigo.
@@ -177,6 +181,8 @@ entran.
 - La nube **puede impactar cabezas y partes del cuerpo por sí sola**, pero su bonus de headshot es
   **1x** —ninguno—. Sube con Target Acquired, zoom de sniper, o Primary/Secondary Deadhead. Mismo
   comportamiento que la Tesla Chain de Electricity.
+- **Bug declarado:** la Gas Cloud queda desalineada en toda unidad con cuerpo tipo Heavy Gunner —los
+  procs por headshot y las nubes de enemigos muertos suelen errarle a la cabeza—.
 - **Si el portador muere, la nube sigue tickeando** sobre todos los que quedan en su radio hasta que
   se agote la duración.
 
@@ -254,6 +260,9 @@ Para **Kuva Liches, Acolytes, Necramechs enemigos, Sisters of Parvos y Hounds** 
 Enemigos con **Overguard** pueden recibir el status pero son **inmunes a su efecto** hasta que se
 rompa el buffer.
 
+Son **completamente inmunes** a los status de Radiation los **Manics** y los **Manic Bombards**, con
+todas sus variantes.
+
 ### Sobre Tenno
 
 Fuego amigo entre ese Tenno y los demás, y **−accuracy**, durante **4 segundos**. Un Tenno irradiado
@@ -281,6 +290,16 @@ Daño resultante a la salud = Modded Damage × [ 2 + 0.25 × (nº stacks − 1) 
 
 Misma forma exacta que Magnetic, sobre otra barra. La vulnerabilidad es **multiplicativa** con los
 otros bonus de daño.
+
+**Orden dentro del mismo ataque:** el daño inicial se aplica **antes** que el status de Viral, así que
+no se amplifica a sí mismo: un arma que proccea Viral en su segundo golpe sólo hace más daño desde el
+tercero.
+
+- Los hits de **multishot del mismo disparo** no se benefician del Viral del otro.
+- Los disparos de una **Instant Burst** (Quartakk) **sí** se benefician del Viral de los disparos
+  previos de la misma ráfaga, pese a no haber retardo.
+- Los procs de **Electricity y Gas** creados a la vez que el de Viral **sí** tienen amplificado el daño
+  de su primer tick, aunque ocurra al instante.
 
 **Funciona aunque la salud esté protegida por armadura** ("yellow health"). Sólo escudos y Overguard
 quedan fuera.
@@ -332,6 +351,9 @@ tipo; estos dicen **qué se engancha al status ya aplicado** y **qué entidad co
 | **Magnetic** | Melee Vortex · Primary Obstruct | Arcane Nullifier |
 | **Radiation** | Arcane Universal Fallout · Secondary Irradiate | Arcane Healing · Diamond Skin |
 | **Viral** | — | **The Fragmented · Leaping Thrasher · Scaldra TI-92** (inmunes) |
+
+> Los seis combinados figuran además en Riven Splicer como rasgo *spliced* posible, de **90%** como
+> valor base (luego modificado por la fórmula de atributo de Riven Mods).
 
 > Las resistencias **por entidad** son otra capa que la matriz por facción de
 > [`enemy-resistances.md`](enemy-resistances.md).

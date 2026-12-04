@@ -13,22 +13,6 @@ All damage dealt by any weapon or ability belongs to a certain damage type, and 
 
 Since its predecessor [[Damage 2.0]], all different Health, Armor, and Shield types have been simplified into one type for each (e.g. Grineer's {{D|Cloned Flesh}} and {{D|Machinery}} is now just "Health", {{D|Ferrite Armor}} and {{D|Alloy Armor}} is now just "Armor", and {{D|Shield}} and {{D|Proto Shield}} is now just "Shield"). Vulnerabilities and resistances have also been decoupled from health types and are now solely based on the enemy [[Faction]] (e.g. all {{D|Grineer}} are now exclusively vulnerable to {{D|Impact}} and {{D|Corrosive}} at all times, regardless of the presence of armor or shields, and no longer have any resistances).
 
-==Damage Display==
-{{Main|Damage Numbers}}
-[[File:Crit_numbers.png|thumb|Three different color tiers of critical hits along with normal damage color]]
-Damage dealt from players to enemies is displayed on the [[HUD]] as numbers near the point of impact on an enemy. Damage dealt from enemies to players is displayed on the HUD both as a bent strip to indicate its direction of origin and as a reduction in shield or health [[Hit Points]] to indicate its quantity.
-
-Each individual projectile or melee attack will display a single damage instance whose value is rounded to the nearest integer. Weapons with multiple projectiles like shotguns or rifles with [[Multishot]] will display a damage instance for each individual projectile. Weapons that fire continuously will display a damage instance at a constant rate depending on the fire rate of the weapon.
-
-Damage indicators are color-coded using the following system (default UI colors):
-* Damage appears by default in white (<span style="color:var(--normal-hit-color);">&#9724;</span>).
-* [[Ability]] damage appears by default in purple (<span style ="color:var(--ability-dam-color);">&#9724;</span>).
-* [[Critical Hit|Critical hits]], also called 'Base Critical Hits', and [[stealth|stealth attacks]] are in yellow (<span style="color:var(--yellow-crit-color);">&#9724;</span>).
-* [[Critical Hit#Critical Levels|Orange crits]], also called 'Big Critical Hits', appear in orange (<span style="color:var(--orange-crit-color);">&#9724;</span>). These are stronger than yellow crits.
-* [[Critical Hit#Critical Levels|Red crits]], also called 'Super Critical Hits', as their name suggests, appear in red (<span style="color:var(--red-crit-color);">&#9724;</span>). These are stronger than orange crits.
-* Damage against [[shields]] and [[overshields]] appears in blue (<span style="color:var(--shield-color);">&#9724;</span>), regardless of other factors such as critical hits.
-* Attempts to damage an invulnerable enemy appear in grey (<span style="color:var(--invul-dam-color);">&#9724;</span>).
-
 ==Overview Table==
 {{Transclude|Damage/Overview Table}}<!--
 ==Basics==
@@ -50,6 +34,22 @@ To be more effective, we can replace the {{M|Piercing Hit}} mod with a Rank 1 {{
 </div>
 </div>--->
 
+==Damage Display==
+{{Main|Damage Numbers}}
+[[File:Crit_numbers.png|thumb|Three different color tiers of critical hits along with normal damage color]]
+Damage dealt from players to enemies is displayed on the [[HUD]] as numbers near the point of impact on an enemy. Damage dealt from enemies to players is displayed on the HUD both as a bent strip to indicate its direction of origin and as a reduction in shield or health [[Hit Points]] to indicate its quantity.
+
+Each individual projectile or melee attack will display a single damage instance whose value is rounded to the nearest integer. Weapons with multiple projectiles like shotguns or rifles with [[Multishot]] will display a damage instance for each individual projectile. Weapons that fire continuously will display a damage instance at a constant rate depending on the fire rate of the weapon.
+
+Damage indicators are color-coded using the following system (default UI colors):
+* Damage appears by default in white (<span style="color:var(--normal-hit-color);">&#9724;</span>).
+* [[Ability]] damage appears by default in purple (<span style ="color:var(--ability-dam-color);">&#9724;</span>).
+* [[Critical Hit|Critical hits]], also called 'Base Critical Hits', and [[stealth|stealth attacks]] are in yellow (<span style="color:var(--yellow-crit-color);">&#9724;</span>).
+* [[Critical Hit#Critical Levels|Orange crits]], also called 'Big Critical Hits', appear in orange (<span style="color:var(--orange-crit-color);">&#9724;</span>). These are stronger than yellow crits.
+* [[Critical Hit#Critical Levels|Red crits]], also called 'Super Critical Hits', as their name suggests, appear in red (<span style="color:var(--red-crit-color);">&#9724;</span>). These are stronger than orange crits.
+* Damage against [[shields]] and [[overshields]] appears in blue (<span style="color:var(--shield-color);">&#9724;</span>), regardless of other factors such as critical hits.
+* Attempts to damage an invulnerable enemy appear in grey (<span style="color:var(--invul-dam-color);">&#9724;</span>).
+
 ==Damage Types==
 Every weapon, ability or method of dealing damage is classified as one or more types of damage. Through mods or abilities, further types of damage can be added to attacks.
 
@@ -63,31 +63,42 @@ Most weapons' base damage is made up of a combination of three physical damage t
 {| class="wikitable"
 ! Damage Type
 ! Damage Type Internal Name
-! [[Status Chance|Status Effects]]
 ! Status Effect Internal Name
+! [[Status Chance|Status Effects]]
 |-
 | {{D|Impact}}
 | <code>DT_IMPACT</code>
-| '''Knockback'''<br />Universal: Causes target to flinch and staggers movement for '''1''' second with higher stacks causing longer stagger duration. For '''6''' seconds, increases the health threshold for a [[Parazon]] finisher by '''8%''' per stack, up to 5 stacks for '''80%''' ('''100%''' on Corpus with all their shields removed) of their total health. Each stack has its own duration.
 | <code>PT_KNOCKBACK</code>
+| {{D|Knockback}}<br />Universal: Causes target to flinch and staggers movement for '''1''' second with higher stacks causing longer stagger duration. For '''6''' seconds, increases the health threshold for a [[Parazon]] finisher by '''8%''' per stack, up to 5 stacks for '''80%''' ('''100%''' on Corpus with all their shields removed) of their total health. Each stack has its own duration.
 |-
 | {{D|Puncture}}
 | <code>DT_PUNCTURE</code>
-| '''Weakened'''<br />Universal: Reduces damage dealt by the target by '''40%''' and increases received [[Critical Chance]] by '''5%''' for '''6''' seconds. Subsequent Puncture Status effects add '''+10%''' weakening, leading to up to '''80%''' reduced damage and '''25%''' critical chance at 5 stacks. Each stack has its own duration.
 | <code>PT_FRAILTY</code>
+| {{D|Weakened}}<br />Universal: Reduces damage dealt by the target by '''40%''' and increases received [[Critical Chance]] by '''5%''' for '''6''' seconds. Subsequent Puncture Status effects add '''+10%''' weakening, leading to up to '''80%''' reduced damage and '''25%''' critical chance at 5 stacks. Each stack has its own duration.
 |-
 | {{D|Slash}}
 | <code>DT_SLASH</code>
-| '''Bleed'''<br />Universal: Deals '''35%''' of the base damage as [[Damage/Cinematic Damage|Cinematic]] damage per second for '''6''' seconds after a '''1''' second delay. Stacks are not limited. Each stack has its own duration.
 | <code>PT_BLEEDING</code>
+| {{D|Bleed}}<br />Universal: Deals '''35%''' of the base damage as [[Damage/Cinematic Damage|Cinematic]] damage per second for '''6''' seconds after a '''1''' second delay. Stacks are not limited. Each stack has its own duration.
 |-
 |}
 
 Although most weapons have varying proportions of {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}}, some weapons (such as the {{Weapon|Glaxion}} or {{Weapon|Phage}}) can have no physical damage at all. Other weapons (like the {{Weapon|Plinx}} or {{Weapon|Tysis}}) can deal a combination of physical and elemental, or combo elemental damage. 
 
-Unlike elemental, or combo elemental damage types which can be added via mods, physical damage '''cannot''' be added to weapons already lacking them. Weapons that do not have one or more components of physical damage are '''not''' affected by the respective {{D|Impact}}, {{D|Puncture}}, or {{D|Slash}} [[mods]].
+Unlike elemental, or combo elemental damage types which can be added via mods, physical damage '''cannot''' be added to weapons already lacking them.
 
-General damage increasing mods such as {{M|Serration}} affect '''all''' the base damage types of a weapon. Additionally, [[Faction Damage Mods]] such as {{M|Expel Grineer}} also affect damage as a total damage multiplier against the faction in question.
+Adding a physical damage mod to a weapon (such as {{M|Razor Shot}} or {{M|Heavy Trauma}}) specifies a physical damage type, and '''only''' increases damage matching that type. The effect of a mod can be calculated by taking the weapon's base damage, multiplying the percent distribution of the matching damage type, and multiplying again with the mod's value. The more a weapon's damage distribution is concentrated around one physical damage type, the more effective physical mods of that type become. 
+
+Take for example, {{M|Piercing Hit}}, which adds 90% {{D|Puncture}} damage:
+* Applied to the {{Weapon|Reconifex}}, which deals 40 base damage (60% {{D|Puncture}}), it adds 21.6 {{D|Puncture}} damage.
+* Applied to the {{Weapon|Supra Vandal}}, which deals 40 base damage (75% {{D|Puncture}}), it adds 27 {{D|Puncture}} damage. 
+* Applied to the {{Weapon|AX-52}}, which deals 40 base damage (100% {{D|Puncture}}), it adds 36 {{D|Puncture}} damage, and is at maximum effectiveness.
+
+This is in contrast with elemental mods, which are always applied at 100% value, even if the element is completely new to the weapon. This makes elemental mods the more flexible option for increasing weapon damage. 
+
+If a weapon has >75% damage from one physical type, like {{Weapon|Desert Wind}}, then rare mods like {{M|Collision Force}} with 120% physical damage offer greater damage than typical 90% elemental damage mods. However, this edge is lost once [[Primed Mods|Primed]] versions are factored in, both because Primed elemental and physical mods have the same numerical values, and because more elemental mods have been Primed. 
+
+General damage increasing mods such as {{M|Serration}} affect '''all''' the damage types of a weapon. Additionally, [[Faction Damage Mods]] such as {{M|Expel Grineer}} also affect damage as a total damage multiplier against the faction in question.
 
 ===Elemental Damage===
 Elemental Damage can be applied on top of a weapon's base damage depending on what Elemental Mods are applied. Elemental Damage is applied in addition to a weapon's physical damage types.
@@ -102,28 +113,28 @@ There are four primary Elemental Damage types: {{D|Heat}}, {{D|Cold}}, {{D|Elect
 {| class="wikitable"
 ! Damage Type
 ! Damage Type Internal Name
-! [[Status Chance|Status Effects]]
 ! Status Effect Internal Name
+! [[Status Chance|Status Effects]]
 |-
 | {{D|Heat}}
 | <code>DT_FIRE</code>
-| '''Ignite'''<br />On Enemy: Deals '''50%''' of the base damage as {{D|Heat}} damage per second over '''6''' seconds after a '''1''' second delay (can be refreshed) while causing the target to panic for '''4''' seconds and stripping up to '''50% '''[[Armor]] over '''2''' seconds. Stacks are not limited.<br />On Player: Deals '''50%''' base {{D|Heat}} damage over '''6''' seconds and strips up to '''50%''' Armor over '''2''' seconds.
 | <code>PT_IMMOLATION</code>
+| {{D|Ignite}}<br />On Enemy: Deals '''50%''' of the base damage as {{D|Heat}} damage per second over '''6''' seconds after a '''1''' second delay (can be refreshed) while causing the target to panic for '''4''' seconds and stripping up to '''50% '''[[Armor]] over '''2''' seconds. Stacks are not limited.<br />On Player: Deals '''50%''' base {{D|Heat}} damage over '''6''' seconds and strips up to '''50%''' Armor over '''2''' seconds.
 |-
 | {{D|Cold}}
 | <code>DT_FREEZE</code>
-| '''Freeze'''<br />On Enemy: Reduces Movement Speed, [[Fire Rate]], and [[Attack Speed]] by '''50%''', and increases [[Critical Multiplier]] received by '''+0.1''', for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing slow by '''5%''' to a total of '''90%''', and critical multiplier by '''+0.05''' to a total of '''+0.5'''. Each stack has its own duration. On the 10th stack, the enemy becomes Frozen for '''3''' seconds, completely freezing them in place, negating [[Shield]] recharge, and increases critical multiplier by '''+1.0'''; upon thawing, 3 {{D|Cold}} stacks will remain.<br />On Player: Reduces Movement Speed, Fire Rate, and Attack Speed by '''25%''' for '''6''' seconds.
 | <code>PT_CHILLED</code>
+| {{D|Freeze}}<br />On Enemy: Reduces Movement Speed, [[Fire Rate]], and [[Attack Speed]] by '''50%''', and increases [[Critical Multiplier]] received by '''+0.1''', for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing slow by '''5%''' to a total of '''90%''', and critical multiplier by '''+0.05''' to a total of '''+0.5'''. Each stack has its own duration. On the 10th stack, the enemy becomes Frozen for '''3''' seconds, completely freezing them in place, negating [[Shield]] recharge, and increases critical multiplier by '''+1.0'''; upon thawing, 3 {{D|Cold}} stacks will remain.<br />On Player: Reduces Movement Speed, Fire Rate, and Attack Speed by '''25%''' for '''6''' seconds.
 |-
 | {{D|Electricity}}
 | <code>DT_ELECTRICITY</code>
-| '''Tesla Chain'''<br />On Enemy: Deals '''50%''' of the base damage as {{D|Electricity}} damage per second over '''6 '''seconds to enemies within '''3''' meters of the target and stuns the affected target for '''3''' seconds. Each stack has its own duration.<br />On Player: Deals '''50%''' base {{D|Electricity}} damage to allies within '''3''' meters of the target.
 | <code>PT_ELECTROCUTION</code>
+| {{D|Tesla Chain}}<br />On Enemy: Deals '''50%''' of the base damage as {{D|Electricity}} damage per second over '''6 '''seconds to enemies within '''3''' meters of the target and stuns the affected target for '''3''' seconds. Each stack has its own duration.<br />On Player: Deals '''50%''' base {{D|Electricity}} damage to allies within '''3''' meters of the target.
 |-
 | {{D|Toxin}}
 | <code>DT_POISON</code>
-| '''Poison'''<br />Universal: Deals '''50%''' of the base damage as {{D|Toxin}} damage over '''6''' seconds after a '''1''' second delay (bypasses [[Shield]]). Stacks are not limited. Each stack has its own duration.
 | <code>PT_POISONED</code>
+| {{D|Poison}}<br />Universal: Deals '''50%''' of the base damage as {{D|Toxin}} damage over '''6''' seconds after a '''1''' second delay (bypasses [[Shield]]). Stacks are not limited. Each stack has its own duration.
 |-
 |}
 
@@ -135,45 +146,44 @@ Creating these secondary elements requires mixing two primary elements together.
 ! Combined Damage Type
 ! Elemental Damage Types
 ! Damage Type Internal Name
-! [[Status Chance|Status Effects]]
 ! Status Effect Internal Name
+! [[Status Chance|Status Effects]]
 |-
 | {{D|Blast}}
 | {{D|Cold}} + {{D|Heat}}
 | <code>DT_EXPLOSION</code>
-| '''Blast''' 
-The status effect of '''Blast''' damage is '''Detonate'''. It causes a miniature explosion inflicting '''30%''' of base damage after '''1.5''' seconds. If the effect is forced to end early, either by reaching the maximum '''10''' stacks or when the target dies, all stacks are dealt simultaneously and enemies within '''5''' meters are dealt '''300%''' of base damage. The radius is unaffected by [[Firestorm]] or [[Fulmination]].
 | <code>PT_FLASHBANG</code>
+| {{D|Detonate}}<br />It causes a miniature explosion inflicting '''30%''' of base damage after '''1.5''' seconds. If the effect is forced to end early, either by reaching the maximum '''10''' stacks or when the target dies, all stacks are dealt simultaneously and enemies within '''5''' meters are dealt '''300%''' of base damage. The radius is unaffected by {{M|Firestorm}} or {{M|Fulmination}}.
 |-
 | {{D|Radiation}}
 | {{D|Electricity}} + {{D|Heat}}
 | <code>DT_RADIATION</code>
-| '''Confusion'''<br />On Enemy: Attacks any closest enemy with '''+100%''' bonus damage to allies and will be attacked in return for '''12''' seconds. Also applies '''+100%''' damage dealt to allied units. Stacks for a maximum of 10 stacks and '''+550%''' damage against allied units. Each stack has its own duration.<br />Bosses: Increases damage received from other units. Stacks for a maximum of 4 stacks and '''+250%''' damage received. Does not make the Boss attack allied units.<br />On Player: Reduces firing Accuracy, able to damage and be damaged by allies for '''4''' seconds.
 | <code>PT_RAD_TOX</code>
+| {{D|Confusion}}<br />On Enemy: Attacks any closest enemy with '''+100%''' bonus damage to allies and will be attacked in return for '''12''' seconds. Also applies '''+100%''' damage dealt to allied units. Stacks for a maximum of 10 stacks and '''+550%''' damage against allied units. Each stack has its own duration.<br />Bosses: Increases damage received from other units. Stacks for a maximum of 4 stacks and '''+250%''' damage received. Does not make the Boss attack allied units.<br />On Player: Reduces firing Accuracy, able to damage and be damaged by allies for '''4''' seconds.
 |-
 | {{D|Gas}}
 | {{D|Heat}} + {{D|Toxin}}
 | <code>DT_GAS</code>
-| '''Gas Cloud'''<br />Universal: Creates a '''3''' meter radius effect which deals '''50%''' of base damage as {{D|Gas}} damage per second for '''6''' seconds to targets inside. Stacks for a maximum of 10 stacks and a '''6''' meter radius. Each stack has its own duration. The effect stays for its duration even if the affected enemy dies.
 | <code>PT_ASPHYXIATION</code>
+| {{D|Gas Cloud}}<br />Universal: Creates a '''3''' meter radius effect which deals '''50%''' of base damage as {{D|Gas}} damage per second for '''6''' seconds to targets inside. Stacks for a maximum of 10 stacks and a '''6''' meter radius. Each stack has its own duration. The effect stays for its duration even if the affected enemy dies.
 |-
 | {{D|Magnetic}}
 | {{D|Cold}} + {{D|Electricity}}
 | <code>DT_MAGNETIC</code>
-| '''Disrupt'''<br />On Enemy: Any instance of damage dealt to target's [[Shield]]s and {{D|Overguard}} will deal '''+100%''' additional damage for '''6''' seconds. Stacks for a maximum of 10 stacks and '''+325%''' additional damage. Each stack has its own duration. Enemies under this effect also cannot regenerate shields naturally. When Shields/Overguard break, the target receives {{D|Electricity}} damage and status equal to '''3%''' of the target's maximum Shields/Overguard per {{D|Magnetic}} stack up to '''30%'''.<br />On Player: Amplifies damage dealt to shields by 100%, nullifies shield regeneration, and deals '''20''' Energy Drain damage per second and scrambles the interface for '''4''' seconds.
 | <code>PT_MAGNETIZED</code>
+| {{D|Disrupt}}<br />On Enemy: Any instance of damage dealt to target's [[Shield]]s and {{D|Overguard}} will deal '''+100%''' additional damage for '''6''' seconds. Stacks for a maximum of 10 stacks and '''+325%''' additional damage. Each stack has its own duration. Enemies under this effect also cannot regenerate shields naturally. When Shields/Overguard break, the target receives {{D|Electricity}} damage and status equal to '''3%''' of the target's maximum Shields/Overguard per {{D|Magnetic}} stack up to '''30%'''.<br />On Player: Amplifies damage dealt to shields by 100%, nullifies shield regeneration, and deals '''20''' Energy Drain damage per second and scrambles the interface for '''4''' seconds.
 |-
 | {{D|Viral}}
 | {{D|Cold}} + {{D|Toxin}}
 | <code>DT_VIRAL</code>
-| '''Virus'''<br />On Enemy: Any instance of damage dealt to target's [[Health]] will deal '''+100%''' additional damage for '''6''' seconds. Stacks for a maximum of 10 stacks and '''+325%''' additional damage. Each stack has its own duration.<br /> On Player: Amplifies damage dealt to health by '''100%''' for '''6''' seconds.
 | <code>PT_INFECTED</code>
+| {{D|Virus}}<br />On Enemy: Any instance of damage dealt to target's [[Health]] will deal '''+100%''' additional damage for '''6''' seconds. Stacks for a maximum of 10 stacks and '''+325%''' additional damage. Each stack has its own duration.<br /> On Player: Amplifies damage dealt to health by '''100%''' for '''6''' seconds.
 |-
 | {{D|Corrosive}}
 | {{D|Electricity}} + {{D|Toxin}}
 | <code>DT_CORROSIVE</code>
-| '''Corrosion'''<br />On Enemy: Reduces current [[Armor]] by '''26%''' for '''8''' seconds. Stacks for a maximum of 10 stacks and '''80%''' reduced armor. Each stack has its own duration.<br />On Player: Reduces armor by '''26%''' for '''8''' seconds.
 | <code>PT_CAUSTIC_BURN</code>
+| {{D|Corrosion}}<br />On Enemy: Reduces current [[Armor]] by '''26%''' for '''8''' seconds. Stacks for a maximum of 10 stacks and '''80%''' reduced armor. Each stack has its own duration.<br />On Player: Reduces armor by '''26%''' for '''8''' seconds.
 |-
 |}
 
@@ -345,31 +355,31 @@ These damage types are unique as they are not available as base damage types for
 ! Damage Type
 ! Damage Type Internal Name
 ! Description
-! [[Status Chance|Status Effects]]
 ! Status Effect Internal Name
+! [[Status Chance|Status Effects]]
 |-
-| Finisher
+| {{D|Finisher}}
 | <code>DT_FINISHER</code>
-| A damage type that can be applied through [[finisher]]s. Ignores armor's damage reduction and has neutral modifiers.
+| A damage type that can be applied through [[finisher]]s and some warframe abilities (notably {{WF|Ash}}). Damages {{Stat|Health}}, {{Stat|Shield}}, and {{D|Overguard}}, bypasses {{Stat|Armor}} damage reduction.
 | N/A
 | N/A
 |-
 | {{D|Void}}
 | <code>DT_RADIANT</code>
 | A damage type that can be used by the [[Operator]] after completing [[The War Within]] or by players controlling the Warframe {{WF|Xaku}}. It deals increased damage to {{D|Zariman}} but is neutral towards all other factions. It also possesses special properties and effects against certain [[Sentient]] enemies.
-| '''Bullet Attract''': A 2.5 meter radius field will be centered around where target is shot at for 3 seconds, redirecting all bullets and projectiles to its center.
 | <code>PT_RADIANT</code>
+| {{D|Bullet Attractor}}: A 2.5 meter radius field will be centered around where target is shot at for 3 seconds, redirecting all bullets and projectiles to its center.
 |-
 | {{D|Tau}}
 | <code>DT_SENTIENT</code>
 | A damage type unique to the energy attacks of [[Sentient]]s, the warframe {{WF|Caliban}} and the weapon {{Weapon|Haalvu}}.
-| '''Increased Status Vulnerability''': Those inflicted by Tau are 10% more likely to receive a status effect. Tau can stack up to 10 times, capping the status chance multiplier at 100%.
 | N/A
+| {{D|Status Vulnerability}}: Those inflicted by Tau are 10% more likely to receive a status effect. Tau can stack up to 10 times, capping the status chance multiplier at 100%.
 |-
 | [[Damage/Cinematic Damage|Cinematic]]
 | <code>DT_CINEMATIC</code>
-| A damage type that can be applied through {{D|Slash}} [[Status Effect|procs]]. Ignores armor's damage reduction and has neutral modifiers.
-| N/A
+| A damage type that can be applied through {{D|Slash}} [[Status Effect|procs]]. Damages {{Stat|Health}}, {{Stat|Shield}}, and {{D|Overguard}}, bypasses {{Stat|Armor}} damage reduction.
+| <code>PT_BLEEDING</code>
 | N/A
 |-
 | [[Damage/Shield Drain Damage|Shield Drain]]
@@ -380,7 +390,7 @@ These damage types are unique as they are not available as base damage types for
 |-
 | {{D|True}}
 | <code>DT_HEALTH_DRAIN</code>
-| A damage type that can be applied through certain Warframe abilities and some weapons. Only applies to [[health]] and [[overguard]], and bypasses armor's damage reduction. 
+| A damage type that can be applied through certain Warframe abilities and some weapons. Damages {{Stat|Health}} and {{D|Overguard}}, bypasses {{Stat|Armor}} damage reduction and {{Stat|Shield}}. Has no faction modifiers. 
 | N/A
 | N/A
 |-
@@ -440,25 +450,25 @@ This system does not apply to on-foot enemies, such as [[Ramsled]] boarding part
 !Status Effects
 |-
 | {{D|Impact}}
-| '''Concuss'''<br />Crew within an affected crewship have '''-50%''' accuracy and '''-30%''' damage for '''6''' seconds.<br />Additional procs refresh the duration.
+| {{D|Concuss}}<br />Crew within an affected crewship have '''-50%''' accuracy and '''-30%''' damage for '''6''' seconds.<br />Additional procs refresh the duration.
 |-
 | {{D|Puncture}}
-| '''Decompress'''<br />Temporarily reduces the affect ship's [[shield]]s by '''8.5%''' and its ''current'' [[armor]] by '''9%''' for '''20''' seconds.<br />Additional procs stack multiplicatively.
+| {{D|Decompress}}<br />Temporarily reduces the affect ship's [[shield]]s by '''8.5%''' and its ''current'' [[armor]] by '''9%''' for '''20''' seconds.<br />Additional procs stack multiplicatively.
 |-
 | {{D|Slash}}
-| '''Tear'''<br />Affected ship receives '''7.5%''' increased damage for '''20''' seconds.<br />Additional procs stack multiplicatively.
+| {{D|Tear}}<br />Affected ship receives '''7.5%''' increased damage for '''20''' seconds.<br />Additional procs stack multiplicatively.
 |-
 | {{D|Cold}}
-| '''Immobilize'''<br />Affected ship's weapons are disabled and it slows '''80%''' to a complete stop. Lasts for '''6''' seconds.<br />Additional procs refresh the duration.
+| {{D|Immobilize}}<br />Affected ship's weapons are disabled and it slows '''80%''' to a complete stop. Lasts for '''6''' seconds.<br />Additional procs refresh the duration.
 |-
 | {{D|Electricity}}
-| '''Scramble'''<br />Affected ship is unable to attack while it spirals erratically for '''6''' seconds, moving in a straight line.<br />Additional procs refresh the duration.
+| {{D|Scramble}}<br />Affected ship is unable to attack while it spirals erratically for '''6''' seconds, moving in a straight line.<br />Additional procs refresh the duration.
 |-
 | {{D|Heat}}
-| '''Sear'''<br />Affected ship receives damage over time for '''5''' seconds.<br />Additional procs increase the amount of damage dealt over time.
+| {{D|Sear}}<br />Affected ship receives damage over time for '''5''' seconds.<br />Additional procs increase the amount of damage dealt over time.
 |-
 | {{D|Toxin}}
-| '''Intoxicate'''<br />Affected ship attacks the closest enemy, and will be attacked by enemies in return, for '''12''' seconds.<br />Additional procs refresh the duration.
+| {{D|Intoxicate}}<br />Affected ship attacks the closest enemy, and will be attacked by enemies in return, for '''12''' seconds.<br />Additional procs refresh the duration.
 |}
 
 ===Conclave-Specific (PvP)===
@@ -532,6 +542,8 @@ ArcaneFury.png|link=Arcane Fury|{{Arcane|Arcane Fury}}
 </gallery>
 |-|Archgun=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+DeadlyEfficiencyMod.png|link=Deadly Efficiency|{{M|Deadly Efficiency}}
+PrimedDeadlyEfficiencyMod.png|link=Primed Deadly Efficiency|{{M|Primed Deadly Efficiency}}
 PrimedRubedo-LinedBarrelMod.png|link=Primed Rubedo-Lined Barrel|{{M|Primed Rubedo-Lined Barrel}}
 Rubedo-LinedBarrelMod.png|link=Rubedo-Lined Barrel|{{M|Rubedo-Lined Barrel}}
 SabotRoundsMod.png|link=Sabot Rounds|{{M|Sabot Rounds}}
@@ -544,28 +556,28 @@ CuttingEdgeMod.png|link=Cutting Edge|{{M|Cutting Edge}}
 
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 TheIndexSigil.png|link=The Index|Financial Stress debuff
-ArcaneArachne.png|link=Arcane Arachne|{{Arcane|Arcane Arachne}}|alt=Arcane Arachne
-TheoremDemulcent.png|link=Theorem Demulcent|{{Arcane|Theorem Demulcent}}|alt=Theorem Demulcent
+ArcaneArachne.png|link=Arcane Arachne|{{Arcane|Arcane Arachne}}|alt=Arcane Arachne
+TheoremDemulcent.png|link=Theorem Demulcent|{{Arcane|Theorem Demulcent}}|alt=Theorem Demulcent
 </gallery>
 
 ===Decreasing Base Damage===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 ExtinguishedDragonKey.png|Having equipped an [[Dragon Key|Extinguished Dragon Key]] reduces damage by 75%.
-FrailMomentumMod.png|link=Frail Momentum|{{M|Frail Momentum}}|alt=Frail Momentum
-HollowPointMod.png|link=Hollow Point|{{M|Hollow Point}}|alt=Hollow Point
+FrailMomentumMod.png|link=Frail Momentum|{{M|Frail Momentum}}|alt=Frail Momentum
+HollowPointMod.png|link=Hollow Point|{{M|Hollow Point}}|alt=Hollow Point
 EssentialPunctureGlyph.png|link=Puncture Damage|Being affected by {{D|Puncture}} proc
-ShrapnelRoundsMod.png|link=Shrapnel Rounds|{{M|Shrapnel Rounds}}|alt=Shrapnel Rounds
-VileAccelerationMod.png|link=Vile Acceleration|{{M|Vile Acceleration}}|alt=Vile Acceleration
-AnemicAgilityMod.png|{{M|Anemic Agility}}|alt=Anemic Agility
+ShrapnelRoundsMod.png|link=Shrapnel Rounds|{{M|Shrapnel Rounds}}|alt=Shrapnel Rounds
+VileAccelerationMod.png|link=Vile Acceleration|{{M|Vile Acceleration}}|alt=Vile Acceleration
+AnemicAgilityMod.png|{{M|Anemic Agility}}|alt=Anemic Agility
 </gallery>
 
 ==Media==
-{{YouTube|https://www.youtube.com/watch?v=xhjwVyRX6X4|caption=Impact, Puncture, Slash Warframe Damage Rundown (2020) (Correction: Impact procs also increase health threshold for mercy kills)}}
-{{YouTube|https://www.youtube.com/watch?v=QpqEZfk5su8|caption=All damage types explained (Updated for 2024)}}
+{{YouTube|https://www.youtube.com/watch?v{{=}}xhjwVyRX6X4|caption=Impact, Puncture, Slash Warframe Damage Rundown (2020) (Correction: Impact procs also increase health threshold for mercy kills)}}
+{{YouTube|https://www.youtube.com/watch?v{{=}}QpqEZfk5su8|caption=All damage types explained (Updated for 2024)}}
 
 ===Visual Effects===
-{{YouTube|https://www.youtube.com/watch?v=ZRSGXAUH4lA|caption=Status Effects before Warframe Revised U27.2- Warframe Archive}}
-{{YouTube|https://www.youtube.com/watch?v=HlQkSW4xepk|caption=Warframe: New Status Effect Visuals}}
+{{YouTube|https://www.youtube.com/watch?v{{=}}ZRSGXAUH4lA|caption=Status Effects before Warframe Revised U27.2- Warframe Archive}}
+{{YouTube|https://www.youtube.com/watch?v{{=}}HlQkSW4xepk|caption=Warframe: New Status Effect Visuals}}
 
 ==References==
 {{Reflist}}
