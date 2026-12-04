@@ -1,6 +1,6 @@
 # Recompense — Kullervo (habilidad 2)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Recompense
 > Fuente actualizada: 2025-11-16
 > Raw: recompense.wikitext
@@ -18,11 +18,10 @@ depende de cuántos enemigos hay, si Kullervo ya estaba a full Health, y el orde
 | Rank | 0 | 1 | 2 | 3 (max) |
 |---|---|---|---|---|
 | Slash damage / dagger | 200 | 300 | 400 | **500** |
-| Heal / Overguard por dagger | 250 | 275 | 300 | **350** |
+| Heal / Overguard por dagger | 250 | 275 | 300 | **325** |
 | Drenaje al fallar (Overguard u HP) | 20 | 25 | 30 | **35** |
 
-- Cap: **10.000 Overguard** (fijo, no escala con rank/strength — a diferencia de Icy Avalanche/Light
-  Verse/Final Verse, cuyo cap SÍ escala).
+- Cap: **10.000 Overguard**, escalable con Ability Strength.
 - 10 daggers, máx 3 por enemigo, 5s de vida en órbita — el "cuánto Overguard" depende de cuántos
   golpes conectan en esos 5s, información de C2/timeline, no de build.
 - El Overguard ganado **no se puede dispellear** (a diferencia del Overguard "normal" de Iron Skin,

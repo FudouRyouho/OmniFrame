@@ -28,6 +28,7 @@
 *Creates a separate damage instance that will reroll the chance to apply status and also the critical tier.
 **It is possible to create a duplicated hit that is either non critical, tier 1 (yellow) or tier 2 (orange).
 *The effect can proc on {{Arcane|Exodia Contagion}}, unless the first burst of damage kills the enemy (or one shot it).
+**The duplicated hits only apply to the explosion and direct hit instance, not the embed DoT.
 *Forced status procs will apply to the duplicated hit if they originate from the melee weapon.
 **Duplicated hit will not apply a forced status from {{A|Seeking Talons}}.
 *With rank 5 Melee Duplicate the formula for the most optimal [[Critical Chance]] is following:

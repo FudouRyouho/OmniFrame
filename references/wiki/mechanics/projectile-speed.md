@@ -4,7 +4,7 @@
 > Rol: mecánica de velocidad de proyectil — qué armas la tienen, cómo la afectan los mods, interacción con falloff y multishot
 > Fuente de verdad de: definición, la distinción hitscan vs proyectil, la regla de falloff, y el catálogo de mods separado por PvE / weapon-specific / PvP
 > No usar para: catálogo de valores de flight speed por arma (está en las tablas del raw)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Projectile_Speed
 > Fuente actualizada: 2026-07-09
 > Raw: projectile-speed.wikitext · ../mods/terminal-velocity.wikitext · ../mods/feathered-arrows.wikitext · ../mods/whirlwind.wikitext · ../mods/entropy-flight.wikitext · ../mods/fatal-acceleration.wikitext · ../mods/heavy-warhead.wikitext
@@ -56,12 +56,13 @@ proyectil** (*projectile drop*) en las armas donde aplica, como Euphona Prime o 
 | Terminal Velocity | +15% → **+60%** | rifle |
 | Fatal Acceleration | +10% → **+40%** | shotgun |
 | Whirlwind | +30% → **+180%** | **Exilus**, para glaives lanzados; como efecto directo también aumenta la distancia de lanzamiento |
-| Entropy Flight | +35% → **+140%** | |
 | Lethal Momentum · Jet Stream · Galvanized Acceleration | — | valores en la página de cada mod |
 
 ### PvE — específicos de arma
 
-Static Alacrity · Focused Acceleration · Precision Munition.
+Entropy Flight (+35% → **+140%**) · Static Alacrity · Focused Acceleration · Precision Munition.
+
+Terminal Velocity no se puede equipar en Baza, Baza Prime ni EFV-5 Jupiter, pese a su falloff.
 
 ### PvP — exclusivos de Conclave
 

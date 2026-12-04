@@ -28,7 +28,7 @@
 **{{Weapon|Buzlok}}
 **{{Weapon|Cernos}} ({{Weapon|Rakta Cernos|Rakta}}, {{Weapon|Cernos Prime|Prime}})
 **{{Weapon|Dera}} ({{Weapon|Dera Vandal|Vandal}})
-**{{Weapon|Daikyu}}
+**{{Weapon|Daikyu}} ({{Weapon|Daikyu Prime|Prime}})
 **{{Weapon|Dread}}
 **{{Weapon|Fulmin}}
 **{{Weapon|Harpak}}
@@ -62,7 +62,7 @@
 **{{Weapon|Stinger}}
 **{{Weapon|Tazicor}}
 **{{Weapon|Vulklok}}
-*Cannot be equipped on {{Weapon|Baza}} ({{Weapon|Baza Prime|Prime}}), despite having damage falloff.
+*Cannot be equipped on {{Weapon|Baza}} ({{Weapon|Baza Prime|Prime}}) or {{Weapon|EFV-5 Jupiter}}, despite having damage falloff.
 
 ==Trivia==
 *Prior to {{ver|16.7}}, this mod was usable in [[PvP]] games until it was replaced by its own specific PvP mods along with a number of other mods: {{M|Quickdraw}}, {{M|Fast Hands}}, {{M|Slip Magazine}}, {{M|Tactical Pump}}, {{M|Steady Hands}}, {{M|Stabilizer}}, {{M|Burdened Magazine}}, and {{M|Magazine Warp}}.

@@ -1,6 +1,6 @@
 # Rhino Stomp — Rhino (habilidad 4)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Rhino_Stomp
 > Fuente actualizada: 2026-07-10
 > Raw: rhino-stomp.wikitext
@@ -34,8 +34,8 @@ gatearse a `overguard == 0`, no aplicar incondicional.
 
 ## Sinergia con Rhino Charge (no modelada)
 
-Rhino Charge hace +100% daño contra enemigos afectados por Stomp — mismo par de cross-ability que ya
-se anota en `../Rhino-Charge/Rhino-Charge.md`.
+Rhino Charge hace +100% daño contra enemigos afectados por Stomp. Exodia Contagion aplica el mismo
+tipo de efecto y también aumenta el daño de Charge.
 
 ## Fuentes
 

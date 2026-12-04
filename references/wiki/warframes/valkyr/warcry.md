@@ -4,7 +4,7 @@
 > Rol: habilidad 2 de Valkyr — aura en Affinity Range que da Attack Speed y Armor a ella y a sus aliados
 > Fuente de verdad de: los valores por rank de ambos buffs · **dónde compone cada uno** (attack speed aditivo a los mods; armor sobre la armadura **base** de quien lo recibe) y sus dos fórmulas con ejemplo · a qué entidades alcanza · qué lo disipa y qué se recupera · las dos sinergias (Hysteria ×3, carga de Rage) · el valor reducido al subsumirla
 > No usar para: los stats base de Valkyr · su pasiva (ver [`passive.md`](passive.md)) · *Hysteria* ni el resto de sus habilidades · las reglas generales de armadura (ver [`../../mechanics/armor.md`](../../mechanics/armor.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Warcry
 > Fuente actualizada: 2026-07-10
 > Raw: warcry.wikitext

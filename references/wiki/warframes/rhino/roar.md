@@ -1,7 +1,7 @@
 # Roar — Rhino (habilidad 3)
 
 > No usar para: el modelado de Roar hacia el motor
-> Última actualización: 2026-07-16
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Roar#Info
 > Fuente actualizada: 2026-07-10
 > Raw: roar.wikitext

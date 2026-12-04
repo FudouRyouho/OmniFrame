@@ -75,7 +75,7 @@
 **This mod's damage resistance takes effect immediately upon receiving damage, while the Sentient's take effect upon reaching certain health thresholds.
 **This mod's damage resistance gradually builds up to 90%, while the Sentient's max out instantly.
 **This mod can have all damage types resisted simultaneously, while the Sentient's can only have up to a maximum of four resistances.
-
+*The card image shows {{WF|Atlas}} holding the {{Weapon|Silva & Aegis}}.
 ==Bugs==
 *Some enemy attacks will instantly max your resistance to 90% to that damage type, such as a [[Heavy Gunner]] hitting you with her weapon when you get close, or her ground slam.
 

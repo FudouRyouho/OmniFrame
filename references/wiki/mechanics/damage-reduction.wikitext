@@ -26,6 +26,7 @@ In the case of [[Armor|armored]] targets (players and enemies), the modified dam
 &= \text{Damage Dealt} \times \text{Total Damage Multiplier from Pure Damage Reduction} \times \text{Total Damage Multiplier from Armor}
 \end{aligned}
 </math>
+To calculate the damage reduction ''percentage'' from any amount of armor (for informative purposes), use the following: <math>\frac{Armor}{Armor + 300} \times 100</math>
 
 For example, if 100 pure {{D|Impact}} damage is dealt to a player with 500 armor, the amount of damage they receive will be:
 :{{Math|{{D|Impact|100}} {{mul}} 300/(300 + 500)|mt=y}}
@@ -120,6 +121,7 @@ This form of damage reduction is usually temporary or conditional, unlike armor,
 |-|Mesa={{:Shatter Shield}}
 |-|Mirage={{:Eclipse}}
 |-|Nova={{:Null Star}}
+|-|Sirius={{:Light's Sanctuary}}
 |-|Titania={{:Tribute}}
 |-|Trinity={{:Blessing}}
 }}

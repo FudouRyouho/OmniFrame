@@ -4,7 +4,7 @@
 > Rol: habilidad 3 de Hydroid — roba armadura a los enemigos en pantalla y la convierte en armadura propia **y** en daño Corrosive, ambos escalados por cuántos enemigos y cuántos status consumió
 > Fuente de verdad de: los dos ejes del buff y sus valores por rank · **que el contador es doble** (por enemigo *y* por status Corrosive consumido) · los dos caps · que el requisito es estar **en cámara**, no línea de vista · qué pasa al recastear sin enemigos · que el daño **no** alcanza a las habilidades infundidas por Helminth
 > No usar para: los stats base de Hydroid · su pasiva ni el resto de sus habilidades · la ley de armadura o del status Corrosive (ver [`../../mechanics/armor.md`](../../mechanics/armor.md), [`../../mechanics/status-effects.md`](../../mechanics/status-effects.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Plunder
 > Fuente actualizada: 2026-01-05
 > Raw: plunder.wikitext

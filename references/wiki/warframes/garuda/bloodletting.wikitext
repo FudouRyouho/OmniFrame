@@ -1,3 +1,4 @@
+{{Navigation|Dread Mirror|Blood Altar|Bloodletting|Seeking Talons}}
 <onlyinclude>{{AbilityU10.3
 | name = Bloodletting
 | gameimage = Bloodletting130xWhite.png
@@ -38,15 +39,12 @@
 **Slotting {{Resource|Azure Archon Shard}}s for extra Armor instead of extra Energy grants Garuda more effective hitpoints since {{M|Quick Thinking}} benefits from Armor.
 *If a Garuda player wishes to take advantage of the reworked passive to further amplify damage output, Helminth can replace Bloodletting with another damage-related self buff ability, such as {{WF|Xaku}}'s {{A|Xata's Whisper}} or {{WF|Mirage}}'s {{A|Eclipse}}, as these abilities synergize well with the damage buff and Garuda's own {{A|Seeking Talons}}, while still maintaining self-survival options with {{A|Dread Mirror}} and Blood Altar.
 **In exchange for losing this ability to generate Energy, Garuda can equip {{M|Rage}} or {{M|Hunter Adrenaline}} so she gains Energy while taking damage - which will be offset by a nearby Blood Altar.
-<noinclude>
-| max            = {{WFmax|main|garuda3}}
-</noinclude>
-| bugs = |
+| bugs = 
 }}</onlyinclude>
 
 ==See also==
 *{{WF|Garuda}}
-__NOTOC__
+
 [[de:Aderlass]]
 [[es:Flebotomía]]
 [[fr:Saignée]]

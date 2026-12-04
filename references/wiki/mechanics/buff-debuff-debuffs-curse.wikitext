@@ -9,7 +9,7 @@ Debuffs that apply a temporary or permanent negative effect that cripple the tar
 | [[Armor]] Reduction || Enemy ||align="left"|
 A portion (or the entirety) of a target armor is removed.
 *{{WF|Ash}}'s {{M|Seeking Shuriken}}
-*{{WF|Banshee}}'s {{M|Sonic Fracture}}
+*{{WF|Banshee}}'s {{A|Sonic Boom}}
 *{{WF|Ember}}'s {{A|Fire Blast}}
 *{{WF|Frost}}'s {{A|Avalanche}}
 *{{WF|Gauss}}' {{A|Thermal Sunder}} while {{A|Redline}} is active

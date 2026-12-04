@@ -4,7 +4,7 @@
 > Rol: los seis tipos de daño que no son ni físicos ni elementales — qué ignoran, qué status tienen (casi ninguno) y de dónde salen
 > Fuente de verdad de: **Cinematic es el daño de los ticks de Slash**, y qué ignora exactamente · la diferencia Cinematic ↔ True · la vulnerabilidad de Status Chance de Tau · el Bullet Attractor de Void y su lista de usos no-daño · que Energy Drain es el daño que consume energía del jugador · quién resiste Tau
 > No usar para: la taxonomía general y los códigos `DT_*` — ver [`damage-types.md`](damage-types.md)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Cinematic_Damage · https://wiki.warframe.com/w/Damage/True_Damage · https://wiki.warframe.com/w/Damage/Void_Damage · https://wiki.warframe.com/w/Damage/Tau_Damage · https://wiki.warframe.com/w/Damage/Shield_Drain_Damage · https://wiki.warframe.com/w/Damage/Energy_Drain_Damage
 > Fuente actualizada: 2026-07-22
 > Raw: damage-cinematic-damage.wikitext · damage-true-damage.wikitext · damage-void-damage.wikitext · damage-tau-damage.wikitext · damage-shield-drain-damage.wikitext · damage-energy-drain-damage.wikitext
@@ -70,8 +70,9 @@ Las diferencias declaradas:
 
 ## Void
 
-Casi exclusivo de **Operators, sus Amps y Xaku**. Neutro contra todo salvo **×1.5 contra Zariman y
-Overguard**.
+Presente en **Operators, sus Amps y Xaku**, entre otras fuentes: Astral Bond permite a compañeros
+infligirlo y Nonono lo otorga a las armas del jugador durante 90 segundos. Es neutro contra todo
+salvo **×1.5 contra Zariman y Overguard**.
 
 ### Bullet Attractor
 
@@ -105,7 +106,8 @@ las formas espectrales de Thrax Centurion y Thrax Legatus, y la forma etérea de
 > castigan las resistencias de las condiciones de Sortie (Physical/Elemental Enhancement).
 
 > El Void de **Xaku** es una versión recortada: sólo proccea Bullet Attractor y resetea resistencias
-> Sentient —y sólo con Xata's Whisper y el Deny de The Lost—. No bypasea invulnerabilidades de
+> Sentient —y sólo con Xata's Whisper y el Deny de The Lost—. Paracesis de rango 40, el pulso de
+Shedu al agotar munición y Radial Howl también eliminan adaptaciones. El Void de Xaku no bypasea invulnerabilidades de
 > Eidolon ni cambia la debilidad del Profit-Taker. El bonus contra Overguard y Zariman sí lo
 > conserva en todas sus habilidades.
 
@@ -149,10 +151,9 @@ Polarize (Mag).
 **Se aplica directo a la barra de energía del jugador.** Modificadores neutros contra todos los tipos
 de salud. Sin procs propios.
 
-> ⚠️ La página es un `{{Stub}}` con `{{UpdateMe}}`: sus secciones *Mechanics* y *Status Effects*
-> están **vacías**. El único caso concreto documentado en la wiki vive en otra página — el proc de
-> Magnetic sobre un Tenno, que drena **30 de energía por segundo durante 3 s** (4 ticks, 120 de
-> energía). Ver [`damage-elemental-combined.md`](damage-elemental-combined.md#sobre-tenno).
+> ⚠️ La página es un `{{Stub}}` con `{{UpdateMe}}`. Describe el proc de Magnetic sobre un Tenno,
+> que drena **30 de energía por tick durante 3 s** (4 ticks, 120 de energía), y llama al Energy
+> Drain un status effect. Ver [`damage-elemental-combined.md`](damage-elemental-combined.md#sobre-tenno).
 
 ## Fuentes
 

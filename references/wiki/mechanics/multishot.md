@@ -4,7 +4,7 @@
 > Rol: fórmula de multishot y sus tres comportamientos distintos — proyectiles, armas continuas y casos que no lo reciben
 > Fuente de verdad de: cálculo del conteo de proyectiles, por qué en beams el status se afecta dos veces pero el crítico no, qué queda fuera del multishot
 > No usar para: el catálogo de armas con multishot innato ni la lista completa de mods (están en el raw)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Multishot
 > Fuente actualizada: 2026-07-07
 > Raw: multishot.wikitext
@@ -49,7 +49,7 @@ tick de daño**. Ese tick combinado tiene:
 | **Status Chance** | la **suma** de los haces individuales |
 | **Critical Chance** | **la de un solo haz** — no escala |
 
-**Consecuencia:** el output de los status **dañinos** (Slash, Heat, Toxin, Electricity, Gas) se ve
+**Consecuencia:** el output de los status **dañinos** (Slash, Heat, Toxin, Electricity, Blast, Gas) se ve
 afectado **dos veces** por el multishot — una por el daño del tick y otra por la chance de proc.
 
 Ejemplo del raw, con 40% de status y multishot 2.5:
@@ -99,7 +99,7 @@ Desde la versión 38 existen los **Acuity Mods**, que **impiden que el multishot
 cualquier medio** —incluidas las penalidades de Rivens— a cambio de aumentar el daño y la critical
 chance **contra weak points** (→ [`enemy-body-parts.md`](enemy-body-parts.md)).
 
-Con uno instalado, la UI del arsenal muestra un candado junto al valor de multishot. A la versión 41
+Con uno instalado, la UI del arsenal muestra un candado junto al valor de multishot. A la versión 44
 existen dos: **Primary Acuity** (rifles) y **Pistol Acuity** (secundarias).
 
 ## Fuentes

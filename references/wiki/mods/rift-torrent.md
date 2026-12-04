@@ -4,7 +4,7 @@
 > Rol: Warframe Augment Mod de *Rift Surge* — da daño a Limbo **por cada enemigo con Rift Surge**, mientras esté en el Rift Plane
 > Fuente de verdad de: los valores por rank · **que el bonus se multiplica por la cantidad de enemigos afectados**, con su fórmula · que es aditivo al pool de Serration/Hornet Strike · que el enemigo **no** necesita estar en el Rift · que varios Limbos comparten y suman sus bonos · el doble conteo con Exodia Contagion y glaives
 > No usar para: los stats base ni las habilidades de Limbo · la mecánica del Rift Plane
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Rift_Torrent
 > Fuente actualizada: 2026-02-12
 > Raw: rift-torrent.wikitext
@@ -44,12 +44,18 @@ Daño = Base × (1 + Bonus × (1 + Ability Strength) × Enemigos afectados + Dam
 
 ## Casos de doble aplicación
 
-Con *Exodia Contagion* y con explosiones de glaive, Rift Torrent **se aplica dos veces**. Para la
+Con *Exodia Contagion*, explosiones de glaive y las chispas de *Breach Surge*, Rift Torrent
+**se aplica dos veces**. En las chispas, se aplica al golpe inicial y otra vez a las propias chispas. Para la
 explosión de glaive:
 
 ```
 Explosión = Base × (1 + Damage Mods + Rift Torrent) × (1 + Rift Torrent + Vigorous Swap + Power Throw)
 ```
+
+## Bugs conocidos
+
+En *The Circuit*, el buff no se elimina al pasar a la siguiente etapa y puede acumularse sin límite.
+La wiki señala que se verificó por última vez el 2026-10-08.
 
 ## Con qué se combina
 

@@ -1,6 +1,6 @@
 {{UpdateMe}}
 {{ArcaneBox}}
-'''Melee Afflictions''' is a [[Arcane Enhancement|Melee Arcane]] that adds additional stacks to existing [[Status Effect]]s on enemies that are knocked down or flung by melee attacks.
+'''Melee Afflictions''' is a [[Arcane Enhancement|Melee Arcane]] that adds additional stacks to every existing [[Status Effect]] on enemies that are knocked down or flung by melee attacks.
 
 ==Effect==
 {| class="emodtable"
@@ -22,7 +22,8 @@
 |-
 |}
 
-{{Acquisition|Melee Afflictions can be obtained from [[Ascension]]'s optional [[Sisters of Parvos (Ascension Mode)|Sister of Parvos]], summoned by acquiring 3 Sister Beacons during the elevator ride. Alternatively it can be purchased from [[Ordis]] in the [[Drifter's Camp]] for 10 {{Resource|Vestigial Motes}}, for a total of 210 for max rank.}}
+{{Acquisition|*Melee Afflictions can be obtained from [[Ascension]]'s optional [[Sisters of Parvos (Ascension Mode)|Sister of Parvos]], summoned by acquiring 3 Sister Beacons during the elevator ride.
+*It can be purchased from [[Ordis]] in the [[Drifter's Camp]] for 10 {{Resource|Vestigial Motes}}, for a total of 210 for max rank.}}
 
 ==Damage Calculation==
 For damaging status effects, each time {{Arcane|Melee Afflictions}} is triggered, the damage of each added stack is calculated as follows. There are 4 main parts, 1. Damage of individual Status procs, 2. The average of all Status procs for each [[Status Effect]], 3. The sum of all the average [[Status Effect]] damage, 4. The calculation of new [[Status Effect]] damages for procs that are present on the target.
@@ -62,7 +63,7 @@ For damaging status effects, each time {{Arcane|Melee Afflictions}} is triggered
 &\qquad \times \text {(1 + Melee Faction Bonuses)} \\
 \end{aligned}
 }</math>
-#Affliction Damage Hit is used to find the Damage Over Time of all [[Status Effect]] types present. Modifiers that are consider are the same as the normal calculation for respective [[Status Effect]] types. [[Faction Damage Bonus|Faction Damage Bonuses]], and [[Status_Effect#Status_Damage_2|Status Damage Bonuses]] that are present on the melee weapon are applied to [[Status Effect|Status Effects]].
+#Affliction Damage Hit is used to find the Damage Over Time of all [[Status Effect]] types present. Modifiers that are considerd are the same as the normal calculation for respective [[Status Effect]] types. [[Faction Damage Bonus|Faction Damage Bonuses]], and [[Status_Effect#Status_Damage_2|Status Damage Bonuses]] that are present on the melee weapon are applied to [[Status Effect|Status Effects]].
 #*<math>{
 \begin{aligned}
 &\qquad \\
@@ -77,7 +78,7 @@ For damaging status effects, each time {{Arcane|Melee Afflictions}} is triggered
 }</math>
 #*Only {{D|Toxin}} and {{D|Electricity}} statuses can benefit from Elemental Damage Bonuses.
 #*{{D|Heat}} damage will not benefit from Elemental and Faction Damage [[Faction Damage Bonus|Faction Damage Bonuses]] on the melee weapon, unless the melee weapon was the source of the first heat status on the enemy. See [[Heat Inherit]].
-#*{{D|Blast}} does use Affliction Damage to calculated the damage of new status procs are added by {{Arcane|Melee Afflictions}}.
+#*{{D|Blast}} does use Affliction Damage to calculate the damage of new status procs are added by {{Arcane|Melee Afflictions}}.
 ==Trigger==
 {{D|Knockdown}}, {{D|Lifted}}, or {{D|Ragdoll}} procs will not trigger {{Arcane|Melee Afflictions}} depending on the enemy state. See the table below for the known interactions as of {{ver|39}}.<ref>Data sourced from jWFlab https://jwflab.com/en/melee-afflictions-enemy-state/</ref>
 {| class="wikitable"
@@ -204,7 +205,7 @@ For damaging status effects, each time {{Arcane|Melee Afflictions}} is triggered
 *{{D|Blast}} is best used to do big instances of damage once Damage Over Time status effects have had some damage built up.
 *{{D|Heat}} is best used to compound the damage on enemies because of [[Heat Inherit]].
 *Combined elemental mods on your Melee like modded {{D|Magnetic}}, {{D|Corrosive}}, and {{D|Viral}} can still apply elemental bonuses to {{D|Toxin}}, and {{D|Electricity}} . {{D|Heat}} must be applied by the weapon to use elemental mods. Incarnons or other weapons that forces {{D|Heat}} to proc can use combined elements mods on  your melee like {{D|Gas}}, {{D|Blast}}, and {{D|Radiation}} for elemental bonuses to{{D|Heat}}  damage.
-
+*{{A|Exalted Blade}} will perform a + pattern wave on its heavy attacks. This wave is made out of 4 individual waves, being able to trigger 4 instances of  Melee Afflictions for a total of 28 status proc.
 ==Bugs==
 
 *{{D|Lifted}} procs add 12 stacks instead of 6.<br />

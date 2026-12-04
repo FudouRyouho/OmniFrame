@@ -1,7 +1,6 @@
 # Wrathful Advance — Kullervo (habilidad 1)
 
-> Última actualización: 2026-07-31 (re-verificado: la edición del 2026-07-29 movió el bloque
-> *Ability Synergy* al parámetro `|synergies =` de la plantilla — cambio estructural, cero dato)
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Wrathful_Advance
 > Fuente actualizada: 2026-07-29
 > Raw: wrathful-advance.wikitext

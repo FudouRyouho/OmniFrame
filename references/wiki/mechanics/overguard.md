@@ -4,7 +4,7 @@
 > Rol: mecánica de Overguard — capa por delante de Shield y Health, con reglas propias y **distintas** entre jugador y enemigo
 > Fuente de verdad de: vulnerabilidades y fuentes que amplifican daño al Overguard, qué DR le aplica y cuál no, la diferencia jugador↔enemigo en CC y en el gate, el CC que lo bypasea
 > No usar para: la tabla de enemigos con Overguard ni el catálogo completo de fuentes de player Overguard (están en el raw) · el escalado por nivel (→ `enemy-level-scaling.md`)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Overguard
 > Fuente actualizada: 2026-07-28
 > Raw: overguard.wikitext
@@ -70,8 +70,10 @@ interrumpen y arrastran.
 > ⚠️ La wiki marca esta sección con `{{UpdateMe}}`.
 
 - Procs de **Cold** (hasta 4 stacks) y el efecto de bala de los procs de **Void**.
+- **Silence** de Banshee o de Noctua con Noctua Swarm (Dante) silencia a través del Overguard,
+  pero no aplica el stun asociado.
 - **Taunt / Threat Level** — la presencia de Overguard no altera el comportamiento del enemigo:
-  Decoy (Loki), Chaos (Nyx), Mallet (Octavia), Razorflies (Titania).
+  Decoy (Loki), Chaos (Nyx), Mallet (Octavia), Razorflies (Titania), Noctua Swarm (Dante).
 - **Switch Teleport** (Loki): el enemigo no queda desorientado al teleportarse.
 - **Discharge** (Volt): detiene el movimiento, pero no sus acciones.
 - **Shadowgraph** (Follie): la cápsula de defensa distrae a parte de los enemigos.
@@ -92,6 +94,12 @@ pero **es la misma cantidad en todos los tipos de Eximus**. La fórmula vive en
 [`enemy-level-scaling.md`](enemy-level-scaling.md).
 
 Caso particular: dispararle el casco a un **Nox** le remueve el Overguard de inmediato.
+
+## Límites y drenaje de energía
+
+Una fuente con máximo de Overguard no puede restaurarlo por encima de ese límite; combinar fuentes
+sí afecta el máximo. El Overguard del jugador también protege contra efectos que drenan energía,
+como el aura de Ancient Disruptor y el debuff de Disruption.
 
 ## Conversión de daño a energía
 

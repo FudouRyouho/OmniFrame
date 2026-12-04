@@ -4,7 +4,7 @@
 > Rol: habilidad 3 de Chroma — aura de escuadrón con **dos medidores independientes**: *Scorn* (armadura) y *Fury* (daño de arma), que se llenan por lo que le pasa a Chroma
 > Fuente de verdad de: qué llena cada medidor y a qué tasa · los topes de ambos · cuánto shield/health hay que perder o cuántas kills hacen falta para maximizarlos · **que ambos son multiplicadores aditivos** que se suman con *Steel Fiber* y *Serration*, con sus dos fórmulas · el comportamiento del recast con más strength
 > No usar para: los stats base de Chroma · *Elemental Ward*, *Effigy* ni el resto de sus habilidades · la ley de armadura (ver [`../../mechanics/armor.md`](../../mechanics/armor.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Vex_Armor
 > Fuente actualizada: 2026-06-02
 > Raw: vex-armor.wikitext
@@ -49,7 +49,8 @@ Daño     = Base × (1 + Damage Mods + Fury × (1 + Strength Mods))
 Es la **misma forma** que la armadura de *Warcry* ([`../valkyr/warcry.md`](../valkyr/warcry.md)): sobre
 la base, en el mismo pool que los mods.
 
-Los buffs de **varios Chromas stackean entre sí**.
+Los buffs de **varios Chromas stackean entre sí**. En *Exodia Contagion* y explosiones de glaive,
+Fury se aplica una vez aditivamente con efectos como *Pressure Point* y otra multiplicativamente.
 
 ## Casteo y recast
 

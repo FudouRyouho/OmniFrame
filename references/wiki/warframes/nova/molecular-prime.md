@@ -4,7 +4,7 @@
 > Rol: habilidad 4 de Nova — **dos casteos** sobre una onda expansiva: tap ralentiza, hold acelera; en ambos casos deja a los enemigos con **+100% de vulnerabilidad al daño** y detonando al morir
 > Fuente de verdad de: que el modo lo elige el casteo (tap/hold) · los valores por rank y los dos caps · **que la vulnerabilidad al daño es +100% fijo, sin escalar con Strength** · la fórmula del radio de onda y su velocidad de propagación · que la explosión cuenta como **hit de arma** y hereda rasgos del arma que dio el golpe mortal
 > No usar para: los stats base de Nova · el resto de sus habilidades · la ley de damage falloff (ver [`../../mechanics/damage-falloff.md`](../../mechanics/damage-falloff.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Molecular_Prime
 > Fuente actualizada: 2026-07-27
 > Raw: molecular-prime.wikitext
@@ -48,10 +48,11 @@ arma que dio el golpe mortal**, y por eso hereda sus rasgos, propagándolos por 
 - **Faction damage** del arma que mató aplica a la explosión.
 - Los mods elementalistas aplican a sus procs de Blast.
 - Matar con melee permite que la explosión sea **Stealth Hit** (+700%).
-- Dispara arcanos de arma: *Melee Influence* en kill melee, *Secondary Fortifier* contra overguard,
+- Dispara arcanos de arma: *Melee Influence* en kill melee, *Melee Careen* contra enemigos congelados, *Secondary Fortifier* contra overguard,
   *Secondary Encumber* (24% de status extra), y acumula *Merciless*, *Dexterity* y *Deadhead*.
-- Matar con *Toxic Lash*, *Xata's Whisper*, *Demonium*, *Resupply* o *Silken Stride* activos agrega
-  **otra instancia de daño**.
+- Los efectos de **golpe extra** agregan otra instancia de daño: el cargador Heat de *Reconifex*,
+  *Demonium*, *Gastroparesis*, *Resupply*, *Sangodae*, *Seeking Talons*, *Silken Stride*,
+  *Toxic Lash* y *Xata's Whisper*.
 
 ## Sinergia con la pasiva
 

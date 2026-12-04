@@ -1,3 +1,4 @@
+{{Navigation|Noctua|Light Verse|Dark Verse|Final Verse}}
 <onlyinclude>{{AbilityU10.3
 | name = Final Verse
 | gameimage = FinalVerseIcon.png
@@ -69,13 +70,17 @@ PAGEFLIGHT: A Dark Verse followed by a Light Verse summons Paragrimms that swoop
 ***Projectile is '''not''' affected by [[Multishot]].
 **Targets the enemy last struck by its warded player, firing a maximum of once every <u>'''0.333'''</u> seconds.
 ***Fire rate of <u>'''3'''</u> is '''not''' affected by fire rate bonuses.
+***Wordwarden targets the enemy's head hitbox if the player's attack was a headshot, and otherwise targets the center of the enemy hitbox. 
 **Will not use the [[Alternate Fire]] and thus cannot trigger [[:Category:Invocation Mods|Invocation Mods]].  Will also not trigger [[:Category:Canticle Mods|Canticle Mods]].
 **Can trigger mods and Arcanes such as {{M|Archon Stretch}} (provided the Exalted Noctua has {{D|Electricity}} modded onto it) or {{Arcane|Secondary Encumber}}.
 ***{{M|Galvanized Shot}}'s damage bonus does not scale correctly. On direct hits and homing fragments, it acts like the base damage is '''200''' (rather than 125), regardless of ability strength. 
 *'''Ability Synergy:'''
 **Kills from Wordwarden Noctua [[Dante/Abilities#Passive|passively]] scan enemies into the [[Codex]]. Wordwarden Noctua also gains <u>'''50%'''</u> [[Status Chance]] against enemies that have been fully scanned.
 **Wordwarden inherits [[Mods]] placed on {{Weapon|Noctua}} and splits page fragments on hit that charge the held {{A|Noctua}}'s alt-fire. 
-
+**Inherits Noctua's stats, including the effects of {{Stat|Ability Strength}} on Noctua's base damage. 
+*'''Notes:'''
+**Damage dealt by the extra hit of {{A|Xata's Whisper}} or a {{D|Blast}} status effect can cause Wordwarden to attack.
+**If a Helminth ability is subsumed over Noctua, Wordwarden can still be cast. Ability strength and mods installed on Noctua will still function as normal.  
 {{!}}-{{!}}Pageflight=
 <div style="display:none;">'''Pageflight'''<br></div>
 *Written with first Dark and last Light pages (default {{Keybind|3}} then {{Keybind|2}}). '''Pageflight''' summons <u>'''3'''</u> spectral [[Paragrimm]]s with high [[Threat Level]] that fly around for the story duration and attack enemies within <u>'''30'''</u> meters, dealing {{Stat|Ability Strength|icon=only}}'''150 / 200 / 250 / 300''' {{D|Slash}} damage, status, and {{D|Stagger}}. Enemies hit by Paragrimms also receive {{Stat|Ability Strength|icon=only}}'''35% / 40% / 45% / 50%''' [[Status Chance]] vulnerability and {{Stat|Ability Strength|icon=only}}'''35% / 40% / 45% / 50%''' increased Status Damage for {{Stat|Ability Duration|icon=only}}'''15 / 20 / 25 / 30''' seconds.
@@ -83,7 +88,7 @@ PAGEFLIGHT: A Dark Verse followed by a Light Verse summons Paragrimms that swoop
 ***Does '''not''' affect the number of statuses from forced status procs, such as those in many melee combos, {{Weapon|Epitaph}}'s cold proc on uncharged shot AoE, or {{Weapon|Daikyu}}'s impact proc on hit.
 **Status damage increase is multiplicative to other sources of status damage.
 **Enemies debuffed by the Paragrimms are visually surrounded by an upsurging double helix.
-*Pageflight Paragrimms are summoned allies with diverse properties and behaviors:
+*Pageflight Paragrimms are [[Summons]] with diverse properties and behaviors:
 **[[Invulnerable]] and intangible, able to phase through enemy attacks, solid entities and obstacles in the environment.
 **Are affected by {{M|Summoner's Wrath}}, {{Arcane|Arcane Camisado}}, and {{Arcane|Theorem Infection}}.
 ***Slash status effects from the Paragrimms do not double dip on the Summoner's Wrath bonus, despite it being a faction damage bonus (bug).
@@ -106,3 +111,7 @@ PAGEFLIGHT: A Dark Verse followed by a Light Verse summons Paragrimms that swoop
 __NOTOC__
 [[Category:Dante]]
 [[fr:Verset Final]]
+[[Category:Line Of Sight Abilities]]
+[[Category:Slash Damage]]
+[[Category:Invulnerability]]
+[[Category:Damage Vulnerability]]
