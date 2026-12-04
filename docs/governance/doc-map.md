@@ -62,38 +62,22 @@ dedicada a "sanear docs" (evidencia: 5 commits/14 docs tocados en una semana de 
 
 ## 3. Registro de la campaña — reducción de caos (COMPLETA)
 
-Foco en reducir caos del corpus. A — `Project/data` eliminado (1.9 MB huérfano/regenerable). Históricos
-lote 1 — `multishot-profiles.md` → `docs-archive/historical/`. B — dispersión: `naming-conventions.md` ↔
-`nomenclature-grammar.md` no eran duplicados, desambiguados con cross-link (la dispersión cross-doc
-literal casi no existe; el bloat reducible es cualitativo intra-doc, atendido en §7). C — contraste
-docs↔código engine: colisión `OQ-ENGINE-3` → renumerada `OQ-ENGINE-7`.
+La clasificación de documentos y el criterio de archivado vigentes están en §§1–2 de este documento.
+La historia de la campaña queda en Git.
 
 ---
 
 ## 4. Contraste docs↔código — dominio engine (COMPLETA)
 
-Resultado vigente: `engine/status.md` es el estado vivo (reescrito completo, drift severo
-pre-reestructura). `engine-audit.md` es snapshot histórico congelado (banner propio, `Estado: histórico`).
-El cluster `engine/design/` (blueprint pre-implementación) trae su propio estado de sincronización y
-apunta los gaps de diseño no implementado — ver [`engine/design/README.md`](../domains/engine/design/README.md).
-Detalle de la reconciliación en commits de la rama `refactor/core-stage0-restructure` (§7).
+El estado operativo del motor vive en [`engine/status.md`](../domains/engine/status.md); el blueprint
+y sus límites de sincronización están en [`engine/design/README.md`](../domains/engine/design/README.md).
 
 ---
 
 ## 5. Saneamiento de `references/wiki/` (COMPLETA)
 
-Hallazgo: `references/wiki/` tenía contaminación sistémica de vocablo del proyecto (18/18 docs raíz +
-8 híbridos mal ubicados en `docs/data/references/wiki/`). Campaña completa: ~26 docs saneados a wiki
-pura, `damage-reduction.md` fusionado, subárbol `docs/data/references/wiki/` eliminado, punteros
-actualizados, suite verde. Commit range en la rama de la época.
-
-**Regla durable** (contaminación de vocablo, wiki pura) migrada a
-[`references/wiki/README.md`](../../references/wiki/README.md) — ya no vive acá.
-
-**Pendiente menor — CERRADO:** la porción wiki-pura (roll per-pellet, fórmula de procs) ya
-estaba capturada en `references/wiki/mechanics/status-effects.md` §Aplicación (barrido, no
-en archivo separado). Al verificar se encontró drift real: `status-chance-mechanics.md` afirmaba un
-mecanismo ">100% garantiza 1 + priorización por daño" que la wiki no confirma — corregido contra fuente.
+La regla vigente para mantener `references/wiki/` como referencia de la fuente está en
+[`references/wiki/README.md`](../../references/wiki/README.md).
 
 ---
 
@@ -119,17 +103,5 @@ des-fusionar `SLOT_DEFINITIONS`— y el prototipo de exaltadas (`OQ-ENGINE-11`).
 
 ## 7. Campaña de revisión de `docs/` (COMPLETA)
 
-Paso previo al merge de `refactor/core-stage0-restructure` a `master`: saneamiento (mecánico + honestidad)
-del corpus completo, no re-evaluación de arquitectura (esa queda para sesión aparte post-merge). Atacó el
-bloat cualitativo intra-doc identificado en §3 foco B. Hallazgo central: el bloat era **acreción-de-log**,
-no edad — docs viejos bien formados estaban limpios, el ruido vivía en los acretados (`current-state.md`,
-`open-questions.md`).
-
-Corpus completo (90 docs) pasado por Tandas 0–3 + pasada de drift: pre-flight mecánico sano (1 fix CRLF),
-núcleo de lectura obligatoria podado (`current-state.md` −31%, `open-questions.md` podado, `decisions.md`
-D-7 comprimido), drift cerrado contra código real (`engine/status.md` reescrito completo, `decision-frontier.md`,
-`integration/README.md`), contratos SSoT-vivo saneados (`engine-audit.md` congelado, `transition-residues.md`
-archivado, cluster `engine/design/` 7 docs traído al presente), tier referencia/reports confirmado limpio
-(nada archivable, todo con ≥1 cita).
-
-El detalle por tanda (versiones bumpeadas, líneas exactas) vive en git.
+La documentación activa describe el estado vigente; las reglas de edición y enrutamiento están en
+[`docs/AGENTS.md`](../AGENTS.md). El historial de la campaña queda en Git.

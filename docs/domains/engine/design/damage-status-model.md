@@ -391,7 +391,9 @@ status-effects.md §Aplicación` (mecanismo confirmado con cita literal + nota d
 1. **Por pellet** (multishot) — cada pellet es un roll independiente al Status Chance nominal del arma,
    **sin dividirse** entre pellets. Confirmado con fundamento histórico: desde el parche `27.2` el SC de
    Arsenal ya es la probabilidad real por pellet (antes venía inflado por multishot en el display); las
-   escopetas tienen su ajuste ×3+ horneado en el dato base — sin caso especial que modelar.
+   escopetas tienen su ajuste ×3+ horneado en el dato base — sin caso especial que modelar. Para el
+   bonus flat de Racking Wrath y su divisor pendiente en Incarnon, ver
+   [`status-chance-mechanics.md`](../../../data/references/status-chance-mechanics.md) y #117.
 2. **Por hit, cuando el SC de ese pellet supera 100%** — un mismo hit puede disparar N>1 proc-slots.
    Cada slot dibuja su tipo de forma **independiente y ponderada** (`procWeightByType`,
    `Damage÷TotalDamage`), **incluida la porción garantizada** — el mismo tipo puede repetirse varias
