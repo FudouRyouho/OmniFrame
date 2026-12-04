@@ -17,11 +17,13 @@ base; el `Module:Enemies/data/<facción>` del wiki (cosechado por `EnemyScraper`
 `omniframe-items/enrich.mjs`) da lo que aquél no trae. El schema es deliberadamente **plano y chico**:
 entra lo que existe en el juego, no una estructura anticipada.
 
-> 🚨 **La mitad "export" de esa fuente está muerta.** DE **no expone enemigos**: no existe
-> `ExportEnemies` en el Public Export (ver [`../../../domains/source/public-export.md`](../../../domains/source/public-export.md)),
-> y el `Enemy.json` de upstream es un **fósil sin tocar desde 2019-12-04** — su contenido corta en Orb
-> Vallis, sin un solo enemigo de Deimos/Narmer/Zariman/Duviri/1999. Todo lo que este schema atribuye
-> "al export" son datos de 2019. **La única fuente viva de enemigos es el wiki.**
+> 🚨 **La mitad "export" de esa fuente es un fósil, no un export vigente.** El Public Export actual no
+> trae enemigos: no existe `ExportEnemies` (ver [`../../../domains/source/public-export.md`](../../../domains/source/public-export.md)).
+> El `Enemy.json` de upstream es un **fósil sin tocar desde 2019-12-04** — su contenido corta en Orb
+> Vallis, sin un solo enemigo de Deimos/Narmer/Zariman/Duviri/1999. Lo que este schema atribuye "al
+> export" es procedencia antigua (datos de 2019), no un dato de un export vigente. La wiki aporta
+> cobertura de enemigos modernos, pero es una fuente comunitaria: **el cruce wiki↔export mide
+> concordancia con la wiki, no determina la verdad del juego.**
 
 ---
 
@@ -199,12 +201,13 @@ y que la wiki respalda en sus dos mitades: `Boiler` 1200 → 1000, `Brood Mother
 §Escalado de Eximus.
 
 🔴 **Pero NO alcanza con aplicar el reemplazo sobre el dato de hoy — hacerlo produce Eximus más débiles
-que la unidad común, y el error es del `health`, no del `eximus_health`.** Los dos campos vienen de
+que la unidad común, y la discrepancia con la wiki está en `health`, no en `eximus_health`.** Los dos campos vienen de
 fuentes distintas (§1: `health` del export, `eximus_health` de la wiki) y **no son comparables entre
-sí**. Medido: de las 61 filas con `eximus_health != health`, **34 son artefactos** —la wiki dice que
-ambos valores son iguales y el que está viejo es `health`— y sólo 27 son diferencias reales. Peor sobre
-el subconjunto que rompe la escalera: de las **27 filas donde `eximus_health < health`, 23 caen** al
-revalidarlas contra el `Health` de la wiki y sobreviven 4. `eximus_health` coincide con
+sí**. Medido contra la wiki: de las 61 filas con `eximus_health != health`, en **34 la wiki declara
+ambos valores iguales**, o sea que `health` discrepa de ella (se lee como `health` desfasado; no está
+verificado contra el juego), y en 27 la diferencia también figura en la wiki. Peor sobre el subconjunto
+que rompe la escalera: de las **27 filas donde `eximus_health < health`, 23 dejan de cumplirlo** al
+compararlas con el `Health` de la wiki y 4 lo siguen cumpliendo. `eximus_health` coincide con
 `EximusHealth` en las 283 filas comparables; `health` difiere en 126 de 586.
 
 ⚠️ **Exacto como transcripción no es lo mismo que plausible.** La cosecha copia fielmente lo que la
@@ -234,8 +237,8 @@ sabemos". Se tratan como ausencia, que es lo que dicen.
   The Murmur (26), Techrot (13) ni Scaldra (9) llega al output, porque **todas esas facciones son
   posteriores a diciembre de 2019**. `enemy-scaling.ts` tiene coeficientes para ellas y `FACTION_BONUS`
   tiene bonus, contra enemigos que el proyecto no puede instanciar. Cerrar el hueco = cosechar también
-  `Health`/`Armor`/`Shield` del wiki y emitir las entradas wiki-only — que es el mismo movimiento que
-  invertir la política de fuente (fila 1 del inventario), no una decisión aparte.
+  datos base de otra fuente y emitir entradas adicionales. Incorporar los enemigos solo-wiki sin
+  reemplazar los stats fósiles es una alternativa a evaluar por separado de la prioridad de fuente (#99).
 - **`ExportRegions` trae contexto de combate vivo y sin usar:** los 269 nodos de `Node.json` tienen
   `minEnemyLevel`/`maxEnemyLevel` y `factionIndex`. Es dato fresco de DE sobre enemigos —el único que
   sobrevive— y permitiría anclar el nivel de simulación a misiones reales en vez de a un número
@@ -271,21 +274,21 @@ como default del oráculo) — no una lista nueva:
 | Security Camera | Corpus | health y shields coinciden |
 | **Elite Crewman** | Corpus | **health wiki 110 / export 60 · shields wiki 150 / export 200** |
 
-**Esto recorta el inventario a casi nada: 4 de 5 coinciden entre fuentes.** El conflicto de fuente
-—que sobre el catálogo entero es 22%/16%/38%— toca **un** enemigo del set. La base para el CLI no está
-bloqueada por él; lo que falta es un dato de codex sobre Elite Crewman.
+**Las fuentes coinciden en los campos comparados de 4 de 5 enemigos.** La discrepancia observada en
+el conjunto toca a Elite Crewman; esa comparación no valida los valores contra el juego. Falta evidencia
+independiente, incluido un posible contraste de códex para Elite Crewman.
 
 Ordenado por lo que bloquea esa base:
 
 | # | Qué verificar | Toca el set | Estado |
 |---|---|---|---|
-| 1 | ~~Ninguna fuente es confiable~~ → **el export está muerto y el wiki es la fuente viva.** Las divergencias (health 22%, armor 16%, shields 38%) no son un conflicto entre pares: son **seis años de reworks** que el fósil de 2019 nunca vio. El `fill-if-missing` que hace ganar al export está **al revés** | sí — todo el set | **resuelto en el diagnóstico; falta invertir la política de fuente** |
+| 1 | **Procedencia de los stats base.** El `Enemy.json` es un fósil de 2019 y no hay `ExportEnemies` vigente; la wiki aporta cobertura moderna, pero el cruce mide concordancia, no verdad del juego. Las divergencias wiki↔fósil (health 22%, armor 16%, shields 38%) no se atribuyen a una causa verificada: son coherentes con que el fósil no vio cambios posteriores a 2019, pero eso no está demostrado fila por fila. El `fill-if-missing` actual hace ganar al export (fósil) sobre el wiki | sí — todo el set | **prioridad de fuente sin decidir (#99)** |
 | 2 | **16 colisiones de nombre en el wiki.** Gana la primera; en `Bailiff` y `Heavy Gunner` las dos entradas son enemigos distintos con el mismo nombre display | no | diferido |
 | 3 | **`Ember Specter → Anarchs`**: un Specter clasificado en una facción de Höllvania. Sospecha de match espurio por nombre (el del export puede ser el Specter del jugador) | no | diferido |
 | 4 | **`base_level` sin contrastar.** 61 entradas con valor > 1 (Bombard 4, Eidolon ~15). Cambia `Δnivel`, y con él todo el escalado | no — los 5 son `base_level = 1` y ambas fuentes coinciden | diferido |
 
-Ninguna de las cuatro bloquea la base: la #1 se reduce a un enemigo y el resto cae fuera del set. Al
-agregar un enemigo al set, el paso previo es pasarlo por esta tabla.
+La #1 requiere evidencia para el enemigo discrepante; el resto de los casos observados cae fuera del
+set. Al agregar un enemigo al set, el paso previo es contrastar estos criterios.
 
 **Bonus, sin urgencia:** `wikiType` (taxonomía de rol del wiki: `Ranged` 297, `Melee` 119, `Boss` 56,
 `Field Boss` 32, `Specter` 19, `Objects`…) — cosechado y **no emitido**; es el mejor candidato para el
