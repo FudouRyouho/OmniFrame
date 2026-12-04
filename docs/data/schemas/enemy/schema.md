@@ -224,7 +224,9 @@ sabemos". Se tratan como ausencia, que es lo que dicen.
 ## 6. Gaps del data-set
 
 - **Sin consumidor todavía:** `eximus_health` y `weakpoints` se emiten por fidelidad (dato real del
-  juego), no porque el engine los use — no modela ni la variante Eximus ni los headshots.
+  juego), no porque el engine los use. El escenario puede declarar un Eximus con Overguard genérico,
+  pero estos campos no alimentan esa composición ni la resolución de headshots. Las excepciones por
+  subtipo siguen en #85.
 - **No se cosecha:** `Attacks` / `DamageDistribution` del wiki. Su consumidor (modelo de DR/EHP para
   builds tanque) no existe; se suma cuando el engine lo pida.
 - **⚠️ Facciones modernas ausentes: ley sin dato — y ya sabemos por qué.** El wiki tiene 1000 enemigos
