@@ -49,4 +49,4 @@ La wiki deja con `?` la duración de los ranks 0–2.
 
 ## Adquisición
 
-Rango **Genius** con Cephalon Suda, o **Partner** con The Perrin Sequence; 25 000 de crédito.
+Rango **Genius** con Cephalon Suda, o **Partner** con The Perrin Sequence; 25 000 de standing del sindicato.
