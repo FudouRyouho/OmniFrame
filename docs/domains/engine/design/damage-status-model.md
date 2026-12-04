@@ -178,8 +178,8 @@ DR de `resolveHit` reconciliada a `formulas/enemy/armor-mitigation.ts::damageRed
 `netArmor/(netArmor+300)`. **Sunset del `armorBypass`-por-elemento:** sin evidencia post-U36 de que un
 elemento "ignore" parte de la armor (`enemy-resistances.md` documenta bypasses fijos y mecánicos —
 Toxin/Slash-bleed/Magnetic/Viral — no "por fuerza del elemento contra armor"); era artefacto del modelo
-per-clase muerto, se elimina en vez de migrar. **No cierra `OQ-ENGINE-15`** (conflicto de 3 fórmulas de
-DR en la wiki) — sólo fuerza consistencia con la fórmula que el proyecto ya eligió en P1.
+per-clase muerto, se elimina en vez de migrar. **No cierra `OQ-ENGINE-15`**: la DR adoptada sigue
+pendiente de validación in-game; la reconciliación sólo fuerza consistencia con la fórmula elegida.
 
 Estresado con test real: `__tests__/resolvehit-dr.test.ts`, Arid Butcher @215 (armor=200, Toxin bypasa
 shields para aislar la capa salud+armor) — 100 dmg → **75.51** de daño a salud (DR 24.49%), contra 60

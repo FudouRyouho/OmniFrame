@@ -1513,8 +1513,8 @@ si el multiplicador se mueve, no se sabe cuál lo movió. Descarta a la Nukor pa
 innato → aplica los dos a la vez). `Lifted` (heavy slam) y `Knockdown` (jump kick) se inducen **sin aplicar
 ningún status elemental**, que es la propiedad que se necesita.
 
-**3. Enemigo sin armor.** Para no arrastrar la fórmula de DR, que sigue en conflicto de 3 vías
-(`OQ-ENGINE-15`). Sin armor, la cadena entre daño moddeado y daño aplicado tiene un eslabón menos.
+**3. Enemigo sin armor.** Para no depender de la fórmula de DR provisional, pendiente de validación
+in-game (`OQ-ENGINE-15`). Sin armor, la cadena entre daño moddeado y daño aplicado tiene un eslabón menos.
 
 **Predicción falsable:** con CO activo y **cero** status normales sobre el enemigo, aplicar sólo un
 `Lifted` o un `Knockdown` debe mover el daño si la wiki tiene razón, y no moverlo si el parche existió.
