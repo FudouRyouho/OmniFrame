@@ -210,10 +210,10 @@ que rompe la escalera: de las **27 filas donde `eximus_health < health`, 23 deja
 compararlas con el `Health` de la wiki y 4 lo siguen cumpliendo. `eximus_health` coincide con
 `EximusHealth` en las 283 filas comparables; `health` difiere en 126 de 586.
 
-⚠️ **Exacto como transcripción no es lo mismo que plausible.** La cosecha copia fielmente lo que la
-wiki declara, y la wiki declara `EximusHealth = 1` en al menos dos unidades Syzygy — un placeholder
-que la escalera tomaría como base real (**#60**). Un consumidor que confíe en el 283/283 hereda ese
-hueco. El consumidor de la escalera necesita las dos cosas resueltas antes de correr —
+⚠️ **Exacto como transcripción no es lo mismo que plausible.** El relevamiento de #60 registró
+`EximusHealth = 1` en dos unidades Syzygy: son valores sospechosos y posibles placeholders, pendientes
+de verificación. Una escalera que los consumiera los tomaría como base real. El 283/283 no resuelve
+ese hueco. El consumidor de la escalera necesita las dos cosas resueltas antes de correr —
 procedencia de `health` (**#57**) y plausibilidad de `eximus_health` (**#60**).
 
 Se guarda tal cual llega; el día que tenga consumidor, aplicar como reemplazo — no como suma — **y
