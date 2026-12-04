@@ -4,7 +4,7 @@ Rol: "Estado operativo de las fuentes de datos ajenas: qué las alimenta, qué t
 Impacto_ID: "D-Source-Status"
 Fidelidad_Fisica: "omniframe-items/"
 Fecha_de_creacion: "2026-07-23"
-Fecha_de_actualizacion: "2026-07-23"
+Fecha_de_actualizacion: "2026-12-04"
 ---
 
 # Source — estado de las fuentes ajenas
@@ -37,8 +37,10 @@ está en [`../../governance/open-questions.md`](../../governance/open-questions.
 | **`warframe-items` (WFCD)** | repo hermano que consume el export y lo parsea a `data/json/*` | vivo en armas/mods; **muerto en enemigos** | [`warframe-items.md`](warframe-items.md) |
 | **Cosecha wiki propia** | `omniframe-items` baja módulos Lua que el export no expone | vivo, mantenido por nosotros | [`warframe-items.md`](warframe-items.md) §Cosecha · [`wiki-modules.md`](wiki-modules.md) |
 
-La cadena real es `Public Export → warframe-items → omniframe-items → generate-data.ts → public/data`.
-Las dos primeras son ajenas; las dos últimas son nuestras.
+La cadena actual parte del Public Export y del código de cosecha y parseo local de
+`omniframe-items/harvest/`. El raw incorpora el `Enemy.json` fósil del clon; el loader lo enriquece
+con la cosecha wiki antes de que `generate-data.ts` emita `public/data`. El clon también aporta tipos
+e imágenes; su implementación upstream es referencia para contrastes.
 
 ## Lo que hay que saber antes de tocar datos
 
@@ -54,8 +56,9 @@ Las dos primeras son ajenas; las dos últimas son nuestras.
 ## Los comandos
 
 Todo desde `omniframe-items/`, y **en host, no en Docker** — necesitan salida a `origin.warframe.com`,
-a la wiki y a GitHub. El clon de `warframe-items` necesita sus propias deps (`npm install` allí): el
-build importa su código, y Node resuelve por la ubicación del importador.
+a la wiki y a GitHub. El build raw usa el código derivado de `omniframe-items/harvest/`, no el del
+clon; el clon de `warframe-items` sigue haciendo falta como fuente del fósil `Enemy.json`, de los
+tipos prestados y de `data/img`.
 
 | Comando | Qué hace | Cuándo |
 |---|---|---|
