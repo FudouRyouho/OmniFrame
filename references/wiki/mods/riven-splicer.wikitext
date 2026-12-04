@@ -1,0 +1,92 @@
+{{ResourceInfobox}}
+{{Quote|Used in the Mod Workbench to splice Riven traits into a new trait from a special pool of possibilities.|In-Game Description}}The Riven Splicer is a resource that can be used to merge the stats on a [[Riven Mods|Riven Mod]], creating a new stat.
+
+==Acquisition==
+Riven Splicers are obtained as a reward from [[The Icebind]] mission, initiated via [[Cephalon Melica]] at [[Yuvan Peak]]. Each successful completion guarantees one Riven Splicer, with a limit of 3 per week.
+
+==Mechanics==
+{{#section:Riven Mods|Spliceable_Details}}
+==All Combinations==
+{{#section:Riven Mods|Spliceable_Stats}}
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44.1.3}}
+*Fixed being unable to chatlink Riven Splicers.
+
+{{ver|44.1}}
+;'''RIVEN EXPANSION: RIVEN SPLICING'''
+The second half of our Riven Expansion arrives: Riven Splicing!
+
+With the use of '''Riven Splicers''', obtained exclusively from The Icebind gamemode, specific traits can be combined to create all-new '''spliced traits'''! When selecting a Riven Mod, a new Riven Splicing menu will appear. Opening this menu will display all owned Rivens, detailing which Rivens have valid trait combinations.
+
+Select any lit up Riven Mod to see which traits can be spliced! 
+
+'''Spliced traits require a combination of two specific traits to splice together''', with different combinations creating different outcomes! Combinations are pre-selected and confirmation is required before applying a spliced trait to your Riven. We have listed all combinations at the bottom of this section, and you can view the combinations possible on a specific Riven with the “Show All Possible Splices” option in the Riven Splicing menu. This means you’ll always know what spliced trait you’re about to receive before you make a decision. 
+
+If multiple spliced traits are available from a single Riven Mod, a “'''Change Selected Trait'''” option appears, allowing you to choose which spliced trait you want! 
+
+As an example: A Riven Mod with +Heat Damage, +Cold Damage, and +Toxin damage will have 3 spliced traits to choose from: +Blast Damage, +Gas Damage, and +Viral Damage. Which spliced trait goes on the Riven Mod is your choice!
+
+When traits are spliced, the two required traits are consumed, with '''the spliced trait AND a second random trait taking their place.''' The random trait is one you may receive from cycling normally, including one just used in making the spliced trait, with one change. If one of the consumed traits was a negative bonus, the random trait will also be a negative; if both consumed traits were positive, it will be a positive. This ensures your Riven keeps the same layout of positive and negative traits it has before combining! 
+
+After splicing, '''the total number of positive and negative traits will no longer change on the Riven Mod, no matter how many times it is cycled after the fact.''' This can be undone by removing the spliced trait from the Riven.
+
+Once a spliced trait is on your Riven, it’s there to stay! It is locked, but is not considered a locked trait — meaning it will not double your Kuva cost. Should you ever decide to remove the trait, the lock can be removed and the spliced trait can be cycled off, allowing a new trait to be spliced on! Utilize both a spliced trait and trait locking to lock two traits at once, making cycling for the last trait or two you want even easier.
+
+As an example: Let’s say you had a Riven Mod with 3 Positive Traits and 0 Negative traits, and chose a + Viral spliced trait. No matter how many times the Riven is cycled, it retains +Viral Damage and 2 other positive traits, with 0 negative traits. You could even lock one of the other traits, guaranteeing two traits and cycling for the perfect final trait!
+
+The full list of spliced traits and which traits are needed to obtain them can be found below.
+
+'''Ranged Weapons (Rifle, Shotgun, Pistol, Kitgun, Archgun, Select Companion Rivens):'''
+*Weakpoint Damage
+**Damage & Zoom
+**Damage & Multishot
+*Weakpoint Critical Chance
+**Critical Chance & Zoom
+**Critical Chance & Multishot
+*Ammo Efficiency
+**Magazine Capacity & Reload Speed
+**Weapon Recoil & Ammo Maximum
+*Magazine Reload While Holstered
+**Ammo Maximum & Reload Speed
+**Ammo Maximum & Magazine Capacity
+*Status Damage
+**Damage & Status Chance
+
+'''Melee Weapons (Melee, Zaw, Select Companion Rivens):'''
+*Heavy Attack Damage
+**Heavy Attack Efficiency & Additional Combo Count Chance
+*Heavy Attack Windup Speed
+**Heavy Attack Efficiency & Combo Duration
+*Parry Angle
+**Attack Speed & Range
+*Slam Damage
+**Melee Damage & Attack Speed
+*Status Damage
+**Melee Damage & Status Chance
+
+'''All Rivens:'''
+*Gas Damage
+**Toxin Damage & Heat Damage
+*Corrosive Damage
+**Toxin Damage & Electric Damage
+*Viral Damage
+**Toxin Damage & Cold Damage
+*Radiation Damage
+**Heat Damage & Electric Damage
+*Blast Damage
+**Heat Damage & Cold Damage
+*Magnetic Damage
+**Electric Damage & Cold Damage
+*Damage vs Orokin
+**Damage vs Corpus & Damage vs Grineer
+*Damage vs Techrot
+**Damage vs Corpus & Damage vs Infested
+*Damage vs Scaldra
+**Damage vs Infested & Damage vs Grineer
+}}
+
+{{ResourceNav}}
+
+[[Category:Update 44]]
+[[Category:Riven Mod]]

@@ -1,0 +1,56 @@
+{{Navigation|Sonic Boom|Sonar|Silence|Sound Quake}}
+<onlyinclude>{{AbilityU10.3
+| name = Sound Quake
+| gameimage = BansheeSoundQuake.png
+| cardimage = SoundQuakeModU15.jpeg
+| hotkey = 4
+| energy = 75
+| description = Channeling all of her acoustic energy into the environment, Banshee uses ultrasonic reverberations to violently shake the ground in a targeted area.
+| cost = 10 / 11 / 12 / 13
+| strength = 125 / 150 / 175 / 200 /s ({{D|Blast}} damage)
+| range = 12 / 15 / 18 / 20 m
+| duration = 10 / 15 / 20 / 25 s
+| misc = 1 - 5 (blast procs per hit)<br>{{D|Stagger}} per hit
+| cardonly = {{{1|}}}
+| info = *{{WF|Banshee}} expends {{Stat|Ability Efficiency|icon=only}}'''75''' [[energy]] to plant her hands on the ground, briefly becoming [[Invulnerable]] as she creates a zone of ultrasonic reverberation in a {{Stat|Ability Range|icon=only}}'''12 / 15 / 18 / 20''' meter area around the point of cast, lasting for {{Stat|Ability Duration|icon=only}}'''10 / 15 / 20 / 25''' seconds. Enemies within the zone take {{Stat|Ability Strength|icon=only}}'''125 / 150 / 175 / 200''' {{D|Blast}} damage per second, {{D|Stagger|staggering}} them and proccing <u>'''1 - 5'''</u> {{D|Blast}} statuses per hit (scaling with distance to the epicenter).
+**Damage does '''not''' diminish with distance and does '''not''' require [[line of sight]].
+**Number of {{D|Blast}} procs per hit diminishes as enemies get further from the zone's center, applying <u>'''5'''</u> procs per hit within roughly the first '''20%''' of the ability's max range, <u>'''4'''</u> per hit within '''20% - 40%''' of the range, etc. down to <u>'''1'''</u> per hit at '''80% - 100%''' of the range.
+**Enemies inside the area of effect are {{D|Stagger|staggered}} for the duration of the skill. However, it's possible for an enemy to stumble outside of Sound Quake's range if they are too close the edge of the effective area.
+***Does '''not''' stagger enemies with {{D|Overguard}}, innate immunity, or flying enemies (e.g. {{E|Oxium Osprey}}).
+*Destroys all [[Objects]] in the ability's radius.
+*If cast in midair, Banshee will instantly drop to the ground to perform this ability.
+*Has a cast delay of '''?''' seconds and post-cast delay of '''?''' seconds.
+|interactions=
+*Enemies within <u>'''20'''</u> meters of Banshee when she casts Sound Quake [[Banshee/Abilities/Passive|passively]] receive <u>'''5'''</u> {{D|Puncture}} [[Status Effect]]s.
+*The '''10'''-stack and on-death explosions caused by {{D|Detonate}} can hit {{A|Sonar}} spots on enemies surrounding the original target.
+**{{A|Sound Quake}}'s damage per second cannot be increased by Sonar.<!-- maybe the ability isn't an explosion, need to test with Xaku 4 -->
+*{{D|Gas Cloud}} from {{M|Gaseous Quake}} can hit {{A|Sonar}} spots on both the original target and the nearby enemies.
+|tips=
+*Sound Quake provides good crowd control against most enemies, aside from [[Eximus]] units, whose {{D|Overguard}} renders them immune to the stagger.
+**{{M|Gaseous Quake}} in combination with {{A|Sonar}} can quickly get rid of Overguard.
+*Sound Quake deals damage to objects, which allows it to temporarily break down {{E|Nullifier Crewman}} bubbles.
+| bugs = 
+| augment = [[File:GaseousQuakeMod.png|200px|left]]
+{{main|Gaseous Quake}}
+{{#lst:Gaseous Quake|intro}}
+{{#lsth:Gaseous Quake|Stats}}
+|localization = {{AutoLocalizationTable|path=/Lotus/Language/Suits/SoundquakeAbilityDesc}}
+}}
+
+</onlyinclude>
+
+==See Also==
+*{{WF|Banshee}}
+
+__NOTOC__
+[[de:Schallbeben]]
+[[es:Terremoto de sonido]]
+[[ru:Звуковой Взрыв]]
+[[fr:Secousse Sonique]]
+[[Category:Warframe Abilities]]
+[[Category:Two-Handed Abilities]]
+[[Category:Channeled Abilities]]
+[[Category:Blast Damage]]
+[[Category:Banshee]]
+[[Category:Update 7]]
+[[uk:Звуковий поштовх]]
