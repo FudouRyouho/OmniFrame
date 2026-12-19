@@ -51,3 +51,6 @@ Project/scripts/.local/
 
 # ─── Backups de datos ────────────────────────────────────────────────────────
 Project/public/data/bk/*
+
+# ─── Sync (manifiesto local de Unison, no se commitea) ───────────────────────
+/.unison-paths
