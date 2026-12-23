@@ -5,7 +5,7 @@
  * desde su propia ubicación (`<repo>/Project/scripts/`), así que copiarlo a un árbol temporal lo
  * apunta a un `docs/` de fixture sin tocar el corpus real.
  *
- * Existe porque `docs/AGENTS.md` (§Pre-flight 1) exime a `AGENTS.md` del frontmatter: si `EXENTOS`
+ * Existe porque `docs/AGENTS.md` (§Pre-flight 1) exime a `AGENTS.md` del frontmatter: si `EXEMPT`
  * deriva de la regla, el validador falla en el propio archivo de reglas, o deja de exigirlo a los demás.
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest'
