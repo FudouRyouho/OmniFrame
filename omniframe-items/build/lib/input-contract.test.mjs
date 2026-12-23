@@ -39,9 +39,10 @@ async function load(t, files) {
     await writeFile(join(dir, path), typeof content === 'string' ? content : JSON.stringify(content))
   }
   const script = `import Items from ${JSON.stringify(pathToFileURL(join(dir, 'index.mjs')).href)}
-console.log(JSON.stringify(Array.from(new Items())))`
+const items = new Items()
+console.log(JSON.stringify({ items: Array.from(items), harvestedSpread: items.harvestedSpread }))`
   return run(process.execPath, ['--input-type=module', '-e', script]).then(
-    (ok) => ({ code: 0, items: JSON.parse(ok.stdout), stderr: ok.stderr }),
+    (ok) => ({ code: 0, ...JSON.parse(ok.stdout), stderr: ok.stderr }),
     (error) => ({ code: error.code, items: [], stderr: error.stderr }),
   )
 }
@@ -61,6 +62,26 @@ test('healthy inputs load and are enriched', async (t) => {
   assert.equal(result.items.length, CATEGORIES.length)
   assert.equal(result.items.find((i) => i.category === 'Primary').weaponClass, 'Rifle')
   assert.equal(result.items.find((i) => i.category === 'Enemy').wikiFaction, 'Grineer')
+})
+
+test('harvested spread that no item can receive is exposed', async (t) => {
+  const cone = { min: 1, max: 2 }
+  const result = await load(t, {
+    ...healthy(),
+    'data/weapons.json': {
+      '/Primary': { weaponClass: 'Rifle', attackSpread: { Shot: cone, Burst: cone } },
+      '/Exalted': { weaponClass: 'Bow', attackSpread: { Charged: cone, Uncharged: cone } },
+      '/NoSpread': { weaponClass: 'Sword' },
+    },
+  })
+  assert.equal(result.code, 0, result.stderr)
+  assert.deepEqual(result.harvestedSpread, {
+    total: 4,
+    withoutItem: [
+      { uniqueName: '/Exalted', attack: 'Charged' },
+      { uniqueName: '/Exalted', attack: 'Uncharged' },
+    ],
+  })
 })
 
 for (const name of ['abilities', 'weapons', 'mods', 'warframes', 'arcanes', 'enemies']) {

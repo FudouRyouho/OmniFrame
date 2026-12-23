@@ -439,9 +439,10 @@ function mapAttacks(
   )
 
   if (raw.attackSpread) {
-    const nuestros = new Set(attacks.map((attack) => attack.name))
+    weaponNormalizationState.spreadMatchedItems.add(resolveUniqueName(raw))
+    const attackNames = new Set(attacks.map((attack) => attack.name))
     for (const key of Object.keys(raw.attackSpread)) {
-      if (!nuestros.has(key)) {
+      if (!attackNames.has(key)) {
         weaponNormalizationState.spreadUnmatched.push(`${resolveName(raw)} :: ${key}`)
       }
     }
@@ -892,6 +893,19 @@ function buildVehiclesArtifacts(sourceItems: SourceItem[], polarityState: Polari
 }
 
 
+/** Registra el spread de los ítems que no pasaron por `mapAttacks`. Va después de armar los datasets de armas. */
+function collectSpreadOutsideWeapons(sourceItems: SourceItem[], state: WeaponNormalizationState): void {
+  const seen = new Set(state.spreadMatchedItems)
+  for (const item of sourceItems) {
+    const uniqueName = resolveUniqueName(item)
+    if (!item.attackSpread || seen.has(uniqueName)) continue
+    seen.add(uniqueName)
+    for (const attack of Object.keys(item.attackSpread)) {
+      state.spreadOutsideWeapons.push(`${resolveName(item)} :: ${attack}`)
+    }
+  }
+}
+
 export function buildRuntimeDataArtifacts(params: {
   sourceItems: SourceItem[]
   arcaneNormalizationState: ArcaneNormalizationState
@@ -920,6 +934,7 @@ export function buildRuntimeDataArtifacts(params: {
     params.weaponNormalizationState,
     params.polarityNormalizationState,
   )
+  collectSpreadOutsideWeapons(params.sourceItems, params.weaponNormalizationState)
   const vehiclesArtifacts = buildVehiclesArtifacts(params.sourceItems, params.polarityNormalizationState)
   const enemies = buildEnemiesArtifacts(params.sourceItems, params.enemyBuildState)
 

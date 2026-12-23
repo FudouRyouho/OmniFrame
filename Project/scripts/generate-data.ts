@@ -44,7 +44,8 @@ const sourceChangeAuditReportPath = path.join(auditDir, 'source-change-report.js
 await fs.mkdir(outDir, { recursive: true })
 await fs.mkdir(auditDir, { recursive: true })
 
-const sourceItems = Array.from(new Items()) as SourceItem[]
+const items = new Items()
+const sourceItems = Array.from(items) as SourceItem[]
 
 const arcaneNormalizationState = createArcaneNormalizationState()
 const weaponNormalizationState = createWeaponNormalizationState()
@@ -59,7 +60,7 @@ async function persistRuntimeDataArtifacts(artifacts: RuntimeDataArtifacts): Pro
   reportPolarityNormalizationState(polarityNormalizationState)
 
   console.log(`✓ weapons.json — ${artifacts.weapons.length} weapons`)
-  reportWeaponNormalizationState(weaponNormalizationState)
+  reportWeaponNormalizationState(weaponNormalizationState, items.harvestedSpread)
 
   console.log(`✓ mods.json — ${artifacts.mods.length} mods (Flawed excluidos)`)
 
@@ -88,10 +89,10 @@ async function persistRuntimeDataArtifacts(artifacts: RuntimeDataArtifacts): Pro
 function reportEnemyBuildState(enemies: GeneratedEnemy[], state: EnemyBuildState): void {
   const byFaction: Record<string, number> = {}
   for (const enemy of enemies) byFaction[enemy.faction] = (byFaction[enemy.faction] ?? 0) + 1
-  const cosechados = enemies.filter((e) => e.base_level > 1 || e.eximus_health || e.weakpoints).length
+  const harvestedCount = enemies.filter((e) => e.base_level > 1 || e.eximus_health || e.weakpoints).length
 
   console.log(`  · facciones: ${JSON.stringify(byFaction)}`)
-  console.log(`  · con cosecha wiki: ${cosechados} · weakpoints: ${enemies.filter((e) => e.weakpoints).length}`)
+  console.log(`  · con cosecha wiki: ${harvestedCount} · weakpoints: ${enemies.filter((e) => e.weakpoints).length}`)
   if (!state.droppedMultis.length) return
   console.log(`  · multis no parseables (descartados): ${state.droppedMultis.length}`)
   for (const entry of state.droppedMultis) console.log(`    · ${entry}`)
@@ -159,20 +160,20 @@ async function persistSourceChangeAuditReport(params: {
  * Reporta y no rompe: es señal, no un gate.
  */
 async function reportImageAssetCoverage(artifacts: RuntimeDataArtifacts): Promise<void> {
-  const origen = path.resolve(projectRoot, '../warframe-items/data/img')
-  const destino = path.resolve(projectRoot, 'public/images')
+  const sourceDir = path.resolve(projectRoot, '../warframe-items/data/img')
+  const publicDir = path.resolve(projectRoot, 'public/images')
 
-  const nombres = new Set<string>()
-  for (const grupo of [
+  const imageNames = new Set<string>()
+  for (const group of [
     artifacts.warframes, artifacts.weapons, artifacts.mods, artifacts.arcanes,
     artifacts.companions, artifacts.archwingWeapons, artifacts.vehicles,
   ]) {
-    for (const item of grupo as Array<{ image_name?: string }>) {
-      if (item.image_name) nombres.add(item.image_name)
+    for (const item of group as Array<{ image_name?: string }>) {
+      if (item.image_name) imageNames.add(item.image_name)
     }
   }
 
-  const leer = async (dir: string): Promise<Set<string> | null> => {
+  const readNames = async (dir: string): Promise<Set<string> | null> => {
     try {
       return new Set(await fs.readdir(dir))
     } catch {
@@ -180,28 +181,28 @@ async function reportImageAssetCoverage(artifacts: RuntimeDataArtifacts): Promis
     }
   }
 
-  const [enOrigen, enDestino] = await Promise.all([leer(origen), leer(destino)])
+  const [inSource, inPublic] = await Promise.all([readNames(sourceDir), readNames(publicDir)])
 
-  if (enOrigen) {
-    const faltan = [...nombres].filter((n) => !enOrigen.has(n))
-    if (faltan.length) {
-      console.log(`⚠️  ${faltan.length}/${nombres.size} imágenes SIN asset en upstream (gap de fuente)`)
-      console.log(`    ej.: ${faltan.slice(0, 5).join(', ')}`)
+  if (inSource) {
+    const missing = [...imageNames].filter((n) => !inSource.has(n))
+    if (missing.length) {
+      console.log(`⚠️  ${missing.length}/${imageNames.size} imágenes SIN asset en upstream (gap de fuente)`)
+      console.log(`    ej.: ${missing.slice(0, 5).join(', ')}`)
     }
   }
 
-  if (enDestino) {
-    const faltan = [...nombres].filter((n) => !enDestino.has(n))
-    if (faltan.length) {
-      const todas = faltan.length === nombres.size
-      console.log(`⚠️  ${faltan.length}/${nombres.size} imágenes sin copiar a public/images`)
+  if (inPublic) {
+    const missing = [...imageNames].filter((n) => !inPublic.has(n))
+    if (missing.length) {
+      const allMissing = missing.length === imageNames.size
+      console.log(`⚠️  ${missing.length}/${imageNames.size} imágenes sin copiar a public/images`)
       console.log(
-        todas
+        allMissing
           ? '    NINGUNA resuelve — el esquema de nombres cambió o nunca se corrió. Correr: npm run get:img'
-          : `    Correr: npm run get:img — ej.: ${faltan.slice(0, 5).join(', ')}`,
+          : `    Correr: npm run get:img — ej.: ${missing.slice(0, 5).join(', ')}`,
       )
     } else {
-      console.log(`✓ imágenes — ${nombres.size} referencias resueltas en public/images`)
+      console.log(`✓ imágenes — ${imageNames.size} referencias resueltas en public/images`)
     }
   }
 }
