@@ -51,12 +51,8 @@ export default class EnemyScraper {
     const collisions = []
     for (const [module, faction] of Object.entries(FACTIONS)) {
       const lua = await getLuaData(`${BASE}/${module}${SUFFIX}`)
-      if (!lua) {
-        console.warn(`EnemyScraper: sin data para ${module}`)
-        continue
-      }
       const parsed = await convertLuaDataToJson(lua, 'Enemy')
-      const table = parsed ?? {}
+      const table = parsed
       for (const [key, raw] of Object.entries(table)) {
         if (!raw || typeof raw !== 'object') continue
         // Clave de merge = NOMBRE, no uniqueName: el wiki indexa por el path del *Agent*

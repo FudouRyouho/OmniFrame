@@ -1,61 +1,50 @@
 // Maquinaria Lua genérica de omniframe-items — propia, NO importada de @wfcd/items.
-// Baja cualquier `Module:X/data?action=edit` de la wiki y lo convierte a JSON vía el
-// intérprete `lua` + JSON.lua. Es la base reusable de todo scraper de módulo Lua
+// Baja cualquier `Module:X/data?action=edit` de la wiki y lo convierte a JSON vía Lua
+// embebido (`wasmoon`) + JSON.lua: no requiere un binario `lua` en el sistema. Es la base reusable de todo scraper de módulo Lua
 // (hoy habilidades; mañana enemigos — ver OQ-DATA-16).
 //
-// Difiere del original del fork sólo en plomería (sin cambiar comportamiento):
+// Difiere del original del fork en plomería:
 //   - fetch global (Node ≥18) en vez de node-fetch
-//   - child_process.exec en vez de node-cmd
 //   - JSON.lua por path absoluto (import.meta.url), no relativo al cwd
+// y en que un módulo vacío, roto o que no devuelve una tabla lanza en vez de devolver {}:
+// una cosecha a medias no puede terminar en verde.
 import fs from 'node:fs/promises'
-import os from 'node:os'
-import path from 'node:path'
-import { promisify } from 'node:util'
-import { exec } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { load } from 'cheerio'
+import { LuaFactory } from 'wasmoon'
 
-const run = promisify(exec)
 const JSON_LUA = fileURLToPath(new URL('./JSON.lua', import.meta.url))
 
 export const getLuaData = async (url) => {
   try {
-    const $ = load(await fetch(url).then((data) => data.text()))
-    return $('#wpTextbox1').text()
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const source = load(await response.text())('#wpTextbox1').text()
+    if (!source.trim()) throw new Error('the page has no module source')
+    return source
   } catch (err) {
-    console.error('Failed to fetch latest Lua data:')
-    console.error(err)
-    return ''
+    throw new Error(`Failed to download Lua module ${url}: ${err.message}. Check the wiki is reachable and run the build again.`, { cause: err })
   }
 }
 
 export const convertLuaDataToJson = async (luaData, luaDataName) => {
-  const luaToJsonScript = `
-JSON = (loadfile "${JSON_LUA}")()
-local ${luaDataName}Data = (function()
-${luaData}
-end)()
-if type(${luaDataName}Data) == 'table' then
-  print(JSON:encode(${luaDataName}Data))
-else
-  print("{}")
-end
-`
+  if (!luaData.trim()) throw new Error(`Empty Lua module for ${luaDataName}`)
 
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'omniframe-lua-'))
-  const lua = path.join(temp, 'dataraw.lua')
-  const json = path.join(temp, 'dataraw.json')
-  await fs.writeFile(lua, luaToJsonScript, { encoding: 'utf8', flag: 'w' })
-
+  const factory = new LuaFactory()
+  const lua = await factory.createEngine()
   try {
-    await run(`lua "${lua}" > "${json}"`)
-    const dataRaw = await fs.readFile(json, { encoding: 'utf8' })
-    if (!dataRaw.trim()) return {}
-    return JSON.parse(dataRaw)
+    await factory.mountFile('JSON.lua', await fs.readFile(JSON_LUA))
+    await lua.doString('JSON = assert(loadfile "JSON.lua")()')
+    lua.global.set('source', luaData)
+    const json = await lua.doString(`
+      local data = assert(load(source))()
+      assert(type(data) == 'table', 'module did not return a table')
+      return JSON:encode(data)
+    `)
+    return JSON.parse(json)
   } catch (err) {
-    console.error(`Failed to execute lua script for ${luaDataName}`)
-    return {}
+    throw new Error(`Failed to read Lua module for ${luaDataName}: ${err.message}`, { cause: err })
   } finally {
-    await fs.rm(temp, { recursive: true, force: true })
+    lua.global.close()
   }
 }
