@@ -440,9 +440,9 @@ function mapAttacks(
 
   if (raw.attackSpread) {
     weaponNormalizationState.spreadMatchedItems.add(resolveUniqueName(raw))
-    const nuestros = new Set(attacks.map((attack) => attack.name))
+    const attackNames = new Set(attacks.map((attack) => attack.name))
     for (const key of Object.keys(raw.attackSpread)) {
-      if (!nuestros.has(key)) {
+      if (!attackNames.has(key)) {
         weaponNormalizationState.spreadUnmatched.push(`${resolveName(raw)} :: ${key}`)
       }
     }
