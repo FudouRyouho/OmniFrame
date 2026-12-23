@@ -12,7 +12,7 @@ Fecha_de_actualizacion: "2026-12-03"
 ## 1. Flujo del dato
 
 ```text
-Public Export + wiki + Enemy.json fósil (del clon)
+Public Export + wiki + snapshot local de Enemy.json
   → omniframe-items (raw en disco + enriquecimiento al cargar)
   → Project/scripts/generate-data.ts (normalización)
   → overrides (manual SSoT en public/data/*.override.json)
@@ -56,7 +56,8 @@ upstream pristino, y duró un mes. Por eso `generate-data` corre `reportImageAss
 distingue *falta el asset en upstream* (gap de fuente) de *falta correr `get:img`*.
 
 ⚠️ `public/images` está gitignored. En un clon nuevo hace falta `pnpm run generate:data`, que corre
-las dos mitades; `generate:data:json` escribe los JSON y **no** sincroniza imágenes.
+las dos mitades y necesita el clon `warframe-items/data/img` para las imágenes (#93);
+`generate:data:json` escribe los JSON sin el clon y **no** sincroniza imágenes.
 
 ### Comandos
 
@@ -69,6 +70,9 @@ las dos mitades; `generate:data:json` escribe los JSON y **no** sincroniza imág
 | `pnpm run verify:abilities` · `verify:polarity` | conformidad de `ability-stats.override.json` / normalización de polaridad |
 
 Los comandos de la tabla se ejecutan desde `Project/` y **no vuelven a cosechar**. La cosecha se ejecuta antes, desde `omniframe-items/`, con `pnpm run build:raw` (raw) y `pnpm run build` (wiki complementaria). Esa etapa corre en el host y consulta el Public Export y la wiki. Para los requisitos que todavía aporta el clon, ver [OQ-DATA-16](../../governance/open-questions.md#oq-data-16).
+
+La instalación y la generación de JSON no requieren el clon. El script opcional
+`Project/scripts/archive/generate-mod-overrides.mjs` y las pruebas históricas de paridad sí lo requieren.
 
 ## 2. Reglas centrales
 
@@ -97,7 +101,7 @@ Implementado y verificado en `Project/scripts/normalization/entities.ts`. Cada i
 
 ## 4. Build pipeline (`generate-data.ts`)
 
-El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw de `omniframe-items` en datasets consumibles por el Resolver.
+El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw de `omniframe-items` en datasets consumibles por el Resolver. El build raw usa código local derivado de upstream y copia el fósil de enemigos desde `omniframe-items/snapshots/Enemy.json`; su procedencia y SHA-256 constan en `omniframe-items/THIRD_PARTY_NOTICES.md` y su reemplazo queda en #99. Los tipos de compatibilidad también son locales: `@wfcd/items` no es dependencia instalada del workspace.
 
 ### Responsabilidades
 

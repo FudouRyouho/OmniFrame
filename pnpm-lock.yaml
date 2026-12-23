@@ -86,9 +86,6 @@ importers:
       '@vitest/ui':
         specifier: ^4.1.0
         version: 4.1.12(vitest@4.1.12)
-      '@wfcd/items':
-        specifier: link:../warframe-items
-        version: link:../warframe-items
       eslint:
         specifier: ^9.36.0
         version: 9.39.5(jiti@2.7.0)
@@ -131,9 +128,6 @@ importers:
 
   omniframe-items:
     dependencies:
-      '@wfcd/items':
-        specifier: link:../warframe-items
-        version: link:../warframe-items
       '@wfcd/patchlogs':
         specifier: ^2.149.32
         version: 2.149.69

@@ -13,7 +13,7 @@ Repo de la comunidad que consume el [Public Export](public-export.md) y lo parse
 Vive clonado en `OmniFrame/warframe-items` (gitignored), apuntando a **`WFCD/warframe-items`
 pristino** — no a un fork. Es a la vez **repositorio de datos** y **maquinaria de build**, y esas
 dos facetas se usan de forma distinta: el build propio ya no importa ni ejecuta su código (ver
-§Anatomía), pero sigue leyendo datos del clon.
+§Anatomía), pero sigue leyendo las imágenes del clon.
 
 ## Qué aporta
 
@@ -38,11 +38,11 @@ TypeScript removió. Por eso el swap a pristino fue un breaking change, no un re
 ## La cosecha propia: `omniframe-items`
 
 `omniframe-items/` genera el raw con código local derivado de upstream y baja módulos Lua del wiki
-para enriquecerlo al cargar. El fósil de enemigos sigue viniendo del clon:
+para enriquecerlo al cargar. El fósil de enemigos sale de un snapshot local:
 
 ```text
 Public Export → omniframe-items/harvest → raw → loader → generate-data.ts → Project/public/data
-Clon warframe-items → Enemy.json fósil ────────→ raw
+snapshots/Enemy.json (fósil) ─────────────────→ raw
 Wiki → cosecha complementaria ─────────────────→ loader
 ```
 
@@ -80,9 +80,9 @@ El build propio (`omniframe-items/build/raw-build.ts`) **no importa ni ejecuta c
   directorio del clon.
 - **`failedImage` es una lista propia** (`build/failed-images.ts`), porque la producía `saveImages`,
   que no corremos; un test la contrasta con el `warnings.json` del clon cuando éste existe.
-- **Qué sigue saliendo del clon:** el fósil `data/json/Enemy.json` que `raw-build.ts` copia tal cual
-  (ver [`gaps.md`](gaps.md) §G-2), los tipos prestados de `@wfcd/items` en `index.d.ts`, y
-  `data/img`, que lee el flujo de imágenes (`get-img.mjs`). `diff:raw` y `census` también lo leen
+- **Qué sigue saliendo del clon:** `data/img`, que lee el flujo de imágenes
+  (`get-img.mjs`). El fósil de enemigos (`snapshots/Enemy.json`, ver [`gaps.md`](gaps.md) §G-2) y los
+  tipos (`types/catalogo-compat.d.ts`) son copias locales. `diff:raw` y `census` también lo leen
   como referencia upstream, y los tests de fidelidad/equivalencia lo comparan cuando está presente.
 - **La clase `Items` de upstream no es re-apuntable** (`dirname(fileURLToPath(import.meta.url))`, sin
   parámetro) y exige satélites propios (`require('data/cache/.export.json')` sin try/catch). Por eso
@@ -96,11 +96,11 @@ El build propio (`omniframe-items/build/raw-build.ts`) **no importa ni ejecuta c
 
 ## Dependencias estáticas sin auditar
 
-Dos activos de upstream que el proyecto lee del clon y que **envejecerían en silencio** igual que
-`Enemy.json` si WFCD dejara de publicarlos:
+Dos activos heredados de upstream que **envejecen en silencio**:
 
-- `data/json/Enemy.json` — el fósil que `raw-build.ts` copia (ver [`gaps.md`](gaps.md) §G-2).
-- `data/img` — 605 MB, lo que lee `get-img`.
+- `omniframe-items/snapshots/Enemy.json` — copia congelada del fósil que `raw-build.ts` lee (ver
+  [`gaps.md`](gaps.md) §G-2).
+- `data/img` del clon — 605 MB, lo que lee `get-img`.
 
-Ninguno tiene hoy un tripwire que avise si se congelan. `failedImage` ya no es dependencia: es la
+Ninguno tiene hoy un tripwire que avise si quedan desactualizados. `failedImage` ya no es dependencia: es la
 lista propia de `build/failed-images.ts`, que se mantiene a mano.

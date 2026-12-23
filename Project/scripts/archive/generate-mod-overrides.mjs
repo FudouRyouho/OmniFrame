@@ -10,7 +10,8 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import Items from '@wfcd/items'
+// Script histórico opcional: requiere el clon local, no una dependencia instalada.
+import Items from '../../../warframe-items/index.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')

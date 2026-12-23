@@ -38,9 +38,10 @@ está en [`../../governance/open-questions.md`](../../governance/open-questions.
 | **Cosecha wiki propia** | `omniframe-items` baja módulos Lua que el export no expone | vivo, mantenido por nosotros | [`warframe-items.md`](warframe-items.md) §Cosecha · [`wiki-modules.md`](wiki-modules.md) |
 
 La cadena actual parte del Public Export y del código de cosecha y parseo local de
-`omniframe-items/harvest/`. El raw incorpora el `Enemy.json` fósil del clon; el loader lo enriquece
-con la cosecha wiki antes de que `generate-data.ts` emita `public/data`. El clon también aporta tipos
-e imágenes; su implementación upstream es referencia para contrastes.
+`omniframe-items/harvest/`. El raw incorpora el `Enemy.json` fósil desde un snapshot local
+(`omniframe-items/snapshots/`); el loader lo enriquece con la cosecha wiki antes de que
+`generate-data.ts` emita `public/data`. El clon aporta las imágenes; su implementación upstream es
+referencia para contrastes.
 
 ## Lo que hay que saber antes de tocar datos
 
@@ -57,8 +58,8 @@ e imágenes; su implementación upstream es referencia para contrastes.
 
 Todo desde `omniframe-items/`, y **en host, no en Docker** — necesitan salida a `origin.warframe.com`,
 a la wiki y a GitHub. El build raw usa el código derivado de `omniframe-items/harvest/`, no el del
-clon; el clon de `warframe-items` sigue haciendo falta como fuente del fósil `Enemy.json`, de los
-tipos prestados y de `data/img`.
+clon; el clon de `warframe-items` sigue haciendo falta como fuente de `data/img` y para las
+verificaciones optativas contra upstream. El fósil `Enemy.json` y los tipos son copias locales.
 
 | Comando | Qué hace | Cuándo |
 |---|---|---|

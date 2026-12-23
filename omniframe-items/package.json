@@ -23,7 +23,6 @@
     "stage:weapons": "node build/weapons-stages.mjs"
   },
   "dependencies": {
-    "@wfcd/items": "link:../warframe-items",
     "@wfcd/patchlogs": "^2.149.32",
     "@wfcd/relics": "^2.0.29",
     "chalk": "^5.3.0",
