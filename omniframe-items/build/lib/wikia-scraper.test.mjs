@@ -1,6 +1,7 @@
-// Run with tsx. Needs no network: the module downloads are faked and everything else must fail.
+// Run with tsx. Needs no network: the module downloads and the image lookup are faked.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import https from 'node:https'
 
 const { default: WikiaDataScraper, readImageUrls, imageQueryUrl } = await import('../../harvest/build/wikia/WikiaDataScraper.ts')
 
@@ -44,9 +45,13 @@ test('a healthy scrape returns the transformed things', async (t) => {
   assert.deepEqual(await scraper().scrape(), [{ name: 'A' }])
 })
 
-test('a failed image lookup fails the scrape', { skip: !process.env.OFFLINE }, async (t) => {
+// The image lookup goes through node-fetch, which `fakeWiki` does not reach: its DNS resolution is made to fail.
+test('a failed image lookup fails the scrape', async (t) => {
   fakeWiki(t, { module: 'return { A = { Name = "A", Image = "a.png" } }' })
-  await assert.rejects(scraper().scrape(), /wiki\.warframe\.com\/api\.php/)
+  const request = https.request
+  const lookup = (_host, _options, done) => done(new Error('simulated outage'))
+  t.mock.method(https, 'request', (options, ...rest) => request({ ...options, lookup }, ...rest))
+  await assert.rejects(scraper().scrape(), /wiki\.warframe\.com\/api\.php.*simulated outage/)
 })
 
 const answer = (pages, extra = {}) => ({ batchcomplete: '', query: { pages }, ...extra })
