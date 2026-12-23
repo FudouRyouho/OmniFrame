@@ -129,6 +129,8 @@ El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw d
 - **Desacoplamiento**: el pipeline automático NO toca `*.override.json`. Los overrides se integran posteriormente.
 - **Determinismo**: no se inyecta conocimiento manual ni se completan mecánicas desde evidencia externa. Si no es derivable de la fuente, no pertenece a `generate-data`.
 - **Observabilidad**: reporta valores desconocidos o gaps de normalización para asegurar integridad de datos.
+- **Un dato faltante no detiene la generación**: se informa con nombre y sigue. Sólo la detienen un override
+  ilegible, un dataset vacío o una cosecha de la wiki que no llegó; en esos casos no se escribe nada.
 
 ### Audit reports — tracking de sincronización fuente↔override
 
@@ -136,7 +138,10 @@ El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw d
 
 - **`lastSourceUpdate.versionTag`** — la versión del último parche del ítem, extraída de sus `patchlogs` (`"Update 40.2"` → `"40.2"`) = *cuándo tocó el juego este ítem por última vez*.
 - **`sourceFingerprint`** — hash sha256 del contenido canónico → detecta cambios de valor (independiente del formato de escritura).
-- **`delta`** entre el run anterior y el actual: `newItems`, `changedFingerprint`, `changedLastSourceUpdate`, `unchangedItems`. Responde *"¿se tocó algo viejo o solo se añadió nuevo?"* — `changedFingerprint === 0 && newItems > 0` = solo altas.
+- **`delta`** entre el run anterior y el actual: `newItems`, `changedFingerprint`, `changedLastSourceUpdate`, `unchangedItems`, y `removedNames` con los ítems que la fuente dejó de traer. Responde *"¿se tocó algo viejo o solo se añadió nuevo?"* — `changedFingerprint === 0 && newItems > 0` = solo altas.
+- **`dataGaps`** — lo que falta hoy, con nombre: overrides cuyo ítem o ataque ya no existe y habilidades sin
+  ficha. No depende de la corrida anterior, y como el archivo está versionado, un faltante nuevo aparece en
+  el diff. Cada uno necesita su issue.
 
 **Cobertura:** el audit cubre **8 de los 9** artefactos generados (warframes, weapons, mods, arcanes, companions, archwing-weapons, vehicles, enemies). `passives.json` queda **deliberadamente fuera**: `passivesDb` es un `Record` keyed por path, no un array de ítems con `sourceFingerprint`, y no encaja en `buildAuditEntries`. Un cambio en passives **no lo detecta el delta** — punto ciego conocido y aceptado.
 

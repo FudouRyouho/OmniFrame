@@ -4,15 +4,12 @@
  */
 import type { BaseItem, Weapon, Warframe, Mod, Arcane, Companion, Vehicle, Ability, AbilityStatsData } from "@shared/types";
 import type { DataSource } from "@shared/data/DataSource";
+import { toOverrideAbilityId } from "@shared/data/ability-id";
 import { browserSource } from "@shared/data/adapters/BrowserAdapter";
 import { hydrateImageFromImageName } from "@lib/image-url";
 import { matchesRouteIdentifier } from "@lib/route-id";
 
 type DatasetKey = 'warframes' | 'weapons' | 'mods' | 'arcanes' | 'companions' | 'archwing-weapons' | 'vehicles';
-
-/** El override cuelga las habilidades de warframe de una ruta común; DE, de cada warframe. */
-const toOverrideAbilityId = (uniqueName: string) =>
-  `/Lotus/Powersuits/PowersuitAbilities/${uniqueName.split('/').pop()}`;
 
 export class DataRegistry {
   // Puerto "0" inyectado: la carga+cache cruda vive en el DataSource (compartido con
