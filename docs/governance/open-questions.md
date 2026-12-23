@@ -4,7 +4,7 @@ Rol: "Registrar preguntas abiertas cross-cutting del proyecto"
 Impacto_ID: "G-OQ"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: "2026-04-13"
-Fecha_de_actualizacion: "2026-12-03"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Open Questions (Preguntas Abiertas)
@@ -919,9 +919,9 @@ Layout en disco, tres hermanos:
 OmniFrame/  Project/   omniframe-items/   warframe-items/ (clon, no versionado)
 ```
 
-El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (imágenes y verificaciones optativas) se toma en su HEAD, sin pin. La instalación ya no lo enlaza.
+El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (verificaciones optativas) se toma en su HEAD, sin pin. La instalación ya no lo enlaza.
 
-**Drift declarado — desacople del clon.** Vale: el destino es código propio, con el clon sólo como referencia de scraping. El código hoy: el clon aún aporta las imágenes (`get-img.mjs`); el `Enemy.json` fósil y los tipos ya son copias locales (ver *Residuales*). Lo reconcilian #93 (imágenes) y #99 (enemigos).
+**Drift declarado — desacople del clon.** Vale: el destino es código propio, con el clon sólo como referencia de scraping. El código hoy: ningún insumo sale del clon; el `Enemy.json` fósil y los tipos son copias locales (ver *Residuales*). Lo que queda lo reconcilia #99 (enemigos).
 
 **El pin de versión del clon sigue diferido.** Un pin sin política de actualización es deuda que driftea en silencio: el criterio sano es por versión del juego y exige maquinaria que hoy sería sobreingeniería. El sello nativo `.export.json` es su insumo.
 
@@ -931,7 +931,7 @@ Para cortes sin cambio funcional, el árbitro es comparar los artefactos de `Pro
 
 ### Residuales abiertos
 
-- **Imágenes de ítems (#93).** `Project/scripts/get-img.mjs` copia imágenes del clon, ligadas al `imageName` que produce la cosecha propia. El manifest de DE es el candidato para reemplazar esa copia; su cobertura no está verificada. Los iconos de habilidad no son el mismo problema, y no se resuelven por ahora (ningún consumidor los reclama). Las 507 referencias de `ability-stats.override.json` **no están en el manifest de DE**: son **títulos de wiki**, no nombres de archivo — y el título real lleva paréntesis que la normalización del wiki oculta, así que no matchean ni contra un directorio local. El mecanismo existe (API MediaWiki `imageinfo`, verificada), pero el consumidor real es `DataRegistry.hydrateAbility` leyendo el override: arreglarlo toca **tres** piezas (scraper + override + resolver), no una.
+- **Imágenes de ítems (#93).** `Project/scripts/get-img.mjs` las descarga de DE según el manifest versionado. Queda sin fuente `SonarAugment.jpg` (Augmented Sonar), que no tiene entrada en el manifest. Los iconos de habilidad no son el mismo problema, y no se resuelven por ahora (ningún consumidor los reclama). Las 507 referencias de `ability-stats.override.json` **no están en el manifest de DE**: son **títulos de wiki**, no nombres de archivo — y el título real lleva paréntesis que la normalización del wiki oculta, así que no matchean ni contra un directorio local. El mecanismo existe (API MediaWiki `imageinfo`, verificada), pero el consumidor real es `DataRegistry.hydrateAbility` leyendo el override: arreglarlo toca **tres** piezas (scraper + override + resolver), no una.
 - **Tipos.** `omniframe-items/types/catalogo-compat.d.ts` conserva localmente las declaraciones de upstream; `@wfcd/items` ya no es dependencia instalada del workspace. Extraer un contrato de tipos propio sigue abierto (`OQ-DATA-9`). Los tests de fidelidad/equivalencia de `harvest/`, `build/diff-raw.mjs` y `Project/scripts/archive/generate-mod-overrides.mjs` consultan el clon como verificación u operación aparte.
 - **Enemigos (#99).** El raw lee el snapshot local del fósil (procedencia y SHA-256 en `THIRD_PARTY_NOTICES.md`). Reemplazarlo sigue diferido por dos motivos vigentes: el Public Export no publica stats base de enemigos, y reemplazarlo exige identidad entre variantes que el cruce por nombre no resuelve. El raw no trae ninguna unidad de Narmer, Anarchs, Murmur, Techrot ni Scaldra; emitirlas es el caso sólo-wiki de `OQ-DATA-15`.
 - **Locales.** La cosecha itera los locales configurados (`harvest/config/locales.json`) y el raw no emite `i18n.json`; qué locales consume `Project` no está verificado. El recorte de locales sigue diferido.

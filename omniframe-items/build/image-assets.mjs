@@ -1,4 +1,4 @@
-// Productor piloto de imágenes de ítems desde DE (#100, S1–S5).
+// Productor de imágenes de ítems desde DE (#100, S1–S5).
 //
 // Entrada explícita: manifest de PublicExport (DE) + dataset(s) ya generados. Salida explícita y
 // aislada: sólo escribe `<outDir>/<imageName>` con los nombres basename actuales de los datasets
@@ -252,8 +252,10 @@ async function writeNew(target, data) {
 }
 
 /** Descarga y procesa las entradas inequívocas hacia `outDir`. Devuelve el reporte completo.
- *  `cacheDir` (opcional): caché del productor; añade `cached`, `fallback` y `cacheInvalid` al reporte. */
-export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API, revalidate = false, exceptions }) {
+ *  `cacheDir` (opcional): caché del productor; añade `cached`, `fallback` y `cacheInvalid` al reporte.
+ *  `concurrency`: entradas de DE en vuelo a la vez; con más de 1, el orden del reporte es el de llegada. */
+export async function produceImageAssets({ manifest, datasets, outDir, cacheDir, fetchImpl = globalThis.fetch, baseUrl = DEFAULT_BASE_URL, process: proc = defaultProcess, processorId, wikiCandidates, wikiApi = DEFAULT_WIKI_API, revalidate = false, exceptions, concurrency = 1 }) {
+  if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('concurrency debe ser un entero positivo');
   if (!outDir) throw new Error('outDir es obligatorio (salida explícita y aislada)');
   if (revalidate && !cacheDir) throw new Error('--revalidate requiere --cache (revalida las copias guardadas)');
   let processor, source;
@@ -419,9 +421,9 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
       existing(imageName);
       return null; // el destino ya existía: esta ejecución no entregó nada
     };
-    for (const e of plan.entries) {
+    const produceEntry = async (e) => {
       const target = join(outDir, e.imageName);
-      if (await access(target).then(() => true, () => false)) { existing(e.imageName); continue; } // sin red ni caché
+      if (await access(target).then(() => true, () => false)) { existing(e.imageName); return; } // sin red ni caché
       if (cache) {
         const r = await cache.reuse(e.imageName, e.textureLocation, processor, source);
         if (r.invalid) report.cacheInvalid.push({ imageName: e.imageName, reason: r.invalid });
@@ -438,7 +440,7 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
             else report.cached.push({ imageName: e.imageName, textureLocation: e.textureLocation, sha256: h.sha256, change: h.change, freshness: h.freshness, ...(h.revalidationError ? { revalidationError: h.revalidationError } : {}) });
             unused(e.imageName, 'resuelto-por-de');
           } else existing(e.imageName);
-          continue;
+          return;
         }
       }
       try {
@@ -461,16 +463,19 @@ export async function produceImageAssets({ manifest, datasets, outDir, cacheDir,
         let res = null;
         if (!(prev && !isWikiEntry(prev.entry)) && wiki) {
           res = await fromWiki(e.imageName, e.uniqueNames, target, deSignal(err));
-          if (res.ok) { if (res.delivered) unused(e.imageName, 'resuelto-por-wiki'); noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); continue; }
+          if (res.ok) { if (res.delivered) unused(e.imageName, 'resuelto-por-wiki'); noteCandidates(res.cands, res.delivered ? { wikiTitle: res.deliveredTitle } : null); return; }
         }
-        if (prev && !isWikiEntry(prev.entry)) { const delivered = await useFallback(prev, e.imageName, target, e.textureLocation, error); if (delivered) unused(e.imageName, 'resuelto-por-de'); if (res) noteCandidates(res.cands, delivered); continue; }
+        if (prev && !isWikiEntry(prev.entry)) { const delivered = await useFallback(prev, e.imageName, target, e.textureLocation, error); if (delivered) unused(e.imageName, 'resuelto-por-de'); if (res) noteCandidates(res.cands, delivered); return; }
         const exception = await useException(e.imageName, target);
-        if (exception) { if (res) noteCandidates(res.cands, exception.existing ? null : exception); continue; }
-        if (!prev) { if (res) noteCandidates(res.cands, null); report.failed.push({ imageName: e.imageName, textureLocation: e.textureLocation, error }); continue; }
+        if (exception) { if (res) noteCandidates(res.cands, exception.existing ? null : exception); return; }
+        if (!prev) { if (res) noteCandidates(res.cands, null); report.failed.push({ imageName: e.imageName, textureLocation: e.textureLocation, error }); return; }
         const delivered = await useFallback(prev, e.imageName, target, e.textureLocation, error);
         if (res) noteCandidates(res.cands, delivered);
       }
-    }
+    };
+    // Cada trabajador toma la siguiente entrada libre; con `concurrency` 1 el orden es el del plan.
+    const queue = plan.entries.values();
+    await Promise.all(Array.from({ length: concurrency }, async () => { for (const e of queue) await produceEntry(e); }));
     if (wiki || exc) {
       for (const g of plan.wikiOnly) {
         const target = join(outDir, g.imageName);

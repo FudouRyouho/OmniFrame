@@ -60,7 +60,7 @@ El resto (lógica de dominio, formato, metadata, lint) se ejecuta y se reporta q
 
 ## Entorno
 
-- **Workspace pnpm:** instalar desde la raíz con `pnpm install --frozen-lockfile` y la versión fijada en `package.json`. `Project/` y `omniframe-items/` comparten el lock; `warframe-items/` queda fuera del workspace y sólo aporta las imágenes de ítems (#100).
+- **Workspace pnpm:** instalar desde la raíz con `pnpm install --frozen-lockfile` y la versión fijada en `package.json`. `Project/` y `omniframe-items/` comparten el lock; `warframe-items/` queda fuera del workspace y sólo sirve para verificaciones optativas contra upstream.
 - Line endings: estrictamente LF.
 - **Los tests corren en un contenedor limpio; el host corre el tooling sin dependencias.** La regla existe
   para no instalar *dependencias* en el host, no para prohibir ejecutar ahí: `validate:docs` y

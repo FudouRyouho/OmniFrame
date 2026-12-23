@@ -153,14 +153,11 @@ async function persistSourceChangeAuditReport(params: {
  * del CDN warframestat.us) a `AckAndBrunt.png` (nombre de DE), y quedó sin detectar un mes porque
  * `get-img.mjs` sólo corre con `npm run generate:data`, no con `generate:data:json`.
  *
- * Distingue los dos fallos porque tienen arreglos distintos:
- *   · sin asset en ORIGEN  → upstream no lo trae. Gap de fuente, `get:img` no lo arregla.
- *   · sin asset en DESTINO → falta correr `npm run get:img`.
+ * Sólo mira el destino: qué imágenes no tienen fuente lo informa `get:img`, que es quien la consulta.
  *
  * Reporta y no rompe: es señal, no un gate.
  */
 async function reportImageAssetCoverage(artifacts: RuntimeDataArtifacts): Promise<void> {
-  const sourceDir = path.resolve(projectRoot, '../warframe-items/data/img')
   const publicDir = path.resolve(projectRoot, 'public/images')
 
   const imageNames = new Set<string>()
@@ -177,19 +174,11 @@ async function reportImageAssetCoverage(artifacts: RuntimeDataArtifacts): Promis
     try {
       return new Set(await fs.readdir(dir))
     } catch {
-      return null // el clon o el directorio no existen en este entorno
+      return null // el directorio no existe en este entorno
     }
   }
 
-  const [inSource, inPublic] = await Promise.all([readNames(sourceDir), readNames(publicDir)])
-
-  if (inSource) {
-    const missing = [...imageNames].filter((n) => !inSource.has(n))
-    if (missing.length) {
-      console.log(`⚠️  ${missing.length}/${imageNames.size} imágenes SIN asset en upstream (gap de fuente)`)
-      console.log(`    ej.: ${missing.slice(0, 5).join(', ')}`)
-    }
-  }
+  const inPublic = await readNames(publicDir)
 
   if (inPublic) {
     const missing = [...imageNames].filter((n) => !inPublic.has(n))
