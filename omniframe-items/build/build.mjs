@@ -15,12 +15,16 @@ import ModScraper from './wikia/ModScraper.mjs'
 import WarframeScraper from './wikia/WarframeScraper.mjs'
 import ArcaneScraper from './wikia/ArcaneScraper.mjs'
 import EnemyScraper from './wikia/EnemyScraper.mjs'
+import { writeInputReport } from './lib/input-shape.mjs'
 
 const dataDir = fileURLToPath(new URL('../data/', import.meta.url))
 await mkdir(dataDir, { recursive: true })
 
+const inputs = {}
+
 async function harvest(label, file, scraper) {
   const result = await scraper.scrape()
+  inputs[`wiki.${file}`] = result
   const count = Array.isArray(result) ? result.length : Object.keys(result).length
   await writeFile(
     fileURLToPath(new URL(`../data/${file}.json`, import.meta.url)),
@@ -35,3 +39,4 @@ await harvest('mods (upgradeTypes…)', 'mods', new ModScraper())
 await harvest('warframes (playstyle…)', 'warframes', new WarframeScraper())
 await harvest('arcanos (upgradeTypes)', 'arcanes', new ArcaneScraper())
 await harvest('enemigos (baseLevel/multis…)', 'enemies', new EnemyScraper())
+await writeInputReport(new URL('../data/reports/inputs-wiki.json', import.meta.url), inputs)
