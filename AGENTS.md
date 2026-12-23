@@ -40,6 +40,9 @@ completo. `open-questions.md` es debate de arquitectura — ver `docs/AGENTS.md`
 **Flujo:** rama por feature desde `master` → commits por unidad de trabajo → PR con `Closes #N` en la
 descripción → merge commit (nunca squash: los commits llevan razonamiento) → borrar rama.
 
+**Un dato faltante no frena el trabajo.** Se sigue con el resto, se documenta y se suma a su issue; si no hay
+uno para ese tipo de dato, se crea con `data-gap`. Que falte el dato de una melee no detiene las melees.
+
 **Labels:** `bug`, `enhancement`, `documentation` (default de GitHub) + `deuda-tecnica` (residuo,
 decisión ya tomada sin documentar) + `data-gap` (hueco o inconsistencia de dato).
 
