@@ -47,9 +47,12 @@ const ESTADOS = new Set(['activo', 'referencia', 'histórico']);
 /** docs/AGENTS.md §Convenio de tamaño — máximo de operativos por dominio funcional. */
 const MAX_OPERATIVOS = 3;
 
+/** Ruta relativa siempre con `/`: es la forma de las claves de los baselines, también en Windows. */
+const relativePath = (from, to) => path.relative(from, to).split(path.sep).join('/');
+
 const hallazgos = [];
 const add = (sev, check, file, msg) =>
-  hallazgos.push({ sev, check, file: path.relative(REPO, file), msg });
+  hallazgos.push({ sev, check, file: relativePath(REPO, file), msg });
 
 function walk(dir, ext) {
   const out = [];
@@ -289,7 +292,7 @@ if (fs.existsSync(dominios)) {
       .filter((f) => meta.get(f)?.Estado?.valor === 'activo');
     if (activos.length > MAX_OPERATIVOS) {
       add('WARN', 'tamano-dominio', dir,
-        `${activos.length} operativos (max ${MAX_OPERATIVOS}): ${activos.map((f) => path.relative(dir, f)).join(', ')}`);
+        `${activos.length} operativos (max ${MAX_OPERATIVOS}): ${activos.map((f) => relativePath(dir, f)).join(', ')}`);
     }
   }
 }
@@ -317,7 +320,7 @@ const VOCABLO_PROPIO = /\b(OQ-[A-Z]+-[A-Z]*\d+|D-\d+|engine v\d+)\b|Project\/src
 const VOCABLO_AMBIGUO = /\b(?:WEAPON|AVATAR)_[A-Z][A-Z_]+\b/g;
 
 /** README §Estructura — `sources/` está declarado FUERA de estas reglas ("excepción declarada"). */
-const esFuente = (rel) => rel.split(path.sep).includes('sources');
+const esFuente = (rel) => rel.split('/').includes('sources');
 
 /** Sin bloques cercados: ahí un link o un token es *ejemplo de la forma*, no un uso. */
 const sinCercados = (texto) => texto.replace(/```[\s\S]*?```/g, '');
@@ -330,7 +333,7 @@ const cargarRefBaseline = () => {
 
 /** Campos faltantes del encabezado, o `null` si el doc está exento. */
 function faltantesRef(f, texto) {
-  const rel = path.relative(REFS, f);
+  const rel = relativePath(REFS, f);
   if (path.basename(f) === 'README.md' || esFuente(rel)) return null;
   const head = texto.split('\n').slice(0, 16).join('\n');
   return CAMPOS_REF.filter((c) => !new RegExp(`^>\\s*\\*{0,2}${c}`, 'm').test(head));
@@ -344,7 +347,7 @@ if (!process.argv.includes('--update-baseline')) {
   let refMejoras = 0;
 
   for (const { f, texto } of refsCorpus) {
-    const rel = path.relative(REPO, f);
+    const rel = relativePath(REPO, f);
 
     // Links relativos resolubles — misma regla que docs/AGENTS.md §Pre-flight 3,
     // extendida a references/. Un link colgado es un hecho, no una política.
@@ -380,13 +383,13 @@ if (!process.argv.includes('--update-baseline')) {
     // para enunciarla tiene que nombrar lo que prohíbe (igual que `docs/AGENTS.md` no se
     // audita contra sus propias reglas). Los demás README **no** — un índice sigue siendo
     // un doc de la wiki, y eximirlos escondió una fuga en `mechanics/README.md`.
-    const esContrato = path.relative(REFS, f) === 'README.md';
+    const esContrato = relativePath(REFS, f) === 'README.md';
     const propio = [...new Set((texto.match(VOCABLO_PROPIO) || []))];
     if (propio.length && !esContrato) {
       add('ERROR', 'ref-vocablo', f, `vocablo del proyecto en wiki/: ${propio.join(', ')} (references/wiki/README.md §Regla — sin vocablo del proyecto)`);
     }
     const ambiguo = [...new Set((texto.match(VOCABLO_AMBIGUO) || []))];
-    if (ambiguo.length && !esFuente(path.relative(REFS, f))) {
+    if (ambiguo.length && !esFuente(relativePath(REFS, f))) {
       add('INFO', 'ref-vocablo-ambiguo', f, `${ambiguo.length} token(s) \`WEAPON_*\`/\`AVATAR_*\`: ${ambiguo.slice(0, 3).join(', ')}${ambiguo.length > 3 ? '…' : ''} — la regla los prohíbe, pero también son nombres internos del juego que la wiki publica. Decidir si la regla se precisa o el uso se acepta.`);
     }
 
@@ -423,7 +426,7 @@ if (process.argv.includes('--update-baseline')) {
     const c = cuerpo(texto);
     const fecha = contarFechas(c);
     const agudo = contarAgudo(c);
-    if (fecha || agudo) archivos[path.relative(REPO, f)] = { fecha, agudo };
+    if (fecha || agudo) archivos[relativePath(REPO, f)] = { fecha, agudo };
   }
   const orden = Object.fromEntries(Object.entries(archivos).sort(([a], [b]) => a.localeCompare(b)));
   const salida = {
@@ -433,14 +436,14 @@ if (process.argv.includes('--update-baseline')) {
   };
   fs.writeFileSync(BASELINE_PATH, JSON.stringify(salida, null, 2) + '\n');
   const tot = Object.values(archivos).reduce((a, c) => ({ fecha: a.fecha + c.fecha, agudo: a.agudo + c.agudo }), { fecha: 0, agudo: 0 });
-  console.log(`\n✅ Baseline regenerado → ${path.relative(REPO, BASELINE_PATH)}`);
+  console.log(`\n✅ Baseline regenerado → ${relativePath(REPO, BASELINE_PATH)}`);
   console.log(`   ${Object.keys(archivos).length} archivos · ${tot.fecha} fechas-log · ${tot.agudo} formas agudas\n`);
 
   // Ratchet de encabezado de references/ — mismo régimen, archivo aparte.
   const refArchivos = {};
   for (const { f, texto } of refsCorpus) {
     const faltan = faltantesRef(f, texto);
-    if (faltan?.length) refArchivos[path.relative(REPO, f)] = faltan.length;
+    if (faltan?.length) refArchivos[relativePath(REPO, f)] = faltan.length;
   }
   fs.writeFileSync(REF_BASELINE_PATH, JSON.stringify({
     _nota: 'Baseline del ratchet de encabezado de references/wiki/ (references/wiki/README.md §Encabezado obligatorio). El conteo de campos faltantes por archivo NO puede subir; bajar es progreso. `sources/` y los README están exentos por el propio contrato.',
@@ -448,7 +451,7 @@ if (process.argv.includes('--update-baseline')) {
     archivos: Object.fromEntries(Object.entries(refArchivos).sort(([a], [b]) => a.localeCompare(b))),
   }, null, 2) + '\n');
   const refTot = Object.values(refArchivos).reduce((a, c) => a + c, 0);
-  console.log(`✅ Baseline de references/ → ${path.relative(REPO, REF_BASELINE_PATH)}`);
+  console.log(`✅ Baseline de references/ → ${relativePath(REPO, REF_BASELINE_PATH)}`);
   console.log(`   ${Object.keys(refArchivos).length} archivos · ${refTot} campos de encabezado faltantes\n`);
   process.exit(0);
 }
@@ -464,7 +467,7 @@ if (process.argv.includes('--update-baseline')) {
     const c = cuerpo(texto);
     const fecha = contarFechas(c);
     const agudo = contarAgudo(c);
-    const base = baseline[path.relative(REPO, f)] || { fecha: 0, agudo: 0 };
+    const base = baseline[relativePath(REPO, f)] || { fecha: 0, agudo: 0 };
     if (agudo > base.agudo) {
       add('ERROR', 'changelog-agudo', f, `${agudo} forma(s) de changelog agudo (baseline ${base.agudo}): sello de fase-con-fecha o paréntesis acumulativo — reescribir a presente (docs/AGENTS.md §Ruteo #5)`);
     }
@@ -484,7 +487,7 @@ if (process.argv.includes('--update-baseline')) {
 // ─────────────────────────────────────────────────────────────────────────────
 if (process.argv.includes('--iteraciones')) {
   const filas = docs.map((f) => {
-    const rel = path.relative(REPO, f);
+    const rel = relativePath(REPO, f);
     let n = 0;
     try {
       const out = execFileSync('git', ['log', '--oneline', '--follow', '--', rel], {

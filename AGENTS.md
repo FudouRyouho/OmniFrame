@@ -22,6 +22,13 @@ Documentación, commits, comentarios e issues van **en español**. Los commits s
 Commits con el asunto en prosa española que cuenta el porqué, por ejemplo
 `docs(engine): siete afirmaciones nombraban una brecha que el refactor cerró`.
 
+**El código se escribe en inglés:** variables, funciones, tipos, constantes y archivos de código. Vale
+para todo identificador nuevo, también en un archivo que ya los tenga en español.
+
+**Si el archivo que se está tocando tiene código en español, avisar al usuario y proponer pasarlo a
+inglés en el mismo trabajo**, aunque no sea la tarea y sume diff: es un costo aceptado. Se hace con su
+visto bueno y en un commit aparte, para que el cambio de nombres no tape el de comportamiento.
+
 ## Flujo de trabajo
 
 **GitHub Issues es el backlog: "qué hacer".** El cuerpo del issue es donde vive el razonamiento
