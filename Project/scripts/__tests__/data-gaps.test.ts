@@ -31,7 +31,7 @@ const overrides = (changes: Partial<OverrideFiles> = {}): OverrideFiles => ({
   'mod-stats': { $schema: 'x', '/mod': { name: 'Mod' } },
   'arcane-stats': {}, 'enemy-stats': {}, 'passives-stats': { '/passive': {} },
   'incarnon-evolutions': { lanka: { weapons: '/gun' } },
-  'ability-stats': { [ABILITY]: { name: 'Hook' } },
+  'ability-stats': { [ABILITY]: { name: 'Hook', groups: [{ stats: [] }] } },
   ...changes,
 })
 
@@ -76,13 +76,23 @@ describe('datos faltantes', () => {
     expect(gaps.map((gap) => gap.name)).toEqual(['New — NewAbility'])
   })
 
-  it('con los datos reales, todo override de arma encuentra su ataque', async () => {
+  it('una ficha sin stats se informa aparte, con el nombre de la habilidad', () => {
+    const gaps = findDataGaps(overrides({ 'ability-stats': { [ABILITY]: { name: 'Hook', groups: [] } } }), artifacts())
+    expect(gaps).toEqual([
+      {
+        kind: 'ability-without-stats', file: 'ability-stats.override.json',
+        id: '/Lotus/Powersuits/Berserker/Abilities/HookAbility', name: 'Valkyr — Hook',
+      },
+    ])
+  })
+
+  it('con los datos reales, todo override de arma encuentra su ataque y toda habilidad su ficha', async () => {
     const read = async (name: string) => JSON.parse(await readFile(path.join(DATA, `${name}.json`), 'utf8'))
     const [warframes, weapons, archwingWeapons, mods, arcanes, passivesDb, enemies] = await Promise.all(
       ['warframes', 'weapons', 'archwing-weapons', 'mods', 'arcanes', 'passives', 'enemies'].map(read),
     )
     const gaps = findDataGaps(await readOverrides(DATA), { warframes, weapons, archwingWeapons, mods, arcanes, passivesDb, enemies })
-    expect(gaps.filter((gap) => gap.file === 'weapon-stats.override.json')).toEqual([])
+    expect(gaps.filter((gap) => gap.file === 'weapon-stats.override.json' || gap.kind === 'ability-without-entry')).toEqual([])
   })
 
   it('un override ilegible es un error que nombra el archivo', async () => {

@@ -90,7 +90,7 @@ Ver `docs/semantic/upgrade-tokens.md` para el breakdown completo.
 
 **Schema JSON:** `Project/public/data/ability-stats.schema.json` ✅ — draft-07, VS Code validation activa
 **Schema de dominio:** `docs/data/schemas/abilities/schema.md` ✅ — actualizado
-**Estado:** 286 entradas con datos reales, 704 stats aplicados vía pipeline
+**Estado:** 305 entradas: 286 con datos reales y 19 con los stats pendientes (#82), 704 stats aplicados vía pipeline
 
 ### Pipeline de datos (activo)
 

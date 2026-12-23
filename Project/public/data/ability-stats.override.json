@@ -12528,5 +12528,119 @@
         ]
       }
     ]
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/BryskoCardsAbility": {
+    "name": "Deadman’s Hand",
+    "description": "Throw a volley of kinetic Portau cards, inflicting high <DT_ELECTRICITY_COLOR>Electricity Damage and Status Effect on nearby foes.",
+    "image_name": "DeadmansHand130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/BryskoHoundAbility": {
+    "name": "Takedown",
+    "description": "Command Brysko’s trusty hound Laika to round up nearby enemies, slowly drawing them in. Damage to any ensnared foe is distributed to all those afflicted.",
+    "image_name": "Takedown130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/BryskoGritAbility": {
+    "name": "Blood Gambit",
+    "description": "Finish the fight at any cost. With Blood Gambit active, upfront damage is reduced and the remainder is distributed as <DT_SLASH_COLOR>Slash Status Effect over time. Ability Attacks gain Life Steal and a large Multishot bonus. Kills have a chance to clear the <DT_SLASH_COLOR>Slash Status Effect.",
+    "image_name": "BloodGambit130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/BryskoRevolverAbility": {
+    "name": "Corecracker",
+    "description": "Brandish the Corecracker, Brysko’s devastating Exalted revolver. Kill shots spawn an oversphere that targets nearby enemies with precision blasts of <DT_SENTIENT_COLOR>Tau Damage and Status Effect.",
+    "image_name": "Corecracker130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/InkFieldAbility": {
+    "name": "Forced Perspective",
+    "description": "Drop through an inky frame and emerge invulnerable at the aimed location in a splash of ink that inflicts Inkblot on nearby enemies.",
+    "image_name": "ForcedPerspective130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/InkSketchAbility": {
+    "name": "Shadowgraph",
+    "description": "Bring shadowgraphs from Follie's sketchbook to life as items that can be used for tactical advantage. Shadowgraphs splash Inkblot onto nearby enemies when created.\n\nHOLD to open the Shadowgraph gear wheel.",
+    "image_name": "Shadowgraph130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/InkCloneAbility": {
+    "name": "Self Portrait",
+    "description": "Draw an ink effigy to absorb the damage dealt to Follie and allies. Below, a pool of ink spreads Inkblot. Kill enemies inside the pool to grow Follie's effigy and its ink puddle.",
+    "image_name": "SelfPortrait130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/InkBalloonAbility": {
+    "name": "Plein Air",
+    "description": "Tie nearby enemies to floating balloons that douse them with Inkblot. Pop the balloons to send them crashing to the ground, splashing damage on nearby enemies.",
+    "image_name": "PleinAir130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/DuelistThrustAbility": {
+    "name": "Neote",
+    "description": "Lunge with Narin's ice rapier Neote, inflicting <DT_FREEZE_COLOR> Cold Damage and <DT_FREEZE_COLOR> Cold and <DT_PUNCTURE_COLOR> Puncture Status Effect on foes directly ahead of her.\n\nGain Ice for each enemy hit.",
+    "image_name": "Neote130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/DuelistRiposteAbility": {
+    "name": "Naraemagi",
+    "description": "Recover Shields by absorbing <DT_FREEZE_COLOR> Cold Status Effect from nearby enemies. Gain <OVERGUARD_GAIN> Overguard if at full Shields.\n\nGain Ice for each enemy hit.",
+    "image_name": "Naraemagi130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/DuelistLeapAbility": {
+    "name": "Hakchum",
+    "description": "Tap to leap into the air, tap again to land at target location. Applies <DT_FREEZE_COLOR> Cold Damage Vulnerability and Status Effect in a large radius upon landing.\n\nGain Ice for each enemy hit.",
+    "image_name": "Hakchum130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/DuelistBladeDanceAbility": {
+    "name": "Nurinarim",
+    "description": "Requires full Ice to cast. An ancestral spirit descends upon Narin and she begins sword dancing for continuous nearby damage. Press Attack to launch shattering icy slashes that deplete Armor and Shields. Hitting Frozen enemies causes them to explode, dealing massive radial <DT_FREEZE_COLOR> Cold Damage. Attacks on Marked Targets cost no Ice and do more damage.",
+    "image_name": "Nurinarim130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/OrionScytheAbility": {
+    "name": "Gravitic Slash",
+    "description": "Repel enemies with Orion's sinister scythe, dealing <DT_SLASH_COLOR>Slash Damage and Status Effect while reducing shields and armor.\n\n(HOLD) Swap to Sirius and use Coronal Ejection.",
+    "image_name": "GraviticSlash130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/OrionBuffAbility": {
+    "name": "Astral Shell",
+    "description": "Envelop Orion in an Astral Shell. Upon taking damage the shell becomes a decoy that draws fire until it's destroyed.\n\n(HOLD) Swap to Sirius and use Jade Stars.",
+    "image_name": "AstralShell130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/OrionVortexAbility": {
+    "name": "Event Horizon",
+    "description": "Orion forms a drifting black hole, trapping enemies within its gravity. Hitting the black hole with Gravitic Slash or Coronal Ejection will extend its duration and change its trajectory: Gravitic Slash will direct it away from Orion, and Coronal Ejection will pull it towards Sirius.\n\n(HOLD) Swap to Sirius and use Light's Sanctuary.",
+    "image_name": "EventHorizon130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/SiriusScytheAbility": {
+    "name": "Coronal Ejection",
+    "description": "Hurl Sirius' Jade Light infused scythe, dealing <DT_FIRE_COLOR>Heat Damage while collecting any pickups in its path.\n\n(HOLD) Swap to Orion and use Gravitic Slash.",
+    "image_name": "CoronalEjection130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/SiriusBuffAbility": {
+    "name": "Jade Stars",
+    "description": "Sirius conjures Jade Light motes that slowly regenerate over time. Attacking enemies launches the motes, dealing <DT_FIRE_COLOR>Heat Damage and Status Effect.\n\n(HOLD) Swap to Orion and use Astral Shell.",
+    "image_name": "JadeStars130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/SiriusFieldAbility": {
+    "name": "Light's Sanctuary",
+    "description": "Sirius creates a well of light that heals and revives allies, while reducing incoming damage. The well slowly grows in size and power.\n\n(HOLD) Swap to Orion and use Event Horizon.",
+    "image_name": "LightsSanctuary130xWhite.png",
+    "groups": []
+  },
+  "/Lotus/Powersuits/PowersuitAbilities/SiriusOrionUltimateAbility": {
+    "name": "Celestial Clash",
+    "description": "Sirius & Orion take to the skies in a cosmic duel. Each attack consumes a Constellation Star to inflict colossal collateral |DAMAGE_TYPE| damage. Match the star's color to the Warframes color to gain increased Critical Chance.\n\n|LEFT_ATTACK| Sirius attacks\n|RIGHT_ATTACK| Orion attacks\n\nGenerate Constellation Stars by using abilities. No more than two stars of the same color can be added in a row.",
+    "image_name": "CelestialClash130xWhite.png",
+    "groups": []
   }
 }

@@ -193,7 +193,7 @@ function validateEntry(entry, uniqueName) {
     return issues // sin groups no podemos seguir
   }
   if (entry.groups.length === 0) {
-    issues.push(`${ctx}: groups está vacío`)
+    issues.push(`${ctx}: stats pendientes de captura (groups sin datos)`)
   } else {
     entry.groups.forEach((group, gi) => {
       issues.push(...validateGroup(group, `${ctx}.groups[${gi}]`))
