@@ -2,7 +2,10 @@
 
 Capa de cosecha de OmniFrame sobre `warframe-items` (ver OQ-DATA-16).
 
-## Imágenes de ítems desde DE — piloto (#100)
+## Imágenes de ítems desde DE (#100)
+
+`Project/scripts/get-img.mjs` (`pnpm run get:img`) usa este productor para llenar `public/images`. Lo que sigue
+describe el productor y su CLI, que sirve para corridas aisladas.
 
 `build/image-assets.mjs` produce las imágenes que los datasets ya generados nombran en `imageName`,
 descargándolas de PublicExport de DE y procesándolas con la cadena `sharp` → `imagemin`
@@ -96,8 +99,7 @@ pnpm run images:pilot -- --help
   (p. ej. caracteres de control sueltos) se rechaza; nunca se limpia para forzar el parseo. Entradas inválidas (sin
   `uniqueName`/`textureLocation` string, `uniqueName` repetido con `textureLocation` distinto) o descarga fallida → exit 1 y el
   archivo previo queda intacto. Es un registro del manifest, no una afirmación sobre las imágenes.
-- **Alcance:** corte parcial. No afirma paridad con el corpus completo, no cubre los iconos de
-  habilidades (#101) ni la entrega conjunta de JSON e imágenes hacia `Project/`.
+- **Alcance:** no cubre los iconos de habilidades (#101).
 
 ### Excepciones locales
 

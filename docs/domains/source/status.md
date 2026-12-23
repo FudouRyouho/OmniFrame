@@ -4,7 +4,7 @@ Rol: "Estado operativo de las fuentes de datos ajenas: qué las alimenta, qué t
 Impacto_ID: "D-Source-Status"
 Fidelidad_Fisica: "omniframe-items/"
 Fecha_de_creacion: "2026-07-23"
-Fecha_de_actualizacion: "2026-12-04"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Source — estado de las fuentes ajenas
@@ -58,8 +58,7 @@ referencia para contrastes.
 
 Todo desde `omniframe-items/`, y **en host, no en Docker** — necesitan salida a `origin.warframe.com`,
 a la wiki y a GitHub. El build raw usa el código derivado de `omniframe-items/harvest/`, no el del
-clon; el clon de `warframe-items` sigue haciendo falta como fuente de `data/img` y para las
-verificaciones optativas contra upstream. El fósil `Enemy.json` y los tipos son copias locales.
+clon, que sólo hace falta para las verificaciones optativas contra upstream. El fósil `Enemy.json` y los tipos son copias locales.
 
 | Comando | Qué hace | Cuándo |
 |---|---|---|

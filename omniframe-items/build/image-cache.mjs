@@ -106,6 +106,7 @@ export async function openCache(dir) {
       try { await assertDecodable(buffer); } catch { return { invalid: 'no-decodifica' }; }
       return { buffer };
     };
+    let pending = Promise.resolve(); // las escrituras van de a una: comparten el índice y los temporales
     return {
       /** Copia reutilizable sólo si clave y huella coinciden. `{ hit }` | `{ invalid }` | `{}` (sin entrada o clave distinta). */
       async reuse(imageName, textureLocation, processor, source) {
@@ -130,7 +131,12 @@ export async function openCache(dir) {
         return v?.buffer ? { buffer: v.buffer, entry } : null;
       },
       /** Valida, escribe el blob y sólo entonces reemplaza el índice. */
-      async store(imageName, textureLocation, processor, source, buffer, meta = {}) {
+      store(...args) {
+        const result = pending.then(() => this.storeNow(...args));
+        pending = result.catch(() => {});
+        return result;
+      },
+      async storeNow(imageName, textureLocation, processor, source, buffer, meta = {}) {
         await assertDecodable(buffer);
         const h = sha256(buffer);
         await mkdir(join(dir, 'blobs'), { recursive: true });

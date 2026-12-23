@@ -4,7 +4,7 @@ Rol: "El repo de WFCD como fuente: qué aporta, qué copiamos de su maquinaria, 
 Impacto_ID: "D-Source-WFI"
 Fidelidad_Fisica: "omniframe-items/"
 Fecha_de_creacion: "2026-04-22"
-Fecha_de_actualizacion: "2026-12-04"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # `warframe-items` (WFCD) — el intermediario
@@ -80,8 +80,7 @@ El build propio (`omniframe-items/build/raw-build.ts`) **no importa ni ejecuta c
   directorio del clon.
 - **`failedImage` es una lista propia** (`build/failed-images.ts`), porque la producía `saveImages`,
   que no corremos; un test la contrasta con el `warnings.json` del clon cuando éste existe.
-- **Qué sigue saliendo del clon:** `data/img`, que lee el flujo de imágenes
-  (`get-img.mjs`). El fósil de enemigos (`snapshots/Enemy.json`, ver [`gaps.md`](gaps.md) §G-2) y los
+- **Del clon ya no sale ningún insumo:** las imágenes se descargan de DE (`get-img.mjs`). El fósil de enemigos (`snapshots/Enemy.json`, ver [`gaps.md`](gaps.md) §G-2) y los
   tipos (`types/catalogo-compat.d.ts`) son copias locales. `diff:raw` y `census` también lo leen
   como referencia upstream, y los tests de fidelidad/equivalencia lo comparan cuando está presente.
 - **La clase `Items` de upstream no es re-apuntable** (`dirname(fileURLToPath(import.meta.url))`, sin
@@ -96,11 +95,7 @@ El build propio (`omniframe-items/build/raw-build.ts`) **no importa ni ejecuta c
 
 ## Dependencias estáticas sin auditar
 
-Dos activos heredados de upstream que **envejecen en silencio**:
-
-- `omniframe-items/snapshots/Enemy.json` — copia congelada del fósil que `raw-build.ts` lee (ver
-  [`gaps.md`](gaps.md) §G-2).
-- `data/img` del clon — 605 MB, lo que lee `get-img`.
-
-Ninguno tiene hoy un tripwire que avise si quedan desactualizados. `failedImage` ya no es dependencia: es la
+Un activo heredado de upstream **envejece en silencio**: `omniframe-items/snapshots/Enemy.json`, copia
+congelada del fósil que `raw-build.ts` lee (ver [`gaps.md`](gaps.md) §G-2). No tiene hoy un tripwire que
+avise si queda desactualizado. `failedImage` ya no es dependencia: es la
 lista propia de `build/failed-images.ts`, que se mantiene a mano.

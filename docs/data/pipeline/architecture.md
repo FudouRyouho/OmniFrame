@@ -4,7 +4,7 @@ Rol: "Arquitectura del pipeline de datos: flujo, modelo de 4 pilares y build pip
 Impacto_ID: "D-Pipeline-Arch"
 Fidelidad_Fisica: "Project/scripts/"
 Fecha_de_creacion: "2026-03-21"
-Fecha_de_actualizacion: "2026-12-03"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Pipeline — Arquitectura
@@ -44,7 +44,7 @@ Corre por fuera del trail de arriba y **se rompe en silencio**, así que tiene s
 ```
 imageName (cosecha propia, mutado por dedupImageNames)
   → image_name en public/data
-  → get-img.mjs --clean  copia de warframe-items/data/img a public/images (flat)
+  → get-img.mjs --clean  descarga de DE según el manifest versionado → public/images (flat)
   → resolveLocalImageUrl(image_name) = /images/<image_name>   ← la URL la produce la presentación
 ```
 
@@ -52,18 +52,28 @@ El dataset **no lleva campo `image`**: lo inyecta `hydrateImageFromImageName` en
 
 La unión es por **nombre de archivo exacto**, y ese nombre lo decide la fuente. Si cambia de esquema,
 el JSON apunta al vacío y la UI muestra un hueco sin que nada avise — ya pasó con el swap del fork a
-upstream pristino, y duró un mes. Por eso `generate-data` corre `reportImageAssetCoverage`, que
-distingue *falta el asset en upstream* (gap de fuente) de *falta correr `get:img`*.
+upstream pristino, y duró un mes. Por eso `generate-data` avisa con `reportImageAssetCoverage` si falta
+correr `get:img`, y `get:img` lista las referencias que quedaron sin imagen.
+
+**Un nombre, una imagen.** Si dos ítems de una misma categoría comparten basename con distinta textura,
+`dedupImageNames` numera el segundo renombrado; si aun así un nombre apunta a dos texturas, `get:img` no
+elige ninguna y lo informa.
+
+**La fuente es el snapshot del manifest** (`omniframe-items/sources/de-export-manifest.json`), que
+`build:raw` renueva junto con el raw: si quedara atrás, los ítems nuevos no tendrían imagen. `get:img` guarda lo descargado en
+`omniframe-items/.image-cache` (ignorado por git): la primera corrida baja todo y las siguientes sólo lo
+que cambió. Si DE falla usa la copia guardada y lo informa; sin copia, sale con error.
 
 ⚠️ `public/images` está gitignored. En un clon nuevo hace falta `pnpm run generate:data`, que corre
-las dos mitades y necesita el clon `warframe-items/data/img` para las imágenes (#93);
-`generate:data:json` escribe los JSON sin el clon y **no** sincroniza imágenes.
+las dos mitades y necesita red para las imágenes; `generate:data:json` escribe los JSON y **no** las
+sincroniza. Los iconos de habilidades y de Incarnon que nombran los overrides todavía no se descargan
+(#101).
 
 ### Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `pnpm run generate:data` | normalización y JSON + copia de imágenes desde el clon |
+| `pnpm run generate:data` | normalización y JSON + imágenes desde DE |
 | `pnpm run generate:data:json` | sólo los JSON — **no** toca `public/images` |
 | `pnpm run get:img` | sólo las imágenes, contra los JSON ya generados |
 | `pnpm run audit:data` | salud de los 4 pilares taxonómicos en los artefactos |
