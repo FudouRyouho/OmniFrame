@@ -1,5 +1,5 @@
-// [omniframe] Copia fiel de warframe-items/build/wikia/WikiaDataScraper.ts (WFCD/warframe-items, commit 5056d7f30, MIT).
-// [omniframe] Sin cambios fuera de estas líneas; procedencia y licencia en omniframe-items/THIRD_PARTY_NOTICES.md.
+// [omniframe] Derivado de warframe-items/build/wikia/WikiaDataScraper.ts (commit 5056d7f30, MIT): los fallos se propagan (#121).
+// [omniframe] Procedencia y licencia en omniframe-items/THIRD_PARTY_NOTICES.md.
 // A lot of this is gonna use "any" or unknown assigments. Will probably play around with it and help redo it (Ornstein)
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
@@ -14,18 +14,9 @@ import fetch from 'node-fetch';
 import { LuaFactory } from 'wasmoon';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
+import { getLuaData } from '../../../build/wikia/luaData.mjs';
 
 const blueprintUrl = 'https://wiki.warframe.com/w/Module:Blueprints/data?action=edit';
-
-const getLuaData = async (url: string): Promise<string> => {
-  try {
-    const $ = load(await fetch(url).then((data) => data.text()));
-    return $('#wpTextbox1').text();
-  } catch (err) {
-    console.error('Failed to fetch latest Lua data:', err);
-    throw err;
-  }
-};
 
 const convertLuaDataToJson = async (luaData: string, luaDataName: string): Promise<Record<string, unknown>> => {
   const wikiaPath = fileURLToPath(new URL('../wikia/', import.meta.url));
@@ -67,8 +58,7 @@ const getImageUrls = async (things: Record<string, { Image?: string }>): Promise
   }
 
   const urlRequests = titleBatches.map(async (titleBatch) => {
-    const params = ['action=query', `titles=${titleBatch.join('|')}`, 'prop=imageinfo', 'iiprop=url', 'format=json'];
-    const request = new fetch.Request(`https://wiki.warframe.com/api.php?${params.join('&')}`);
+    const request = new fetch.Request(imageQueryUrl(titleBatch));
     const d = await fetch(request);
     if (!d.ok) {
       throw new Error(`Image URL fetch failed: ${String(d.status)} ${d.statusText}`);
@@ -76,36 +66,37 @@ const getImageUrls = async (things: Record<string, { Image?: string }>): Promise
     return await d.json();
   });
 
-  try {
-    return await Promise.all(urlRequests)
-      .then((res) => {
-        const urls: Record<string, string> = {};
-        res.forEach((data: any) => {
-          const pages = data?.query?.pages;
-          if (pages) {
-            Object.keys(pages).forEach((id) => {
-              if (parseInt(id, 10) > -1) {
-                const page = pages[id];
-                const title = page?.title?.replace('File:', '');
-                const imageInfo = page?.imageinfo?.[0];
-                if (title && imageInfo?.url) {
-                  urls[title] = imageInfo.url;
-                }
-              }
-            });
-          }
-        });
-        return urls;
-      })
-      .catch((err: unknown) => {
-        console.error(err);
-        return {};
-      });
-  } catch (err) {
-    console.error('Failed to fetch image URLs:');
-    console.error(err);
-    return {};
-  }
+  return readImageUrls(await Promise.all(urlRequests), titleBatches);
+};
+
+// Titles are encoded: a `&` in a file name would otherwise cut the list short without any error.
+export const imageQueryUrl = (titles: string[]): string => {
+  const params = { action: 'query', titles: titles.join('|'), prop: 'imageinfo', iiprop: 'url', format: 'json' };
+  return `https://wiki.warframe.com/api.php?${String(new URLSearchParams(params))}`;
+};
+
+// A 200 answer can still be an error or a partial one; taking it would drop images without a word.
+export const readImageUrls = (answers: any[], batches: string[][]): Record<string, string> => {
+  const urls: Record<string, string> = {};
+  answers.forEach((data: any, index: number) => {
+    const incomplete = (): Error => new Error(`Image URL answer incomplete: ${JSON.stringify(data).slice(0, 200)}`);
+    const pages = data?.query?.pages;
+    if (data?.error || data?.continue || !pages) throw incomplete();
+    const normalized = new Map((data.query.normalized ?? []).map((n: any) => [n.from, n.to]));
+    const answered = new Set(Object.values(pages).map((page: any) => page?.title));
+    const lost = batches[index]?.find((title) => !answered.has(normalized.get(title) ?? title));
+    if (lost) throw new Error(`Image URL answer incomplete: no answer for ${lost}`);
+    Object.keys(pages).forEach((id) => {
+      if (parseInt(id, 10) > -1) {
+        const page = pages[id];
+        const title = page?.title?.replace('File:', '');
+        const imageInfo = page?.imageinfo?.[0];
+        if (!title || !imageInfo?.url) throw incomplete();
+        urls[title] = imageInfo.url;
+      }
+    });
+  });
+  return urls;
 };
 
 const defaultTransform = async (): Promise<undefined> => Promise.resolve(undefined);
@@ -126,15 +117,19 @@ type TransformFunction<T> = (
   blueprints: Record<string, unknown>
 ) => T | undefined | Promise<T | undefined>;
 
-const blueprintsPromise: Promise<Record<string, unknown>> = (async () => {
-  const data = await convertLuaDataToJson(await getLuaData(blueprintUrl), 'BlueprintsData');
-  const typedData = data as { Blueprints?: Record<string, unknown>; Suits?: Record<string, unknown> };
-  const { Blueprints = {}, Suits = {} } = typedData;
-  return { ...Blueprints, ...Suits };
-})().catch((err: unknown) => {
-  console.error('Failed to load blueprints:', err);
-  return {};
-});
+let blueprintsPromise: Promise<Record<string, unknown>> | undefined;
+
+// Loaded on first use and shared by every scraper; a failure is not cached.
+const loadBlueprints = (): Promise<Record<string, unknown>> =>
+  (blueprintsPromise ??= (async () => {
+    const data = await convertLuaDataToJson(await getLuaData(blueprintUrl), 'BlueprintsData');
+    const typedData = data as { Blueprints?: Record<string, unknown>; Suits?: Record<string, unknown> };
+    const { Blueprints = {}, Suits = {} } = typedData;
+    return { ...Blueprints, ...Suits };
+  })().catch((err: unknown) => {
+    blueprintsPromise = undefined;
+    throw err;
+  }));
 
 /**
  * Scrape Wikia data from data modules
@@ -171,16 +166,15 @@ export default class WikiaDataScraper<T extends { name: string }> {
         }
       });
     } else if (this.urls?.length) {
-      await Promise.all(
-        this.urls.map(async (url) => {
-          const luaData = await getLuaData(url);
-          const jTemp = await convertLuaDataToJson(luaData, this.luaObjectName);
-          jsonData[`${this.luaObjectName}s`] = {
-            ...jsonData[`${this.luaObjectName}s`],
-            ...jTemp,
-          };
-        })
+      const tables = await Promise.all(
+        this.urls.map(async (url) => convertLuaDataToJson(await getLuaData(url), this.luaObjectName))
       );
+      tables.forEach((jTemp) => {
+        jsonData[`${this.luaObjectName}s`] = {
+          ...jsonData[`${this.luaObjectName}s`],
+          ...jTemp,
+        };
+      });
     }
     const luaObjectsData = jsonData[`${this.luaObjectName}s`];
     if (luaObjectsData?.[`${this.luaObjectName}s`]) {
@@ -195,29 +189,24 @@ export default class WikiaDataScraper<T extends { name: string }> {
     }
     const imageUrls = await getImageUrls(jsonData[`${this.luaObjectName}s`] as Record<string, { Image?: string }>);
 
-    const blueprintData = await blueprintsPromise;
+    const blueprintData = await loadBlueprints();
     const things: T[] = [];
 
-    try {
-      const luaObjData = jsonData[`${this.luaObjectName}s`];
-      if (luaObjData) {
-        await Promise.all(
-          Object.keys(luaObjData).map(async (thingName) => {
-            const thingToTransform = luaObjData[thingName] as Record<string, unknown>;
-            thingToTransform.Name ??= thingName;
-            const transformedThing = await this.transformFunction(thingToTransform, imageUrls, blueprintData);
-            if (transformedThing) {
-              things.push(transformedThing);
-            }
-          })
-        );
-      }
-      things.sort(nameCompare);
-    } catch (e) {
-      const error = e as Error;
-      console.error(error.stack);
+    const luaObjData = jsonData[`${this.luaObjectName}s`];
+    if (luaObjData) {
+      await Promise.all(
+        Object.keys(luaObjData).map(async (thingName) => {
+          const thingToTransform = luaObjData[thingName] as Record<string, unknown>;
+          thingToTransform.Name ??= thingName;
+          const transformedThing = await this.transformFunction(thingToTransform, imageUrls, blueprintData);
+          if (transformedThing) {
+            things.push(transformedThing);
+          }
+        })
+      );
     }
-    if (!things.length) console.error(`scraped no ${this.luaObjectName}`);
+    things.sort(nameCompare);
+    if (!things.length) throw new Error(`scraped no ${this.luaObjectName}`);
     return things;
   }
 }

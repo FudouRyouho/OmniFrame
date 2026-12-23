@@ -63,3 +63,10 @@ intercambio de los seis no es un único paso atómico.
 **Sin medir:** los registros por submódulo de la wiki (8 de armas, uno por facción). El cero se exige
 por fuente, no por submódulo.
 
+
+## Miniaturas de la wiki
+
+La consulta de URLs de imagen no codificaba los títulos: un `&` en el nombre de un archivo cortaba la
+lista y el resto del lote se perdía sin error, distinto en cada corrida. Ahora los títulos se codifican,
+se exige respuesta para cada uno y los submódulos se unen en orden fijo. Frente a la cosecha anterior hay
+147 miniaturas más y ninguna menos; dos corridas seguidas dan el mismo resultado.
