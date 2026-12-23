@@ -73,6 +73,20 @@ El resto (lógica de dominio, formato, metadata, lint) se ejecuta y se reporta q
 - **`README.md` (raíz)** es el README público de GitHub — changelog simple, una entrada por versión, sin detalle técnico profundo. `Project/README.md` es sólo un orientador interno.
 - **SSoT de decisiones abiertas:** `docs/governance/open-questions.md` — consultar ante cualquier cambio de arquitectura.
 
+## Versionado
+
+**Una sola versión para todo el repo.** `Project/` y `omniframe-items/` comparten número mientras la app sea
+el único consumidor. `omniframe-items` tendría versión propia si lo consume otro, se publica o necesita
+salir a otro ritmo; eso no exige separarlo en otro repositorio.
+
+- **Cada versión es un milestone de GitHub**, con su criterio de cierre en la descripción. Los milestones son
+  el roadmap: no hay otro documento que mantener.
+- **Un issue nuevo no entra al milestone en curso**, salvo que rompa su criterio de cierre.
+- **Mientras sea `0.x`:** cerrar un milestone sube el segundo número; un arreglo sobre una versión ya
+  etiquetada sube el tercero.
+- **Al cerrar un milestone:** `version` igual en ambos `package.json`, entrada en el `README.md` raíz y tag
+  `vX.Y.Z` sobre `master`. El tag lo ordena el usuario.
+
 ## Memoria
 
 El conocimiento del proyecto vive en Engram (proyecto `omniframe`) y cita los docs vivos; no se
