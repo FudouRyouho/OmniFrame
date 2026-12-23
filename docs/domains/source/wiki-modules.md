@@ -156,6 +156,19 @@ commiteado dio 67 de 629:
 El reporte cierra la cuenta contra el total cosechado: si aparece otra vía por la que se pierdan, la
 diferencia se denuncia.
 
+**Cuando la wiki repite un `InternalName`, elige `Slot`.** La wiki da una entrada por variante —un archgun
+en Archwing y en Atmosphere, una cámara de kitgun como primaria y como secundaria— con el mismo
+`InternalName` y valores que pueden diferir. `WeaponScraper` se queda con una, en este orden:
+`Archgun` → `Secondary` → `Primary` → `Melee` → `Archgun (Atmosphere)`. Es la variante que corresponde al
+ítem que emitimos; las otras se descartan. Si `Slot` no alcanza para decidir y los valores difieren,
+queda la primera y la cosecha avisa.
+
+Para los archguns el orden está validado contra una fuente ajena a la wiki: `100 / promedio(Min, Max)` de
+la variante `Archgun` reproduce el `accuracy` que publica DE en los **20** archguns (con `0/0` = `100`);
+la variante Atmosphere falla en Cortege, Corvas, Cyngas, Dual Decurion y Prisma Dual Decurions. Esa
+cuenta confirma el promedio, no cada extremo por separado. En los kitguns no hay con qué contrastar: la
+variante primaria queda para [`OQ-DATA-14`](../../governance/open-questions.md).
+
 El modelado del efecto es otra cosa y sigue abierto: qué nodo lo consume y cómo un `+X%` de precisión
 mueve el cono vive en `OQ-ENGINE-7` (materialización de `WEAPON_ADD_ACCURACY`).
 

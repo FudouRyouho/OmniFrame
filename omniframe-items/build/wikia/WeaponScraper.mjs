@@ -15,6 +15,8 @@
 // AttackName→{min,max}, y el join contra `attacks[]` lo hace el pipeline de Project.
 // El mapa se keyea por nombre porque es el único identificador que ambos lados comparten
 // (verificado: 0 AttackName duplicados dentro de un arma).
+import { isDeepStrictEqual } from 'node:util'
+
 import { getLuaData, convertLuaDataToJson } from './luaData.mjs'
 
 const BASE = 'https://wiki.warframe.com/w/Module:Weapons/data'
@@ -41,24 +43,63 @@ function extractSpread(attacks) {
   return Object.keys(out).length > 0 ? out : null
 }
 
+// La wiki repite el InternalName cuando un arma tiene variantes, y `Slot` es lo que las distingue.
+// Gana la que corresponde al ítem que emitimos: el archgun en Archwing (su daño y la precisión de DE
+// son los de esa variante) y la cámara de kitgun como secundaria. Ver
+// `docs/domains/source/wiki-modules.md`.
+const SLOT_PRIORITY = ['Archgun', 'Secondary', 'Primary', 'Melee', 'Archgun (Atmosphere)']
+
+function extractFields(raw) {
+  const fields = {}
+  const weaponClass = raw.Class || raw.Type
+  if (weaponClass) fields.weaponClass = weaponClass
+  const attackSpread = extractSpread(raw.Attacks)
+  if (attackSpread) fields.attackSpread = attackSpread
+  return fields
+}
+
+// Sin un único Slot conocido que gane, la regla no decide: queda la primera y se avisa si difieren.
+function pickVariant(internalName, variants) {
+  const rank = ({ slot }) => {
+    const index = SLOT_PRIORITY.indexOf(slot)
+    return index === -1 ? SLOT_PRIORITY.length : index
+  }
+  const winner = variants.reduce((best, variant) => (rank(variant) < rank(best) ? variant : best))
+
+  const unsettled = variants.filter(
+    (variant) =>
+      variant !== winner &&
+      (rank(variant) === rank(winner) || rank(variant) === SLOT_PRIORITY.length) &&
+      !isDeepStrictEqual(variant.fields, winner.fields),
+  )
+  if (unsettled.length > 0) {
+    console.warn(
+      `⚠️ ${internalName}: se usa "${winner.name}", pero la regla por Slot no la distingue de ` +
+        unsettled.map(({ name }) => `"${name}"`).join(', '),
+    )
+  }
+  return winner.fields
+}
+
 export default class WeaponScraper {
   async scrape() {
-    const out = {}
+    const variantsByInternalName = new Map()
     for (const sub of SUBMODULES) {
       const parsed = await convertLuaDataToJson(await getLuaData(`${BASE}/${sub}${SUFFIX}`), 'Weapon')
       const table = parsed?.Weapons ?? parsed ?? {}
-      for (const raw of Object.values(table)) {
+      for (const [name, raw] of Object.entries(table)) {
         if (!raw || typeof raw !== 'object' || !raw.InternalName) continue
 
-        const fields = {}
-        const weaponClass = raw.Class || raw.Type
-        if (weaponClass) fields.weaponClass = weaponClass
-        const attackSpread = extractSpread(raw.Attacks)
-        if (attackSpread) fields.attackSpread = attackSpread
+        const fields = extractFields(raw)
+        if (Object.keys(fields).length === 0) continue
 
-        if (Object.keys(fields).length > 0) out[raw.InternalName] = fields
+        const variants = variantsByInternalName.get(raw.InternalName) ?? []
+        variants.push({ name, slot: raw.Slot, fields })
+        variantsByInternalName.set(raw.InternalName, variants)
       }
     }
-    return out
+    return Object.fromEntries(
+      Array.from(variantsByInternalName, ([internalName, variants]) => [internalName, pickVariant(internalName, variants)]),
+    )
   }
 }
