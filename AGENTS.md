@@ -60,11 +60,13 @@ El resto (lógica de dominio, formato, metadata, lint) se ejecuta y se reporta q
 
 ## Entorno
 
-- **Workspace pnpm:** instalar desde la raíz con `pnpm install --frozen-lockfile` y la versión fijada en `package.json`. `Project/` y `omniframe-items/` comparten el lock; `warframe-items/` queda fuera del workspace y la cosecha usa el clon local en el host.
+- **Workspace pnpm:** instalar desde la raíz con `pnpm install --frozen-lockfile` y la versión fijada en `package.json`. `Project/` y `omniframe-items/` comparten el lock; `warframe-items/` queda fuera del workspace y sólo aporta las imágenes de ítems (#100).
 - Line endings: estrictamente LF.
-- **Docker corre la app y los tests; el host corre el tooling.** La regla existe para no instalar
-  *dependencias* en el host, no para prohibir ejecutar ahí. El compose monta sólo `./Project`, así que
-  la imagen incluye ambos paquetes y sólo la referencia puntual de la suite. Los comandos que necesitan el corpus completo (`validate:docs`, `references-layout.mjs`) se corren en el host.
+- **Los tests corren en un contenedor limpio; el host corre el tooling sin dependencias.** La regla existe
+  para no instalar *dependencias* en el host, no para prohibir ejecutar ahí: `validate:docs` y
+  `references-layout.mjs` sólo usan Node y se corren en cualquiera de los dos.
+- **Windows sin Docker usa el de otra máquina** por SSH, con `--host` (ver §Verificación). WSL queda
+  descartado. Conectarse a un host remoto necesita la autorización del usuario.
 
 ## Documentos de referencia
 
@@ -78,7 +80,19 @@ guarda en archivos.
 
 ## Verificación — los comandos, y por qué estos
 
-Se corren desde `Project/`, salvo el de layout. **Un comando que no se corre no verifica, y uno que
+**Todos los gates binarios, en un contenedor limpio y con un solo exit code:**
+
+```bash
+node Project/scripts/verify.mjs                       # árbol de trabajo, Docker local
+node Project/scripts/verify.mjs --host user@servidor  # Docker de otra máquina, por SSH
+```
+
+Sólo necesita Node y git en el host. Verifica los cambios sin commitear, y **avisa de los archivos sin
+seguimiento porque no los incluye**: sumarlos con `git add`. `--ref <commit>` verifica un commit y
+`--images` agrega las pruebas de imágenes de `omniframe-items`. `OMNIFRAME_VERIFY_HOST` fija el host. No
+corre el lint, que no es binario.
+
+Los gates por separado, para iterar. Se corren desde `Project/`, salvo el de layout. **Un comando que no se corre no verifica, y uno que
 reporta verde sin mirar es peor que no correrlo**: por eso cada uno lleva acá su alcance real.
 
 | Comando | Qué verifica | Gate |
@@ -87,6 +101,8 @@ reporta verde sin mirar es peor que no correrlo**: por eso cada uno lleva acá s
 | `pnpm exec tsc -b --noEmit` | tipos de los **tres** proyectos (app · node · scripts) | ✅ binario |
 | `pnpm run validate:docs` | frontmatter, links, `@SSoT`, hashes, citas a OQ cerrada, tamaño de dominio | ✅ binario |
 | `node Project/scripts/references-layout.mjs` | layout de `references/wiki/`, raw hermano, marcas, fechas | ✅ binario |
+| `pnpm exec vite build` | que la app se construya | ✅ binario |
+| `python3 -m unittest discover -s Project/scripts/__tests__ -p 'test_*.py'` | los generadores de overrides en Python; se corre desde la raíz | ✅ binario |
 | `pnpm run audit:data` | integridad de los datasets — sólo si se tocó `public/data/` | ✅ binario |
 | `pnpm exec eslint .` | lint | ⚠️ **no binario** — hay errores preexistentes en la UI (`no-explicit-any`). Se compara **contra baseline**, no contra cero |
 
