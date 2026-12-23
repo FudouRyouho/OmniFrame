@@ -27,27 +27,27 @@ const overrides = (await new NodeAdapter().read('ability-stats.override')) as Re
  * Se ancla al **header de la tabla**, no a la sección: la sección puede ganar prosa y otras tablas
  * (ya pasó — la marca de discrepancia agregó una), y anclar al `##` contaba filas ajenas.
  */
-const warframesEnLaFuente = (): string[] => {
+const sourceWarframes = (): string[] => {
   const md = readFileSync('../references/wiki/mechanics/universal-weapon-bonuses.md', 'utf8');
-  const desdeHeader = md.split(/^\| Warframe \| Habilidad \|.*$/m)[1] ?? '';
-  const nombres = desdeHeader
+  const fromHeader = md.split(/^\| Warframe \| Habilidad \|.*$/m)[1] ?? '';
+  const names = fromHeader
     .split(/^(?!\|)/m)[0]                       // hasta la primera línea que no sea de tabla
     .split('\n')
     .filter((l) => l.startsWith('| ') && !l.includes('---'))
     .map((l) => l.split('|')[1]?.trim())
     .filter((n): n is string => Boolean(n));
-  return [...new Set(nombres)];
+  return [...new Set(names)];
 };
 
 describe('Weapon Damage Abilities — la marca contra el dato real', () => {
   it('cada `unique_name` declarado existe en el catálogo de habilidades', () => {
-    const ausentes = WEAPON_DAMAGE_ABILITIES.filter((id) => !(id in overrides));
-    expect(ausentes).toEqual([]);
+    const missing = WEAPON_DAMAGE_ABILITIES.filter((id) => !(id in overrides));
+    expect(missing).toEqual([]);
   });
 
   it('cada entrada resuelve a una habilidad con nombre — no a un registro vacío', () => {
-    const sinNombre = WEAPON_DAMAGE_ABILITIES.filter((id) => !overrides[id]?.name);
-    expect(sinNombre).toEqual([]);
+    const unnamed = WEAPON_DAMAGE_ABILITIES.filter((id) => !overrides[id]?.name);
+    expect(unnamed).toEqual([]);
   });
 
   it('no hay duplicados: la lista es un conjunto', () => {
@@ -68,7 +68,7 @@ describe('Weapon Damage Abilities — la marca contra el dato real', () => {
    * campaña viene sacando del engine.
    */
   it('la tabla de la fuente no creció sin que lo miráramos', () => {
-    const warframes = warframesEnLaFuente();
+    const warframes = sourceWarframes();
     // 23 al 2026-08-14. Todos declarados.
     expect(warframes.length).toBe(23);
     expect(warframes).toContain('Uriel');
