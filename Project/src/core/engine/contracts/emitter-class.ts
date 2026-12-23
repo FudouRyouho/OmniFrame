@@ -37,10 +37,8 @@
  * la wiki es display y la clave del catálogo es el path de Lotus, que casi nunca coincide (Shuriken es
  * `GlaiveAbility`, Polarize es `ShieldRegenAbility`, Warding Halo es `NezhaSashAbility`).
  *
- * ⚠️ **Falta Jade Stars (Sirius)** — la wiki la lista y el catálogo **no la tiene**. No se inventa la
- * clave: el dataset de ítems está deliberadamente atrasado (`OQ-DATA-16`), así que la entrada aparece
- * cuando el dato la traiga. Declarar un `unique_name` inexistente haría fallar el test de integridad,
- * que es exactamente lo que ese test existe para atrapar.
+ * Una habilidad que la wiki lista y el catálogo todavía no trae no se declara: inventar la clave haría
+ * fallar el test de integridad, que es exactamente lo que ese test existe para atrapar.
  */
 export const WEAPON_DAMAGE_ABILITIES: readonly string[] = [
   "/Lotus/Powersuits/PowersuitAbilities/GlaiveAbility",              // Ash — Shuriken
@@ -60,6 +58,7 @@ export const WEAPON_DAMAGE_ABILITIES: readonly string[] = [
   "/Lotus/Powersuits/PowersuitAbilities/NullStarAbility",            // Nova — Null Star (+ Neutron Star)
   "/Lotus/Powersuits/PowersuitAbilities/OraxiaSpidersAbility",       // Oraxia — Widow's Brood
   "/Lotus/Powersuits/PowersuitAbilities/RevenantMarkAbility",        // Revenant — Enthrall
+  "/Lotus/Powersuits/PowersuitAbilities/SiriusBuffAbility",          // Sirius — Jade Stars
   "/Lotus/Powersuits/PowersuitAbilities/HopliteImpaleAbility",       // Styanax — Axios Javelin
   "/Lotus/Powersuits/PowersuitAbilities/HopliteArmyAbility",         // Styanax — Final Stand
   "/Lotus/Powersuits/PowersuitAbilities/TempleShredAbility",         // Temple — Pyrotechnics
@@ -87,7 +86,7 @@ const _WDA = new Set(WEAPON_DAMAGE_ABILITIES);
  *
  * Devuelve `false` para lo que no está en la lista, y eso **no** es *"no sabemos"*: la fuente enumera,
  * así que ausencia de la lista es ausencia de la clase. Lo que sí es *"no sabemos"* son las habilidades
- * que la wiki lista y el catálogo todavía no trae — ver la nota de Jade Stars arriba.
+ * que la wiki lista y el catálogo todavía no trae.
  */
 export function isWeaponDamageAbility(uniqueName: string | undefined): boolean {
   return uniqueName !== undefined && _WDA.has(uniqueName);
