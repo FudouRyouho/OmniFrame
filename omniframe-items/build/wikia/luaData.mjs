@@ -17,12 +17,13 @@ const JSON_LUA = fileURLToPath(new URL('./JSON.lua', import.meta.url))
 
 export const getLuaData = async (url) => {
   try {
-    const $ = load(await fetch(url).then((data) => data.text()))
-    return $('#wpTextbox1').text()
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const source = load(await response.text())('#wpTextbox1').text()
+    if (!source.trim()) throw new Error('the page has no module source')
+    return source
   } catch (err) {
-    console.error('Failed to fetch latest Lua data:')
-    console.error(err)
-    return ''
+    throw new Error(`Failed to download Lua module ${url}: ${err.message}. Check the wiki is reachable and run the build again.`, { cause: err })
   }
 }
 

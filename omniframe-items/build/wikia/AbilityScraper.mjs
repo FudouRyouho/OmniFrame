@@ -20,35 +20,11 @@ export default class AbilityScraper {
       getLuaData(abilityStatsUrl),
     ])
 
-    if (!luaData) {
-      console.error('AbilityScraper: failed to fetch Lua data')
-      return []
-    }
-
     const parsed = await convertLuaDataToJson(luaData, 'Ability')
-    if (!parsed) {
-      console.error('AbilityScraper: Lua conversion failed')
-      return []
-    }
-
     const abilityTable = parsed.Ability ?? parsed
-    if (!abilityTable || typeof abilityTable !== 'object') {
-      console.error('AbilityScraper: could not find Ability table in parsed data')
-      return []
-    }
 
     // Parse stats module — indexed by uniqueName.
-    let statsMap = {}
-    if (statsLuaData) {
-      const parsedStats = await convertLuaDataToJson(statsLuaData, 'AbilityStats')
-      if (parsedStats && typeof parsedStats === 'object') {
-        statsMap = parsedStats
-      } else {
-        console.warn('AbilityScraper: failed to parse ability stats, continuing without them')
-      }
-    } else {
-      console.warn('AbilityScraper: failed to fetch ability stats, continuing without them')
-    }
+    const statsMap = await convertLuaDataToJson(statsLuaData, 'AbilityStats')
 
     const abilities = []
     await Promise.all(

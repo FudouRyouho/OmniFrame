@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { convertLuaDataToJson } from './luaData.mjs'
+import { convertLuaDataToJson, getLuaData } from './luaData.mjs'
 
 // Sin PATH no hay binario `lua` que valga: la conversión tiene que bastarse con las dependencias.
 process.env.PATH = ''
@@ -24,3 +24,21 @@ for (const [caso, source] of [
     await assert.rejects(convertLuaDataToJson(source, 'Weapon'), /Weapon/)
   })
 }
+
+const URL_MODULO = 'https://wiki.example/Module:X/data?action=edit'
+
+for (const [caso, respuesta] of [
+  ['la red falla', async () => { throw new Error('ETIMEDOUT') }],
+  ['el servidor responde error', async () => new Response('', { status: 503 })],
+  ['la página no trae el módulo', async () => new Response('<html></html>')],
+]) {
+  test(`si ${caso}, la descarga falla y nombra la URL`, async (t) => {
+    t.mock.method(globalThis, 'fetch', respuesta)
+    await assert.rejects(getLuaData(URL_MODULO), /Module:X\/data/)
+  })
+}
+
+test('devuelve el código del módulo cuando la página lo trae', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('<textarea id="wpTextbox1">return {}</textarea>'))
+  assert.equal(await getLuaData(URL_MODULO), 'return {}')
+})
