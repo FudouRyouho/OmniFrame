@@ -6,7 +6,7 @@ Correcciones U44.x (#88, S2/S3) sobre arcanes: sólo las entradas confirmadas po
     Standardization, ≈:3208-3224); token canónico `on_weakpoint_hit` (docs/semantic/conditions.md).
   - Eternal Logistics: 72% -> 75% a rank max (Hotfix 44.1.3, ≈:297-300).
 
-Quedan SIN tocar, por no tener token/schema confirmado: Deadheads ("On Weak Point Kill" sin token),
+DE ya publica el texto nuevo de estos tres; su override queda SIN tocar, por no tener token/schema: Deadheads ("On Weak Point Kill" sin token),
 Pistoleer ("Infinite Ammo" sin upgrade_type).
 
 Determinístico y de sólo lectura: lee los JSON del repo; el chequeo del dry-run corre sobre una copia
@@ -106,15 +106,15 @@ class ArcaneU44Corrections(unittest.TestCase):
                 uid,
             )
 
-    # ── PRESERVE: lo no confirmado queda intacto ──────────────────────────────
+    # ── PRESERVE: el texto es el de DE; el override sin token/schema queda intacto ──
     def test_no_confirmados_intactos(self):
-        self.assertTrue(self.texts(PRIMARY_DEADHEAD)[0].startswith("On Headshot Kill:"))
+        self.assertTrue(self.texts(PRIMARY_DEADHEAD)[0].startswith("On Weak Point Kill:"))
         self.assertEqual(self.override[PRIMARY_DEADHEAD]["stats"][0]["condition"], "on_headshot_kill")
-        self.assertTrue(self.texts(SECONDARY_DEADHEAD)[0].startswith("On Precision Headshot Kill:"))
+        self.assertTrue(self.texts(SECONDARY_DEADHEAD)[0].startswith("On Weak Point Kill:"))
         self.assertEqual(
             self.override[SECONDARY_DEADHEAD]["stats"][0]["condition"], "on_precision_headshot_kill"
         )
-        self.assertIn("60% chance for +17% Ammo Efficiency", self.texts(PISTOLEER)[0])
+        self.assertIn("10% chance for Infinite Ammo", self.texts(PISTOLEER)[0])
         self.assertEqual(self.override[PISTOLEER]["stats"][0]["values"][0]["base_value"], [17, 34, 51, 68, 85, 102])
 
     # ── S2: Akimbo Slip Shot + Zazvat-Kar (Hotfix 44.1.3, ≈:284-288: tope 75% por múltiples fuentes) ──
