@@ -22,6 +22,7 @@ import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
 import { dedupImageNames } from './lib/image-names.ts'
 import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
+import { dropImpossibleDamage } from './lib/impossible-damage.mjs'
 import { writeInputReport } from './lib/input-shape.mjs'
 import { CATEGORIES, EMPTY_ON_PURPOSE, checkCategories, checkRawInputs, writeAll } from '../contract.mjs'
 import type {
@@ -226,6 +227,7 @@ async function main(): Promise<void> {
   dedupImageNames(data, raw.manifest, parsed.warnings, allowedCustomCategories)
 
   console.log(`· G-1: puncture↔slash corregido en ${fixPhysicalDamage(data)} ítems`)
+  console.log(`· G-6: daño imposible quitado en ${dropImpossibleDamage(data)} ítems`)
 
   const { skipped, stale } = await saveJson(data)
   // El fósil se copia como categoría suelta: el parser no produce la categoría `Enemy`.

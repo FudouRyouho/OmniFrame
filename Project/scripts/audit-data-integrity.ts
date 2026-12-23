@@ -1,6 +1,7 @@
 /**
  * scripts/audit-data-integrity.ts
- * Utilidad para verificar la salud de los 4 pilares taxonómicos en los JSONs generados.
+ * Utilidad para verificar la salud de los 4 pilares taxonómicos en los JSONs generados, y que ningún
+ * stat traiga un número imposible. Sale con 1 si encuentra algo.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,6 +19,14 @@ const DATASETS = [
   'archwing-weapons.json',
   'vehicles.json'
 ];
+
+/** Ningún stat del juego se acerca; la fuente a veces publica memoria sin inicializar (gaps.md §G-6). */
+const MAX_STAT = 1e6;
+
+function hasImpossibleNumber(value: unknown): boolean {
+  if (typeof value === 'number') return Math.abs(value) > MAX_STAT;
+  return typeof value === 'object' && value !== null && Object.values(value).some(hasImpossibleNumber);
+}
 
 interface HealthReport {
   file: string;
@@ -48,6 +57,7 @@ async function auditFile(fileName: string): Promise<HealthReport> {
     if (!item.kind) issues.push('missing kind');
     if (item.domain === 'unknown') issues.push('domain is unknown');
     if (item.kind === 'unknown') issues.push('kind is unknown');
+    if (hasImpossibleNumber(item.stats)) issues.push('stats with an impossible number');
 
     const key = `${item.domain}:${item.kind}`;
     report.distribution[key] = (report.distribution[key] || 0) + 1;
@@ -73,6 +83,7 @@ async function main() {
   for (const file of DATASETS) {
     try {
       const report = await auditFile(file);
+      if (report.invalid > 0) process.exitCode = 1;
       console.log(`--- ${report.file} ---`);
       console.log(`📊 Total: ${report.total} | ✅ Válidos: ${report.valid} | ❌ Erróneos: ${report.invalid}`);
       
@@ -91,8 +102,12 @@ async function main() {
       console.log("");
     } catch (e: any) {
       console.error(`❌ Error auditando ${file}: ${e.message}`);
+      process.exitCode = 1;
     }
   }
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
