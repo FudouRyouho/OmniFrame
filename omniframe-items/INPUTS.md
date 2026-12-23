@@ -53,3 +53,13 @@ carga con la ruta y el comando que lo regenera.
 | `data/enemies.json` | `wikiFaction` |
 
 Opcional: `data/cache/.export.json`. Si falta se avisa; si está roto, falla.
+
+## Escritura de la cosecha wiki
+
+`pnpm run build` comprueba las seis fuentes contra esa forma antes de escribir: si una falla, se
+conservan los archivos anteriores. Los archivos se preparan aparte y se intercambian al final; el
+intercambio de los seis no es un único paso atómico.
+
+**Sin medir:** los registros por submódulo de la wiki (8 de armas, uno por facción). El cero se exige
+por fuente, no por submódulo.
+

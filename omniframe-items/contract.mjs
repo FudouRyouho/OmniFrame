@@ -1,7 +1,7 @@
 // What the pipeline requires from its inputs (#121). One place, independent of how the harvest parsers
 // are organised. A required shape lists only the fields our code reads and that were present in every
 // record when measured (see INPUTS.md).
-import { readFileSync } from 'node:fs'
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 
 const ITEM_FIELDS = ['uniqueName', 'name', 'category']
 
@@ -53,9 +53,13 @@ function parse(file, command) {
   }
 }
 
-export function readRequired(file, { container, fields }, command) {
+export function readRequired(file, shape, command) {
   const data = parse(file, command)
   if (data === undefined) throw new InputError('Missing input', file, command)
+  return checkShape(data, shape, file, command)
+}
+
+export function checkShape(data, { container, fields }, file, command) {
   const isList = Array.isArray(data)
   if (data === null || typeof data !== 'object' || isList !== (container === 'array')) {
     throw new InputError(`Input has the wrong shape, expected an ${container}`, file, command)
@@ -77,4 +81,18 @@ export function readOptional(file, fallback, command) {
   if (data !== undefined) return data
   console.warn(`⚠️  omniframe-items: optional input not found: ${file}`)
   return fallback
+}
+
+/**
+ * All or nothing: every file is written aside first and only then swapped in, so a failure while
+ * writing leaves the previous files as they were. The swaps themselves are not one atomic step.
+ */
+export function writeAll(files) {
+  const staged = files.map(([file, content]) => [`${file}.tmp`, file, content])
+  try {
+    for (const [temp, , content] of staged) writeFileSync(temp, content)
+    for (const [temp, file] of staged) renameSync(temp, file)
+  } finally {
+    for (const [temp] of staged) rmSync(temp, { force: true })
+  }
 }
