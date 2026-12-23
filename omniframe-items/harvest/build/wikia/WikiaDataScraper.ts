@@ -9,7 +9,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import path from 'path';
 
-import { load } from 'cheerio';
 import fetch from 'node-fetch';
 import { LuaFactory } from 'wasmoon';
 import { readFileSync } from 'fs';

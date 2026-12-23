@@ -76,7 +76,7 @@ reporta verde sin mirar es peor que no correrlo**: por eso cada uno lleva acá s
 
 | Comando | Qué verifica | Gate |
 |---|---|---|
-| `pnpm test` | la suite. `expected fail` y `todo` son gates abiertos **a propósito** — no son fallas | ✅ binario |
+| `pnpm test` | los tests de `omniframe-items` (contrato de fallos y cosecha wiki) y después la suite. `expected fail` y `todo` son gates abiertos **a propósito** — no son fallas | ✅ binario |
 | `pnpm exec tsc -b --noEmit` | tipos de los **tres** proyectos (app · node · scripts) | ✅ binario |
 | `pnpm run validate:docs` | frontmatter, links, `@SSoT`, hashes, citas a OQ cerrada, tamaño de dominio | ✅ binario |
 | `node Project/scripts/references-layout.mjs` | layout de `references/wiki/`, raw hermano, marcas, fechas | ✅ binario |
