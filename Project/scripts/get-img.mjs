@@ -5,7 +5,7 @@
  *   1) pnpm run generate:data:json
  *   2) node scripts/get-img.mjs --clean
  *
- * Las de ítems las produce `omniframe-items` desde DE, según el manifest versionado
+ * Las de ítems y habilidades las produce `omniframe-items` desde DE, según el manifest versionado
  * (`sources/de-export-manifest.json`). La primera vez descarga todas; después sólo lo que cambió,
  * porque guarda una caché en `omniframe-items/.image-cache`. Si DE falla, usa la copia guardada.
  *
@@ -123,7 +123,7 @@ async function collectRequiredImageNames() {
   return bucket
 }
 
-/** Ítems de los JSON generados. Los overrides no cuentan: nombran iconos por título de wiki, no por ítem (#101). */
+/** Ítems de los JSON generados. Los overrides van aparte: sus claves no son las de DE. */
 async function readItemDatasets() {
   const files = (await fs.readdir(dataDir)).filter((name) => name.endsWith('.json') && !/\.(override|schema)\.json$/.test(name))
   return Promise.all(
@@ -133,6 +133,33 @@ async function readItemDatasets() {
       return Array.isArray(items) ? items : Object.entries(items).map(([key, item]) => ({ unique_name: key, ...item }))
     }),
   )
+}
+
+/**
+ * Iconos de habilidades. El override las cuelga de `PowersuitAbilities/` y DE de cada warframe, así que se
+ * unen por el último segmento. Si quedan varias posibles no se elige: `get:img` la informa como faltante.
+ */
+async function readAbilityDataset(manifest) {
+  const file = path.join(dataDir, 'ability-stats.override.json')
+  const abilities = JSON.parse(await fs.readFile(file, 'utf8').catch((error) => {
+    if (error.code === 'ENOENT') return '{}'
+    throw error
+  }))
+  const exact = new Set()
+  const byLastSegment = new Map()
+  for (const { uniqueName } of manifest) {
+    if (!uniqueName.startsWith('/Lotus/Powersuits/')) continue
+    // Una entrada que ya es clave del override pertenece a esa habilidad y a ninguna otra.
+    if (uniqueName in abilities) exact.add(uniqueName)
+    else {
+      const segment = uniqueName.split('/').pop()
+      byLastSegment.set(segment, [...(byLastSegment.get(segment) ?? []), uniqueName])
+    }
+  }
+  return Object.entries(abilities).flatMap(([key, ability]) => {
+    const candidates = exact.has(key) ? [key] : (byLastSegment.get(key.split('/').pop()) ?? [])
+    return ability?.image_name && candidates.length === 1 ? [{ unique_name: candidates[0], image_name: ability.image_name }] : []
+  })
 }
 
 /** El snapshot lleva una cabecera en la primera línea y después una entrada por línea. */
@@ -171,9 +198,10 @@ async function syncImages() {
   const stagingDir = await fs.mkdtemp(path.join(os.tmpdir(), 'omniframe-images-'))
   let report, counts
   try {
+    const manifest = await readManifest()
     report = await produceImageAssets({
-      manifest: await readManifest(),
-      datasets: await readItemDatasets(),
+      manifest,
+      datasets: [...(await readItemDatasets()), await readAbilityDataset(manifest)],
       outDir: stagingDir,
       cacheDir: path.resolve(options.cache),
       baseUrl: options['base-url'],

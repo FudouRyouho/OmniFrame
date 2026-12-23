@@ -11585,7 +11585,7 @@
   "/Lotus/Powersuits/PowersuitAbilities/PaxTeleportAbility": {
     "name": "Wrathful Advance",
     "description": "(TAP) Kullervo charges a Heavy Attack, then teleports to his target and strikes. His rage-filled focus temporarily increases his Melee Critical Chance.\n(HOLD) Teleport to any marked location.",
-    "image_name": "RakhalisCavalry130xWhite.png",
+    "image_name": "WrathfulAdvance130xWhite.png",
     "groups": [
       {
         "stats": [

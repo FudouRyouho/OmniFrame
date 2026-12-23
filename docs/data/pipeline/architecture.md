@@ -66,8 +66,12 @@ que cambió. Si DE falla usa la copia guardada y lo informa; sin copia, sale con
 
 ⚠️ `public/images` está gitignored. En un clon nuevo hace falta `pnpm run generate:data`, que corre
 las dos mitades y necesita red para las imágenes; `generate:data:json` escribe los JSON y **no** las
-sincroniza. Los iconos de habilidades y de Incarnon que nombran los overrides todavía no se descargan
-(#101).
+sincroniza. Los iconos de los perks Incarnon todavía no se descargan: no están en DE (#142).
+
+**Las habilidades se unen por el último segmento de la ruta.** DE las publica bajo cada warframe
+(`Ninja/Abilities/GlaiveAbility`) y `ability-stats.override.json` las agrupa en
+`PowersuitAbilities/GlaiveAbility`. `get:img` y `DataRegistry` resuelven esa diferencia; la ruta exacta tiene
+prioridad.
 
 ### Comandos
 
