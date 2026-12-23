@@ -7,9 +7,8 @@
 // no exporta.
 //
 // Qué NO hace, a diferencia del build de upstream:
-//   · `saveImages` — lo caro (imagemin/sharp, descarga por ítem). Las imágenes siguen viniendo del
-//     `data/img` del clon de upstream vía `get-img.mjs`; por eso `dedupImageNames` SÍ se aplica: muta
-//     `imageName` y sin él las rutas dejarían de matchear.
+//   · `saveImages` — lo caro (imagemin/sharp, descarga por ítem). Las imágenes las produce
+//     `image-assets.mjs` con los nombres que `dedupImageNames` deja en el raw.
 //   · `updateReadme` — es de su repo.
 //
 // `harvest/build/{parser,hashManager}.ts` leen `../data/` al importarse, relativo a su ubicación:
@@ -17,11 +16,11 @@
 // imports de abajo son dinámicos.
 import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { createHash } from 'node:crypto'
 
 import { bootstrapHarvestData } from './harvest-data.ts'
 import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
+import { dedupImageNames } from './lib/image-names.ts'
 import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
 import { writeInputReport } from './lib/input-shape.mjs'
 import { CATEGORIES, EMPTY_ON_PURPOSE, checkCategories, checkRawInputs, writeAll } from '../contract.mjs'
@@ -71,100 +70,6 @@ function applyCustomCategories(data: CategoryData[]): Record<string, Item[]> {
 }
 
 /**
- * Copia de `Build.dedupImageNames` — resuelve colisiones de `imageName` entre categorías por
- * prioridad. Muta `data` in-place. Se conserva porque `get-img` depende de que estos nombres
- * matcheen el `data/img` de upstream.
- */
-function dedupImageNames(data: Record<string, Item[]>, manifest: ImageManifest, warnings: Warnings): void {
-  const priorityMap: Record<string, number> = {
-    Warframes: -1, Archwing: 0, Primary: 1, Secondary: 2, Melee: 3,
-    'Arch-Gun': 4, 'Arch-Melee': 5, Railjack: 7, Sentinels: 8, SentinelWeapons: 8,
-    Pets: 9, Mods: 10, Arcanes: 11, Relics: 12, Quests: 13, Gear: 14,
-    Resources: 15, Fish: 16, Skins: 17, Glyphs: 18, Sigils: 19, Node: 20,
-    Enemy: 21, Misc: 22,
-  }
-
-  const items = Object.values(data).flat()
-  const noImage = items.filter((i) => !i.imageName)
-  const hasImage = items.filter((i) => i.imageName)
-
-  const itemsByImageName: Record<string, Item[]> = {}
-  for (const item of hasImage) {
-    if (warnings.failedImage.includes(item.name)) {
-      item.imageName = 'missing.png'
-      noImage.push(item)
-      continue
-    }
-    ;(itemsByImageName[item.imageName] ??= []).push(item)
-  }
-
-  const hashMap = manifest.reduce<Record<string, string>>((acc, entry) => {
-    const hash = entry.textureLocation.split('!')[1] ?? createHash('md5').update(entry.textureLocation).digest('hex')
-    acc[entry.uniqueName] = hash
-    return acc
-  }, {})
-
-  const relicRegex = /Relic(?:Lith|Meso|Neo|Axi)[A-D]/
-  const processedItems: Item[] = []
-  for (const imageName of Object.keys(itemsByImageName)) {
-    const group = itemsByImageName[imageName]!
-    if (group.length === 1) {
-      processedItems.push(...group)
-      continue
-    }
-
-    // Components, Generic y Relics comparten imagen a propósito; OmegaMod es la base de los rivens.
-    if (
-      imageName.includes('Component') ||
-      imageName.includes('Generic') ||
-      relicRegex.test(imageName) ||
-      imageName.includes('OmegaMod')
-    ) {
-      processedItems.push(...group)
-      continue
-    }
-
-    group.sort((a, b) => {
-      if (
-        (a.productCategory || b.productCategory) &&
-        allowedCustomCategories.includes(a.productCategory ?? b.productCategory ?? '')
-      ) {
-        return (
-          (priorityMap[a.productCategory ?? a.category] ?? Infinity) -
-          (priorityMap[b.productCategory ?? b.category] ?? Infinity)
-        )
-      }
-      return (priorityMap[a.category] ?? Infinity) - (priorityMap[b.category] ?? Infinity)
-    })
-
-    const mainItem = group[0]!
-    processedItems.push(mainItem)
-
-    const seen = new Set<string>([mainItem.uniqueName])
-    for (const item of group.slice(1)) {
-      // No se renombran duplicados exactos: el dedupe del stringify los elimina al escribir.
-      if (!seen.has(item.uniqueName) && hashMap[item.uniqueName] !== hashMap[mainItem.uniqueName]) {
-        const imageName = item.imageName
-        const index = imageName.indexOf('.')
-        item.imageName = imageName.slice(0, index) + item.category + imageName.slice(index)
-      }
-      processedItems.push(item)
-      seen.add(item.uniqueName)
-    }
-  }
-
-  for (const key of Object.keys(data)) data[key] = []
-
-  for (const item of [...processedItems, ...noImage]) {
-    if (item.productCategory && allowedCustomCategories.includes(item.productCategory)) {
-      data[item.productCategory]!.push(item)
-      continue
-    }
-    data[item.category]!.push(item)
-  }
-}
-
-/**
  * **Control de acción (fase 2 de OQ-DATA-16): qué se emite.**
  *
  * Medido, no supuesto: se rastreó de qué categoría del raw viene cada ítem que termina en
@@ -174,8 +79,7 @@ function dedupImageNames(data: Record<string, Item[]>, manifest: ImageManifest, 
  *
  * ⚠️ **El filtro es de EMISIÓN, no de parseo.** `dedupImageNames` corre antes y sobre *todas* las
  * categorías: es lo que resuelve las colisiones de `imageName` entre ellas. Filtrar aguas arriba
- * cambiaría los `imageName` de lo que sí emitimos y rompería `get-img.mjs`, que lee el `data/img` de
- * upstream por ese nombre.
+ * cambiaría los `imageName` de lo que sí emitimos.
  */
 const EMITTED = new Set(CATEGORIES)
 
@@ -319,7 +223,7 @@ async function main(): Promise<void> {
 
   const data = applyCustomCategories(parsed.data)
   // `dedupImageNames` DEBE ver todas las categorías: resuelve colisiones de `imageName` ENTRE ellas.
-  dedupImageNames(data, raw.manifest, parsed.warnings)
+  dedupImageNames(data, raw.manifest, parsed.warnings, allowedCustomCategories)
 
   console.log(`· G-1: puncture↔slash corregido en ${fixPhysicalDamage(data)} ítems`)
 
