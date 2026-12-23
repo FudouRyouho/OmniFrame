@@ -33,6 +33,7 @@ import {
   type RuntimeDataArtifacts,
   type SourceItem,
 } from './pipeline/runtime-data-artifacts.ts'
+import { persistArtifacts } from './pipeline/persist-artifacts.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -50,41 +51,29 @@ const weaponNormalizationState = createWeaponNormalizationState()
 const polarityNormalizationState = createPolarityNormalizationState()
 const enemyBuildState = createEnemyBuildState()
 
-async function writeJson(fileName: string, data: unknown, pretty = true): Promise<void> {
-  const output = pretty ? JSON.stringify(data, null, 2) : JSON.stringify(data)
-  await fs.writeFile(path.join(outDir, fileName), output + '\n')
-}
-
 async function persistRuntimeDataArtifacts(artifacts: RuntimeDataArtifacts): Promise<void> {
-  await writeJson('warframes.json', artifacts.warframes)
-  await writeJson('passives.json', artifacts.passivesDb)
+  persistArtifacts(outDir, artifacts, weaponNormalizationState.spreadApplied)
+
 
   console.log(`✓ warframes.json — ${artifacts.warframes.length} warframes`)
   reportPolarityNormalizationState(polarityNormalizationState)
 
-  await writeJson('weapons.json', artifacts.weapons)
   console.log(`✓ weapons.json — ${artifacts.weapons.length} weapons`)
   reportWeaponNormalizationState(weaponNormalizationState)
 
-  await writeJson('mods.json', artifacts.mods)
   console.log(`✓ mods.json — ${artifacts.mods.length} mods (Flawed excluidos)`)
 
-  await writeJson('arcanes.json', artifacts.arcanes)
   console.log(`✓ arcanes.json — ${artifacts.arcanes.length} arcanos`)
   reportArcaneNormalizationState(arcaneNormalizationState)
 
-  await writeJson('companions.json', artifacts.companions)
   console.log(`✓ companions.json — ${artifacts.companions.length} companions`)
 
-  await writeJson('archwing-weapons.json', artifacts.archwingWeapons)
   console.log(`✓ archwing-weapons.json — ${artifacts.archwingWeapons.length} archwing weapons`)
 
-  await writeJson('vehicles.json', artifacts.vehicles)
   console.log(
     `✓ vehicles.json — ${artifacts.vehicles.length} vehicles (${artifacts.necramechCount} necramechs, ${artifacts.archwingCount} archwings)`,
   )
 
-  await writeJson('enemies.json', artifacts.enemies)
   console.log(`✓ enemies.json — ${artifacts.enemies.length} enemigos`)
   reportEnemyBuildState(artifacts.enemies, enemyBuildState)
 }
@@ -233,4 +222,9 @@ async function main(): Promise<void> {
   console.log('Done.')
 }
 
-await main()
+try {
+  await main()
+} catch (error) {
+  console.error(`✗ generation failed. ${(error as Error).message}`)
+  process.exit(1)
+}

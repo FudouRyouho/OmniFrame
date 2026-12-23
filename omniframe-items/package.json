@@ -7,6 +7,10 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./index.mjs"
+    },
+    "./contract": {
+      "types": "./contract.d.ts",
+      "import": "./contract.mjs"
     }
   },
   "main": "index.mjs",

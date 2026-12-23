@@ -27,7 +27,7 @@ los JSON de ambas cosechas son idénticos byte a byte a los de `master` en la mi
 | `wikia.ducats` | Vacío a propósito: el scraper recortado fija `ducats: []`. |
 | Drops | No se piden; no se miden. |
 | Caché del build anterior y `All.json` previo | Opcionales; todavía no se miden. |
-| Imágenes e insumos propios de la generación | Todavía no se miden. |
+| Imágenes | Opcionales: la cobertura se informa en la generación, no la detiene. |
 
 ## A tener en cuenta
 
@@ -63,10 +63,17 @@ intercambio de los seis no es un único paso atómico.
 **Sin medir:** los registros por submódulo de la wiki (8 de armas, uno por facción). El cero se exige
 por fuente, no por submódulo.
 
-
 ## Miniaturas de la wiki
 
 La consulta de URLs de imagen no codificaba los títulos: un `&` en el nombre de un archivo cortaba la
 lista y el resto del lote se perdía sin error, distinto en cada corrida. Ahora los títulos se codifican,
 se exige respuesta para cada uno y los submódulos se unen en orden fijo. Frente a la cosecha anterior hay
 147 miniaturas más y ninguna menos; dos corridas seguidas dan el mismo resultado.
+
+## Cosecha raw y generación
+
+- **Cosecha raw:** ningún insumo puede venir con cero registros, salvo `wikia.ducats`. Las categorías se
+  comprueban antes de escribir y se escriben juntas. No son parte de esa escritura `warnings.json`, los
+  sellos de caché ni la copia de `Enemy.json`.
+- **Generación:** un dataset vacío, o ningún ataque con spread, detiene la escritura de los nueve datasets.
+  El informe de cambios de la fuente se escribe después; si falta el anterior, se avisa.
