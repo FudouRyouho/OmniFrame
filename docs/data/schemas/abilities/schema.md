@@ -33,6 +33,9 @@ interface AbilityStatsData {
 }
 ```
 
+`groups: []` significa **stats pendientes de captura**: la ficha tiene nombre, descripción e icono, y la
+generación la informa hasta que se carguen (#82).
+
 ---
 
 ## Grupos (`AbilityGroup`)

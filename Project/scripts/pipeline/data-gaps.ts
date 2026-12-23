@@ -1,5 +1,5 @@
 /**
- * Datos que faltan: lo que un override corrige y ya no existe, y las habilidades sin ficha (#102).
+ * Datos que faltan: lo que un override corrige y ya no existe, y las habilidades sin ficha o sin stats (#102).
  *
  * Un faltante no detiene la generación. Se lista con nombre y queda en el informe versionado, para que
  * tenga su issue en vez de perderse en silencio.
@@ -11,7 +11,7 @@ import { toOverrideAbilityId } from '../../src/shared/data/ability-id.ts'
 import type { RuntimeDataArtifacts } from './runtime-data-artifacts.ts'
 
 export interface DataGap {
-  kind: 'override-without-item' | 'override-without-attack' | 'ability-without-entry'
+  kind: 'override-without-item' | 'override-without-attack' | 'ability-without-entry' | 'ability-without-stats'
   file: string
   id: string
   name: string
@@ -92,9 +92,16 @@ export function findDataGaps(
   const reported = new Set<string>()
   for (const warframe of artifacts.warframes) {
     for (const { unique_name: id } of warframe.abilities) {
-      if (reported.has(id) || id in abilityEntries || toOverrideAbilityId(id) in abilityEntries) continue
+      if (reported.has(id)) continue
       reported.add(id)
-      gaps.push({ kind: 'ability-without-entry', file: 'ability-stats.override.json', id, name: `${warframe.name} — ${id.split('/').pop()}` })
+      const entry = (abilityEntries[id] ?? abilityEntries[toOverrideAbilityId(id)]) as { groups?: unknown[] } | undefined
+      if (entry?.groups?.length) continue
+      gaps.push({
+        kind: entry ? 'ability-without-stats' : 'ability-without-entry',
+        file: 'ability-stats.override.json',
+        id,
+        name: `${warframe.name} — ${nameOf(entry, id)}`,
+      })
     }
   }
 
@@ -105,6 +112,7 @@ const MESSAGES: Record<DataGap['kind'], string> = {
   'override-without-item': 'overrides de ítems que ya no existen',
   'override-without-attack': 'overrides de ataques que ya no existen',
   'ability-without-entry': 'habilidades sin ficha',
+  'ability-without-stats': 'habilidades con ficha pero sin stats',
 }
 
 export function reportDataGaps(gaps: DataGap[]): void {
