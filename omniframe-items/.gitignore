@@ -1,4 +1,4 @@
 node_modules/
 data/
-# Caché de imágenes de DE (Project/scripts/get-img.mjs)
+# CachÃ© de imÃ¡genes de DE (Project/scripts/get-img.mjs)
 .image-cache/
