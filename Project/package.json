@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "check": "tsc -b --noEmit && eslint .",
-    "test": "vitest --run",
+    "test": "pnpm -C ../omniframe-items test && vitest --run",
     "generate:data": "pnpm run generate:data:json && pnpm run get:img",
     "generate:data:json": "tsx scripts/generate-data.ts",
     "get:img": "node scripts/get-img.mjs --clean",
