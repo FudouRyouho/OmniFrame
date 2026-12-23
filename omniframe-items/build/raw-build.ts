@@ -22,6 +22,7 @@ import { bootstrapHarvestData } from './harvest-data.ts'
 import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
 import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
+import { writeInputReport } from './lib/input-shape.mjs'
 import type {
   ApiCategory,
   CategoryData,
@@ -307,6 +308,16 @@ async function main(): Promise<void> {
     i18n: resources,
   }
 
+  // Measured before parsing: the parser is free to mutate what it receives.
+  const inputs: Record<string, unknown> = {
+    ...Object.fromEntries((raw.api as ApiCategory[]).map((chunk) => [`api.${chunk.category}`, chunk.data])),
+    ...Object.fromEntries(Object.entries(raw.wikia).map(([name, data]) => [`wikia.${name}`, data])),
+    manifest: raw.manifest,
+    patchlogs: (raw.patchlogs as unknown as { posts: unknown }).posts,
+    relics: raw.relics,
+  }
+  const measured = structuredClone(inputs)
+
   console.log('· parseando…')
   const parsed = parser.parse(raw)
   parsed.warnings.failedImage = [...FAILED_IMAGES]
@@ -320,6 +331,11 @@ async function main(): Promise<void> {
   // El fósil se copia como categoría suelta: el parser no produce la categoría `Enemy`.
   await passthroughFossilEnemies()
   const { skipped, stale } = await saveJson(data)
+  for (const category of EMITTED) measured[`emitted.${category}`] = data[category]
+  measured['emitted.Enemy'] = JSON.parse(await fs.readFile(new URL('Enemy.json', jsonDir), 'utf8'))
+  await writeInputReport(new URL('reports/inputs-raw.json', dataDir), measured, {
+    'emitted.Enemy': 'frozen 2019 copy: DE no longer publishes ExportEnemies (#99)',
+  })
   await fs.writeFile(new URL('warnings.json', dataDir), stringify(parsed.warnings))
   // El cache que lee el loader (`data/cache`) y el que lee el próximo build (`harvest/data/cache`).
   await fs.writeFile(new URL('.export.json', cacheDir), JSON.stringify(hashManager.exportCache, undefined, 1))
