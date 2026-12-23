@@ -1,5 +1,138 @@
 [
   {
+    "id": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon",
+    "name": "Corufell Prime",
+    "image_name": "CorufellPrime.png",
+    "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon",
+    "domain": "weapon",
+    "kind": "melee",
+    "family": "prime",
+    "category": "Arch-Melee",
+    "type": "Arch-Melee",
+    "mastery_req": 16,
+    "polarities": [
+      "madurai",
+      "naramon"
+    ],
+    "tags": [
+      "tenno",
+      "prime",
+      "polearm"
+    ],
+    "description": "Corufell Prime's golden vines streamline its transformation for even faster Heavy Attacks.",
+    "product_category": "Melee",
+    "is_prime": true,
+    "tradable": true,
+    "stats": {
+      "damage": {
+        "impact": 108,
+        "puncture": 76.5,
+        "slash": 40.5
+      },
+      "total_damage": 225,
+      "crit_chance": 0.30000001,
+      "crit_mult": 2.5,
+      "status_chance": 0.19999999,
+      "fire_rate": 1.0833334,
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 108,
+            "slash": 40.5,
+            "puncture": 76.5
+          },
+          "total_damage": 225,
+          "crit_chance": 0.3,
+          "crit_mult": 2.5,
+          "status_chance": 0.2,
+          "speed": 1.0833334,
+          "shot_type": null,
+          "flight": null,
+          "falloff": null,
+          "slide": "450",
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Charged Projectile",
+          "damage": {
+            "heat": 650
+          },
+          "total_damage": 650,
+          "crit_chance": 0.3,
+          "crit_mult": 2.5,
+          "status_chance": 0.14,
+          "speed": 0.833,
+          "shot_type": "Projectile",
+          "flight": 40,
+          "falloff": {
+            "start": 15,
+            "end": 30,
+            "reduction": 0.5
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Slam Attack",
+          "damage": {
+            "blast": 450
+          },
+          "total_damage": 450,
+          "crit_chance": 0.3,
+          "crit_mult": 2.5,
+          "status_chance": 0.1,
+          "speed": 1.0833334,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 8,
+            "reduction": 0.5
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 675
+          },
+          "total_damage": 675,
+          "crit_chance": 0.3,
+          "crit_mult": 2.5,
+          "status_chance": 0.1,
+          "speed": 1.0833334,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 9,
+            "reduction": 0.3
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        }
+      ]
+    },
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CorufellPrime.png?4bbbc",
+    "wikia_url": "https://wiki.warframe.com/w/Corufell_Prime"
+  },
+  {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
     "name": "Ack & Brunt",
     "image_name": "AckAndBrunt.png",
@@ -30,7 +163,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -150,7 +283,7 @@
       "blocking_angle": 70
     },
     "introduced": "Update 17.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Ack%26Brunt.png?85472",
     "wikia_url": "https://wiki.warframe.com/w/Ack_%26_Brunt"
   },
   {
@@ -185,7 +318,7 @@
       "crit_mult": 2,
       "status_chance": 0.24000001,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -260,7 +393,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 37.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Amanata.png?75649",
     "wikia_url": "https://wiki.warframe.com/w/Amanata"
   },
   {
@@ -296,7 +429,7 @@
       "crit_mult": 1.7,
       "status_chance": 0.20999998,
       "fire_rate": 1.2500001,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -372,7 +505,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 6.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Amphis.png?fb18b",
     "wikia_url": "https://wiki.warframe.com/w/Amphis"
   },
   {
@@ -408,7 +541,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -484,7 +617,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 16.7",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Anku.png?6a32d",
     "wikia_url": "https://wiki.warframe.com/w/Anku"
   },
   {
@@ -518,7 +651,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -594,7 +727,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 7.8",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Ankyros.png?e40f8",
     "wikia_url": "https://wiki.warframe.com/w/Ankyros"
   },
   {
@@ -632,7 +765,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.15999997,
       "fire_rate": 1.2500001,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -708,7 +841,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 12.4",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/AnkyrosPrime.png?3beee",
     "wikia_url": "https://wiki.warframe.com/w/Ankyros_Prime"
   },
   {
@@ -819,7 +952,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 21.7",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/ArcaTitron.png?125c4",
     "wikia_url": "https://wiki.warframe.com/w/Arca_Titron"
   },
   {
@@ -975,7 +1108,7 @@
       "blocking_angle": 70
     },
     "introduced": "Update 33.6",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Argo%26Vel.png?5fc6d",
     "wikia_url": "https://wiki.warframe.com/w/Argo_%26_Vel"
   },
   {
@@ -1131,7 +1264,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 29.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/ArumSpinosa.png?896a4",
     "wikia_url": "https://wiki.warframe.com/w/Arum_Spinosa"
   },
   {
@@ -1241,7 +1374,7 @@
       "blocking_angle": 45
     },
     "introduced": "Update 14.7",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Atterax.png?0c706",
     "wikia_url": "https://wiki.warframe.com/w/Atterax"
   },
   {
@@ -1278,7 +1411,7 @@
       "crit_mult": 3,
       "status_chance": 0.22000003,
       "fire_rate": 1.1666667,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -1354,7 +1487,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 33.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Azothane.png?129e3",
     "wikia_url": "https://wiki.warframe.com/w/Azothane"
   },
   {
@@ -1369,7 +1502,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -1381,7 +1516,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Balla Strike",
@@ -1423,6 +1558,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "polearm",
       "dagger"
     ],
@@ -1437,7 +1573,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Balla Strike",
@@ -1498,7 +1634,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -1573,7 +1709,7 @@
       "blocking_angle": 60
     },
     "introduced": "Vanilla",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Bo.png?583e5",
     "wikia_url": "https://wiki.warframe.com/w/Bo"
   },
   {
@@ -1610,7 +1746,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.31999999,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -1685,7 +1821,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 13.7",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/BoPrime.png?0e231",
     "wikia_url": "https://wiki.warframe.com/w/Bo_Prime"
   },
   {
@@ -1794,7 +1930,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 16.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Boltace.png?debdb",
     "wikia_url": "https://wiki.warframe.com/w/Boltace"
   },
   {
@@ -1829,7 +1965,7 @@
       "crit_mult": 2,
       "status_chance": 0.30000001,
       "fire_rate": 1.2500001,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -1905,7 +2041,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 19.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/BrokenScepter.png?325b2",
     "wikia_url": "https://wiki.warframe.com/w/Broken_Scepter"
   },
   {
@@ -2018,7 +2154,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 18.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/BrokenWar.png?f9cf1",
     "wikia_url": "https://wiki.warframe.com/w/Broken_War"
   },
   {
@@ -2128,7 +2264,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 30.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cadus.png?bd981",
     "wikia_url": "https://wiki.warframe.com/w/Cadus"
   },
   {
@@ -2165,7 +2301,7 @@
       "crit_mult": 1.4,
       "status_chance": 0.27999997,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -2241,7 +2377,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 22.4",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cassowar.png?c342d",
     "wikia_url": "https://wiki.warframe.com/w/Cassowar"
   },
   {
@@ -2397,7 +2533,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update: The Index Preview",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Caustacyst.png?71317",
     "wikia_url": "https://wiki.warframe.com/w/Caustacyst"
   },
   {
@@ -2432,7 +2568,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -2551,7 +2687,7 @@
       "blocking_angle": 45
     },
     "introduced": "Update 5.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CeramicDagger.png?063e0",
     "wikia_url": "https://wiki.warframe.com/w/Ceramic_Dagger"
   },
   {
@@ -2802,7 +2938,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 17.9",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cerata.png?74108",
     "wikia_url": "https://wiki.warframe.com/w/Cerata"
   },
   {
@@ -2916,7 +3052,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 27.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CetiLacera.png?55f56",
     "wikia_url": "https://wiki.warframe.com/w/Ceti_Lacera"
   },
   {
@@ -2948,7 +3084,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.36000001,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3023,7 +3159,7 @@
       "blocking_angle": 70
     },
     "introduced": "Update 24.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cobra%26Crane.png?db4e0",
     "wikia_url": "https://wiki.warframe.com/w/Cobra_%26_Crane"
   },
   {
@@ -3134,7 +3270,7 @@
       "blocking_angle": 70
     },
     "introduced": "Hotfix 32.2.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cobra%26CranePrime.png?e1c1e",
     "wikia_url": "https://wiki.warframe.com/w/Cobra_%26_Crane_Prime"
   },
   {
@@ -3153,6 +3289,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "polearm"
     ],
     "description": "The Coda Caustacyst scythe is a force to be reckoned with, the Technocyte virus honing it with improved Damage, Status Chance, and Critical Damage, as well as acid pools with longer duration.",
@@ -3171,7 +3308,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.40999997,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3290,7 +3427,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 38.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CodaCaustacyst.png?f76ee",
     "wikia_url": "https://wiki.warframe.com/w/Coda_Caustacyst"
   },
   {
@@ -3309,6 +3446,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "fist"
     ],
     "description": "Rip and shred your enemies to pieces with the Coda Hirudo. With improved Damage, Status Chance, Critical Chance, and Critical Damage.",
@@ -3326,7 +3464,7 @@
       "crit_mult": 3.0999999,
       "status_chance": 0.18000001,
       "fire_rate": 1,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3402,7 +3540,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 38.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CodaHirudo.png?f76ee",
     "wikia_url": "https://wiki.warframe.com/w/Coda_Hirudo"
   },
   {
@@ -3440,7 +3578,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.39999998,
       "fire_rate": 1.0833334,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3517,7 +3655,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 38.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CodaMire.png?2ea1f",
     "wikia_url": "https://wiki.warframe.com/w/Coda_Mire"
   },
   {
@@ -3536,6 +3674,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "hammer"
     ],
     "description": "Drive home the pain with this hammer evolved from a scooter assembly. The wheel shapeshifts and gains a unique buff to match whatever type of physical damage it has been modded for.",
@@ -3553,7 +3692,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.30000001,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3633,7 +3772,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 38.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CodaMotovore.png?2ea1f",
     "wikia_url": "https://wiki.warframe.com/w/Coda_Motovore"
   },
   {
@@ -3653,6 +3792,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "glaive"
     ],
     "description": "Enhanced by Technocyte mutations, the Coda Pathocyst comes with increased Damage, Critical Chance, Critical Damage and Status Chance. While in-flight or on contact with the enemy, it will occasionally spawn enhanced, enemy-seeking miasmites.",
@@ -3671,7 +3811,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.35000002,
       "fire_rate": 0.66666669,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -3884,7 +4024,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 38.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/CodaPathocyst.png?2ea1f",
     "wikia_url": "https://wiki.warframe.com/w/Coda_Pathocyst"
   },
   {
@@ -3920,7 +4060,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.13999999,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -4019,7 +4159,7 @@
       "blocking_angle": 65
     },
     "introduced": "Update 32.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Corufell.png?5fe41",
     "wikia_url": "https://wiki.warframe.com/w/Corufell"
   },
   {
@@ -4056,7 +4196,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.18000001,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -4132,7 +4272,7 @@
       "blocking_angle": 55
     },
     "introduced": "Vanilla",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Cronus.png?b7485",
     "wikia_url": "https://wiki.warframe.com/w/Cronus"
   },
   {
@@ -4147,7 +4287,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -4159,7 +4301,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Cyath Strike",
@@ -4201,6 +4343,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "polearm"
     ],
     "description": "",
@@ -4214,7 +4357,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Cyath Strike",
@@ -4242,6 +4385,111 @@
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cyath.png?02b17",
     "wikia_url": "https://wiki.warframe.com/w/Cyath"
+  },
+  {
+    "id": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+    "name": "Dabormu",
+    "image_name": "SentEntTonfaWeapon.png",
+    "unique_name": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+    "domain": "weapon",
+    "kind": "melee",
+    "family": "rifle",
+    "category": "Melee",
+    "type": "Rifle",
+    "mastery_req": 14,
+    "polarities": [],
+    "tags": [],
+    "description": "Sweep foes away with these titanic tonfas, a lethal balance of Entrati ingenuity and Sentient morphology. Slide attacks launch an orb that knocks enemies to the ground and inflicts heavy <DT_SENTIENT_COLOR>Tau Status Effect on contact, while its beams sweep the area and ensure none remain untouched.",
+    "product_category": "Melee",
+    "is_prime": false,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "puncture": 53.75,
+        "slash": 161.25
+      },
+      "total_damage": 215,
+      "crit_chance": 0.18000001,
+      "crit_mult": 2.7,
+      "status_chance": 0.24000001,
+      "fire_rate": 1.1666667,
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "slash": 161.25,
+            "puncture": 53.75
+          },
+          "total_damage": 215,
+          "crit_chance": 0.18,
+          "crit_mult": 2.7,
+          "status_chance": 0.24,
+          "speed": 1.17,
+          "shot_type": null,
+          "flight": null,
+          "falloff": null,
+          "slide": "430",
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 430
+          },
+          "total_damage": 430,
+          "crit_chance": 0.18,
+          "crit_mult": 2.7,
+          "status_chance": 0.1,
+          "speed": 1.17,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 8,
+            "reduction": 0.5
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 645
+          },
+          "total_damage": 645,
+          "crit_chance": 0.18,
+          "crit_mult": 2.7,
+          "status_chance": 0.1,
+          "speed": 1.17,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 9,
+            "reduction": 0.3
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        }
+      ],
+      "range": 3,
+      "combo_duration": 5,
+      "follow_through": 0.60000002,
+      "blocking_angle": 60
+    },
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Dabormu.png?aecac",
+    "wikia_url": "https://wiki.warframe.com/w/Dabormu"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/CronusSword/PrimeCronusLongSword",
@@ -4278,7 +4526,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.18000001,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -4354,7 +4602,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 10.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DakraPrime.png?2c888",
     "wikia_url": "https://wiki.warframe.com/w/Dakra_Prime"
   },
   {
@@ -4388,7 +4636,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.22000003,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -4464,7 +4712,7 @@
       "blocking_angle": 45
     },
     "introduced": "Update 5.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DarkDagger.png?7fd23",
     "wikia_url": "https://wiki.warframe.com/w/Dark_Dagger"
   },
   {
@@ -4535,7 +4783,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.39999998,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -4611,7 +4859,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 5.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DarkSword.png?18126",
     "wikia_url": "https://wiki.warframe.com/w/Dark_Sword"
   },
   {
@@ -4626,7 +4874,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -4680,6 +4930,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "sword",
       "polearm"
     ],
@@ -4832,7 +5083,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 18.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Destreza.png?52b66",
     "wikia_url": "https://wiki.warframe.com/w/Destreza"
   },
   {
@@ -4946,7 +5197,7 @@
       "blocking_angle": 60
     },
     "introduced": "Hotfix 23.0.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DestrezaPrime.png?ad25e",
     "wikia_url": "https://wiki.warframe.com/w/Destreza_Prime"
   },
   {
@@ -4982,7 +5233,7 @@
       "crit_mult": 2,
       "status_chance": 0.24000001,
       "fire_rate": 0.88333338,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -5058,7 +5309,7 @@
       "blocking_angle": 60
     },
     "introduced": "Hotfix 16.1.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DexDakra.png?05557",
     "wikia_url": "https://wiki.warframe.com/w/Dex_Dakra"
   },
   {
@@ -5095,7 +5346,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.18000001,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -5171,7 +5422,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 35.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DexNikana.png?3e3b7",
     "wikia_url": "https://wiki.warframe.com/w/Dex_Nikana"
   },
   {
@@ -5187,6 +5438,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "polearm",
       "heavy_blade"
     ],
@@ -5201,7 +5453,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Dokrahm Strike",
@@ -5262,7 +5514,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.24000001,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -5336,7 +5588,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 34.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Dorrclave.png?30250",
     "wikia_url": "https://wiki.warframe.com/w/Dorrclave"
   },
   {
@@ -5449,7 +5701,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 13.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DragonNikana.png?20efa",
     "wikia_url": "https://wiki.warframe.com/w/Dragon_Nikana"
   },
   {
@@ -5561,7 +5813,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 8.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DualCleavers.png?547b9",
     "wikia_url": "https://wiki.warframe.com/w/Dual_Cleavers"
   },
   {
@@ -5595,7 +5847,7 @@
       "crit_mult": 2,
       "status_chance": 0.27999997,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -5671,7 +5923,7 @@
       "blocking_angle": 60
     },
     "introduced": "Hotfix 7.7.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DualEther.png?e911b",
     "wikia_url": "https://wiki.warframe.com/w/Dual_Ether"
   },
   {
@@ -5707,7 +5959,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.19999999,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -5783,7 +6035,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 6.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DualHeatSwords.png?bd93b",
     "wikia_url": "https://wiki.warframe.com/w/Dual_Heat_Swords"
   },
   {
@@ -5897,7 +6149,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 10.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/DualIchor.png?caea1",
     "wikia_url": "https://wiki.warframe.com/w/Dual_Ichor"
   },
   {
@@ -5931,7 +6183,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.14999998,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6153,7 +6405,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.13999999,
       "fire_rate": 1.2500001,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6266,7 +6518,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.24000001,
       "fire_rate": 1.2500001,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6376,7 +6628,7 @@
       "crit_mult": 3,
       "status_chance": 0.10000002,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6486,7 +6738,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.15999997,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6596,7 +6848,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.28999996,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6708,7 +6960,7 @@
       "crit_mult": 3,
       "status_chance": 0.050000012,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -6822,7 +7074,7 @@
       "crit_mult": 3.2,
       "status_chance": 0.22000003,
       "fire_rate": 1.2500001,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -7380,7 +7632,7 @@
       "crit_mult": 2,
       "status_chance": 0.36000001,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -7492,7 +7744,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.30000001,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -7604,7 +7856,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -7698,7 +7950,7 @@
     "tags": [
       "sword"
     ],
-    "description": "A single blade for more precision. The Ether Sword cuts so cleanly that it was considered by the Tenno to be a more humane weapon for ‘cleansing’ infested allies.",
+    "description": "A single blade for more precision. The Ether Sword cuts so cleanly that it was considered by the Tenno to be a more humane weapon for ‘cleansing' infested allies.",
     "product_category": "Melee",
     "is_prime": false,
     "tradable": false,
@@ -7713,7 +7965,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.34000003,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8073,7 +8325,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.15999997,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8408,7 +8660,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.18000001,
       "fire_rate": 0.80000007,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8518,7 +8770,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.11000001,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8740,7 +8992,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.31999999,
       "fire_rate": 1.0833334,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8852,7 +9104,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -8966,7 +9218,7 @@
       "crit_mult": 2,
       "status_chance": 0.25999999,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -9076,7 +9328,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.30000001,
       "fire_rate": 0.75000006,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -9189,7 +9441,7 @@
       "crit_mult": 2,
       "status_chance": 0.30000001,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -9659,7 +9911,7 @@
       "crit_mult": 2,
       "status_chance": 0.30000001,
       "fire_rate": 1.2500001,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -9903,7 +10155,7 @@
       "crit_mult": 2,
       "status_chance": 0.14999998,
       "fire_rate": 0.95000005,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10016,7 +10268,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.31999999,
       "fire_rate": 0.80000007,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10129,7 +10381,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.040000021,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10243,7 +10495,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10354,7 +10606,7 @@
       "crit_mult": 2,
       "status_chance": 0.27999997,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10467,7 +10719,7 @@
       "crit_mult": 2,
       "status_chance": 0.34000003,
       "fire_rate": 1.1666667,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -10580,7 +10832,7 @@
       "crit_mult": 2,
       "status_chance": 0.28999996,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11076,7 +11328,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.36000001,
       "fire_rate": 1.0833334,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11185,7 +11437,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.19999999,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11342,7 +11594,7 @@
       "crit_mult": 1.6,
       "status_chance": 0.13999999,
       "fire_rate": 0.75000006,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11455,7 +11707,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.19999999,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11565,7 +11817,7 @@
       "crit_mult": 2,
       "status_chance": 0.12,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11677,7 +11929,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.27999997,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -11903,7 +12155,7 @@
       "crit_mult": 2,
       "status_chance": 0.22000003,
       "fire_rate": 0.75000006,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12099,7 +12351,7 @@
       "crit_mult": 2,
       "status_chance": 0.25,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12326,7 +12578,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.15999997,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12468,7 +12720,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.10000002,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12581,7 +12833,7 @@
       "crit_mult": 2,
       "status_chance": 0.25999999,
       "fire_rate": 0.75000006,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12807,7 +13059,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.28999996,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -12920,7 +13172,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.23000002,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13033,7 +13285,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13281,7 +13533,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.39999998,
       "fire_rate": 1.2500001,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13525,7 +13777,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13640,7 +13892,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.38,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13781,7 +14033,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.090000033,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -13893,7 +14145,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.30000001,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14028,7 +14280,7 @@
       "crit_mult": 2,
       "status_chance": 0.22000003,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14139,7 +14391,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.19,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14248,7 +14500,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.19999999,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14361,7 +14613,7 @@
       "crit_mult": 2,
       "status_chance": 0.34000003,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14452,7 +14704,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -14505,6 +14759,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "polearm"
     ],
     "description": "",
@@ -14592,7 +14847,8 @@
       "naramon"
     ],
     "tags": [
-      "grineer"
+      "grineer",
+      "kuva lich"
     ],
     "description": "The addition of Kuva has forged the savage Ghoulsaw into an even more brutal weapon, allowing for faster attacks.",
     "product_category": "Melee",
@@ -14609,7 +14865,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.31999999,
       "fire_rate": 1.2,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14722,7 +14978,7 @@
       "crit_mult": 2.7,
       "status_chance": 0.26999998,
       "fire_rate": 0.91666669,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -14865,7 +15121,7 @@
       "crit_mult": 2,
       "status_chance": 0.44999999,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15118,7 +15374,7 @@
       "crit_mult": 2,
       "status_chance": 0.37,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15228,7 +15484,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.14999998,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15342,7 +15598,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.33000004,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15452,7 +15708,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15673,7 +15929,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.36000001,
       "fire_rate": 1.0833334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -15763,7 +16019,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -15817,6 +16075,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "sword",
       "polearm"
     ],
@@ -16116,7 +16375,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16225,7 +16484,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16450,7 +16709,7 @@
       "crit_mult": 2,
       "status_chance": 0.34000003,
       "fire_rate": 1.3333334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16562,7 +16821,7 @@
       "crit_mult": 2,
       "status_chance": 0.25,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16675,7 +16934,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.33000004,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16808,7 +17067,7 @@
       "crit_mult": 2,
       "status_chance": 0.15999997,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -16922,7 +17181,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.27999997,
       "fire_rate": 1.0833334,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -17031,7 +17290,7 @@
       "crit_mult": 2,
       "status_chance": 0.35000002,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -17145,7 +17404,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.36000001,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -17477,7 +17736,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -17634,7 +17893,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.24000001,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -17769,7 +18028,9 @@
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -17823,6 +18084,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "sword",
       "polearm"
     ],
@@ -17897,7 +18159,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.18000001,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18008,7 +18270,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.36000001,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18120,7 +18382,7 @@
       "crit_mult": 2,
       "status_chance": 0.18000001,
       "fire_rate": 0.75000006,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18387,7 +18649,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.30000001,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18499,7 +18761,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.22000003,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18609,7 +18871,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.22000003,
       "fire_rate": 0.91666669,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18723,7 +18985,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.30000001,
       "fire_rate": 0.66666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -18970,7 +19232,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.10000002,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -19146,12 +19408,14 @@
     "unique_name": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwo",
     "domain": "weapon",
     "kind": "secondary",
-    "family": "zaw component",
+    "family": "infested",
     "category": "Melee",
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "infested",
+      "zaw",
       "polearm"
     ],
     "description": "",
@@ -19165,7 +19429,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Plague Keewar Strike",
@@ -19202,12 +19466,15 @@
     "unique_name": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipTwo",
     "domain": "weapon",
     "kind": "secondary",
-    "family": "zaw component",
+    "family": "infested",
     "category": "Melee",
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "infested",
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -19219,7 +19486,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Plague Keewar Strike",
@@ -19256,12 +19523,14 @@
     "unique_name": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipOne",
     "domain": "weapon",
     "kind": "secondary",
-    "family": "zaw component",
+    "family": "infested",
     "category": "Melee",
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "infested",
+      "zaw",
       "sword",
       "polearm"
     ],
@@ -19276,7 +19545,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Plague Kripath Strike",
@@ -19313,12 +19582,15 @@
     "unique_name": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipOne",
     "domain": "weapon",
     "kind": "secondary",
-    "family": "zaw component",
+    "family": "infested",
     "category": "Melee",
     "type": "Zaw Component",
     "mastery_req": 0,
     "polarities": [],
-    "tags": [],
+    "tags": [
+      "infested",
+      "zaw"
+    ],
     "description": "",
     "product_category": "Pistols",
     "is_prime": false,
@@ -19330,7 +19602,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Plague Kripath Strike",
@@ -19392,7 +19664,7 @@
       "crit_mult": 2,
       "status_chance": 0.18000001,
       "fire_rate": 0.66666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -19506,7 +19778,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -19617,7 +19889,7 @@
       "crit_mult": 2,
       "status_chance": 0.35000002,
       "fire_rate": 1.2,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -19729,7 +20001,7 @@
       "crit_mult": 3,
       "status_chance": 0.25,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -19838,7 +20110,7 @@
       "crit_mult": 1.9,
       "status_chance": 0.31,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -20062,7 +20334,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -20111,7 +20383,7 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "blast": 750
+            "electricity": 750
           },
           "total_damage": 750,
           "crit_chance": 0.3,
@@ -20281,7 +20553,7 @@
       "crit_mult": 2,
       "status_chance": 0.15999997,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -20389,7 +20661,7 @@
       "crit_mult": 2,
       "status_chance": 0.31999999,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -20610,7 +20882,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.26999998,
       "fire_rate": 0.83333337,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -20873,7 +21145,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.18000001,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21005,6 +21277,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "hammer"
     ],
     "description": "",
@@ -21048,6 +21321,115 @@
     "wikia_url": "https://wiki.warframe.com/w/Rabvee"
   },
   {
+    "id": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
+    "name": "Rain & Shine",
+    "image_name": "SentEntBryskoFistWeapon.png",
+    "unique_name": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
+    "domain": "weapon",
+    "kind": "melee",
+    "family": "rifle",
+    "category": "Melee",
+    "type": "Rifle",
+    "mastery_req": 14,
+    "polarities": [
+      "madurai"
+    ],
+    "tags": [
+      "fist"
+    ],
+    "description": "Deadly as a Fornax downpour, the only shine Brysko's signature fist weapons know is the bruises they leave behind.",
+    "product_category": "Melee",
+    "is_prime": false,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "impact": 157.5,
+        "slash": 67.5
+      },
+      "total_damage": 225,
+      "crit_chance": 0.27000001,
+      "crit_mult": 2.5,
+      "status_chance": 0.25999999,
+      "fire_rate": 1.1166667,
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 157.5,
+            "slash": 67.5
+          },
+          "total_damage": 225,
+          "crit_chance": 0.27,
+          "crit_mult": 2.5,
+          "status_chance": 0.26,
+          "speed": 1.12,
+          "shot_type": null,
+          "flight": null,
+          "falloff": null,
+          "slide": "675",
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 450
+          },
+          "total_damage": 450,
+          "crit_chance": 0.27,
+          "crit_mult": 2.5,
+          "status_chance": 0.1,
+          "speed": 1.12,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 8,
+            "reduction": 0.5
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 675
+          },
+          "total_damage": 675,
+          "crit_chance": 0.27,
+          "crit_mult": 2.5,
+          "status_chance": 0.1,
+          "speed": 1.12,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 9,
+            "reduction": 0.3
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        }
+      ],
+      "range": 1.25,
+      "combo_duration": 5,
+      "follow_through": 0.89999998,
+      "blocking_angle": 50
+    },
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Rain%26Shine.png?aecac",
+    "wikia_url": "https://wiki.warframe.com/w/Rain_%26_Shine"
+  },
+  {
     "id": "/Lotus/Weapons/Syndicates/RedVeil/Melee/RVDarkDagger",
     "name": "Rakta Dark Dagger",
     "image_name": "RaktaDarkDagger.png",
@@ -21081,7 +21463,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.30000001,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21192,7 +21574,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.25,
       "fire_rate": 1.0833334,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21302,7 +21684,7 @@
       "crit_mult": 1.8,
       "status_chance": 0.22000003,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21439,7 +21821,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.30000001,
       "fire_rate": 0.91666669,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21852,7 +22234,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.19999999,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -21963,7 +22345,7 @@
       "crit_mult": 3,
       "status_chance": 0.27999997,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -22300,7 +22682,7 @@
       "crit_mult": 3,
       "status_chance": 0.30000001,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -22547,7 +22929,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.10000002,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23007,6 +23389,7 @@
     "mastery_req": 0,
     "polarities": [],
     "tags": [
+      "zaw",
       "polearm"
     ],
     "description": "",
@@ -23020,7 +23403,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Sepfahn Strike",
@@ -23081,7 +23464,7 @@
       "crit_mult": 1.5,
       "status_chance": 0.25999999,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23188,7 +23571,7 @@
       "crit_mult": 2,
       "status_chance": 0.34000003,
       "fire_rate": 1.1666667,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23217,7 +23600,7 @@
           "total_damage": 360,
           "crit_chance": 0.18,
           "crit_mult": 2,
-          "status_chance": 0.35,
+          "status_chance": 0.1,
           "speed": 1.17,
           "shot_type": "AoE",
           "flight": null,
@@ -23240,7 +23623,7 @@
           "total_damage": 540,
           "crit_chance": 0.18,
           "crit_mult": 2,
-          "status_chance": 0.35,
+          "status_chance": 0.1,
           "speed": 1.17,
           "shot_type": "AoE",
           "flight": null,
@@ -23298,7 +23681,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.25,
       "fire_rate": 0.66666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23441,7 +23824,7 @@
       "crit_mult": 2,
       "status_chance": 0.30000001,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23552,7 +23935,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.15999997,
       "fire_rate": 1.0833334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23672,7 +24055,7 @@
       "blocking_angle": 70
     },
     "introduced": "Hotfix 22.1.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Sigma%26Octantis.png?b2a47",
     "wikia_url": "https://wiki.warframe.com/w/Sigma_%26_Octantis"
   },
   {
@@ -23778,7 +24161,7 @@
       "blocking_angle": 70
     },
     "introduced": "Update 14.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Silva%26Aegis.png?4e7e6",
     "wikia_url": "https://wiki.warframe.com/w/Silva_%26_Aegis"
   },
   {
@@ -23815,7 +24198,7 @@
       "crit_mult": 2,
       "status_chance": 0.30000001,
       "fire_rate": 0.75000006,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -23889,7 +24272,7 @@
       "blocking_angle": 70
     },
     "introduced": "Hotfix 20.6.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Silva%26AegisPrime.png?4f770",
     "wikia_url": "https://wiki.warframe.com/w/Silva_%26_Aegis_Prime"
   },
   {
@@ -24151,7 +24534,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.30000001,
       "fire_rate": 1.1666667,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24263,7 +24646,7 @@
       "crit_mult": 1.9,
       "status_chance": 0.35000002,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24372,7 +24755,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.39999998,
       "fire_rate": 1.36,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24480,7 +24863,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.13999999,
       "fire_rate": 1,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24615,7 +24998,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.22000003,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24691,7 +25074,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 33.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Sun%26Moon.png?58a53",
     "wikia_url": "https://wiki.warframe.com/w/Sun_%26_Moon"
   },
   {
@@ -24728,7 +25111,7 @@
       "crit_mult": 2,
       "status_chance": 0.34000003,
       "fire_rate": 1,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24842,7 +25225,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 33.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Syam.png?3e7f0",
     "wikia_url": "https://wiki.warframe.com/w/Syam"
   },
   {
@@ -24875,7 +25258,7 @@
       "crit_mult": 2,
       "status_chance": 0.25,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -24950,7 +25333,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 18.2",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Sydon.png?f87f3",
     "wikia_url": "https://wiki.warframe.com/w/Sydon"
   },
   {
@@ -24985,7 +25368,7 @@
       "crit_mult": 2,
       "status_chance": 0.39999998,
       "fire_rate": 1.0833334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25061,7 +25444,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update: The Silver Grove 2.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/SynoidHeliocor.png?f02b7",
     "wikia_url": "https://wiki.warframe.com/w/Synoid_Heliocor"
   },
   {
@@ -25096,7 +25479,7 @@
       "crit_mult": 1.9,
       "status_chance": 0.31,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25171,7 +25554,7 @@
       "blocking_angle": 70
     },
     "introduced": "Hotfix 38.5.11",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tak%26Lug.png?bda79",
     "wikia_url": "https://wiki.warframe.com/w/Tak_%26_Lug"
   },
   {
@@ -25206,7 +25589,7 @@
       "crit_mult": 2,
       "status_chance": 0.27999997,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25302,7 +25685,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 24.4",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tatsu.png?f6108",
     "wikia_url": "https://wiki.warframe.com/w/Tatsu"
   },
   {
@@ -25340,7 +25723,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.30000001,
       "fire_rate": 1.1666667,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25436,7 +25819,7 @@
       "blocking_angle": 55
     },
     "introduced": "Hotfix 32.0.9",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TatsuPrime.png?7a830",
     "wikia_url": "https://wiki.warframe.com/w/Tatsu_Prime"
   },
   {
@@ -25472,7 +25855,7 @@
       "crit_mult": 2,
       "status_chance": 0.10000002,
       "fire_rate": 0.91666669,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25548,7 +25931,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 17.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tekko.png?d6651",
     "wikia_url": "https://wiki.warframe.com/w/Tekko"
   },
   {
@@ -25661,7 +26044,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 25.8",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TekkoPrime.png?ce007",
     "wikia_url": "https://wiki.warframe.com/w/Tekko_Prime"
   },
   {
@@ -25697,7 +26080,7 @@
       "crit_mult": 2,
       "status_chance": 0.35000002,
       "fire_rate": 1.0833334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25794,7 +26177,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update: The Silver Grove 2.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TelosBoltace.png?edee0",
     "wikia_url": "https://wiki.warframe.com/w/Telos_Boltace"
   },
   {
@@ -25828,7 +26211,7 @@
       "crit_mult": 2,
       "status_chance": 0.27999997,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -25926,7 +26309,7 @@
       "blocking_angle": 90
     },
     "introduced": "Update 30.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TenetAgendus.png?f0d3b",
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Agendus"
   },
   {
@@ -25960,7 +26343,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.22000003,
       "fire_rate": 1,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26035,7 +26418,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 30.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TenetExec.png?0ea03",
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Exec"
   },
   {
@@ -26072,7 +26455,7 @@
       "crit_mult": 1.6,
       "status_chance": 0.38,
       "fire_rate": 1.0833334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26169,7 +26552,7 @@
       "blocking_angle": 90
     },
     "introduced": "Update 30.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TenetGrigori.png?f7e09",
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Grigori"
   },
   {
@@ -26204,7 +26587,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.27999997,
       "fire_rate": 1.0833334,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26280,7 +26663,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 30.5",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TenetLivia.png?db146",
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Livia"
   },
   {
@@ -26314,7 +26697,7 @@
       "crit_mult": 2.2,
       "status_chance": 0.24000001,
       "fire_rate": 0.91666669,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26389,7 +26772,7 @@
       "blocking_angle": 65
     },
     "introduced": "Update 39.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Thalys.png?5535b",
     "wikia_url": "https://wiki.warframe.com/w/Thalys"
   },
   {
@@ -26425,7 +26808,7 @@
       "crit_mult": 2,
       "status_chance": 0.19999999,
       "fire_rate": 1.3333334,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26501,7 +26884,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 15.9",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tipedo.png?3ee6e",
     "wikia_url": "https://wiki.warframe.com/w/Tipedo"
   },
   {
@@ -26615,7 +26998,7 @@
       "blocking_angle": 60
     },
     "introduced": "Hotfix 24.5.8",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TipedoPrime.png?57cc6",
     "wikia_url": "https://wiki.warframe.com/w/Tipedo_Prime"
   },
   {
@@ -26651,7 +27034,7 @@
       "crit_mult": 2,
       "status_chance": 0.25,
       "fire_rate": 1,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26727,7 +27110,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 15.15",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tonbo.png?e141d",
     "wikia_url": "https://wiki.warframe.com/w/Tonbo"
   },
   {
@@ -26761,7 +27144,7 @@
       "crit_mult": 2.0999999,
       "status_chance": 0.20999998,
       "fire_rate": 1.0833334,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -26836,7 +27219,7 @@
       "blocking_angle": 60
     },
     "introduced": "Hotfix 38.5.11",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Tonkkatt.png?363a0",
     "wikia_url": "https://wiki.warframe.com/w/Tonkkatt"
   },
   {
@@ -26950,7 +27333,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 17.8",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TwinBasolk.png?ad177",
     "wikia_url": "https://wiki.warframe.com/w/Twin_Basolk"
   },
   {
@@ -27060,7 +27443,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 22.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/TwinKrohkur.png?9e026",
     "wikia_url": "https://wiki.warframe.com/w/Twin_Krohkur"
   },
   {
@@ -27274,7 +27657,7 @@
       "crit_mult": 1.7,
       "status_chance": 0.31,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -27375,7 +27758,7 @@
       "blocking_angle": 45
     },
     "introduced": "Hotfix 30.5.4",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Vastilok.png?fdf3e",
     "wikia_url": "https://wiki.warframe.com/w/Vastilok"
   },
   {
@@ -27486,7 +27869,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update: The Silver Grove 2.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/VaykorSydon.png?1524e",
     "wikia_url": "https://wiki.warframe.com/w/Vaykor_Sydon"
   },
   {
@@ -27597,7 +27980,7 @@
       "blocking_angle": 90
     },
     "introduced": "Update 31.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Venato.png?56f40",
     "wikia_url": "https://wiki.warframe.com/w/Venato"
   },
   {
@@ -27620,7 +28003,7 @@
       "prime",
       "polearm"
     ],
-    "description": "Fashioned from the willingly donated bone of the Sentient Ur-Hatho and embellished by Orokin luxurator Sembik Vol, Venato Prime was to be wielded against “common enemies” of the united peoples – had any ever emerged from the darkness beyond Tau.",
+    "description": "Fashioned from the willingly donated bone of the Sentient Ur-Hatho and embellished by Orokin luxurator Sembik Vol, Venato Prime was to be wielded against 'common enemies' of the united peoples – had any ever emerged from the darkness beyond Tau.",
     "product_category": "Melee",
     "is_prime": true,
     "tradable": false,
@@ -27635,7 +28018,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.31999999,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -27711,7 +28094,7 @@
       "blocking_angle": 60
     },
     "introduced": "Update 39.1",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/VenatoPrime.png?eb0e1",
     "wikia_url": "https://wiki.warframe.com/w/Venato_Prime"
   },
   {
@@ -27744,7 +28127,7 @@
       "crit_mult": 2,
       "status_chance": 0.14999998,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -27820,7 +28203,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 13.9",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Venka.png?03dd1",
     "wikia_url": "https://wiki.warframe.com/w/Venka"
   },
   {
@@ -27857,7 +28240,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.24000001,
       "fire_rate": 1.0500001,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -27933,7 +28316,7 @@
       "blocking_angle": 55
     },
     "introduced": "Hotfix 19.0.7",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/VenkaPrime.png?7ea5c",
     "wikia_url": "https://wiki.warframe.com/w/Venka_Prime"
   },
   {
@@ -27967,7 +28350,7 @@
       "crit_mult": 2.5,
       "status_chance": 0.20999998,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -28081,7 +28464,7 @@
       "blocking_angle": 45
     },
     "introduced": "Update 31.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Verdilac.png?6e3c1",
     "wikia_url": "https://wiki.warframe.com/w/Verdilac"
   },
   {
@@ -28193,7 +28576,7 @@
       "blocking_angle": 55
     },
     "introduced": "Hotfix 31.6.4",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Vericres.png?bcc94",
     "wikia_url": "https://wiki.warframe.com/w/Vericres"
   },
   {
@@ -28230,7 +28613,7 @@
       "crit_mult": 2.3,
       "status_chance": 0.33000004,
       "fire_rate": 0.83333337,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -28331,8 +28714,148 @@
       "blocking_angle": 60
     },
     "introduced": "Update 29.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Vitrica.png?54002",
     "wikia_url": "https://wiki.warframe.com/w/Vitrica"
+  },
+  {
+    "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+    "name": "Vitrica Prime",
+    "image_name": "VitricaPrime.png",
+    "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+    "domain": "weapon",
+    "kind": "melee",
+    "family": "prime",
+    "category": "Melee",
+    "type": "Melee",
+    "mastery_req": 17,
+    "polarities": [
+      "madurai",
+      "madurai",
+      "vazarin"
+    ],
+    "tags": [
+      "orokin",
+      "prime",
+      "heavy_blade"
+    ],
+    "description": "The fearsome blade of Nihil, now bound about with Orokin gold, shares in Kullervo Prime's chance at redemption.",
+    "product_category": "Melee",
+    "is_prime": true,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "impact": 108.9,
+        "puncture": 108.9,
+        "slash": 145.2
+      },
+      "total_damage": 363,
+      "crit_chance": 0.23,
+      "crit_mult": 3,
+      "status_chance": 0.43000001,
+      "fire_rate": 0.83333337,
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 108.9,
+            "slash": 145.2,
+            "puncture": 108.9
+          },
+          "total_damage": 363,
+          "crit_chance": 0.23,
+          "crit_mult": 3,
+          "status_chance": 0.43,
+          "speed": 0.833,
+          "shot_type": null,
+          "flight": null,
+          "falloff": null,
+          "slide": "726",
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Glass Explosion",
+          "damage": {
+            "impact": 299.7,
+            "slash": 399.6,
+            "puncture": 299.7
+          },
+          "total_damage": 999,
+          "crit_chance": 0.23,
+          "crit_mult": 3,
+          "status_chance": 0.43,
+          "speed": 0.833,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 6,
+            "reduction": 0.9
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 726
+          },
+          "total_damage": 726,
+          "crit_chance": 0.23,
+          "crit_mult": 3,
+          "status_chance": 0.5,
+          "speed": 0.833,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 8,
+            "reduction": 0.5
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        },
+        {
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "impact": 1089
+          },
+          "total_damage": 1089,
+          "crit_chance": 0.23,
+          "crit_mult": 3,
+          "status_chance": 0.5,
+          "speed": 0.833,
+          "shot_type": "AoE",
+          "flight": null,
+          "falloff": {
+            "start": 0,
+            "end": 9,
+            "reduction": 0.3
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        }
+      ],
+      "range": 2.9000001,
+      "combo_duration": 10,
+      "follow_through": 0.60000002,
+      "blocking_angle": 60
+    },
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/VitricaPrime.png?d7853",
+    "wikia_url": "https://wiki.warframe.com/w/Vitrica_Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
@@ -28367,7 +28890,7 @@
       "crit_mult": 1.6,
       "status_chance": 0.30000001,
       "fire_rate": 1.2,
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -28443,7 +28966,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 22.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Volnus.png?18bd9",
     "wikia_url": "https://wiki.warframe.com/w/Volnus"
   },
   {
@@ -28556,7 +29079,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 30.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/VolnusPrime.png?34775",
     "wikia_url": "https://wiki.warframe.com/w/Volnus_Prime"
   },
   {
@@ -28592,7 +29115,7 @@
       "crit_mult": 2.5999999,
       "status_chance": 0.25999999,
       "fire_rate": 0.91666669,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -28668,7 +29191,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 18.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/War.png?42c4e",
     "wikia_url": "https://wiki.warframe.com/w/War"
   },
   {
@@ -28705,7 +29228,7 @@
       "crit_mult": 3.2,
       "status_chance": 0.31999999,
       "fire_rate": 0.91666669,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -28781,7 +29304,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 43.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/WarPrime.png?e3f3a",
     "wikia_url": "https://wiki.warframe.com/w/War_Prime"
   },
   {
@@ -28957,7 +29480,7 @@
       "blocking_angle": 50
     },
     "introduced": "Update 24.3",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/WolfSledge.png?02419",
     "wikia_url": "https://wiki.warframe.com/w/Wolf_Sledge"
   },
   {
@@ -28992,7 +29515,7 @@
       "crit_mult": 2,
       "status_chance": 0.14999998,
       "fire_rate": 1.2,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -29067,7 +29590,7 @@
       "blocking_angle": 65
     },
     "introduced": "Update 43.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Wrath.png?ff3cf",
     "wikia_url": "https://wiki.warframe.com/w/Wrath"
   },
   {
@@ -29101,7 +29624,7 @@
       "crit_mult": 2.4000001,
       "status_chance": 0.18000001,
       "fire_rate": 1.1666667,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -29311,7 +29834,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update 28.0",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Xoris.png?5c2e5",
     "wikia_url": "https://wiki.warframe.com/w/Xoris"
   },
   {
@@ -29509,7 +30032,7 @@
       "blocking_angle": 55
     },
     "introduced": "Update: Specters of the Rail 1",
-    "wikia_thumbnail": null,
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Zenistar.png?27d70",
     "wikia_url": "https://wiki.warframe.com/w/Zenistar"
   },
   {
@@ -29806,7 +30329,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -30219,7 +30742,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -31249,7 +31772,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -31868,7 +32391,7 @@
       "crit_mult": 0,
       "status_chance": 0,
       "fire_rate": 0,
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -32273,7 +32796,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Rocket Impact",
@@ -32364,7 +32887,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Rocket Impact",
@@ -32548,7 +33071,7 @@
     "tags": [
       "tenno"
     ],
-    "description": "Styanax’s speargun matches his might. Throw Afentis to pin an enemy and nearby enemies will also be stunned. Throw Afentis onto the ground to buff nearby allies with Ballistarii Might. The buff increases reload speed, fire rate, and ammo pools and reduces recoil. Allies who kill enemies with Ballistarii Might maintain the buff temporarily when they move away from Afentis.",
+    "description": "Styanax's speargun matches his might. Throw Afentis to pin an enemy and nearby enemies will also be stunned. Throw Afentis onto the ground to buff nearby allies with Ballistarii Might. The buff increases reload speed, fire rate, and ammo pools and reduces recoil. Allies who kill enemies with Ballistarii Might maintain the buff temporarily when they move away from Afentis.",
     "product_category": "LongGuns",
     "is_prime": false,
     "tradable": false,
@@ -32569,7 +33092,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Semi",
@@ -32683,7 +33206,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Semi",
@@ -32924,7 +33447,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33155,7 +33678,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33220,7 +33743,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33570,7 +34093,7 @@
       "accuracy": 40,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33634,7 +34157,7 @@
       "accuracy": 133.33333,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33802,7 +34325,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Auto Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33910,7 +34433,7 @@
       "accuracy": 80,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -33982,7 +34505,7 @@
       "accuracy": 80,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -34052,7 +34575,7 @@
       "accuracy": 5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -34142,7 +34665,7 @@
       "accuracy": 5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -34406,7 +34929,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -34741,7 +35264,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -34855,7 +35378,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -34965,7 +35488,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -35072,7 +35595,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -35224,7 +35747,7 @@
       "tenno",
       "shotgun"
     ],
-    "description": "Launch a glaive that ricochets off surfaces in bursts of elemental damage, then perforate enemies with primary fire’s precision buck-shot. Damage increases with each Status Effect afflicting a target. Lavos will transmute a small portion of any ammo pickup to Primary Ammo when wielding his signature Cedo.",
+    "description": "Launch a glaive that ricochets off surfaces in bursts of elemental damage, then perforate enemies with primary fire's precision buck-shot. Damage increases with each Status Effect afflicting a target. Lavos will transmute a small portion of any ammo pickup to Primary Ammo when wielding his signature Cedo.",
     "product_category": "LongGuns",
     "is_prime": false,
     "tradable": false,
@@ -35243,7 +35766,7 @@
       "accuracy": 20,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -35355,7 +35878,7 @@
       "accuracy": 20,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -35729,6 +36252,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "shotgun"
     ],
     "description": "Amplify shockwaves of devastating sound with this Technocyte virus infested shotgun that hungers for blood, and desires nothing more than to feed upon its enemies. Alternative fire at enemies not vulnerable to Mercy Kills to swarm them with infested mites, while firing at vulnerable ones will perform a ranged execution. ",
@@ -35751,7 +36275,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -35820,6 +36344,7 @@
     ],
     "tags": [
       "infested",
+      "technocyte coda",
       "shotgun"
     ],
     "description": "With increased magazine size, the Coda Bubonico was born of the Technocyte virus' need to spread infection. Primary Fire rate ramps up with continuous fire.",
@@ -35844,7 +36369,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -35958,7 +36483,7 @@
       "accuracy": 20,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36025,7 +36550,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36097,7 +36622,8 @@
       "madurai"
     ],
     "tags": [
-      "infested"
+      "infested",
+      "technocyte coda"
     ],
     "description": "Firing a nonstop stream of vile corrosive gastric juice, the Coda Synapse comes with increased Magazine size, Beam Length, Status Chance, Punch Through, and Damage.",
     "product_category": "LongGuns",
@@ -36118,7 +36644,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36183,7 +36709,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36389,7 +36915,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Buckshot",
@@ -36572,7 +37098,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Quick Shot",
@@ -36658,7 +37184,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36746,7 +37272,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -36920,7 +37446,7 @@
       "accuracy": 1.4285715,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -37120,7 +37646,7 @@
       "accuracy": 133.33333,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -37211,7 +37737,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Primary",
@@ -37336,7 +37862,7 @@
           "status_chance": 0.38,
           "speed": 1,
           "shot_type": "Projectile",
-          "flight": 85,
+          "flight": 95,
           "falloff": null,
           "slide": null,
           "charge_time": null,
@@ -37356,7 +37882,7 @@
           "status_chance": 0.38,
           "speed": 1,
           "shot_type": "Projectile",
-          "flight": 100,
+          "flight": 110,
           "falloff": null,
           "slide": null,
           "charge_time": 1.2,
@@ -37433,7 +37959,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -37507,7 +38033,7 @@
       "accuracy": 7.6923075,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -37726,7 +38252,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -37787,7 +38313,7 @@
       "accuracy": 9.090909,
       "noise": "Silent",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full Auto Mode",
@@ -37876,7 +38402,7 @@
       "accuracy": 9.090909,
       "noise": "Silent",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full Auto Mode",
@@ -38087,7 +38613,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -38197,7 +38723,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -38308,7 +38834,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -38371,7 +38897,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -38504,7 +39030,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -38584,7 +39110,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -38889,7 +39415,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Burst Mode",
@@ -38973,7 +39499,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -39035,7 +39561,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -39231,7 +39757,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -39559,7 +40085,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -39692,7 +40218,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -39870,7 +40396,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -39967,7 +40493,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Burst",
@@ -40077,7 +40603,7 @@
       "accuracy": 80,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -40146,7 +40672,7 @@
       "accuracy": 8,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Single Pellet",
@@ -40242,7 +40768,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Rocket Impact",
@@ -40335,7 +40861,7 @@
       "accuracy": 40,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full-Auto",
@@ -40423,7 +40949,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -40493,7 +41019,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Grenade Impact",
@@ -40585,7 +41111,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Cannon Mode Projectile",
@@ -40737,7 +41263,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Partially Charged Shot",
@@ -40748,7 +41274,7 @@
           "crit_chance": 0.2,
           "crit_mult": 2,
           "status_chance": 0.25,
-          "speed": null,
+          "speed": 1,
           "shot_type": "Projectile",
           "flight": 200,
           "falloff": {
@@ -40771,7 +41297,7 @@
           "crit_chance": 0.25,
           "crit_mult": 2,
           "status_chance": 0.25,
-          "speed": null,
+          "speed": 1,
           "shot_type": "Projectile",
           "flight": 250,
           "falloff": null,
@@ -40825,7 +41351,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -41049,7 +41575,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -41160,7 +41686,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -41272,7 +41798,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -41402,7 +41928,7 @@
       "accuracy": 40,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -41514,7 +42040,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -41623,7 +42149,7 @@
       "accuracy": 4,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -41740,7 +42266,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -41851,7 +42377,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -42145,7 +42671,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Quick Shot",
@@ -42212,6 +42738,94 @@
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Nataruk.png?4b210",
     "wikia_url": "https://wiki.warframe.com/w/Nataruk"
+  },
+  {
+    "id": "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
+    "name": "Nunchasa",
+    "image_name": "DuelistBow.png",
+    "unique_name": "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
+    "domain": "weapon",
+    "kind": "primary",
+    "family": "bow",
+    "category": "Primary",
+    "type": "Bow",
+    "mastery_req": 14,
+    "polarities": [
+      "madurai",
+      "madurai"
+    ],
+    "tags": [
+      "tenno",
+      "bow"
+    ],
+    "description": "Narin's signature bow is the north wind's icy messenger. Alt Fire unleashes a charged blizzard arrow that freezes enemies it touches and leaves behind a chilling path.",
+    "product_category": "LongGuns",
+    "is_prime": false,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "puncture": 200,
+        "cold": 200
+      },
+      "total_damage": 400,
+      "crit_chance": 0.31999999,
+      "crit_mult": 2.4000001,
+      "status_chance": 0.31999999,
+      "fire_rate": 1,
+      "magazine_size": 1,
+      "reload_time": 0.60000002,
+      "multishot": 1,
+      "accuracy": 16.666666,
+      "noise": "Silent",
+      "trigger": "Charge",
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Charged Shot",
+          "damage": {
+            "puncture": 200,
+            "cold": 200
+          },
+          "total_damage": 400,
+          "crit_chance": 0.32,
+          "crit_mult": 2.4,
+          "status_chance": 0.32,
+          "speed": 1,
+          "shot_type": "Projectile",
+          "flight": 70,
+          "falloff": null,
+          "slide": null,
+          "charge_time": 0.6,
+          "punch_through": 0,
+          "min_spread": 0,
+          "max_spread": 12
+        },
+        {
+          "name": "Alt-Fire",
+          "damage": {
+            "slash": 250,
+            "puncture": 250,
+            "cold": 500
+          },
+          "total_damage": 1000,
+          "crit_chance": 0.36,
+          "crit_mult": 3,
+          "status_chance": 0.36,
+          "speed": 1,
+          "shot_type": "Projectile",
+          "flight": 85,
+          "falloff": null,
+          "slide": null,
+          "charge_time": 1.5,
+          "punch_through": 0,
+          "min_spread": null,
+          "max_spread": null
+        }
+      ]
+    },
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Nunchasa.png?376f4",
+    "wikia_url": "https://wiki.warframe.com/w/Nunchasa"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Chemical/RocketLauncher",
@@ -42397,7 +43011,7 @@
           "flight": null,
           "falloff": null,
           "slide": null,
-          "charge_time": null,
+          "charge_time": 0.8,
           "punch_through": 0,
           "min_spread": null,
           "max_spread": null
@@ -42470,7 +43084,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -42532,7 +43146,7 @@
           "flight": null,
           "falloff": null,
           "slide": null,
-          "charge_time": null,
+          "charge_time": 0.2,
           "punch_through": 0,
           "min_spread": null,
           "max_spread": null
@@ -42604,7 +43218,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -42800,7 +43414,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -42904,7 +43518,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -43015,7 +43629,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Shot",
@@ -43120,7 +43734,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Active",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Grenade Impact",
@@ -43189,7 +43803,7 @@
       "tenno",
       "sniper"
     ],
-    "description": "Like a breath of wind, shots fired by this multi-barrel sniper are felt but never seen by its targets. Headshots in quick succession increase the Perigale's ammo efficiency. When the Perigale is wielded by Voruna, its ammo pool increases.",
+    "description": "Like a breath of wind, shots fired by this multi-barrel sniper are felt but never seen by its targets. Headshots in quick succession grant the Perigale Infinite Ammo. When the Perigale is wielded by Voruna, its ammo pool increases.",
     "product_category": "LongGuns",
     "is_prime": false,
     "tradable": false,
@@ -43284,7 +43898,7 @@
       "accuracy": 833.33331,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -43354,7 +43968,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -43420,7 +44034,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Beam",
@@ -43569,7 +44183,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Beam",
@@ -43716,7 +44330,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -44049,7 +44663,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -44158,7 +44772,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -44226,7 +44840,7 @@
       "accuracy": 16.666666,
       "noise": "Silent",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -44401,7 +45015,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Beam",
@@ -44530,7 +45144,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Beam",
@@ -44914,7 +45528,7 @@
       "accuracy": 4.7619047,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -44946,6 +45560,78 @@
     "introduced": "Update 33.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rauta.png?84303",
     "wikia_url": "https://wiki.warframe.com/w/Rauta"
+  },
+  {
+    "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+    "name": "Rauta Prime",
+    "image_name": "RautaPrime.png",
+    "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+    "domain": "weapon",
+    "kind": "primary",
+    "family": "prime",
+    "category": "Primary",
+    "type": "Rifle",
+    "mastery_req": 14,
+    "polarities": [
+      "vazarin"
+    ],
+    "tags": [
+      "prime",
+      "shotgun"
+    ],
+    "description": "The iron of Kullervo Prime's signature shotgun is transmuted to gleaming gold, boasting massively increased status chance and magazine size.",
+    "product_category": "LongGuns",
+    "is_prime": true,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "impact": 26,
+        "puncture": 26,
+        "slash": 78
+      },
+      "total_damage": 130,
+      "crit_chance": 0.1,
+      "crit_mult": 2,
+      "status_chance": 0.30000001,
+      "fire_rate": 0.80000007,
+      "magazine_size": 8,
+      "reload_time": 1.2,
+      "multishot": 10,
+      "accuracy": 4.7619047,
+      "noise": "Alarming",
+      "trigger": "Semi",
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 26,
+            "slash": 78,
+            "puncture": 26
+          },
+          "total_damage": 130,
+          "crit_chance": 0.1,
+          "crit_mult": 2,
+          "status_chance": 0.3,
+          "speed": 0.8,
+          "shot_type": "Hit-Scan",
+          "flight": null,
+          "falloff": {
+            "start": 10,
+            "end": 20,
+            "reduction": 0.8
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": 12,
+          "max_spread": 30
+        }
+      ]
+    },
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/RautaPrime.png?8def1",
+    "wikia_url": "https://wiki.warframe.com/w/Rauta_Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
@@ -44985,7 +45671,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -45050,7 +45736,7 @@
       "accuracy": 13.333333,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -45123,7 +45809,7 @@
       "accuracy": 13.333333,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -45198,7 +45884,7 @@
       "accuracy": 6.4516129,
       "noise": "Alarming",
       "trigger": "Duplex",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -45402,7 +46088,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Projectile Impact",
@@ -45624,7 +46310,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -45961,7 +46647,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -46127,7 +46813,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -46315,7 +47001,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -46459,6 +47145,77 @@
     "wikia_url": "https://wiki.warframe.com/w/Steflos"
   },
   {
+    "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeSteflos/PrimeSteflosShotgun",
+    "name": "Steflos Prime",
+    "image_name": "SteflosPrime.png",
+    "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeSteflos/PrimeSteflosShotgun",
+    "domain": "weapon",
+    "kind": "primary",
+    "family": "prime",
+    "category": "Primary",
+    "type": "Shotgun",
+    "mastery_req": 15,
+    "polarities": [
+      "madurai",
+      "madurai"
+    ],
+    "tags": [
+      "tenno",
+      "shotgun"
+    ],
+    "description": "This rose has gilded thorns. Deal death from even further afar with Citrine Prime's signature shotgun.",
+    "product_category": "LongGuns",
+    "is_prime": true,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "impact": 195,
+        "heat": 285
+      },
+      "total_damage": 480,
+      "crit_chance": 0.18000001,
+      "crit_mult": 2.2,
+      "status_chance": 0.27999997,
+      "fire_rate": 3.0000002,
+      "magazine_size": 12,
+      "reload_time": 2.4000001,
+      "multishot": 1,
+      "accuracy": 100,
+      "noise": "Alarming",
+      "trigger": "Semi",
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 195,
+            "heat": 285
+          },
+          "total_damage": 480,
+          "crit_chance": 0.18,
+          "crit_mult": 2.2,
+          "status_chance": 0.28,
+          "speed": 3,
+          "shot_type": "Projectile",
+          "flight": 20,
+          "falloff": {
+            "start": 8,
+            "end": 24,
+            "reduction": 0.625
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": 0,
+          "max_spread": 0
+        }
+      ]
+    },
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/SteflosPrime.png?02487",
+    "wikia_url": "https://wiki.warframe.com/w/Steflos_Prime"
+  },
+  {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
     "name": "Stradavar",
     "image_name": "Stradavar.png",
@@ -46497,7 +47254,7 @@
       "accuracy": 14.285714,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full Auto Mode",
@@ -46588,7 +47345,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full Auto Mode",
@@ -46677,7 +47434,7 @@
       "accuracy": 4,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -46913,7 +47670,7 @@
       "accuracy": 6.6666665,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -47026,7 +47783,7 @@
       "accuracy": 14.285714,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -47095,7 +47852,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -47335,7 +48092,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -47623,7 +48380,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -47690,7 +48447,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Grenade Impact",
@@ -47974,7 +48731,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -48040,7 +48797,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Beam",
@@ -48276,7 +49033,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -48366,7 +49123,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -48451,7 +49208,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -48584,7 +49341,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -48654,7 +49411,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Burst",
@@ -48762,7 +49519,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Duplex",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -48836,7 +49593,7 @@
       "accuracy": 9.090909,
       "noise": "Alarming",
       "trigger": "Duplex",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -49092,7 +49849,7 @@
       "accuracy": 200,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -49223,7 +49980,7 @@
       "accuracy": 200,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -49353,7 +50110,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -49631,7 +50388,7 @@
       "accuracy": 13.333333,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -49830,7 +50587,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -49857,6 +50614,93 @@
     "introduced": "Update 41.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vinquibus.png?71a64",
     "wikia_url": "https://wiki.warframe.com/w/Vinquibus_(Primary)"
+  },
+  {
+    "id": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+    "name": "Vondar",
+    "image_name": "SentBryskoShotgun.png",
+    "unique_name": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+    "domain": "weapon",
+    "kind": "primary",
+    "family": "shotgun",
+    "category": "Primary",
+    "type": "Shotgun",
+    "mastery_req": 14,
+    "polarities": [],
+    "tags": [
+      "shotgun"
+    ],
+    "description": "Fall upon your enemies like the Black Rain with this shotgun the Kadilla have dubbed Vondar. Charge Alt Fire on hit, launching a relentless barrage of homing missiles that focus down a target.",
+    "product_category": "LongGuns",
+    "is_prime": false,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "impact": 102.4,
+        "puncture": 25.599998
+      },
+      "total_damage": 128,
+      "crit_chance": 0.27000001,
+      "crit_mult": 2.3,
+      "status_chance": 0.11000001,
+      "fire_rate": 1.3333334,
+      "magazine_size": 12,
+      "reload_time": 2.5,
+      "multishot": 6,
+      "accuracy": 100,
+      "noise": "Alarming",
+      "trigger": "Semi",
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Primary",
+          "damage": {
+            "impact": 102.4,
+            "puncture": 25.6
+          },
+          "total_damage": 128,
+          "crit_chance": 0.27,
+          "crit_mult": 2.3,
+          "status_chance": 0.11,
+          "speed": 1.33,
+          "shot_type": "Projectile",
+          "flight": 150,
+          "falloff": {
+            "start": 20,
+            "end": 30,
+            "reduction": 0
+          },
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": 0,
+          "max_spread": 0
+        },
+        {
+          "name": "Alternate Fire",
+          "damage": {
+            "impact": 192,
+            "puncture": 48
+          },
+          "total_damage": 240,
+          "crit_chance": 0.24,
+          "crit_mult": 2.3,
+          "status_chance": 0.31,
+          "speed": 1.33,
+          "shot_type": "Projectile",
+          "flight": 125,
+          "falloff": null,
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": 0,
+          "max_spread": 0
+        }
+      ]
+    },
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Vondar.png?aecac",
+    "wikia_url": "https://wiki.warframe.com/w/Vondar"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle",
@@ -49895,7 +50739,7 @@
       "accuracy": 13.333333,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -49968,7 +50812,7 @@
       "accuracy": 13.333333,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -50189,7 +51033,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto Mode",
@@ -50435,7 +51279,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -50504,7 +51348,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Active",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Direct Hit",
@@ -50594,7 +51438,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -50663,7 +51507,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -50730,7 +51574,7 @@
       "accuracy": 26.666666,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Rocket Impact",
@@ -50820,7 +51664,7 @@
       "accuracy": 26.666666,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Rocket Impact",
@@ -51045,7 +51889,7 @@
       "accuracy": 3.7037036,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51191,7 +52035,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51260,7 +52104,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51323,7 +52167,7 @@
       "accuracy": 11.111111,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51388,7 +52232,7 @@
       "accuracy": 9.7560978,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51454,7 +52298,7 @@
       "accuracy": 9.7560978,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51519,7 +52363,7 @@
       "accuracy": 11.111111,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51588,7 +52432,7 @@
       "accuracy": 11.111111,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51724,7 +52568,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Fully Spooled",
@@ -51752,6 +52596,71 @@
     "introduced": "Hotfix 27.0.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AksomatiPrime.png?ce035",
     "wikia_url": "https://wiki.warframe.com/w/Aksomati_Prime"
+  },
+  {
+    "id": "/Lotus/Weapons/Tenno/Pistols/DuelistPistols/DuelistPistols",
+    "name": "Aksondol",
+    "image_name": "DuelistPistols.png",
+    "unique_name": "/Lotus/Weapons/Tenno/Pistols/DuelistPistols/DuelistPistols",
+    "domain": "weapon",
+    "kind": "secondary",
+    "family": "pistol",
+    "category": "Secondary",
+    "type": "Pistol",
+    "mastery_req": 14,
+    "polarities": [
+      "vazarin"
+    ],
+    "tags": [
+      "tenno"
+    ],
+    "description": "Narin's signature pistols strike with winter's bite. Reloading sends out a chilling pulse that inflicts Cold Status Effect, the pulse's range increases with each round reloaded.",
+    "product_category": "Pistols",
+    "is_prime": false,
+    "tradable": false,
+    "stats": {
+      "damage": {
+        "puncture": 70,
+        "cold": 70
+      },
+      "total_damage": 140,
+      "crit_chance": 0.23999999,
+      "crit_mult": 2.5999999,
+      "status_chance": 0.22000003,
+      "fire_rate": 4,
+      "magazine_size": 8,
+      "reload_time": 2.5999999,
+      "multishot": 1,
+      "accuracy": 26.666666,
+      "noise": "Alarming",
+      "trigger": "Semi",
+      "disposition": 4,
+      "attacks": [
+        {
+          "name": "Normal Attack",
+          "damage": {
+            "puncture": 70,
+            "cold": 70
+          },
+          "total_damage": 140,
+          "crit_chance": 0.24,
+          "crit_mult": 2.6,
+          "status_chance": 0.22,
+          "speed": 4,
+          "shot_type": "Projectile",
+          "flight": 110,
+          "falloff": null,
+          "slide": null,
+          "charge_time": null,
+          "punch_through": 0,
+          "min_spread": 0.5,
+          "max_spread": 7
+        }
+      ]
+    },
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Aksondol.png?5236e",
+    "wikia_url": "https://wiki.warframe.com/w/Aksondol"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi",
@@ -51791,7 +52700,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -51859,7 +52768,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52060,7 +52969,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52125,7 +53034,7 @@
       "accuracy": 26.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Single Rocket Impact",
@@ -52232,7 +53141,7 @@
       "accuracy": 32,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52277,7 +53186,7 @@
     "tags": [
       "tenno"
     ],
-    "description": "Reverse-engineered from propulsion tech this hand-cannon packs a kick. Weak Point kills trigger Overdrive, locking off secondary functions while maximizing your fire rate and ammo efficiency for a short time.",
+    "description": "Reverse-engineered from propulsion tech this hand-cannon packs a kick. Weak Point kills trigger Overdrive, locking off secondary functions while maximizing your fire rate and giving Infinite Ammo for a short time.",
     "product_category": "Pistols",
     "is_prime": false,
     "tradable": false,
@@ -52297,7 +53206,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52364,7 +53273,7 @@
       "tenno",
       "prime"
     ],
-    "description": "Unleash the song of the righteous warrior with this gilded pistol that goes into Overdrive on headshot kills, maximizing fire rate and ammo efficiency for a short time.",
+    "description": "Unleash the song of the righteous warrior with this gilded pistol that goes into Overdrive on Weak Point kills, maximizing fire rate and giving Infinite Ammo for a short time.",
     "product_category": "Pistols",
     "is_prime": true,
     "tradable": false,
@@ -52384,7 +53293,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52467,7 +53376,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -52879,7 +53788,7 @@
       "accuracy": 26.666666,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53017,7 +53926,7 @@
       "accuracy": 3.7037036,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53113,7 +54022,7 @@
       "accuracy": 3.7037036,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53210,7 +54119,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53276,7 +54185,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Active",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Mid-Flight Detonation",
@@ -53516,7 +54425,7 @@
       "accuracy": 33.333332,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53601,7 +54510,7 @@
       "accuracy": 6.25,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Primary",
@@ -53755,7 +54664,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Spore Impact",
@@ -53820,7 +54729,8 @@
       "vazarin"
     ],
     "tags": [
-      "infested"
+      "infested",
+      "technocyte coda"
     ],
     "description": "The Technocyte virus has contorted this Tysis into a more lethal weapon. With increased Damage, Critical Chance, Critical Damage and Magazine Capacity.",
     "product_category": "Pistols",
@@ -53844,7 +54754,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -53928,7 +54838,7 @@
       "accuracy": 1.8181819,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Projectile Impact",
@@ -54284,7 +55194,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54350,7 +55260,7 @@
       "accuracy": 20,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54416,7 +55326,7 @@
       "accuracy": 30.76923,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54483,7 +55393,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54571,7 +55481,7 @@
       "accuracy": 10,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54677,7 +55587,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -54741,7 +55651,7 @@
       "accuracy": 80,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -54851,7 +55761,7 @@
       "accuracy": 80,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Charged Shot",
@@ -54966,7 +55876,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Slug",
@@ -55058,7 +55968,7 @@
       "accuracy": 22.222221,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -55148,7 +56058,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Full Auto Mode",
@@ -55338,7 +56248,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -55466,7 +56376,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -55866,7 +56776,7 @@
       "accuracy": 14.285714,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Poison Quill",
@@ -56063,7 +56973,7 @@
       "accuracy": 32,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56131,7 +57041,7 @@
       "accuracy": 8,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Single Pellet",
@@ -56312,7 +57222,7 @@
       "accuracy": 3.7735848,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56398,7 +57308,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56596,7 +57506,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56687,7 +57597,7 @@
       "accuracy": 7.6923075,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56757,7 +57667,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56842,7 +57752,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -56907,7 +57817,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Projectile Impact",
@@ -56998,7 +57908,7 @@
       "accuracy": 36.363636,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57065,7 +57975,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57171,7 +58081,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57262,7 +58172,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57351,7 +58261,7 @@
       "accuracy": 22.988506,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57618,7 +58528,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57664,7 +58574,7 @@
     "tags": [
       "prime"
     ],
-    "description": "Orokin elegance meets formidable stopping power in this exquisite revolver. Hits have a chance to maximize Ammo Efficiency for a few seconds.",
+    "description": "Orokin elegance meets formidable stopping power in this exquisite revolver. Hits have a chance to give Infinite Ammo for a few seconds.",
     "product_category": "Pistols",
     "is_prime": true,
     "tradable": false,
@@ -57885,7 +58795,7 @@
       "accuracy": 22.222221,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -57977,7 +58887,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -58061,7 +58971,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -58188,7 +59098,7 @@
       "accuracy": 40,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -58401,7 +59311,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -58812,7 +59722,7 @@
       "accuracy": 5,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -58886,7 +59796,7 @@
       "accuracy": 6.060606,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -59154,7 +60064,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -59243,7 +60153,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -59312,7 +60222,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Active",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Mid-Flight Detonation",
@@ -59403,7 +60313,7 @@
       "accuracy": 50,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Auto",
@@ -59553,7 +60463,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -59619,7 +60529,7 @@
       "accuracy": 22.222221,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Primary-Fire",
@@ -60013,7 +60923,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60077,7 +60987,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60145,7 +61055,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60281,7 +61191,7 @@
       "accuracy": 16.666666,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Uncharged Projectile",
@@ -60409,7 +61319,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60474,7 +61384,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Blob Embed",
@@ -60635,7 +61545,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60742,7 +61652,7 @@
       "accuracy": 100,
       "noise": "Silent",
       "trigger": "Active",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Mid-Flight Detonation",
@@ -60901,7 +61811,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -60964,7 +61874,7 @@
       "accuracy": 20,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61057,7 +61967,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61146,7 +62056,7 @@
       "accuracy": 50,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 1,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Semi-Auto",
@@ -61256,7 +62166,7 @@
       "accuracy": 12.5,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Slug Impact",
@@ -61650,7 +62560,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61719,7 +62629,7 @@
       "accuracy": 11.111111,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61785,7 +62695,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61871,7 +62781,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -61965,7 +62875,7 @@
       "accuracy": 16,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62059,7 +62969,7 @@
       "accuracy": 10,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62196,7 +63106,7 @@
       "accuracy": 25,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62261,7 +63171,7 @@
       "accuracy": 16,
       "noise": "Silent",
       "trigger": "Semi",
-      "disposition": 2,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62327,7 +63237,7 @@
       "accuracy": 15.384615,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62396,7 +63306,7 @@
       "accuracy": 28.571428,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62553,7 +63463,7 @@
       "accuracy": 26.666666,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -62752,7 +63662,7 @@
       "accuracy": 23.529411,
       "noise": "Alarming",
       "trigger": "Duplex",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63007,7 +63917,7 @@
       "crit_mult": 3,
       "status_chance": 0.14999998,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63069,7 +63979,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63123,7 +64033,7 @@
       "crit_mult": 3,
       "status_chance": 0.14999998,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63187,7 +64097,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63252,7 +64162,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63318,7 +64228,7 @@
       "accuracy": 2.5,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Direct Hit",
@@ -63595,7 +64505,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63660,7 +64570,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63726,7 +64636,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63801,7 +64711,7 @@
       "crit_mult": 3,
       "status_chance": 0.14999998,
       "fire_rate": 1,
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -63930,7 +64840,7 @@
       "accuracy": 18.181818,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Projectile Impact",
@@ -64083,7 +64993,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Burst",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -64146,7 +65056,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Semi",
-      "disposition": 5,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -64232,7 +65142,7 @@
       "accuracy": 3.3333333,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -64306,7 +65216,7 @@
       "accuracy": 3.3333333,
       "noise": "Alarming",
       "trigger": "Auto",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -64373,7 +65283,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Held",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Normal Attack",
@@ -64559,7 +65469,7 @@
       "accuracy": 100,
       "noise": "Alarming",
       "trigger": "Charge",
-      "disposition": 3,
+      "disposition": 4,
       "attacks": [
         {
           "name": "Impact",

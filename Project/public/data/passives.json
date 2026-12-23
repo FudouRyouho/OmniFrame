@@ -17,11 +17,11 @@
   },
   "/Lotus/Powersuits/Banshee/Banshee": {
     "name": "Banshee Passive",
-    "description": "Weapon noises are hushed so that enemies cannot hear them."
+    "description": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max <DT_PUNCTURE_COLOR>Puncture Status Effect. Additionally, Banshee's weapon noise is hushed."
   },
   "/Lotus/Powersuits/Banshee/BansheePrime": {
     "name": "Banshee Prime Passive",
-    "description": "Weapon noises are hushed so that enemies cannot hear them."
+    "description": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max <DT_PUNCTURE_COLOR>Puncture Status Effect. Additionally, Banshee's weapon noise is hushed."
   },
   "/Lotus/Powersuits/Pacifist/Pacifist": {
     "name": "Baruuk Passive",
@@ -30,6 +30,10 @@
   "/Lotus/Powersuits/Pacifist/BaruukPrime": {
     "name": "Baruuk Prime Passive",
     "description": "Each projectile dodged, each enemy lulled or disarmed, erodes Baruuk's restraint and fuels the storm within. As Baruuk's restraint is diminished he becomes up to |PERCENT|% more resistant to damage."
+  },
+  "/Lotus/Powersuits/Brysko/Brysko": {
+    "name": "Brysko Passive",
+    "description": "CORE RETRIEVER: Upon receiving fatal damage, take control of Laika to collect the sentient cores needed to revive Brysko."
   },
   "/Lotus/Powersuits/Sentient/Sentient": {
     "name": "Caliban Passive",
@@ -49,6 +53,10 @@
   },
   "/Lotus/Powersuits/Geode/Geode": {
     "name": "Citrine Passive",
+    "description": "Citrine grants nearby allies |BASE| health regeneration per second. Pick up a Health Orb to increase regeneration by |HPS|, up to a maximum of |MAX|."
+  },
+  "/Lotus/Powersuits/Geode/CitrinePrime": {
+    "name": "Citrine Prime Passive",
     "description": "Citrine grants nearby allies |BASE| health regeneration per second. Pick up a Health Orb to increase regeneration by |HPS|, up to a maximum of |MAX|."
   },
   "/Lotus/Powersuits/Frumentarius/Frumentarius": {
@@ -203,6 +211,10 @@
     "name": "Kullervo Passive",
     "description": "Kullervo boasts +|EFFICIENCY|% Heavy Attack Efficiency and +|WINDUP|% Heavy Attack Wind Up Speed on all melee weapons."
   },
+  "/Lotus/Powersuits/PaxDuviricus/KullervoPrime": {
+    "name": "Kullervo Prime Passive",
+    "description": "Kullervo boasts +|EFFICIENCY|% Heavy Attack Efficiency and +|WINDUP|% Heavy Attack Wind Up Speed on all melee weapons."
+  },
   "/Lotus/Powersuits/Alchemist/Alchemist": {
     "name": "Lavos Passive",
     "description": "Energy and Universal Orbs give Lavos status immunity for |DURATION|s.\n\nHold any ability to imbue the next cast with additional Elemental Damage and Status."
@@ -250,6 +262,10 @@
   "/Lotus/Powersuits/Harlequin/MiragePrime": {
     "name": "Mirage Prime Passive",
     "description": "Sliding lasts |DURATION|% longer and acrobatic maneuvers are |SPEED|% faster."
+  },
+  "/Lotus/Powersuits/Duelist/Duelist": {
+    "name": "Narin Passive",
+    "description": "Each stack of <DT_FREEZE_COLOR>Cold Status Effect on enemies increase chance to spawn Sangodae pickup by |CHANCE|%, granting <DT_FREEZE_COLOR>Extra Cold Damage on Primary and Secondary weapons for |DURATION|s. Narin also gains Cold Damage for her abilities."
   },
   "/Lotus/Powersuits/Necro/Necro": {
     "name": "Nekros Passive",
@@ -425,11 +441,11 @@
   },
   "/Lotus/Powersuits/Werewolf/Werewolf": {
     "name": "Voruna Passive",
-    "description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf’s unique Passive power."
+    "description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power."
   },
   "/Lotus/Powersuits/Werewolf/VorunaPrime": {
     "name": "Voruna Prime Passive",
-    "description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf’s unique Passive power."
+    "description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power."
   },
   "/Lotus/Powersuits/Wisp/Wisp": {
     "name": "Wisp Passive",

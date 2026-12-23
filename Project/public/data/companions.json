@@ -859,6 +859,38 @@
     "wikia_url": null
   },
   {
+    "id": "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit",
+    "name": "Laika",
+    "image_name": "BryskoHoundSkin.png",
+    "unique_name": "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit",
+    "domain": "companion",
+    "kind": "hound",
+    "family": "beast",
+    "category": "Pets",
+    "type": "Warframe",
+    "mastery_req": 0,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "tags": [
+      "hound",
+      "robotic"
+    ],
+    "description": "Brysko rescued her from the trash heap where Entrati had consigned her; a fellow experiment, discarded and left for dead. Laika knows who saved her, and her Stena-Zix claws will tear through anything to protect him.",
+    "stats": {
+      "health": 750,
+      "shield": 275,
+      "armor": 500
+    },
+    "is_prime": false,
+    "tradable": false,
+    "introduced": "Update 45",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/Laika.png?67567",
+    "wikia_url": "https://wiki.warframe.com/w/Laika"
+  },
+  {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadLambeo",
     "name": "Lambeo Moa",
     "image_name": "MoaHeadB.png",
@@ -1102,7 +1134,7 @@
     "is_prime": false,
     "tradable": false,
     "introduced": "Update 29.0",
-    "wikia_thumbnail": "https://wiki.warframe.com/images/PanzerVulpaphyla.png?e97bc",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/PanzerVulpaphyla.png?0b160",
     "wikia_url": "https://wiki.warframe.com/w/Panzer_Vulpaphyla"
   },
   {
@@ -1160,7 +1192,7 @@
     "is_prime": false,
     "tradable": false,
     "introduced": "Update 29.0",
-    "wikia_thumbnail": "https://wiki.warframe.com/images/PharaohPredasite.png?9de94",
+    "wikia_thumbnail": "https://wiki.warframe.com/images/PharaohPredasite.png?1be60",
     "wikia_url": "https://wiki.warframe.com/w/Pharaoh_Predasite"
   },
   {

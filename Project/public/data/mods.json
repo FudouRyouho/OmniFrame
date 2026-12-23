@@ -129,25 +129,25 @@
         {
           "stats": [
             "+15% Fire Rate",
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+22.5% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
             "+30% Fire Rate",
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Fire Rate",
             "+45% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
+            "+45% Fire Rate",
+            "+67.5% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
             "+60% Fire Rate",
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+90% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -369,17 +369,17 @@
       "level_stats": [
         {
           "stats": [
-            "Enemies explode on death, dealing 75 <DT_CORROSIVE_COLOR>Corrosive Damage (+8% Enemy Max Health) in a 2.5m radius."
+            "Enemies explode on death, dealing 75 <DT_CORROSIVE_COLOR>Corrosive Damage (+8% Enemy Max Health) in a 10m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 150 <DT_CORROSIVE_COLOR>Corrosive Damage (+15% Enemy Max Health) in a 5m radius."
+            "Enemies explode on death, dealing 150 <DT_CORROSIVE_COLOR>Corrosive Damage (+15% Enemy Max Health) in a 10m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 225 <DT_CORROSIVE_COLOR>Corrosive Damage (+23% Enemy Max Health) in a 7.5m radius."
+            "Enemies explode on death, dealing 225 <DT_CORROSIVE_COLOR>Corrosive Damage (+23% Enemy Max Health) in a 10m radius."
           ]
         },
         {
@@ -389,12 +389,12 @@
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 375 <DT_CORROSIVE_COLOR>Corrosive Damage (+38% Enemy Max Health) in a 12.5m radius."
+            "Enemies explode on death, dealing 375 <DT_CORROSIVE_COLOR>Corrosive Damage (+38% Enemy Max Health) in a 10m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 450 <DT_CORROSIVE_COLOR>Corrosive Damage (+45% Enemy Max Health) in a 15m radius."
+            "Enemies explode on death, dealing 450 <DT_CORROSIVE_COLOR>Corrosive Damage (+45% Enemy Max Health) in a 10m radius."
           ]
         }
       ]
@@ -1872,6 +1872,36 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+    "name": "Alliancesetmod",
+    "image_name": "UmbraHeader.png",
+    "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Mod Set Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 0,
+      "rank": 0,
+      "upgrade_types": []
+    },
+    "compat_name": null,
+    "polarity": null,
+    "rarity": null,
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/DualSource/Rifle/ArgonakDaggerMod",
     "name": "Amalgam Argonak Metal Auger",
     "image_name": "AmalgamArgonak.jpg",
@@ -2135,32 +2165,38 @@
       "level_stats": [
         {
           "stats": [
-            "+2.5s Combo Duration\\n+8% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 2.5m"
+            "+2.5s Combo Duration\\n+8% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         },
         {
           "stats": [
-            "+5s Combo Duration\\n+15% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 5m"
+            "+5s Combo Duration\\n+15% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         },
         {
           "stats": [
-            "+7.5s Combo Duration\\n+23% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 7.5m"
+            "+7.5s Combo Duration\\n+23% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         },
         {
           "stats": [
-            "+10s Combo Duration\\n+30% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 10m"
+            "+10s Combo Duration\\n+30% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         },
         {
           "stats": [
-            "+12.5s Combo Duration\\n+38% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 12.5m"
+            "+12.5s Combo Duration\\n+38% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         },
         {
           "stats": [
-            "+15s Combo Duration\\n+45% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>\\nMelee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 15m"
+            "+15s Combo Duration\\n+45% Fire Rate for Secondary Weapons\\n<LINE_SEPARATOR>",
+            "Melee kills apply <DT_EXPLOSION_COLOR> Blast Status Effect and stagger enemies in 15m"
           ]
         }
       ]
@@ -2775,37 +2811,37 @@
         {
           "stats": [
             "+15% Melee Damage",
-            "+5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Melee Damage",
             "+10% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+45% Melee Damage",
-            "+15% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Melee Damage",
+            "+30% Melee Damage",
             "+20% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
+            "+45% Melee Damage",
+            "+30% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Melee Damage",
+            "+40% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
             "+75% Melee Damage",
-            "+25% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
             "+90% Melee Damage",
-            "+30% <DT_SLASH_COLOR>Slash"
+            "+60% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -4580,7 +4616,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -5153,7 +5189,8 @@
       "Vitality",
       "Umbral Vitality",
       "Flawed Vitality",
-      "Parasitic Vitality"
+      "Parasitic Vitality",
+      "Regenerating Vitality"
     ],
     "incompatibility_tags": []
   },
@@ -5275,32 +5312,32 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+22.5% Critical Chance when Aiming for 2s"
+            "On Weak Point Hit:\\n+22.5% Critical Chance when Aiming for 2s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+45% Critical Chance when Aiming for 3s"
+            "On Weak Point Hit:\\n+45% Critical Chance when Aiming for 3s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+67.5% Critical Chance when Aiming for 5s"
+            "On Weak Point Hit:\\n+67.5% Critical Chance when Aiming for 5s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+90% Critical Chance when Aiming for 6s"
+            "On Weak Point Hit:\\n+90% Critical Chance when Aiming for 6s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+112.5% Critical Chance when Aiming for 8s"
+            "On Weak Point Hit:\\n+112.5% Critical Chance when Aiming for 8s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+135% Critical Chance when Aiming for 9s"
+            "On Weak Point Hit:\\n+135% Critical Chance when Aiming for 9s"
           ]
         }
       ]
@@ -6230,22 +6267,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -6255,7 +6282,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -6413,90 +6450,44 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
+            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+40% <DT_PUNCTURE_COLOR>Puncture"
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+80% <DT_PUNCTURE_COLOR>Puncture"
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+100% <DT_PUNCTURE_COLOR>Puncture"
+            "+150% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
+            "+180% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         }
       ]
     },
     "compat_name": "Melee",
     "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Powersuits/Banshee/SonarPvPAugmentCard",
-    "name": "Augmented Sonar",
-    "image_name": "SonarAugment.jpg",
-    "unique_name": "/Lotus/Powersuits/Banshee/SonarPvPAugmentCard",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "Sonar Augment: Affected enemies also become visible through walls for 7s."
-          ]
-        },
-        {
-          "stats": [
-            "Sonar Augment: Affected enemies also become visible through walls for 8s."
-          ]
-        },
-        {
-          "stats": [
-            "Sonar Augment: Affected enemies also become visible through walls for 9s."
-          ]
-        },
-        {
-          "stats": [
-            "Sonar Augment: Affected enemies also become visible through walls for 10s."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Banshee",
-    "polarity": "zenurik",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
@@ -10044,6 +10035,58 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Powersuits/Choir/ChoirEruptAugmentCard",
+    "name": "Blazing Glory",
+    "image_name": "ChoirEruptAugmentCard.jpg",
+    "unique_name": "/Lotus/Powersuits/Choir/ChoirEruptAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Glory On High Augment: Glory on High kills add 5% Melee <DT_FIRE_COLOR>Heat Damage for 10s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 5%."
+          ]
+        },
+        {
+          "stats": [
+            "Glory On High Augment: Glory on High kills add 6% Melee <DT_FIRE_COLOR>Heat Damage for 15s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 6%."
+          ]
+        },
+        {
+          "stats": [
+            "Glory On High Augment: Glory on High kills add 8% Melee <DT_FIRE_COLOR>Heat Damage for 20s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 8%."
+          ]
+        },
+        {
+          "stats": [
+            "Glory On High Augment: Glory on High kills add 10% Melee <DT_FIRE_COLOR>Heat Damage for 25s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 10%."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Jade",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard",
     "name": "Blazing Pillage",
     "image_name": "HildrynPillageAugment.jpg",
@@ -11183,32 +11226,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
+            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+40% <DT_PUNCTURE_COLOR>Puncture"
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+80% <DT_PUNCTURE_COLOR>Puncture"
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+100% <DT_PUNCTURE_COLOR>Puncture"
+            "+150% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
+            "+180% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         }
       ]
@@ -11676,22 +11725,22 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+25% Ammo Efficiency for 0.125s"
+            "On Headshot:\\n10% chance for Infinite Ammo for 0.5s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+50% Ammo Efficiency for 0.25s"
+            "On Headshot:\\n20% chance for Infinite Ammo for 1s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+75% Ammo Efficiency for 0.375s"
+            "On Headshot:\\n30% chance for Infinite Ammo for 2s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+100% Ammo Efficiency for 0.5s"
+            "On Headshot:\\n40% chance for Infinite Ammo for 2s"
           ]
         }
       ]
@@ -11732,32 +11781,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
+            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+40% <DT_PUNCTURE_COLOR>Puncture"
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+80% <DT_PUNCTURE_COLOR>Puncture"
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+100% <DT_PUNCTURE_COLOR>Puncture"
+            "+150% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
+            "+180% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         }
       ]
@@ -12082,6 +12137,58 @@
     "polarity": "naramon",
     "rarity": "Uncommon",
     "is_exilus": true,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Powersuits/Oraxia/BroodAugmentCard",
+    "name": "Brood's Oversurge",
+    "image_name": "OraxiaBroodAugment.jpg",
+    "unique_name": "/Lotus/Powersuits/Oraxia/BroodAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 1250 <DT_ELECTRICITY_COLOR> Electricity Damage and Status Effect in a radius."
+          ]
+        },
+        {
+          "stats": [
+            "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 1500 <DT_ELECTRICITY_COLOR> Electricity Damage and Status Effect in a radius."
+          ]
+        },
+        {
+          "stats": [
+            "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 1750 <DT_ELECTRICITY_COLOR> Electricity Damage and Status Effect in a radius."
+          ]
+        },
+        {
+          "stats": [
+            "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 2000 <DT_ELECTRICITY_COLOR> Electricity Damage and Status Effect in a radius."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Oraxia",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
     "is_weapon_augment": false,
@@ -12643,32 +12750,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_SLASH_COLOR>Slash"
+            "+30% <DT_SLASH_COLOR>Slash",
+            "+7.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+40% <DT_SLASH_COLOR>Slash"
+            "+60% <DT_SLASH_COLOR>Slash",
+            "+15% Status Duration"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+90% <DT_SLASH_COLOR>Slash",
+            "+22.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+80% <DT_SLASH_COLOR>Slash"
+            "+120% <DT_SLASH_COLOR>Slash",
+            "+30% Status Duration"
           ]
         },
         {
           "stats": [
-            "+100% <DT_SLASH_COLOR>Slash"
+            "+150% <DT_SLASH_COLOR>Slash",
+            "+37.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
+            "+180% <DT_SLASH_COLOR>Slash",
+            "+45% Status Duration"
           ]
         }
       ]
@@ -13248,37 +13361,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash",
+            "+20% <DT_SLASH_COLOR>Slash",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash",
+            "+40% <DT_SLASH_COLOR>Slash",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_SLASH_COLOR>Slash",
+            "+60% <DT_SLASH_COLOR>Slash",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash",
+            "+80% <DT_SLASH_COLOR>Slash",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_SLASH_COLOR>Slash",
+            "+100% <DT_SLASH_COLOR>Slash",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash",
+            "+120% <DT_SLASH_COLOR>Slash",
             "+60% Status Chance"
           ]
         }
@@ -13322,37 +13435,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash",
+            "+20% <DT_SLASH_COLOR>Slash",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash",
+            "+40% <DT_SLASH_COLOR>Slash",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_SLASH_COLOR>Slash",
+            "+60% <DT_SLASH_COLOR>Slash",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash",
+            "+80% <DT_SLASH_COLOR>Slash",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_SLASH_COLOR>Slash",
+            "+100% <DT_SLASH_COLOR>Slash",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash",
+            "+120% <DT_SLASH_COLOR>Slash",
             "+60% Status Chance"
           ]
         }
@@ -13772,6 +13885,418 @@
     },
     "compat_name": "Gyre",
     "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod",
+    "name": "Caustic Barillet",
+    "image_name": "ArchwingEventCorrosiveAmmoMaxRifleMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Arch-Gun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_AMMO_MAX"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Ammo Maximum"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+20% Ammo Maximum"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+30% Ammo Maximum"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+40% Ammo Maximum"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Archgun",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
+    "name": "Caustic Bloodlust",
+    "image_name": "KubrowCorrosiveEventMeleeMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Companion Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+2.5% Attack Speed"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+5% Attack Speed"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+7.5% Attack Speed"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Attack Speed"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Claws",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+    "name": "Caustic Fortuity",
+    "image_name": "CorrosiveCritChancePistolMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_CRIT_CHANCE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Critical Chance"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+20% Critical Chance"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+30% Critical Chance"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+40% Critical Chance"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod",
+    "name": "Caustic Induction",
+    "image_name": "CorrosiveFireRateRifleMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_FIRE_RATE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Fire Rate"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+20% Fire Rate"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+30% Fire Rate"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+40% Fire Rate"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Rifle",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
+    "name": "Caustic Ruinate",
+    "image_name": "CorrosiveCritDamageShotgunMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Shotgun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_CRIT_DAMAGE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Critical Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+20% Critical Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+30% Critical Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+40% Critical Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Shotgun",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod",
+    "name": "Caustic Severity",
+    "image_name": "ArchwingEventCorrosiveMeleeDamageMeleeMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Arch-Melee Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_MELEE_DAMAGE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+10% Melee Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+20% Melee Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+30% Melee Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+40% Melee Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Archmelee",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
+    "name": "Caustic Span",
+    "image_name": "CorrosiveRangeMeleeMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Melee Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 3,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED",
+        "WEAPON_RANGE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_CORROSIVE_COLOR>Corrosive",
+            "+0.3 Range"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_CORROSIVE_COLOR>Corrosive",
+            "+0.5 Range"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_CORROSIVE_COLOR>Corrosive",
+            "+0.8 Range"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_CORROSIVE_COLOR>Corrosive",
+            "+1 Range"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Melee",
+    "polarity": "madurai",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
@@ -14672,7 +15197,9 @@
     "is_flawed": false,
     "mod_class": null,
     "is_weapon_augment": false,
-    "incompatible": [],
+    "incompatible": [
+      "Cold Front"
+    ],
     "incompatibility_tags": []
   },
   {
@@ -15744,6 +16271,58 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Powersuits/Frost/IceShieldAugmentTwoCard",
+    "name": "Cold Front",
+    "image_name": "FrostIceShieldAugmentTwoCard.jpg",
+    "unique_name": "/Lotus/Powersuits/Frost/IceShieldAugmentTwoCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 1% per kill. "
+          ]
+        },
+        {
+          "stats": [
+            "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 2% per kill. "
+          ]
+        },
+        {
+          "stats": [
+            "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 3% per kill. "
+          ]
+        },
+        {
+          "stats": [
+            "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 4% per kill. "
+          ]
+        }
+      ]
+    },
+    "compat_name": "Frost",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/Archwing/StealthJetPack/GravInstabilityAugmentCard",
     "name": "Cold Snap",
     "image_name": "GravInstabilityAugment.jpg",
@@ -15819,32 +16398,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_IMPACT_COLOR>Impact"
+            "+30% <DT_IMPACT_COLOR>Impact",
+            "+10% Melee Damage"
           ]
         },
         {
           "stats": [
-            "+40% <DT_IMPACT_COLOR>Impact"
+            "+60% <DT_IMPACT_COLOR>Impact",
+            "+20% Melee Damage"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+90% <DT_IMPACT_COLOR>Impact",
+            "+30% Melee Damage"
           ]
         },
         {
           "stats": [
-            "+80% <DT_IMPACT_COLOR>Impact"
+            "+120% <DT_IMPACT_COLOR>Impact",
+            "+40% Melee Damage"
           ]
         },
         {
           "stats": [
-            "+100% <DT_IMPACT_COLOR>Impact"
+            "+150% <DT_IMPACT_COLOR>Impact",
+            "+50% Melee Damage"
           ]
         },
         {
           "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
+            "+180% <DT_IMPACT_COLOR>Impact",
+            "+60% Melee Damage"
           ]
         }
       ]
@@ -15920,72 +16505,6 @@
     "is_weapon_augment": false,
     "incompatible": [],
     "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
-    "name": "Combat Reload",
-    "image_name": "NightwaveTigrisAugmentMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 5,
-      "upgrade_types": [
-        "WEAPON_RELOAD_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +20% for 3s."
-          ]
-        },
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +40% for 3s."
-          ]
-        },
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +60% for 3s."
-          ]
-        },
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +80% for 3s."
-          ]
-        },
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +100% for 3s."
-          ]
-        },
-        {
-          "stats": [
-            "If 5 pellets are headshots, increase reload speed by +120% for 3s."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Tigris",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": true,
-    "incompatible": [],
-    "incompatibility_tags": [
-      "POWER_WEAPON"
-    ]
   },
   {
     "id": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnKillBuffSecondary",
@@ -16281,22 +16800,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -16306,7 +16815,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -16624,22 +17143,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -16649,22 +17158,12 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+105% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_IMPACT_COLOR>Impact"
+            "+125% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -16674,7 +17173,27 @@
         },
         {
           "stats": [
-            "+165% <DT_IMPACT_COLOR>Impact"
+            "+175% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -16713,22 +17232,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -16738,7 +17247,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -18723,6 +19242,76 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+    "name": "Crack Shot",
+    "image_name": "WeaponPistolWeakpointDamageMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+30% Weak Point Damage",
+            "+10% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Weak Point Damage",
+            "+20% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+90% Weak Point Damage",
+            "+30% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+120% Weak Point Damage",
+            "+40% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+150% Weak Point Damage",
+            "+50% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+180% Weak Point Damage",
+            "+60% <DT_FREEZE_COLOR>Cold"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod",
     "name": "Crash Course",
     "image_name": "EventImpactDamageRifleMod.jpg",
@@ -18746,32 +19335,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_IMPACT_COLOR>Impact"
+            "+30% <DT_IMPACT_COLOR>Impact",
+            "+10% Damage"
           ]
         },
         {
           "stats": [
-            "+40% <DT_IMPACT_COLOR>Impact"
+            "+60% <DT_IMPACT_COLOR>Impact",
+            "+20% Damage"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+90% <DT_IMPACT_COLOR>Impact",
+            "+30% Damage"
           ]
         },
         {
           "stats": [
-            "+80% <DT_IMPACT_COLOR>Impact"
+            "+120% <DT_IMPACT_COLOR>Impact",
+            "+40% Damage"
           ]
         },
         {
           "stats": [
-            "+100% <DT_IMPACT_COLOR>Impact"
+            "+150% <DT_IMPACT_COLOR>Impact",
+            "+50% Damage"
           ]
         },
         {
           "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
+            "+180% <DT_IMPACT_COLOR>Impact",
+            "+60% Damage"
           ]
         }
       ]
@@ -20854,7 +21449,9 @@
     "stats": {
       "base_drain": 4,
       "rank": 3,
-      "upgrade_types": [],
+      "upgrade_types": [
+        "WEAPON_CRIT_CHANCE_BODY_PART"
+      ],
       "level_stats": [
         {
           "stats": [
@@ -21018,6 +21615,58 @@
     },
     "compat_name": null,
     "polarity": "omni",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod",
+    "name": "Death Sender",
+    "image_name": "WeaponWeakpointMercyKillShotgunMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Shotgun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+150% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+200% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+250% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+300% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Shotgun",
+    "polarity": "naramon",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
@@ -21784,6 +22433,43 @@
     "compat_name": "Helios",
     "polarity": "penjaga",
     "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ExplodeOnExecutionMod",
+    "name": "Detonation Injector",
+    "image_name": "ExplodeOnExecutionMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ExplodeOnExecutionMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Parazon Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 0,
+      "rank": 0,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Enemies dispatched with Mercy Kills explode in a 9m radius for 45% of their remaining health dealing <DT_EXPLOSION_COLOR>Blast Damage."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Parazon",
+    "polarity": "omni",
+    "rarity": "Common",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -22697,22 +23383,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -22722,22 +23398,12 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+105% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_IMPACT_COLOR>Impact"
+            "+125% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -22747,7 +23413,27 @@
         },
         {
           "stats": [
-            "+165% <DT_IMPACT_COLOR>Impact"
+            "+175% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -22786,22 +23472,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -22811,7 +23487,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -24320,9 +25006,7 @@
     "is_flawed": false,
     "mod_class": null,
     "is_weapon_augment": false,
-    "incompatible": [
-      "Primed Electrified Barrel"
-    ],
+    "incompatible": [],
     "incompatibility_tags": []
   },
   {
@@ -24450,6 +25134,70 @@
     "incompatibility_tags": [
       "POWER_WEAPON"
     ]
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod",
+    "name": "Elemental Focus",
+    "image_name": "PlayerStatusChanceAuraMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": -2,
+      "rank": 5,
+      "upgrade_types": [
+        "WEAPON_PROC_CHANCE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "Squad Receives +2% Status Chance"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +4% Status Chance"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +6% Status Chance"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +8% Status Chance"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +10% Status Chance"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +12% Status Chance"
+          ]
+        }
+      ]
+    },
+    "compat_name": "AURA",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Powersuits/Sandman/SandmanStormAugmentCard",
@@ -24640,7 +25388,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/Event/StatusProcWhileAimingPistolMod",
     "name": "Embedded Catalyzer",
-    "image_name": "StatusChanceWhileAimingMods.jpg",
+    "image_name": "StatusChanceWhileAimingMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/StatusProcWhileAimingPistolMod",
     "domain": "mod",
     "kind": "mod",
@@ -26800,7 +27548,7 @@
           "stats": [
             "Lethal ground attacks cause enemies to explode dealing +250",
             "(+5% Enemy Max Health) <DT_EXPLOSION_COLOR>Blast Damage",
-            "in a +2.5m radius.",
+            "in a 10m radius.",
             "+0.3 'Entropy'"
           ]
         },
@@ -26808,7 +27556,7 @@
           "stats": [
             "Lethal ground attacks cause enemies to explode dealing +500",
             "(+10% Enemy Max Health) <DT_EXPLOSION_COLOR>Blast Damage",
-            "in a +5m radius.",
+            "in a 10m radius.",
             "+0.5 'Entropy'"
           ]
         },
@@ -26816,7 +27564,7 @@
           "stats": [
             "Lethal ground attacks cause enemies to explode dealing +750",
             "(+15% Enemy Max Health) <DT_EXPLOSION_COLOR>Blast Damage",
-            "in a +7.5m radius.",
+            "in a 10m radius.",
             "+0.8 'Entropy'"
           ]
         },
@@ -26824,7 +27572,7 @@
           "stats": [
             "Lethal ground attacks cause enemies to explode dealing +1,000",
             "(+20% Enemy Max Health) <DT_EXPLOSION_COLOR>Blast Damage",
-            "in a +10m radius.",
+            "in a 10m radius.",
             "+1 'Entropy'"
           ]
         }
@@ -27388,6 +28136,43 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ElementalAmmoOnEximusExecutionMod",
+    "name": "Essence Siphon",
+    "image_name": "ElementalAmmoOnEximusExecutionMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ElementalAmmoOnEximusExecutionMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Parazon Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 0,
+      "rank": 0,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Eximus Mercy Kills refill Primary and Secondary magazines with randomly selected Elemental Ammo for 10s."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Parazon",
+    "polarity": "omni",
+    "rarity": "Common",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/Antiques/DashDistanceSchools",
     "name": "Esti Vel-Ikha",
     "image_name": "OrokinImageE.jpg",
@@ -27625,6 +28410,71 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod",
+    "name": "Evasive Recovery",
+    "image_name": "AvatarParkourArmorRegenMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 2,
+      "rank": 5,
+      "upgrade_types": [
+        "AVATAR_ARMOUR",
+        "AVATAR_HEAL_RATE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+75 Armor and +5 Health Regen for 5s after parkour move"
+          ]
+        },
+        {
+          "stats": [
+            "+150 Armor and +10 Health Regen for 5s after parkour move"
+          ]
+        },
+        {
+          "stats": [
+            "+225 Armor and +15 Health Regen for 5s after parkour move"
+          ]
+        },
+        {
+          "stats": [
+            "+300 Armor and +20 Health Regen for 5s after parkour move"
+          ]
+        },
+        {
+          "stats": [
+            "+375 Armor and +25 Health Regen for 5s after parkour move"
+          ]
+        },
+        {
+          "stats": [
+            "+450 Armor and +30 Health Regen for 5s after parkour move"
+          ]
+        }
+      ]
+    },
+    "compat_name": "WARFRAME",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/Dragon/DragonLuckAugmentCard",
     "name": "Everlasting Ward",
     "image_name": "ChromaLuckAugment1.jpg",
@@ -27773,70 +28623,6 @@
     "compat_name": null,
     "polarity": "naramon",
     "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
-    "name": "Eximus Advantage",
-    "image_name": "NightwaveZylokAugmentMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 5,
-      "upgrade_types": [
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +100% for 10 secs."
-          ]
-        },
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +200% for 10 secs."
-          ]
-        },
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +300% for 10 secs."
-          ]
-        },
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +400% for 10 secs."
-          ]
-        },
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +500% for 10 secs."
-          ]
-        },
-        {
-          "stats": [
-            "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Zylok",
-    "polarity": "madurai",
-    "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -28401,6 +29187,58 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod",
+    "name": "Exploitation",
+    "image_name": "WeaponWeakpointMercyKillRifleMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+150% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+200% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+250% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+300% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Rifle",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/PvPMods/Melee/ExplodeOnMeleeDeath",
     "name": "Explosive Demise",
     "image_name": "ExplodeOnKill.jpg",
@@ -28767,32 +29605,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_SLASH_COLOR>Slash"
+            "+30% <DT_SLASH_COLOR>Slash",
+            "+7.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+40% <DT_SLASH_COLOR>Slash"
+            "+60% <DT_SLASH_COLOR>Slash",
+            "+15% Status Duration"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+90% <DT_SLASH_COLOR>Slash",
+            "+22.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+80% <DT_SLASH_COLOR>Slash"
+            "+120% <DT_SLASH_COLOR>Slash",
+            "+30% Status Duration"
           ]
         },
         {
           "stats": [
-            "+100% <DT_SLASH_COLOR>Slash"
+            "+150% <DT_SLASH_COLOR>Slash",
+            "+37.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
+            "+180% <DT_SLASH_COLOR>Slash",
+            "+45% Status Duration"
           ]
         }
       ]
@@ -29823,6 +30667,58 @@
     "compat_name": "Sword And Shield",
     "polarity": "madurai",
     "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod",
+    "name": "Final Mercy",
+    "image_name": "WeaponWeakpointMercyKillPistolMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+150% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+200% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+250% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        },
+        {
+          "stats": [
+            "+300% Weakpoint Damage to enemies open to Mercy Kills"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "naramon",
+    "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -31033,22 +31929,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -31058,22 +31944,12 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+105% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_PUNCTURE_COLOR>Puncture"
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -31083,7 +31959,27 @@
         },
         {
           "stats": [
-            "+165% <DT_PUNCTURE_COLOR>Puncture"
+            "+175% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -31122,22 +32018,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -31147,7 +32033,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -31640,6 +32536,76 @@
       "SENTINEL_WEAPON",
       "HOUND_WEAPON"
     ]
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod",
+    "name": "Focus Fire",
+    "image_name": "WeaponRifleWeakpointDamageMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+30% Weak Point Damage",
+            "+10% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Weak Point Damage",
+            "+20% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        },
+        {
+          "stats": [
+            "+90% Weak Point Damage",
+            "+30% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        },
+        {
+          "stats": [
+            "+120% Weak Point Damage",
+            "+40% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        },
+        {
+          "stats": [
+            "+150% Weak Point Damage",
+            "+50% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        },
+        {
+          "stats": [
+            "+180% Weak Point Damage",
+            "+60% <DT_ELECTRICITY_COLOR>Electricity"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Rifle",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Upgrades/Mods/Melee/DualStat/RadiationEfficiencyMeleeMod",
@@ -32864,32 +33830,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_IMPACT_COLOR>Impact"
+            "+30% <DT_IMPACT_COLOR>Impact",
+            "+10% Damage"
           ]
         },
         {
           "stats": [
-            "+40% <DT_IMPACT_COLOR>Impact"
+            "+60% <DT_IMPACT_COLOR>Impact",
+            "+20% Damage"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+90% <DT_IMPACT_COLOR>Impact",
+            "+30% Damage"
           ]
         },
         {
           "stats": [
-            "+80% <DT_IMPACT_COLOR>Impact"
+            "+120% <DT_IMPACT_COLOR>Impact",
+            "+40% Damage"
           ]
         },
         {
           "stats": [
-            "+100% <DT_IMPACT_COLOR>Impact"
+            "+150% <DT_IMPACT_COLOR>Impact",
+            "+50% Damage"
           ]
         },
         {
           "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
+            "+180% <DT_IMPACT_COLOR>Impact",
+            "+60% Damage"
           ]
         }
       ]
@@ -33797,57 +34769,57 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+10.9% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+3.6% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+10.9% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+3.6% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+21.8% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+7.3% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+21.8% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+7.3% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+32.7% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+10.9% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+32.7% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+10.9% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+43.6% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+14.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+43.6% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+14.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+54.5% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+18.2% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+54.5% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+18.2% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+65.5% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+21.8% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+65.5% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+21.8% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+76.4% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+25.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+76.4% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+25.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+87.3% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+29.1% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+87.3% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+29.1% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+98.2% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+32.7% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+98.2% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+32.7% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+109.1% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+36.4% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+109.1% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+36.4% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+120% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+120% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         }
       ]
@@ -33869,7 +34841,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod",
     "name": "Galvanized Diffusion",
-    "image_name": "WeaponFireIterationsSPModMods.jpg",
+    "image_name": "WeaponFireIterationsSPModMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod",
     "domain": "mod",
     "kind": "mod",
@@ -34402,57 +35374,57 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+10.9% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+3.6% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+10.9% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+3.6% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+21.8% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+7.3% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+21.8% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+7.3% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+32.7% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+10.9% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+32.7% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+10.9% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+43.6% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+14.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+43.6% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+14.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+54.6% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+18.2% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+54.6% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+18.2% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+65.5% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+21.8% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+65.5% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+21.8% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+76.4% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+25.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+76.4% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+25.5% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+87.3% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+29.1% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+87.3% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+29.1% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+98.2% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+32.7% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+98.2% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+32.7% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+109.1% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+36.4% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+109.1% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+36.4% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+120% Critical Chance when Aiming for 12s\\nOn Headshot Kill:\\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
+            "On Weak Point Hit:\\n+120% Critical Chance when Aiming for 12s\\nOn Weak Point Kill:\\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
           ]
         }
       ]
@@ -34474,7 +35446,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod",
     "name": "Galvanized Shot",
-    "image_name": "WeaponStatusChanceSPModMods.jpg",
+    "image_name": "WeaponStatusChanceSPModMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod",
     "domain": "mod",
     "kind": "mod",
@@ -34679,6 +35651,58 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
+    "name": "Gaseous Quake",
+    "image_name": "BansheeEarthquakeAugment1.jpg",
+    "unique_name": "/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Sound Quake Augment: Channel <DT_GAS_COLOR>Gas Damage and Status Effect leaks with a 2x Damage Multiplier that increases every second on enemies in your sight."
+          ]
+        },
+        {
+          "stats": [
+            "Sound Quake Augment: Channel <DT_GAS_COLOR>Gas Damage and Status Effect leaks with a 2.25x Damage Multiplier that increases every second on enemies in your sight."
+          ]
+        },
+        {
+          "stats": [
+            "Sound Quake Augment: Channel <DT_GAS_COLOR>Gas Damage and Status Effect leaks with a 2.5x Damage Multiplier that increases every second on enemies in your sight."
+          ]
+        },
+        {
+          "stats": [
+            "Sound Quake Augment: Channel <DT_GAS_COLOR>Gas Damage and Status Effect leaks with a 2.75x Damage Multiplier that increases every second on enemies in your sight."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Banshee",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/Devourer/DevourerRegurgitateAugmentCard",
     "name": "Gastro",
     "image_name": "GrendelRegurgitateAugment.jpg",
@@ -34716,6 +35740,58 @@
         {
           "stats": [
             "Regurgitate Augment: Regurgitated enemies bounce up to 3 times, creating gas clouds that last 8s and inflict nearby enemies with <DT_GAS_COLOR> Gas Status Effect."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Grendel",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard",
+    "name": "Gastroparesis",
+    "image_name": "GrendelPassiveAugment.jpg",
+    "unique_name": "/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Passive Augment: Each enemy consumed adds 6% <DT_GAS_COLOR> Extra Gas Damage to Primary and Secondary Weapons."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: Each enemy consumed adds 9% <DT_GAS_COLOR> Extra Gas Damage to Primary and Secondary Weapons."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: Each enemy consumed adds 12% <DT_GAS_COLOR> Extra Gas Damage to Primary and Secondary Weapons."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: Each enemy consumed adds 15% <DT_GAS_COLOR> Extra Gas Damage to Primary and Secondary Weapons."
           ]
         }
       ]
@@ -36553,7 +37629,8 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [
-      "Gunslinger"
+      "Gunslinger",
+      "Kinbound Gunslinger"
     ],
     "incompatibility_tags": []
   },
@@ -36706,7 +37783,8 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [
-      "Flawed Gunslinger"
+      "Flawed Gunslinger",
+      "Kinbound Gunslinger"
     ],
     "incompatibility_tags": []
   },
@@ -38753,22 +39831,22 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
+            "+75% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -38810,22 +39888,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -38835,7 +39903,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -40044,7 +41122,8 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [
-      "Hornet Strike"
+      "Hornet Strike",
+      "Kinbound Hornet Strike"
     ],
     "incompatibility_tags": []
   },
@@ -40197,7 +41276,8 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [
-      "Flawed Hornet Strike"
+      "Flawed Hornet Strike",
+      "Kinbound Hornet Strike"
     ],
     "incompatibility_tags": []
   },
@@ -41093,7 +42173,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolMod",
     "name": "Hydraulic Crosshairs",
-    "image_name": "CritChanceWhileAimingMods.jpg",
+    "image_name": "CritChanceWhileAimingMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolMod",
     "domain": "mod",
     "kind": "mod",
@@ -41114,32 +42194,32 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+22.5% Critical Chance when Aiming for 2s"
+            "On Weak Point Hit:\\n+22.5% Critical Chance when Aiming for 2s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+45% Critical Chance when Aiming for 3s"
+            "On Weak Point Hit:\\n+45% Critical Chance when Aiming for 3s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+67.5% Critical Chance when Aiming for 5s"
+            "On Weak Point Hit:\\n+67.5% Critical Chance when Aiming for 5s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+90% Critical Chance when Aiming for 6s"
+            "On Weak Point Hit:\\n+90% Critical Chance when Aiming for 6s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+112.5% Critical Chance when Aiming for 8s"
+            "On Weak Point Hit:\\n+112.5% Critical Chance when Aiming for 8s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+135% Critical Chance when Aiming for 9s"
+            "On Weak Point Hit:\\n+135% Critical Chance when Aiming for 9s"
           ]
         }
       ]
@@ -41471,22 +42551,22 @@
       "level_stats": [
         {
           "stats": [
-            "Hysteria Augment: Attack with Valkyr’s Talons to leap onto targeted enemies up to 50m away. Gain +20% Parkour Velocity and +20% Sprint Speed for 5s."
+            "Hysteria Augment: Attack with Valkyr's Talons to leap onto targeted enemies up to 50m away. Gain +20% Parkour Velocity and +20% Sprint Speed for 5s."
           ]
         },
         {
           "stats": [
-            "Hysteria Augment: Attack with Valkyr’s Talons to leap onto targeted enemies up to 50m away. Gain +30% Parkour Velocity and +30% Sprint Speed for 5s."
+            "Hysteria Augment: Attack with Valkyr's Talons to leap onto targeted enemies up to 50m away. Gain +30% Parkour Velocity and +30% Sprint Speed for 5s."
           ]
         },
         {
           "stats": [
-            "Hysteria Augment: Attack with Valkyr’s Talons to leap onto targeted enemies up to 50m away. Gain +40% Parkour Velocity and +40% Sprint Speed for 5s."
+            "Hysteria Augment: Attack with Valkyr's Talons to leap onto targeted enemies up to 50m away. Gain +40% Parkour Velocity and +40% Sprint Speed for 5s."
           ]
         },
         {
           "stats": [
-            "Hysteria Augment: Attack with Valkyr’s Talons to leap onto targeted enemies up to 50m away. Gain +50% Parkour Velocity and +50% Sprint Speed for 5s."
+            "Hysteria Augment: Attack with Valkyr's Talons to leap onto targeted enemies up to 50m away. Gain +50% Parkour Velocity and +50% Sprint Speed for 5s."
           ]
         }
       ]
@@ -42816,6 +43896,58 @@
     },
     "compat_name": "Archmelee",
     "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Powersuits/DemonFrame/DemonFrameFireBallAugmentCard",
+    "name": "Infernum",
+    "image_name": "UrielFireballAugmentCard.jpg",
+    "unique_name": "/Lotus/Powersuits/DemonFrame/DemonFrameFireBallAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Infernalis Augment: Release Fireballs for 1000 <DT_FIRE_COLOR>Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone."
+          ]
+        },
+        {
+          "stats": [
+            "Infernalis Augment: Release Fireballs for 1250 <DT_FIRE_COLOR>Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone."
+          ]
+        },
+        {
+          "stats": [
+            "Infernalis Augment: Release Fireballs for 1350 <DT_FIRE_COLOR>Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone."
+          ]
+        },
+        {
+          "stats": [
+            "Infernalis Augment: Release Fireballs for 1500 <DT_FIRE_COLOR>Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Uriel",
+    "polarity": "zenurik",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
@@ -44457,22 +45589,22 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
+            "+75% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -44511,22 +45643,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -44536,22 +45658,12 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+105% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_SLASH_COLOR>Slash"
+            "+125% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -44561,7 +45673,27 @@
         },
         {
           "stats": [
-            "+165% <DT_SLASH_COLOR>Slash"
+            "+175% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -44600,22 +45732,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -44625,7 +45747,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -44868,37 +46000,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture",
+            "+20% <DT_PUNCTURE_COLOR>Puncture",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "+40% <DT_PUNCTURE_COLOR>Puncture",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture",
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "+80% <DT_PUNCTURE_COLOR>Puncture",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_PUNCTURE_COLOR>Puncture",
+            "+100% <DT_PUNCTURE_COLOR>Puncture",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
             "+60% Status Chance"
           ]
         }
@@ -45013,37 +46145,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture",
+            "+20% <DT_PUNCTURE_COLOR>Puncture",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "+40% <DT_PUNCTURE_COLOR>Puncture",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture",
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "+80% <DT_PUNCTURE_COLOR>Puncture",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_PUNCTURE_COLOR>Puncture",
+            "+100% <DT_PUNCTURE_COLOR>Puncture",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
             "+60% Status Chance"
           ]
         }
@@ -45624,6 +46756,214 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
+    "name": "Kinbound Gunslinger",
+    "image_name": "PistolAllianceModB.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 10,
+      "upgrade_types": [
+        "WEAPON_FIRE_RATE",
+        "GAMEPLAY_FACTION_DAMAGE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+12% Fire Rate",
+            "x1.03 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+24% Fire Rate",
+            "x1.06 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+36% Fire Rate",
+            "x1.09 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+48% Fire Rate",
+            "x1.12 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Fire Rate",
+            "x1.15 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+72% Fire Rate",
+            "x1.18 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+84% Fire Rate",
+            "x1.21 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+96% Fire Rate",
+            "x1.24 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+108% Fire Rate",
+            "x1.27 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+120% Fire Rate",
+            "x1.3 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+132% Fire Rate",
+            "x1.33 Damage to Sentients"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "umbra",
+    "rarity": "Legendary",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [
+      "Flawed Gunslinger",
+      "Gunslinger"
+    ],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
+    "name": "Kinbound Hornet Strike",
+    "image_name": "PistolAllianceModA.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 10,
+      "upgrade_types": [
+        "WEAPON_DAMAGE_AMOUNT",
+        "GAMEPLAY_FACTION_DAMAGE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+20% Damage",
+            "x1.03 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+40% Damage",
+            "x1.06 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Damage",
+            "x1.09 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+80% Damage",
+            "x1.12 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+100% Damage",
+            "x1.15 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+120% Damage",
+            "x1.18 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+140% Damage",
+            "x1.21 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+160% Damage",
+            "x1.24 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+180% Damage",
+            "x1.27 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+200% Damage",
+            "x1.3 Damage to Sentients"
+          ]
+        },
+        {
+          "stats": [
+            "+220% Damage",
+            "x1.33 Damage to Sentients"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "umbra",
+    "rarity": "Legendary",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [
+      "Flawed Hornet Strike",
+      "Hornet Strike"
+    ],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/Volt/SpeedPvPAugmentCard",
     "name": "Kinetic Collision",
     "image_name": "VoltSpeedPvPAugment.jpg",
@@ -45864,7 +47204,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -46045,32 +47385,32 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+20% Critical Chance when Aiming for 2s"
+            "On Weak Point Hit:\\n+20% Critical Chance when Aiming for 2s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+40% Critical Chance when Aiming for 3s"
+            "On Weak Point Hit:\\n+40% Critical Chance when Aiming for 3s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+60% Critical Chance when Aiming for 5s"
+            "On Weak Point Hit:\\n+60% Critical Chance when Aiming for 5s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+80% Critical Chance when Aiming for 6s"
+            "On Weak Point Hit:\\n+80% Critical Chance when Aiming for 6s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+100% Critical Chance when Aiming for 8s"
+            "On Weak Point Hit:\\n+100% Critical Chance when Aiming for 8s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+120% Critical Chance when Aiming for 9s"
+            "On Weak Point Hit:\\n+120% Critical Chance when Aiming for 9s"
           ]
         }
       ]
@@ -46289,22 +47629,22 @@
       "level_stats": [
         {
           "stats": [
-            "Covenant Augment: Headshot kills increase Critical Chance bonus duration by 1s."
+            "Covenant Augment: Weak Point kills increase Critical Chance bonus duration by 1s."
           ]
         },
         {
           "stats": [
-            "Covenant Augment: Headshot kills increase Critical Chance bonus duration by 1.5s."
+            "Covenant Augment: Weak Point kills increase Critical Chance bonus duration by 1.5s."
           ]
         },
         {
           "stats": [
-            "Covenant Augment: Headshot kills increase Critical Chance bonus duration by 2s."
+            "Covenant Augment: Weak Point kills increase Critical Chance bonus duration by 2s."
           ]
         },
         {
           "stats": [
-            "Covenant Augment: Headshot kills increase Critical Chance bonus duration by 3s."
+            "Covenant Augment: Weak Point kills increase Critical Chance bonus duration by 3s."
           ]
         }
       ]
@@ -49950,32 +51290,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_SLASH_COLOR>Slash"
+            "+30% <DT_SLASH_COLOR>Slash",
+            "+7.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+40% <DT_SLASH_COLOR>Slash"
+            "+60% <DT_SLASH_COLOR>Slash",
+            "+15% Status Duration"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+90% <DT_SLASH_COLOR>Slash",
+            "+22.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+80% <DT_SLASH_COLOR>Slash"
+            "+120% <DT_SLASH_COLOR>Slash",
+            "+30% Status Duration"
           ]
         },
         {
           "stats": [
-            "+100% <DT_SLASH_COLOR>Slash"
+            "+150% <DT_SLASH_COLOR>Slash",
+            "+37.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
+            "+180% <DT_SLASH_COLOR>Slash",
+            "+45% Status Duration"
           ]
         }
       ]
@@ -51864,7 +53210,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -52727,83 +54073,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
-    "name": "Metamorphic Magazine",
-    "image_name": "NightwaveGorgonAugmentMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 5,
-      "upgrade_types": [
-        "WEAPON_CLIP_MAX",
-        "WEAPON_AMMO_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Magazine Capacity",
-            "+15% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        },
-        {
-          "stats": [
-            "+30% Magazine Capacity",
-            "+30% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        },
-        {
-          "stats": [
-            "+45% Magazine Capacity",
-            "+45% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        },
-        {
-          "stats": [
-            "+60% Magazine Capacity",
-            "+60% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        },
-        {
-          "stats": [
-            "+75% Magazine Capacity",
-            "+75% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        },
-        {
-          "stats": [
-            "+90% Magazine Capacity",
-            "+90% Ammo Maximum",
-            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Gorgon",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Antiques/SuperSpeedSchools",
     "name": "Metem-Erun",
     "image_name": "OrokinImageP.jpg",
@@ -52963,22 +54232,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -52988,7 +54247,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -54881,22 +56150,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -54906,7 +56165,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -57775,22 +59044,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -57800,22 +59059,12 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+105% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_PUNCTURE_COLOR>Puncture"
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -57825,7 +59074,27 @@
         },
         {
           "stats": [
-            "+165% <DT_PUNCTURE_COLOR>Puncture"
+            "+175% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -57864,22 +59133,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -57889,7 +59148,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -59410,6 +60679,76 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
+    "name": "Overkill",
+    "image_name": "WeaponShotgunWeakpointDamageMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Shotgun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+30% Weak Point Damage",
+            "+10% <DT_POISON_COLOR>Toxin"
+          ]
+        },
+        {
+          "stats": [
+            "+60% Weak Point Damage",
+            "+20% <DT_POISON_COLOR>Toxin"
+          ]
+        },
+        {
+          "stats": [
+            "+90% Weak Point Damage",
+            "+30% <DT_POISON_COLOR>Toxin"
+          ]
+        },
+        {
+          "stats": [
+            "+120% Weak Point Damage",
+            "+40% <DT_POISON_COLOR>Toxin"
+          ]
+        },
+        {
+          "stats": [
+            "+150% Weak Point Damage",
+            "+50% <DT_POISON_COLOR>Toxin"
+          ]
+        },
+        {
+          "stats": [
+            "+180% Weak Point Damage",
+            "+60% <DT_POISON_COLOR>Toxin"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Shotgun",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanMaxOrdnanceMunitions",
     "name": "Overloader",
     "image_name": "RailjackModOverloader.png",
@@ -59469,6 +60808,68 @@
     "compat_name": null,
     "polarity": "naramon",
     "rarity": "Common",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveLasGooAKAugmentMod",
+    "name": "Overpressured Rounds",
+    "image_name": "NightwaveLasGooAKAugmentMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveLasGooAKAugmentMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 2,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Rifle kills add 20% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 25% of the current Magazine."
+          ]
+        },
+        {
+          "stats": [
+            "Rifle kills add 40% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 30% of the current Magazine."
+          ]
+        },
+        {
+          "stats": [
+            "Rifle kills add 60% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 35% of the current Magazine."
+          ]
+        },
+        {
+          "stats": [
+            "Rifle kills add 80% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 40% of the current Magazine."
+          ]
+        },
+        {
+          "stats": [
+            "Rifle kills add 100% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 45% of the current Magazine."
+          ]
+        },
+        {
+          "stats": [
+            "Rifle kills add 120% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 50% of the current Magazine."
+          ]
+        }
+      ]
+    },
+    "compat_name": "EFV-5 Jupiter",
+    "polarity": "madurai",
+    "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -60045,7 +61446,8 @@
       "Vitality",
       "Archon Vitality",
       "Umbral Vitality",
-      "Flawed Vitality"
+      "Flawed Vitality",
+      "Regenerating Vitality"
     ],
     "incompatibility_tags": []
   },
@@ -61762,32 +63164,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
+            "+30% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+40% <DT_PUNCTURE_COLOR>Puncture"
+            "+60% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+90% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+80% <DT_PUNCTURE_COLOR>Puncture"
+            "+120% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+100% <DT_PUNCTURE_COLOR>Puncture"
+            "+150% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         },
         {
           "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
+            "+180% <DT_PUNCTURE_COLOR>Puncture",
+            "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +1"
           ]
         }
       ]
@@ -61910,22 +63318,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -61935,22 +63333,12 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+105% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_PUNCTURE_COLOR>Puncture"
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -61960,7 +63348,27 @@
         },
         {
           "stats": [
-            "+165% <DT_PUNCTURE_COLOR>Puncture"
+            "+175% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -61999,22 +63407,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -62024,7 +63422,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -62895,7 +64303,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -63070,6 +64478,58 @@
       "CRPBOW",
       "ZHUGE"
     ]
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod",
+    "name": "Point Attraction",
+    "image_name": "WeaponWeakpointVoidStatusShotgunMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Shotgun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Weak Point hits apply Void Status effect with a duration of 0.5 sec."
+          ]
+        },
+        {
+          "stats": [
+            "Weak Point hits apply Void Status effect with a duration of 1 sec."
+          ]
+        },
+        {
+          "stats": [
+            "Weak Point hits apply Void Status effect with a duration of 1.5 sec."
+          ]
+        },
+        {
+          "stats": [
+            "Weak Point hits apply Void Status effect with a duration of 2 sec."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Shotgun",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponDamageAmountModBeginner",
@@ -63613,7 +65073,9 @@
     "is_flawed": false,
     "mod_class": null,
     "is_weapon_augment": false,
-    "incompatible": [],
+    "incompatible": [
+      "Primed Polar Magazine"
+    ],
     "incompatibility_tags": []
   },
   {
@@ -65064,7 +66526,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/Event/FireRateWhileAimingPistolMod",
     "name": "Pressurized Magazine",
-    "image_name": "FireRateWhileAimingMods.jpg",
+    "image_name": "FireRateWhileAimingMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/FireRateWhileAimingPistolMod",
     "domain": "mod",
     "kind": "mod",
@@ -68890,22 +70352,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -68915,22 +70367,12 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+105% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_IMPACT_COLOR>Impact"
+            "+125% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -68940,7 +70382,27 @@
         },
         {
           "stats": [
-            "+165% <DT_IMPACT_COLOR>Impact"
+            "+175% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -69519,6 +70981,97 @@
     "incompatible": [
       "Point Blank",
       "Flawed Point Blank"
+    ],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponFreezeDamageModExpert",
+    "name": "Primed Polar Magazine",
+    "image_name": "ArchwingWeaponFreezeDamageModRifle.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponFreezeDamageModExpert",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Arch-Gun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 10,
+      "upgrade_types": [
+        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+17% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+34% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+51% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+68% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+85% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+102% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+119% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+136% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+153% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+170% <DT_FREEZE_COLOR>Cold"
+          ]
+        },
+        {
+          "stats": [
+            "+187% <DT_FREEZE_COLOR>Cold"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Archgun",
+    "polarity": "vazarin",
+    "rarity": "Legendary",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [
+      "Polar Magazine"
     ],
     "incompatibility_tags": []
   },
@@ -71277,7 +72830,7 @@
     "category_raw": "Mods",
     "stats": {
       "base_drain": 4,
-      "rank": 14,
+      "rank": 10,
       "upgrade_types": [
         "AVATAR_ABILITY_EFFICIENCY"
       ],
@@ -72686,6 +74239,68 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveLasGooPistolAugmentMod",
+    "name": "Prototype Shock Coils",
+    "image_name": "NightwaveLasGooPistolAugmentMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveLasGooPistolAugmentMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 2,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Adds +15% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        },
+        {
+          "stats": [
+            "Adds +30% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        },
+        {
+          "stats": [
+            "Adds +45% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        },
+        {
+          "stats": [
+            "Adds +60% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        },
+        {
+          "stats": [
+            "Adds +75% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        },
+        {
+          "stats": [
+            "Adds +90% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+          ]
+        }
+      ]
+    },
+    "compat_name": "EFV-8 Mars",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/Warframe/AvatarGroundFireDmgMod",
     "name": "Provoked",
     "image_name": "AvatarProvokedMod.jpg",
@@ -72918,32 +74533,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_IMPACT_COLOR>Impact"
+            "+30% <DT_IMPACT_COLOR>Impact",
+            "+10% Damage"
           ]
         },
         {
           "stats": [
-            "+40% <DT_IMPACT_COLOR>Impact"
+            "+60% <DT_IMPACT_COLOR>Impact",
+            "+20% Damage"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+90% <DT_IMPACT_COLOR>Impact",
+            "+30% Damage"
           ]
         },
         {
           "stats": [
-            "+80% <DT_IMPACT_COLOR>Impact"
+            "+120% <DT_IMPACT_COLOR>Impact",
+            "+40% Damage"
           ]
         },
         {
           "stats": [
-            "+100% <DT_IMPACT_COLOR>Impact"
+            "+150% <DT_IMPACT_COLOR>Impact",
+            "+50% Damage"
           ]
         },
         {
           "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
+            "+180% <DT_IMPACT_COLOR>Impact",
+            "+60% Damage"
           ]
         }
       ]
@@ -73224,22 +74845,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -73249,7 +74860,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -74424,68 +76045,56 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
-    "name": "Range Advantage",
-    "image_name": "NightwaveAkjagaraAugmentMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
+    "id": "/Lotus/Powersuits/Dagath/DagathHorseAugmentCard",
+    "name": "Rakhali's Charge",
+    "image_name": "DagathHorseAugmentCard.jpg",
+    "unique_name": "/Lotus/Powersuits/Dagath/DagathHorseAugmentCard",
     "domain": "mod",
     "kind": "mod",
     "family": "mod",
     "category": "Mods",
-    "type": "Primary Mod",
+    "type": "Warframe Mod",
     "mastery_req": 0,
     "polarities": [],
     "tags": [],
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 4,
-      "rank": 5,
+      "base_drain": 6,
+      "rank": 3,
       "upgrade_types": [],
       "level_stats": [
         {
           "stats": [
-            "+50% damage if no enemies are within 10m."
+            "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 10% and add 0.2% Life Steal for Dagath and her allies for 30s."
           ]
         },
         {
           "stats": [
-            "+100% damage if no enemies are within 10m."
+            "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 12% and add 0.3% Life Steal for Dagath and her allies for 30s."
           ]
         },
         {
           "stats": [
-            "+150% damage if no enemies are within 10m."
+            "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 13% and add 0.4% Life Steal for Dagath and her allies for 30s."
           ]
         },
         {
           "stats": [
-            "+200% damage if no enemies are within 10m."
-          ]
-        },
-        {
-          "stats": [
-            "+250% damage if no enemies are within 10m."
-          ]
-        },
-        {
-          "stats": [
-            "+300% damage if no enemies are within 10m."
+            "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 15% and add 0.5% Life Steal for Dagath and her allies for 30s."
           ]
         }
       ]
     },
-    "compat_name": "Akjagara",
-    "polarity": "madurai",
+    "compat_name": "Dagath",
+    "polarity": "zenurik",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
-    "is_weapon_augment": true,
+    "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": [
-      "POWER_WEAPON"
-    ]
+    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
@@ -74892,22 +76501,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -74917,22 +76516,12 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+105% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_SLASH_COLOR>Slash"
+            "+125% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -74942,7 +76531,27 @@
         },
         {
           "stats": [
-            "+165% <DT_SLASH_COLOR>Slash"
+            "+175% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -74981,22 +76590,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -75006,7 +76605,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -75947,6 +77556,58 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Powersuits/Runner/RunnerRedlineAugmentCard",
+    "name": "Redline Barrage",
+    "image_name": "RunnerRedlineAugmentCard.jpg",
+    "unique_name": "/Lotus/Powersuits/Runner/RunnerRedlineAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Redline Augment: Accumulate up to 20 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline."
+          ]
+        },
+        {
+          "stats": [
+            "Redline Augment: Accumulate up to 25 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline."
+          ]
+        },
+        {
+          "stats": [
+            "Redline Augment: Accumulate up to 30 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline."
+          ]
+        },
+        {
+          "stats": [
+            "Redline Augment: Accumulate up to 35 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Gauss",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Types/Friendly/Pets/CatbrowPetPrecepts/CatbrowReflectPrecept",
     "name": "Reflect",
     "image_name": "CatbrowReflectPrecept.jpg",
@@ -76768,6 +78429,113 @@
     "incompatibility_tags": []
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthRegenMaxMod",
+    "name": "Regenerating Vitality",
+    "image_name": "AvatarHealthRegenMaxMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthRegenMaxMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 2,
+      "rank": 10,
+      "upgrade_types": [
+        "AVATAR_HEALTH_MAX",
+        "AVATAR_HEAL_RATE"
+      ],
+      "level_stats": [
+        {
+          "stats": [
+            "+7% Health",
+            "+2.3 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+14% Health",
+            "+4.5 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+20% Health",
+            "+6.8 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+27% Health",
+            "+9.1 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+34% Health",
+            "+11.4 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+41% Health",
+            "+13.6 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+48% Health",
+            "+15.9 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+54% Health",
+            "+18.2 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+61% Health",
+            "+20.4 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+68% Health",
+            "+22.7 Health Regen/s"
+          ]
+        },
+        {
+          "stats": [
+            "+75% Health",
+            "+25 Health Regen/s"
+          ]
+        }
+      ]
+    },
+    "compat_name": "WARFRAME",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [
+      "Vitality",
+      "Archon Vitality",
+      "Flawed Vitality",
+      "Parasitic Vitality",
+      "Umbral Vitality"
+    ],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Powersuits/Saryn/ShedAugmentCard",
     "name": "Regenerative Molt",
     "image_name": "SarynMoultAugment.jpg",
@@ -77266,26 +79034,26 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash",
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_SLASH_COLOR>Slash",
-            "+40% <DT_PUNCTURE_COLOR>Puncture"
+            "+22.5% <DT_SLASH_COLOR>Slash",
+            "+27.5% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
             "+45% <DT_SLASH_COLOR>Slash",
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+55% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash",
-            "+80% <DT_PUNCTURE_COLOR>Puncture"
+            "+67.5% <DT_SLASH_COLOR>Slash",
+            "+82.5% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SLASH_COLOR>Slash",
+            "+110% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -77861,74 +79629,22 @@
       "level_stats": [
         {
           "stats": [
-            "Sonar Augment: Killing an enemy by shooting their weak spot will trigger another Sonar for 50% of remaining duration."
+            "Sonar Augment: Killing an enemy by shooting their Sonar's weak point will trigger another Sonar for 50% of its duration."
           ]
         },
         {
           "stats": [
-            "Sonar Augment: Killing an enemy by shooting their weak spot will trigger another Sonar for 65% of remaining duration."
+            "Sonar Augment: Killing an enemy by shooting their Sonar's weak point will trigger another Sonar for 65% of its duration."
           ]
         },
         {
           "stats": [
-            "Sonar Augment: Killing an enemy by shooting their weak spot will trigger another Sonar for 80% of remaining duration."
+            "Sonar Augment: Killing an enemy by shooting their Sonar's weak point will trigger another Sonar for 80% of its duration."
           ]
         },
         {
           "stats": [
-            "Sonar Augment: Killing an enemy by shooting their weak spot will trigger another Sonar for 100% of remaining duration."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Banshee",
-    "polarity": "zenurik",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
-    "name": "Resonating Quake",
-    "image_name": "BansheeEarthquakeAugment1.jpg",
-    "unique_name": "/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "Sound Quake Augment: Forgoes channeling to create a shockwave that deals 10x Damage at the epicenter, gradually weakening as it expands out."
-          ]
-        },
-        {
-          "stats": [
-            "Sound Quake Augment: Forgoes channeling to create a shockwave that deals 12x Damage at the epicenter, gradually weakening as it expands out."
-          ]
-        },
-        {
-          "stats": [
-            "Sound Quake Augment: Forgoes channeling to create a shockwave that deals 15x Damage at the epicenter, gradually weakening as it expands out."
-          ]
-        },
-        {
-          "stats": [
-            "Sound Quake Augment: Forgoes channeling to create a shockwave that deals 20x Damage at the epicenter, gradually weakening as it expands out."
+            "Sonar Augment: Killing an enemy by shooting their Sonar's weak point will trigger another Sonar for 100% of its duration."
           ]
         }
       ]
@@ -79198,7 +80914,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -80532,22 +82248,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -80557,22 +82263,12 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+105% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_IMPACT_COLOR>Impact"
+            "+125% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -80582,7 +82278,27 @@
         },
         {
           "stats": [
-            "+165% <DT_IMPACT_COLOR>Impact"
+            "+175% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -80621,22 +82337,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact"
+            "+25% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact"
+            "+50% <DT_IMPACT_COLOR>Impact"
           ]
         },
         {
@@ -80646,7 +82352,17 @@
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact"
+            "+100% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_IMPACT_COLOR>Impact"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_IMPACT_COLOR>Impact"
           ]
         }
       ]
@@ -81800,22 +83516,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -81825,22 +83531,12 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+105% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_SLASH_COLOR>Slash"
+            "+125% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -81850,7 +83546,27 @@
         },
         {
           "stats": [
-            "+165% <DT_SLASH_COLOR>Slash"
+            "+175% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -81889,22 +83605,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -81914,7 +83620,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -82027,37 +83743,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact",
+            "+20% <DT_IMPACT_COLOR>Impact",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact",
+            "+40% <DT_IMPACT_COLOR>Impact",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact",
+            "+60% <DT_IMPACT_COLOR>Impact",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact",
+            "+80% <DT_IMPACT_COLOR>Impact",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_IMPACT_COLOR>Impact",
+            "+100% <DT_IMPACT_COLOR>Impact",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact",
+            "+120% <DT_IMPACT_COLOR>Impact",
             "+60% Status Chance"
           ]
         }
@@ -82098,37 +83814,37 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_IMPACT_COLOR>Impact",
+            "+20% <DT_IMPACT_COLOR>Impact",
             "+10% Status Chance"
           ]
         },
         {
           "stats": [
-            "+30% <DT_IMPACT_COLOR>Impact",
+            "+40% <DT_IMPACT_COLOR>Impact",
             "+20% Status Chance"
           ]
         },
         {
           "stats": [
-            "+45% <DT_IMPACT_COLOR>Impact",
+            "+60% <DT_IMPACT_COLOR>Impact",
             "+30% Status Chance"
           ]
         },
         {
           "stats": [
-            "+60% <DT_IMPACT_COLOR>Impact",
+            "+80% <DT_IMPACT_COLOR>Impact",
             "+40% Status Chance"
           ]
         },
         {
           "stats": [
-            "+75% <DT_IMPACT_COLOR>Impact",
+            "+100% <DT_IMPACT_COLOR>Impact",
             "+50% Status Chance"
           ]
         },
         {
           "stats": [
-            "+90% <DT_IMPACT_COLOR>Impact",
+            "+120% <DT_IMPACT_COLOR>Impact",
             "+60% Status Chance"
           ]
         }
@@ -83951,6 +85667,440 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponTauDamageMod",
+    "name": "Sensate Barrel",
+    "image_name": "ArchwingWeaponElectricityDamageModRifle.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Arch-Gun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+20% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+40% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+80% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+100% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+120% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Archgun",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
+    "name": "Sensate Claws",
+    "image_name": "WeaponTauDamageModMods.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Companion Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+75% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Claws",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
+    "name": "Sensate Edge",
+    "image_name": "ArchwingWeaponFireDamageModMelee.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Arch-Melee Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 4,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+20% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+40% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+80% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+100% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+120% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Archmelee",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
+    "name": "Sensate Rounds",
+    "image_name": "WeaponTauDamageModMods2.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+75% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Rifle",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
+    "name": "Sensate Shell",
+    "image_name": "WeaponTauDamageMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Shotgun Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+75% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Shotgun",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod",
+    "name": "Sensate Shot",
+    "image_name": "WeaponTauDamageModMods3.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+75% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Pistol",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod",
+    "name": "Sensate Strike",
+    "image_name": "WeaponTauDamageModMods4.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Melee Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "+15% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+30% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+45% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+60% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+75% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        },
+        {
+          "stats": [
+            "+90% <DT_SENTIENT_COLOR>Tau Damage"
+          ]
+        }
+      ]
+    },
+    "compat_name": "Melee",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveBattacorAugmentMod",
     "name": "Sentient Barrage",
     "image_name": "NightwaveBattacorAugmentMod.jpg",
@@ -84206,6 +86356,68 @@
     "compat_name": "Ocucor",
     "polarity": "madurai",
     "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Upgrades/Mods/Aura/PlayerOvershieldMaxAuraMod",
+    "name": "Sentient Training",
+    "image_name": "PlayerOvershieldMaxAuraMod.jpg",
+    "unique_name": "/Lotus/Upgrades/Mods/Aura/PlayerOvershieldMaxAuraMod",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": -2,
+      "rank": 5,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Squad Receives +10% Overshield Capacity"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +20% Overshield Capacity"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +30% Overshield Capacity"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +40% Overshield Capacity"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +50% Overshield Capacity"
+          ]
+        },
+        {
+          "stats": [
+            "Squad Receives +60% Overshield Capacity"
+          ]
+        }
+      ]
+    },
+    "compat_name": "AURA",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -84918,7 +87130,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/Event/CritDamageWhileAimingPistolMod",
     "name": "Sharpened Bullets",
-    "image_name": "CritDamageWhileAimingMods.jpg",
+    "image_name": "CritDamageWhileAimingMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/CritDamageWhileAimingPistolMod",
     "domain": "mod",
     "kind": "mod",
@@ -85055,57 +87267,57 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot Kill:\\n+5 Energy"
+            "On Weak Point Kill:\\n+5 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+6 Energy"
+            "On Weak Point Kill:\\n+6 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+7 Energy"
+            "On Weak Point Kill:\\n+7 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+8 Energy"
+            "On Weak Point Kill:\\n+8 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+9 Energy"
+            "On Weak Point Kill:\\n+9 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+10 Energy"
+            "On Weak Point Kill:\\n+10 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+11 Energy"
+            "On Weak Point Kill:\\n+11 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+12 Energy"
+            "On Weak Point Kill:\\n+12 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+13 Energy"
+            "On Weak Point Kill:\\n+13 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+14 Energy"
+            "On Weak Point Kill:\\n+14 Energy"
           ]
         },
         {
           "stats": [
-            "On Headshot Kill:\\n+15 Energy"
+            "On Weak Point Kill:\\n+15 Energy"
           ]
         }
       ]
@@ -87334,7 +89546,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -87977,22 +90189,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -88002,22 +90204,12 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+105% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_SLASH_COLOR>Slash"
+            "+125% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -88027,7 +90219,27 @@
         },
         {
           "stats": [
-            "+165% <DT_SLASH_COLOR>Slash"
+            "+175% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -88066,22 +90278,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -88091,7 +90293,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]
@@ -88442,22 +90654,22 @@
       "level_stats": [
         {
           "stats": [
-            "On Headshot:\\n+25% Ammo Efficiency for 0.5s"
+            "On Headshot:\\n10% chance for Infinite Ammo for 0.5s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+50% Ammo Efficiency for 1s"
+            "On Headshot:\\n20% chance for Infinite Ammo for 1s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+75% Ammo Efficiency for 2s"
+            "On Headshot:\\n30% chance for Infinite Ammo for 2s"
           ]
         },
         {
           "stats": [
-            "On Headshot:\\n+100% Ammo Efficiency for 2s"
+            "On Headshot:\\n40% chance for Infinite Ammo for 2s"
           ]
         }
       ]
@@ -89990,7 +92202,7 @@
   },
   {
     "id": "/Lotus/Powersuits/Banshee/PushAugmentCard",
-    "name": "Sonic Fracture",
+    "name": "Sonic Siphon",
     "image_name": "BansheePushAugment.jpg",
     "unique_name": "/Lotus/Powersuits/Banshee/PushAugmentCard",
     "domain": "mod",
@@ -90010,22 +92222,22 @@
       "level_stats": [
         {
           "stats": [
-            "Sonic Boom Augment: Enemy Armor is reduced by 35%."
+            "Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 12s."
           ]
         },
         {
           "stats": [
-            "Sonic Boom Augment: Enemy Armor is reduced by 45%."
+            "Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 15s."
           ]
         },
         {
           "stats": [
-            "Sonic Boom Augment: Enemy Armor is reduced by 55%."
+            "Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 18s."
           ]
         },
         {
           "stats": [
-            "Sonic Boom Augment: Enemy Armor is reduced by 70%."
+            "Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 20s."
           ]
         }
       ]
@@ -94394,22 +96606,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -94419,22 +96621,12 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+105% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+120% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+135% <DT_PUNCTURE_COLOR>Puncture"
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -94444,7 +96636,27 @@
         },
         {
           "stats": [
-            "+165% <DT_PUNCTURE_COLOR>Puncture"
+            "+175% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+200% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+225% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+250% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+275% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -94483,22 +96695,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
+            "+25% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
           "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
+            "+50% <DT_PUNCTURE_COLOR>Puncture"
           ]
         },
         {
@@ -94508,7 +96710,17 @@
         },
         {
           "stats": [
-            "+90% <DT_PUNCTURE_COLOR>Puncture"
+            "+100% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_PUNCTURE_COLOR>Puncture"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_PUNCTURE_COLOR>Puncture"
           ]
         }
       ]
@@ -95415,32 +97627,38 @@
       "level_stats": [
         {
           "stats": [
-            "+20% <DT_SLASH_COLOR>Slash"
+            "+30% <DT_SLASH_COLOR>Slash",
+            "+7.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+40% <DT_SLASH_COLOR>Slash"
+            "+60% <DT_SLASH_COLOR>Slash",
+            "+15% Status Duration"
           ]
         },
         {
           "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+90% <DT_SLASH_COLOR>Slash",
+            "+22.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+80% <DT_SLASH_COLOR>Slash"
+            "+120% <DT_SLASH_COLOR>Slash",
+            "+30% Status Duration"
           ]
         },
         {
           "stats": [
-            "+100% <DT_SLASH_COLOR>Slash"
+            "+150% <DT_SLASH_COLOR>Slash",
+            "+37.5% Status Duration"
           ]
         },
         {
           "stats": [
-            "+120% <DT_SLASH_COLOR>Slash"
+            "+180% <DT_SLASH_COLOR>Slash",
+            "+45% Status Duration"
           ]
         }
       ]
@@ -97348,7 +99566,7 @@
   {
     "id": "/Lotus/Upgrades/Mods/Pistol/Event/AccuracyWhileAimingPistolMod",
     "name": "Targeting Subsystem",
-    "image_name": "AccuracyWhileAimingMods.jpg",
+    "image_name": "AccuracyWhileAimingMods2.jpg",
     "unique_name": "/Lotus/Upgrades/Mods/Pistol/Event/AccuracyWhileAimingPistolMod",
     "domain": "mod",
     "kind": "mod",
@@ -98837,17 +101055,17 @@
       "level_stats": [
         {
           "stats": [
-            "Enemies explode on death, dealing 20 <DT_MAGNETIC_COLOR>Magnetic Damage (+10% Enemy Max Health) in a 1.5m radius."
+            "Enemies explode on death, dealing 20 <DT_MAGNETIC_COLOR>Magnetic Damage (+10% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 40 <DT_MAGNETIC_COLOR>Magnetic Damage (+20% Enemy Max Health) in a 3m radius."
+            "Enemies explode on death, dealing 40 <DT_MAGNETIC_COLOR>Magnetic Damage (+20% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 60 <DT_MAGNETIC_COLOR>Magnetic Damage (+30% Enemy Max Health) in a 4.5m radius."
+            "Enemies explode on death, dealing 60 <DT_MAGNETIC_COLOR>Magnetic Damage (+30% Enemy Max Health) in a 6m radius."
           ]
         },
         {
@@ -101761,67 +103979,67 @@
         {
           "stats": [
             "+9% Armor",
-            "+1% <DT_SENTIENT>Tau Resistance"
+            "+1% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+18% Armor",
-            "+2% <DT_SENTIENT>Tau Resistance"
+            "+2% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+27% Armor",
-            "+3% <DT_SENTIENT>Tau Resistance"
+            "+3% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+36% Armor",
-            "+4% <DT_SENTIENT>Tau Resistance"
+            "+4% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+45% Armor",
-            "+5% <DT_SENTIENT>Tau Resistance"
+            "+5% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+55% Armor",
-            "+6% <DT_SENTIENT>Tau Resistance"
+            "+6% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+64% Armor",
-            "+7% <DT_SENTIENT>Tau Resistance"
+            "+7% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+73% Armor",
-            "+8% <DT_SENTIENT>Tau Resistance"
+            "+8% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+82% Armor",
-            "+9% <DT_SENTIENT>Tau Resistance"
+            "+9% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+91% Armor",
-            "+10% <DT_SENTIENT>Tau Resistance"
+            "+10% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+100% Armor",
-            "+11% <DT_SENTIENT>Tau Resistance"
+            "+11% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         }
       ]
@@ -101865,67 +104083,67 @@
         {
           "stats": [
             "+4% Ability Strength",
-            "+1% <DT_SENTIENT>Tau Resistance"
+            "+1% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+8% Ability Strength",
-            "+2% <DT_SENTIENT>Tau Resistance"
+            "+2% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+12% Ability Strength",
-            "+3% <DT_SENTIENT>Tau Resistance"
+            "+3% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+16% Ability Strength",
-            "+4% <DT_SENTIENT>Tau Resistance"
+            "+4% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+20% Ability Strength",
-            "+5% <DT_SENTIENT>Tau Resistance"
+            "+5% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+24% Ability Strength",
-            "+6% <DT_SENTIENT>Tau Resistance"
+            "+6% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+28% Ability Strength",
-            "+7% <DT_SENTIENT>Tau Resistance"
+            "+7% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+32% Ability Strength",
-            "+8% <DT_SENTIENT>Tau Resistance"
+            "+8% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+36% Ability Strength",
-            "+9% <DT_SENTIENT>Tau Resistance"
+            "+9% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+40% Ability Strength",
-            "+10% <DT_SENTIENT>Tau Resistance"
+            "+10% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+44% Ability Strength",
-            "+11% <DT_SENTIENT>Tau Resistance"
+            "+11% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         }
       ]
@@ -101971,67 +104189,67 @@
         {
           "stats": [
             "+9% Health",
-            "+1% <DT_SENTIENT>Tau Resistance"
+            "+1% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+18% Health",
-            "+2% <DT_SENTIENT>Tau Resistance"
+            "+2% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+27% Health",
-            "+3% <DT_SENTIENT>Tau Resistance"
+            "+3% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+36% Health",
-            "+4% <DT_SENTIENT>Tau Resistance"
+            "+4% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+45% Health",
-            "+5% <DT_SENTIENT>Tau Resistance"
+            "+5% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+55% Health",
-            "+6% <DT_SENTIENT>Tau Resistance"
+            "+6% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+64% Health",
-            "+7% <DT_SENTIENT>Tau Resistance"
+            "+7% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+73% Health",
-            "+8% <DT_SENTIENT>Tau Resistance"
+            "+8% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+82% Health",
-            "+9% <DT_SENTIENT>Tau Resistance"
+            "+9% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+91% Health",
-            "+10% <DT_SENTIENT>Tau Resistance"
+            "+10% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         },
         {
           "stats": [
             "+100% Health",
-            "+11% <DT_SENTIENT>Tau Resistance"
+            "+11% <DT_SENTIENT_COLOR>Tau Resistance"
           ]
         }
       ]
@@ -102047,7 +104265,8 @@
       "Vitality",
       "Archon Vitality",
       "Flawed Vitality",
-      "Parasitic Vitality"
+      "Parasitic Vitality",
+      "Regenerating Vitality"
     ],
     "incompatibility_tags": []
   },
@@ -102177,6 +104396,58 @@
     },
     "compat_name": null,
     "polarity": "unairu",
+    "rarity": "Rare",
+    "is_exilus": false,
+    "is_flawed": false,
+    "mod_class": null,
+    "is_weapon_augment": false,
+    "incompatible": [],
+    "incompatibility_tags": []
+  },
+  {
+    "id": "/Lotus/Powersuits/Sandman/SandmanPassiveAugmentCard",
+    "name": "Undying Rampage",
+    "image_name": "SandmanPassiveAugmentCard.jpg",
+    "unique_name": "/Lotus/Powersuits/Sandman/SandmanPassiveAugmentCard",
+    "domain": "mod",
+    "kind": "mod",
+    "family": "mod",
+    "category": "Mods",
+    "type": "Warframe Mod",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "description": "",
+    "category_raw": "Mods",
+    "stats": {
+      "base_drain": 6,
+      "rank": 3,
+      "upgrade_types": [],
+      "level_stats": [
+        {
+          "stats": [
+            "Passive Augment: on Melee Kill, Inaros sacrifices <LOWER_IS_BETTER>2% Max Health to gain 10% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: on Melee Kill, Inaros sacrifices <LOWER_IS_BETTER>2% Max Health to gain 13% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: on Melee Kill, Inaros sacrifices <LOWER_IS_BETTER>2% Max Health to gain 16% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed."
+          ]
+        },
+        {
+          "stats": [
+            "Passive Augment: on Melee Kill, Inaros sacrifices <LOWER_IS_BETTER>2% Max Health to gain 20% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed."
+          ]
+        }
+      ]
+    },
+    "compat_name": "Inaros",
+    "polarity": "zenurik",
     "rarity": "Rare",
     "is_exilus": false,
     "is_flawed": false,
@@ -103255,8 +105526,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103285,8 +105556,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103315,8 +105586,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103345,8 +105616,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103375,8 +105646,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103405,8 +105676,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103435,8 +105706,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103465,8 +105736,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103495,8 +105766,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -103525,8 +105796,8 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
-      "rank": 515,
+      "base_drain": 0,
+      "rank": 0,
       "upgrade_types": []
     },
     "compat_name": null,
@@ -106476,7 +108747,8 @@
       "Archon Vitality",
       "Umbral Vitality",
       "Flawed Vitality",
-      "Parasitic Vitality"
+      "Parasitic Vitality",
+      "Regenerating Vitality"
     ],
     "incompatibility_tags": []
   },
@@ -106535,7 +108807,8 @@
       "Vitality",
       "Archon Vitality",
       "Umbral Vitality",
-      "Parasitic Vitality"
+      "Parasitic Vitality",
+      "Regenerating Vitality"
     ],
     "incompatibility_tags": []
   },
@@ -108324,27 +110597,27 @@
       "level_stats": [
         {
           "stats": [
-            "Enemies explode on death, dealing 50 <DT_EXPLOSION_COLOR>Blast Damage (+10% Enemy Max Health) in a 1m radius."
+            "Enemies explode on death, dealing 50 <DT_EXPLOSION_COLOR>Blast Damage (+10% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 100 <DT_EXPLOSION_COLOR>Blast Damage (+20% Enemy Max Health) in a 2m radius."
+            "Enemies explode on death, dealing 100 <DT_EXPLOSION_COLOR>Blast Damage (+20% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 150 <DT_EXPLOSION_COLOR>Blast Damage (+30% Enemy Max Health) in a 3m radius."
+            "Enemies explode on death, dealing 150 <DT_EXPLOSION_COLOR>Blast Damage (+30% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 200 <DT_EXPLOSION_COLOR>Blast Damage (+40% Enemy Max Health) in a 4m radius."
+            "Enemies explode on death, dealing 200 <DT_EXPLOSION_COLOR>Blast Damage (+40% Enemy Max Health) in a 6m radius."
           ]
         },
         {
           "stats": [
-            "Enemies explode on death, dealing 250 <DT_EXPLOSION_COLOR>Blast Damage (+50% Enemy Max Health) in a 5m radius."
+            "Enemies explode on death, dealing 250 <DT_EXPLOSION_COLOR>Blast Damage (+50% Enemy Max Health) in a 6m radius."
           ]
         },
         {
@@ -109974,7 +112247,7 @@
     "description": "",
     "category_raw": "Mods",
     "stats": {
-      "base_drain": 2,
+      "base_drain": 0,
       "rank": 0,
       "upgrade_types": []
     },
@@ -110115,22 +112388,12 @@
       "level_stats": [
         {
           "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
+            "+25% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
           "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_SLASH_COLOR>Slash"
+            "+50% <DT_SLASH_COLOR>Slash"
           ]
         },
         {
@@ -110140,7 +112403,17 @@
         },
         {
           "stats": [
-            "+90% <DT_SLASH_COLOR>Slash"
+            "+100% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+125% <DT_SLASH_COLOR>Slash"
+          ]
+        },
+        {
+          "stats": [
+            "+150% <DT_SLASH_COLOR>Slash"
           ]
         }
       ]

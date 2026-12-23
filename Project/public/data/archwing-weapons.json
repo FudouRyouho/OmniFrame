@@ -356,8 +356,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": 10,
-          "max_spread": 14
+          "min_spread": 0,
+          "max_spread": 0
         },
         {
           "name": "Grenade Impact",
@@ -623,7 +623,7 @@
           "charge_time": null,
           "punch_through": 0,
           "min_spread": 0,
-          "max_spread": 6
+          "max_spread": 8
         }
       ]
     },
@@ -683,8 +683,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": 0,
-          "max_spread": 0
+          "min_spread": 7,
+          "max_spread": 9
         }
       ]
     },
@@ -1802,8 +1802,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": 0,
-          "max_spread": 0
+          "min_spread": 0.5,
+          "max_spread": 12
         }
       ]
     },

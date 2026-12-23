@@ -368,6 +368,59 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+    "name": "Arcane Barricade",
+    "image_name": "ArcaneTauL.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 20%. Ignores other sources of Damage Reduction."
+        ]
+      },
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 30%. Ignores other sources of Damage Reduction."
+        ]
+      },
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 40%. Ignores other sources of Damage Reduction."
+        ]
+      },
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 50%. Ignores other sources of Damage Reduction.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 60%. Ignores other sources of Damage Reduction.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
     "name": "Arcane Barrier",
     "image_name": "ArcaneProjectionAE.png",
@@ -1322,6 +1375,59 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+    "name": "Arcane Excision",
+    "image_name": "ArcaneTauE.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +2% Health Regeneration/s for 6s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +4% Health Regeneration/s for 6s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +6% Health Regeneration/s for 6s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +8% Health Regeneration/s for 6s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +10% Health Regeneration/s for 6s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_SLASH_COLOR>Slash Damage: Gain +12% Health Regeneration/s for 6s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength",
     "name": "Arcane Expertise",
     "image_name": "ArcaneProjectionEB.png",
@@ -1422,6 +1528,59 @@
       {
         "stats": [
           "On Critical Hit:\\n60% chance for +180% Melee Damage to Melee Weapons for 18s\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+    "name": "Arcane Glacier",
+    "image_name": "ArcaneTauC.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+10% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+20% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+30% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+40% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+50% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_FREEZE_COLOR>Cold Status:\\n+60% Ability Damage on targets affected by <DT_FREEZE_COLOR>Cold Status. for 7s\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       }
@@ -1852,6 +2011,59 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+    "name": "Arcane Investment",
+    "image_name": "ArcaneTauA.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 2, max 100."
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 4, max 200."
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 6, max 300."
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 8, max 400.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 10, max 500.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup: increases max Energy by 12, max 600.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
     "name": "Arcane Liquid",
     "image_name": "ArcaneProjectionGas.png",
@@ -2136,34 +2348,34 @@
     "level_stats": [
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +17% Ammo Efficiency for 12s"
+          "On Pistol Weak Point Kill:\\n10% chance for Infinite Ammo for 12s"
         ]
       },
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +34% Ammo Efficiency for 12s"
+          "On Pistol Weak Point Kill:\\n20% chance for Infinite Ammo for 12s"
         ]
       },
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +51% Ammo Efficiency for 12s"
+          "On Pistol Weak Point Kill:\\n30% chance for Infinite Ammo for 12s"
         ]
       },
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +68% Ammo Efficiency for 12s\\n+1 Arcane Revive",
+          "On Pistol Weak Point Kill:\\n40% chance for Infinite Ammo for 12s\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       },
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +85% Ammo Efficiency for 12s\\n+1 Arcane Revive",
+          "On Pistol Weak Point Kill:\\n50% chance for Infinite Ammo for 12s\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       },
       {
         "stats": [
-          "On Pistol Headshot Kill:\\n60% chance for +102% Ammo Efficiency for 12s\\n+1 Arcane Revive",
+          "On Pistol Weak Point Kill:\\n60% chance for Infinite Ammo for 12s\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       }
@@ -2482,6 +2694,59 @@
       {
         "stats": [
           "On Headshot:\\n15% chance for +180% Damage to Primary Weapons for 24s\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+    "name": "Arcane Rapport",
+    "image_name": "ArcaneTauK.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 50% for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 100% for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 150% for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 200% for 5s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 250% for 5s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Ability <DT_EXPLOSION_COLOR>Blast Damage: Companion Weapon damage increased by 300% for 5s.\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       }
@@ -3147,6 +3412,118 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+    "name": "Arcane Thermodynamic",
+    "image_name": "ArcaneTauI.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Energy Pickup:\\n+4% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+4% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup:\\n+8% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+8% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup:\\n+12% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+12% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup:\\n+16% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+16% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup:\\n+20% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+20% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "On Energy Pickup:\\n+24% <DT_FREEZE_COLOR>Weapon Cold Damage. Stacks up to 10x. for 20s",
+          "On Health Pickup:\\n+24% <DT_FIRE_COLOR>Weapon Heat Damage. Stacks up to 10x. for 20s",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+    "name": "Arcane Transposition",
+    "image_name": "ArcaneTauG.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Warframe Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "warframe",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 1/s."
+        ]
+      },
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 2/s."
+        ]
+      },
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 3/s."
+        ]
+      },
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 4/s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 5/s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      },
+      {
+        "stats": [
+          "When Health is Above 1000: Convert Health into Energy at a rate of 6/s.\\n+1 Arcane Revive",
+          "+1 Arcane Revive"
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
     "name": "Arcane Trickery",
     "image_name": "ArcaneProjectionAQ.png",
@@ -3537,32 +3914,32 @@
     "level_stats": [
       {
         "stats": [
-          "On Roll:\\n+50% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+50% Critical Chance on Weak Point Hits for 4s"
         ]
       },
       {
         "stats": [
-          "On Roll:\\n+100% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+100% Critical Chance on Weak Point Hits for 4s"
         ]
       },
       {
         "stats": [
-          "On Roll:\\n+150% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+150% Critical Chance on Weak Point Hits for 4s"
         ]
       },
       {
         "stats": [
-          "On Roll:\\n+200% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+200% Critical Chance on Weak Point Hits for 4s"
         ]
       },
       {
         "stats": [
-          "On Roll:\\n+250% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+250% Critical Chance on Weak Point Hits for 4s"
         ]
       },
       {
         "stats": [
-          "On Roll:\\n+300% Critical Chance on Weakpoint Hits for 4s"
+          "On Roll:\\n+300% Critical Chance on Weak Point Hits for 4s"
         ]
       }
     ]
@@ -5238,6 +5615,56 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+    "name": "Magus Phase",
+    "image_name": "ArcaneTauM.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Operator Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "operator",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 1% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      },
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 2% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      },
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 3% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      },
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 4% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      },
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 5% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      },
+      {
+        "stats": [
+          "On Void Sling: Each enemy passed through deals Damage equal to 6% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidMode",
     "name": "Magus Repair",
     "image_name": "SolarisMagusRepair.png",
@@ -5851,7 +6278,7 @@
     "polarities": [],
     "tags": [],
     "compat_name": "melee",
-    "rarity": "Common",
+    "rarity": "Uncommon",
     "tradable": true,
     "max_rank": 5,
     "level_stats": [
@@ -5951,7 +6378,7 @@
     "polarities": [],
     "tags": [],
     "compat_name": "melee",
-    "rarity": "Common",
+    "rarity": "Uncommon",
     "tradable": true,
     "max_rank": 5,
     "level_stats": [
@@ -5983,6 +6410,56 @@
       {
         "stats": [
           "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+    "name": "Melee Scourge",
+    "image_name": "ArcaneTauF.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Melee Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "melee",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 2 random Status Effects as long as Combo Count is less than 5x"
+        ]
+      },
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 3 random Status Effects as long as Combo Count is less than 5x"
+        ]
+      },
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 4 random Status Effects as long as Combo Count is less than 5x"
+        ]
+      },
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 5 random Status Effects as long as Combo Count is less than 5x"
+        ]
+      },
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 6 random Status Effects as long as Combo Count is less than 5x"
+        ]
+      },
+      {
+        "stats": [
+          "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x"
         ]
       }
     ]
@@ -6618,6 +7095,56 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+    "name": "Primary Darkshot",
+    "image_name": "ArcaneTauH.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Primary Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "primary",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +50% Critical Chance for 4 seconds."
+        ]
+      },
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +100% Critical Chance for 8 seconds."
+        ]
+      },
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +150% Critical Chance for 12 seconds."
+        ]
+      },
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +200% Critical Chance for 16 seconds."
+        ]
+      },
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +250% Critical Chance for 20 seconds."
+        ]
+      },
+      {
+        "stats": [
+          "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
     "name": "Primary Deadhead",
     "image_name": "ArcaneProjectionSteelPathPrecisionHeadshotB.png",
@@ -6637,32 +7164,32 @@
     "level_stats": [
       {
         "stats": [
-          "On Headshot Kill:\\n+20% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+20% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Headshot Kill:\\n+40% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+40% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Headshot Kill:\\n+60% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+60% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Headshot Kill:\\n+80% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+80% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Headshot Kill:\\n+100% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+100% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Headshot Kill:\\n+120% Damage for 24s. Stacks up to 3x.\\n+30% to Headshot Multiplier\\n-50% Weapon Recoil",
+          "On Weak Point Kill:\\n+120% Damage for 24s. Stacks up to 3x.\\n+30% to Headshot Multiplier\\n-50% Weapon Recoil",
           "+30% to Headshot Multiplier",
           "-50% Weapon Recoil"
         ]
@@ -7282,6 +7809,56 @@
     ]
   },
   {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+    "name": "Secondary Dauntless",
+    "image_name": "ArcaneTauD.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Secondary Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "secondary",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "Consume 3 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      },
+      {
+        "stats": [
+          "Consume 6 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      },
+      {
+        "stats": [
+          "Consume 9 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      },
+      {
+        "stats": [
+          "Consume 12 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      },
+      {
+        "stats": [
+          "Consume 15 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      },
+      {
+        "stats": [
+          "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+        ]
+      }
+    ]
+  },
+  {
     "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
     "name": "Secondary Deadhead",
     "image_name": "ArcaneProjectionSteelPathPrecisionHeadshotA.png",
@@ -7301,32 +7878,32 @@
     "level_stats": [
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+20% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+20% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+40% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+40% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+60% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+60% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+80% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+80% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+100% Damage for 24s. Stacks up to 3x."
+          "On Weak Point Kill:\\n+100% Damage for 24s. Stacks up to 3x."
         ]
       },
       {
         "stats": [
-          "On Precision Headshot Kill:\\n+120% Damage for 24s. Stacks up to 3x.\\n+30% to Headshot Multiplier\\n-50% Weapon Recoil",
+          "On Weak Point Kill:\\n+120% Damage for 24s. Stacks up to 3x.\\n+30% to Headshot Multiplier\\n-50% Weapon Recoil",
           "+30% to Headshot Multiplier",
           "-50% Weapon Recoil"
         ]
@@ -7837,6 +8414,112 @@
       {
         "stats": [
           "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to x8."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+    "name": "Secondary Targe",
+    "image_name": "ArcaneTauB.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Secondary Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "secondary",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +8% of max Shields."
+        ]
+      },
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +16% of max Shields."
+        ]
+      },
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +24% of max Shields."
+        ]
+      },
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +32% of max Shields."
+        ]
+      },
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +40% of max Shields."
+        ]
+      },
+      {
+        "stats": [
+          "On Shield Break:\\nFor 3s, Weak Point kills restore +48% of max Shields."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+    "name": "Shotgun Chipflip",
+    "image_name": "ArcaneTauJ.png",
+    "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+    "domain": "arcane",
+    "kind": "arcane",
+    "family": "arcane",
+    "category": "Arcanes",
+    "type": "Primary Arcane",
+    "mastery_req": 0,
+    "polarities": [],
+    "tags": [],
+    "compat_name": "primary",
+    "rarity": "Rare",
+    "tradable": true,
+    "max_rank": 5,
+    "level_stats": [
+      {
+        "stats": [
+          "Weak Point hits with 8 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 8 pellets: +150% Critical Hit Damage for 5s"
+        ]
+      },
+      {
+        "stats": [
+          "Weak Point hits with 7 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 7 pellets: +150% Critical Hit Damage for 5s"
+        ]
+      },
+      {
+        "stats": [
+          "Weak Point hits with 6 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 6 pellets: +150% Critical Hit Damage for 5s"
+        ]
+      },
+      {
+        "stats": [
+          "Weak Point hits with 5 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 5 pellets: +150% Critical Hit Damage for 5s"
+        ]
+      },
+      {
+        "stats": [
+          "Weak Point hits with 4 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 4 pellets: +150% Critical Hit Damage for 5s"
+        ]
+      },
+      {
+        "stats": [
+          "Weak Point hits with 3 pellets: +150% Critical Hit Chance for 5s.",
+          "Non-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s"
         ]
       }
     ]
