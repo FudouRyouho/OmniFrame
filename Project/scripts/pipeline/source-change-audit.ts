@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
+import type { DataGap } from './data-gaps.ts'
+
 export interface SourcePatchlogLike {
   name?: string | null
   date?: string | null
@@ -39,12 +41,16 @@ export interface SourceChangeAuditDelta {
   changedLastSourceUpdate: number
   unchangedItems: number
   possibleChanges: number
+  /** Nombres de `removedItems`: lo que la fuente dejó de traer. */
+  removedNames: string[]
 }
 
 export interface SourceChangeAuditReport<TKind extends string = string> {
   generatedAt: string
   totalItems: number
   delta: SourceChangeAuditDelta
+  /** Lo que falta hoy (ver `data-gaps.ts`), no lo que cambió desde la corrida anterior. */
+  dataGaps: DataGap[]
   items: Record<string, SourceChangeAuditItem<TKind>>
 }
 
@@ -199,7 +205,9 @@ export function buildSourceChangeAuditReport<
       changedLastSourceUpdate: 0,
       unchangedItems: params.generatedEntries.length,
       possibleChanges: 0,
+      removedNames: [],
     },
+    dataGaps: [],
     items: reportItems,
   }
 }
@@ -224,6 +232,7 @@ export function computeAuditDelta<TKind extends string>(
       changedLastSourceUpdate: 0,
       unchangedItems: current.totalItems,
       possibleChanges: 0,
+      removedNames: [],
     }
   }
 
@@ -233,7 +242,7 @@ export function computeAuditDelta<TKind extends string>(
   const currentKeys = Object.keys(currentItems)
 
   let newItems = 0
-  let removedItems = 0
+  const removedNames: string[] = []
   let changedFingerprint = 0
   let changedLastSourceUpdate = 0
   let unchangedItems = 0
@@ -265,7 +274,7 @@ export function computeAuditDelta<TKind extends string>(
 
   for (const key of previousKeys) {
     if (!(key in currentItems)) {
-      removedItems += 1
+      removedNames.push(previousItems[key].name)
     }
   }
 
@@ -275,11 +284,12 @@ export function computeAuditDelta<TKind extends string>(
     previousTotalItems: previous.totalItems,
     currentTotalItems: current.totalItems,
     newItems,
-    removedItems,
+    removedItems: removedNames.length,
     changedFingerprint,
     changedLastSourceUpdate,
     unchangedItems,
-    possibleChanges: newItems + removedItems + changedFingerprint + changedLastSourceUpdate,
+    possibleChanges: newItems + removedNames.length + changedFingerprint + changedLastSourceUpdate,
+    removedNames,
   }
 }
 
@@ -301,6 +311,7 @@ export async function createSourceChangeAuditReport<TKind extends string, TPaylo
   reportFilePath: string
   sourceItems: SourceItemForAudit[]
   generatedEntries: GeneratedAuditEntryForAudit<TPayload, TKind>[]
+  dataGaps: DataGap[]
 }): Promise<SourceChangeAuditReport<TKind>> {
   const previousAuditReport = await readPreviousAuditReport<TKind>(params.reportFilePath)
 
@@ -309,6 +320,7 @@ export async function createSourceChangeAuditReport<TKind extends string, TPaylo
     generatedEntries: params.generatedEntries,
   })
 
+  sourceChangeAuditReport.dataGaps = params.dataGaps
   sourceChangeAuditReport.delta = computeAuditDelta(previousAuditReport, sourceChangeAuditReport)
 
   return sourceChangeAuditReport

@@ -34,6 +34,7 @@ import {
   type SourceItem,
 } from './pipeline/runtime-data-artifacts.ts'
 import { persistArtifacts } from './pipeline/persist-artifacts.ts'
+import { findDataGaps, readOverrides, reportDataGaps, type DataGap } from './pipeline/data-gaps.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -101,6 +102,7 @@ function reportEnemyBuildState(enemies: GeneratedEnemy[], state: EnemyBuildState
 async function persistSourceChangeAuditReport(params: {
   sourceItems: SourceItem[]
   artifacts: RuntimeDataArtifacts
+  dataGaps: DataGap[]
 }): Promise<void> {
   const generatedAuditEntries: Array<GeneratedAuditEntryForAudit<unknown, string>> = [
     ...buildAuditEntries(params.artifacts.warframes),
@@ -126,6 +128,7 @@ async function persistSourceChangeAuditReport(params: {
     reportFilePath: sourceChangeAuditReportPath,
     sourceItems: params.sourceItems,
     generatedEntries: generatedAuditEntries,
+    dataGaps: params.dataGaps,
   })
 
   await writeSourceChangeAuditReport(sourceChangeAuditReportPath, sourceChangeAuditReport, true)
@@ -137,6 +140,7 @@ async function persistSourceChangeAuditReport(params: {
     console.log(`  · delta.changedLastSourceUpdate = ${sourceChangeAuditReport.delta.changedLastSourceUpdate}`)
     console.log(`  · delta.newItems = ${sourceChangeAuditReport.delta.newItems}`)
     console.log(`  · delta.removedItems = ${sourceChangeAuditReport.delta.removedItems}`)
+    for (const name of sourceChangeAuditReport.delta.removedNames) console.log(`    · ${name}`)
   }
 }
 
@@ -197,6 +201,7 @@ async function reportImageAssetCoverage(artifacts: RuntimeDataArtifacts): Promis
 }
 
 async function main(): Promise<void> {
+  const overrides = await readOverrides(outDir)
   const artifacts = buildRuntimeDataArtifacts({
     sourceItems,
     arcaneNormalizationState,
@@ -206,8 +211,10 @@ async function main(): Promise<void> {
   })
 
   await persistRuntimeDataArtifacts(artifacts)
-  await persistSourceChangeAuditReport({ sourceItems, artifacts })
+  const dataGaps = findDataGaps(overrides, artifacts)
+  await persistSourceChangeAuditReport({ sourceItems, artifacts, dataGaps })
   await reportImageAssetCoverage(artifacts)
+  reportDataGaps(dataGaps)
 
   console.log('Done.')
 }
