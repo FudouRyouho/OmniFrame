@@ -58,8 +58,7 @@ const getImageUrls = async (things: Record<string, { Image?: string }>): Promise
   }
 
   const urlRequests = titleBatches.map(async (titleBatch) => {
-    const params = ['action=query', `titles=${titleBatch.join('|')}`, 'prop=imageinfo', 'iiprop=url', 'format=json'];
-    const request = new fetch.Request(`https://wiki.warframe.com/api.php?${params.join('&')}`);
+    const request = new fetch.Request(imageQueryUrl(titleBatch));
     const d = await fetch(request);
     if (!d.ok) {
       throw new Error(`Image URL fetch failed: ${String(d.status)} ${d.statusText}`);
@@ -67,22 +66,35 @@ const getImageUrls = async (things: Record<string, { Image?: string }>): Promise
     return await d.json();
   });
 
-  const res = await Promise.all(urlRequests);
+  return readImageUrls(await Promise.all(urlRequests), titleBatches);
+};
+
+// Titles are encoded: a `&` in a file name would otherwise cut the list short without any error.
+export const imageQueryUrl = (titles: string[]): string => {
+  const params = { action: 'query', titles: titles.join('|'), prop: 'imageinfo', iiprop: 'url', format: 'json' };
+  return `https://wiki.warframe.com/api.php?${String(new URLSearchParams(params))}`;
+};
+
+// A 200 answer can still be an error or a partial one; taking it would drop images without a word.
+export const readImageUrls = (answers: any[], batches: string[][]): Record<string, string> => {
   const urls: Record<string, string> = {};
-  res.forEach((data: any) => {
+  answers.forEach((data: any, index: number) => {
+    const incomplete = (): Error => new Error(`Image URL answer incomplete: ${JSON.stringify(data).slice(0, 200)}`);
     const pages = data?.query?.pages;
-    if (pages) {
-      Object.keys(pages).forEach((id) => {
-        if (parseInt(id, 10) > -1) {
-          const page = pages[id];
-          const title = page?.title?.replace('File:', '');
-          const imageInfo = page?.imageinfo?.[0];
-          if (title && imageInfo?.url) {
-            urls[title] = imageInfo.url;
-          }
-        }
-      });
-    }
+    if (data?.error || data?.continue || !pages) throw incomplete();
+    const normalized = new Map((data.query.normalized ?? []).map((n: any) => [n.from, n.to]));
+    const answered = new Set(Object.values(pages).map((page: any) => page?.title));
+    const lost = batches[index]?.find((title) => !answered.has(normalized.get(title) ?? title));
+    if (lost) throw new Error(`Image URL answer incomplete: no answer for ${lost}`);
+    Object.keys(pages).forEach((id) => {
+      if (parseInt(id, 10) > -1) {
+        const page = pages[id];
+        const title = page?.title?.replace('File:', '');
+        const imageInfo = page?.imageinfo?.[0];
+        if (!title || !imageInfo?.url) throw incomplete();
+        urls[title] = imageInfo.url;
+      }
+    });
   });
   return urls;
 };
@@ -154,16 +166,15 @@ export default class WikiaDataScraper<T extends { name: string }> {
         }
       });
     } else if (this.urls?.length) {
-      await Promise.all(
-        this.urls.map(async (url) => {
-          const luaData = await getLuaData(url);
-          const jTemp = await convertLuaDataToJson(luaData, this.luaObjectName);
-          jsonData[`${this.luaObjectName}s`] = {
-            ...jsonData[`${this.luaObjectName}s`],
-            ...jTemp,
-          };
-        })
+      const tables = await Promise.all(
+        this.urls.map(async (url) => convertLuaDataToJson(await getLuaData(url), this.luaObjectName))
       );
+      tables.forEach((jTemp) => {
+        jsonData[`${this.luaObjectName}s`] = {
+          ...jsonData[`${this.luaObjectName}s`],
+          ...jTemp,
+        };
+      });
     }
     const luaObjectsData = jsonData[`${this.luaObjectName}s`];
     if (luaObjectsData?.[`${this.luaObjectName}s`]) {
