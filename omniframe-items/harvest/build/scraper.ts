@@ -299,14 +299,9 @@ class Scraper {
   async generateRelicData(): Promise<TitaniaRelic[] | undefined> {
     const bar = new Progress('Generating Relic Data', 1);
     const relicGenerator = new RelicGenerator();
-    try {
-      const relicData = await relicGenerator.generate();
-      bar.tick();
-      return relicData;
-    } catch (e) {
-      console.error(e);
-      return undefined;
-    }
+    const relicData = await relicGenerator.generate();
+    bar.tick();
+    return relicData;
   }
 }
 

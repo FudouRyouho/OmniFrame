@@ -96,3 +96,25 @@ export function writeAll(files) {
     for (const [temp] of staged) rmSync(temp, { force: true })
   }
 }
+
+/** Raw inputs that are empty on purpose. */
+export const EMPTY_ON_PURPOSE = { 'wikia.ducats': 'the trimmed scraper does not request ducats' }
+
+/** Zero records is a failure. Takes the raw harvest inputs by name, before they are parsed. */
+export function checkRawInputs(inputs) {
+  for (const [name, data] of Object.entries(inputs)) {
+    if (EMPTY_ON_PURPOSE[name]) continue
+    const count = data && typeof data === 'object' ? Object.keys(data).length : 0
+    if (!count) throw new InputError('Input has zero records', name, 'pnpm run build:raw')
+  }
+}
+
+/** What the parser produced, checked before any of it is written. `Enemy` is a copied snapshot. */
+export function checkCategories(categories) {
+  for (const name of CATEGORIES) {
+    if (name === 'Enemy') continue
+    const file = `${name}.json`
+    if (!categories[name]) throw new InputError('Missing input', file, 'pnpm run build:raw')
+    checkShape(categories[name], CATEGORY_SHAPE, file, 'pnpm run build:raw')
+  }
+}

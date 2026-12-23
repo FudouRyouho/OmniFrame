@@ -16,6 +16,7 @@
 // `bootstrapHarvestData` crea ese directorio (ignorado por git) ANTES de importarlos, por eso los
 // imports de abajo son dinámicos.
 import fs from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 
 import { bootstrapHarvestData } from './harvest-data.ts'
@@ -23,7 +24,7 @@ import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
 import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
 import { writeInputReport } from './lib/input-shape.mjs'
-import { CATEGORIES } from '../contract.mjs'
+import { CATEGORIES, EMPTY_ON_PURPOSE, checkCategories, checkRawInputs, writeAll } from '../contract.mjs'
 import type {
   ApiCategory,
   CategoryData,
@@ -188,8 +189,11 @@ async function saveJson(
     return res === 0 ? a.uniqueName.localeCompare(b.uniqueName) : res
   }
 
+  checkCategories(categories)
+
   const skipped: string[] = []
   const stale: string[] = []
+  const files: [string, string][] = []
   for (const category of Object.keys(categories)) {
     const categoryData = categories[category]
     if (!categoryData) continue
@@ -198,8 +202,9 @@ async function saveJson(
       continue
     }
     const data = categoryData.sort(sort)
-    await fs.writeFile(new URL(`${category}.json`, jsonDir), JSON.stringify(JSON.parse(stringify(data))))
+    files.push([fileURLToPath(new URL(`${category}.json`, jsonDir)), JSON.stringify(JSON.parse(stringify(data)))])
   }
+  writeAll(files)
 
   // `All.json` (57 MB) tampoco se emite: es el agregado de todo lo anterior y **nadie lo lee** — el
   // loader lo excluye explícitamente, porque cargarlo duplicaría cada ítem. `i18n.json` (50 MB)
@@ -305,6 +310,7 @@ async function main(): Promise<void> {
     patchlogs: (raw.patchlogs as unknown as { posts: unknown }).posts,
     relics: raw.relics,
   }
+  checkRawInputs(inputs)
   const measured = structuredClone(inputs)
 
   console.log('· parseando…')
@@ -317,12 +323,13 @@ async function main(): Promise<void> {
 
   console.log(`· G-1: puncture↔slash corregido en ${fixPhysicalDamage(data)} ítems`)
 
+  const { skipped, stale } = await saveJson(data)
   // El fósil se copia como categoría suelta: el parser no produce la categoría `Enemy`.
   await passthroughFossilEnemies()
-  const { skipped, stale } = await saveJson(data)
   for (const category of EMITTED) measured[`emitted.${category}`] = data[category]
   measured['emitted.Enemy'] = JSON.parse(await fs.readFile(new URL('Enemy.json', jsonDir), 'utf8'))
   await writeInputReport(new URL('reports/inputs-raw.json', dataDir), measured, {
+    ...EMPTY_ON_PURPOSE,
     'emitted.Enemy': 'frozen 2019 copy: DE no longer publishes ExportEnemies (#99)',
   })
   await fs.writeFile(new URL('warnings.json', dataDir), stringify(parsed.warnings))
@@ -341,4 +348,9 @@ async function main(): Promise<void> {
   if (stale.length) console.log(`· purgadas de builds anteriores: ${stale.sort().join(' · ')}`)
 }
 
-await main()
+try {
+  await main()
+} catch (error) {
+  console.error(`✗ raw harvest failed. ${(error as Error).message}`)
+  process.exit(1)
+}
