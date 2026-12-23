@@ -74,3 +74,23 @@ export function enrichItems(items, { fields = false } = {}) {
   }
   return items
 }
+
+/**
+ * Cuenta el spread cosechado y nombra el que ningún ítem puede recibir. `enrichItems` recorre los
+ * ítems, no la cosecha: un arma de la wiki que el raw no trae no deja rastro si no se busca (#103).
+ *
+ * @param {Iterable<any>} items
+ * @returns {{ total: number, withoutItem: { uniqueName: string, attack: string }[] }}
+ */
+export function measureHarvestedSpread(items) {
+  const known = new Set(Array.from(items, (item) => item?.uniqueName))
+  let total = 0
+  const withoutItem = []
+  for (const [uniqueName, { attackSpread }] of Object.entries(loadCache('weapons'))) {
+    for (const attack of Object.keys(attackSpread ?? {})) {
+      total += 1
+      if (!known.has(uniqueName)) withoutItem.push({ uniqueName, attack })
+    }
+  }
+  return { total, withoutItem }
+}

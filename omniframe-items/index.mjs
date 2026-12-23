@@ -20,7 +20,7 @@
 import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CATEGORIES, CATEGORY_SHAPE, InputError, readOptional, readRequired } from './contract.mjs'
-import { enrichItems } from './enrich.mjs'
+import { enrichItems, measureHarvestedSpread } from './enrich.mjs'
 
 const JSON_DIR = fileURLToPath(new URL('./data/json/', import.meta.url))
 const CACHE_FILE = fileURLToPath(new URL('./data/cache/.export.json', import.meta.url))
@@ -67,5 +67,6 @@ export default class Items extends Array {
     this.versions = readOptional(CACHE_FILE, {}, 'pnpm run build:raw')
 
     enrichItems(this, { fields: true })
+    this.harvestedSpread = measureHarvestedSpread(this)
   }
 }

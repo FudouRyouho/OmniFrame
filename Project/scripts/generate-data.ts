@@ -44,7 +44,8 @@ const sourceChangeAuditReportPath = path.join(auditDir, 'source-change-report.js
 await fs.mkdir(outDir, { recursive: true })
 await fs.mkdir(auditDir, { recursive: true })
 
-const sourceItems = Array.from(new Items()) as SourceItem[]
+const items = new Items()
+const sourceItems = Array.from(items) as SourceItem[]
 
 const arcaneNormalizationState = createArcaneNormalizationState()
 const weaponNormalizationState = createWeaponNormalizationState()
@@ -59,7 +60,7 @@ async function persistRuntimeDataArtifacts(artifacts: RuntimeDataArtifacts): Pro
   reportPolarityNormalizationState(polarityNormalizationState)
 
   console.log(`✓ weapons.json — ${artifacts.weapons.length} weapons`)
-  reportWeaponNormalizationState(weaponNormalizationState)
+  reportWeaponNormalizationState(weaponNormalizationState, items.harvestedSpread)
 
   console.log(`✓ mods.json — ${artifacts.mods.length} mods (Flawed excluidos)`)
 

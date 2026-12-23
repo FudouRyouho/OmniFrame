@@ -4,7 +4,7 @@ Rol: "Los módulos Lua de la wiki como fuente ajena — cuáles siguen vivos, cu
 Impacto_ID: "S-WikiMod"
 Fidelidad_Fisica: "references/wiki/sources/"
 Fecha_de_creacion: "2026-07-31"
-Fecha_de_actualizacion: "2026-07-31"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Módulos Lua de la wiki
@@ -142,6 +142,19 @@ El join se hace por `AttackName` porque es el único identificador que ambos lad
 (verificado: **0** nombres duplicados dentro de un arma). Lo que sobra se denuncia al generar en vez
 de descartarse: hoy son 17 entradas, **todas** modulares (`attacks: []` de nuestro lado) — el mismo
 `OQ-DATA-14` de arriba, ahora con tripwire. De los 620 cosechados aterrizan **556**.
+
+**Los que no aterrizan, por motivo.** La generación los informa por separado y sin bloquear: la wiki
+trae armas que el proyecto no modela, y eso no es una falla. Una cosecha posterior a la del dataset
+commiteado dio 67 de 629:
+
+| Motivo en el reporte | Spreads | Qué son |
+|---|---:|---|
+| sin ataque que lo reciba | 17 | piezas modulares, `attacks: []` de nuestro lado |
+| de ítems que no se emiten como arma | 42 | 16 de torretas Photor del Railjack, que van a `vehicles.json`, y 26 de armas que están en el raw pero ningún dataset de armas selecciona, casi todas exaltadas |
+| de armas que la fuente no trae | 8 | Thermian RPG, Enkaus y Lizzie |
+
+El reporte cierra la cuenta contra el total cosechado: si aparece otra vía por la que se pierdan, la
+diferencia se denuncia.
 
 El modelado del efecto es otra cosa y sigue abierto: qué nodo lo consume y cómo un `+X%` de precisión
 mueve el cono vive en `OQ-ENGINE-7` (materialización de `WEAPON_ADD_ACCURACY`).
