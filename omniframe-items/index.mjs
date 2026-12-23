@@ -17,8 +17,9 @@
 // el raw, a propósito: materializarlo haría que nuestro `data/json` dejara de ser comparable con el de
 // upstream y perderíamos `build/diff-raw.mjs` como árbitro. Se materializa cuando el árbitro pase a
 // ser el dataset (misma razón por la que G-1 espera).
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { CATEGORIES, CATEGORY_SHAPE, InputError, readOptional, readRequired } from './contract.mjs'
 import { enrichItems } from './enrich.mjs'
 
 const JSON_DIR = fileURLToPath(new URL('./data/json/', import.meta.url))
@@ -27,27 +28,18 @@ const CACHE_FILE = fileURLToPath(new URL('./data/cache/.export.json', import.met
 // `All` es el agregado (duplicaría todo) e `i18n` no es una categoría de ítems.
 const NOT_A_CATEGORY = new Set(['All', 'i18n'])
 
-const readJson = (path, fallback) => {
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'))
-  } catch {
-    return fallback
-  }
-}
-
 function listCategories() {
   if (!existsSync(JSON_DIR)) {
     // Ruidoso a propósito. Un dataset ausente que degrada en silencio es el modo de falla que nos
     // costó meses detectar con el fósil de Enemy.json: se lee dato viejo creyendo que es fresco.
-    throw new Error(
-      `omniframe-items: no existe ${JSON_DIR}.\n` +
-        `El raw propio no se generó todavía. Correr:  npm run build:raw  (en omniframe-items/)`,
-    )
+    throw new InputError('Missing input', JSON_DIR, 'pnpm run build:raw')
   }
-  return readdirSync(JSON_DIR)
+  const found = readdirSync(JSON_DIR)
     .filter((f) => f.endsWith('.json'))
     .map((f) => f.slice(0, -'.json'.length))
     .filter((f) => !NOT_A_CATEGORY.has(f))
+  // Una categoría requerida que falta se pide igual, para que la lectura la nombre.
+  return [...new Set([...found, ...CATEGORIES])]
     .sort() // El orden de `readdirSync` depende del filesystem. Sin esto el orden de los ítems en
     // `public/data` baila entre máquinas y `git diff` deja de servir como árbitro: 40.000 líneas de
     // reordenamiento tapan el cambio real de un stat.
@@ -67,18 +59,12 @@ export default class Items extends Array {
 
     for (const category of wanted) {
       if (this.options.ignoreEnemies && category === 'Enemy') continue
-      for (const item of readJson(`${JSON_DIR}${category}.json`, [])) this.push(item)
-    }
-
-    if (this.length === 0) {
-      throw new Error(
-        `omniframe-items: ${JSON_DIR} existe pero no produjo ítems (${categories.length} categorías).\n` +
-          `Build incompleto o interrumpido. Correr:  npm run build:raw  (en omniframe-items/)`,
-      )
+      const items = readRequired(`${JSON_DIR}${category}.json`, CATEGORY_SHAPE, 'pnpm run build:raw')
+      for (const item of items) this.push(item)
     }
 
     // Sello de versión de la fuente: el hash del manifest de DE con el que se construyó este raw.
-    this.versions = readJson(CACHE_FILE, {})
+    this.versions = readOptional(CACHE_FILE, {}, 'pnpm run build:raw')
 
     enrichItems(this, { fields: true })
   }

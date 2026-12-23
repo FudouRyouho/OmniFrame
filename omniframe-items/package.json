@@ -18,7 +18,7 @@
     "census": "node build/census-fields.mjs",
     "images:pilot": "node build/image-assets.mjs",
     "snapshot:manifest": "node build/manifest-snapshot.mjs",
-    "test:inputs": "node --test build/lib/input-shape.test.mjs",
+    "test:inputs": "node --test build/lib/input-shape.test.mjs build/lib/input-contract.test.mjs",
     "test:wiki": "node --test build/wikia/luaData.test.mjs build/wikia/prime-vault.test.mjs",
     "test:images": "node --test build/image-assets.test.mjs build/image-cache.test.mjs build/image-wiki.test.mjs build/manifest-snapshot.test.mjs build/image-identity.test.mjs build/image-judge.e2e.test.mjs build/image-exceptions.test.mjs",
     "pilot:weapons": "node build/weapons-pilot.mjs",
