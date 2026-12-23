@@ -4,14 +4,21 @@
 
 ---
 
-### v0.0.4 — Engine Core + Data Pipeline *(en desarrollo)*
+### v0.1.0 — Datos reproducibles
+
+- **Datos**: al día con la Update 45, con Brysko, Narin y sus armas.
+- **Pipeline**: un checkout limpio instala, cosecha, genera los datos y descarga las imágenes sin depender de otro repositorio.
+- **Verificación**: un solo comando corre todos los controles en un contenedor limpio.
+- **Faltantes**: la generación no se frena; los lista y cada uno tiene su issue.
+
+---
+
+### v0.0.4 — Engine Core + Data Pipeline
 
 - **Engine**: Motor de simulación funcional en capas (hidratación, resolución, combate). `ModRepository` e `IncarnonRepository` operativos con perks Incarnon Genesis.
 - **Data**: Pipeline de overrides completo — armas, arcanes, mods exilus, incarnon, archon shards.
 - **Semantic**: Vocabulario canónico de conditions (~104 tokens, 4 capas L1–L4) y upgrade tokens (taxonomía D-6).
 - **Tests**: Gold standard contra valores reales del juego — 33 tests passing (Aklex Prime, Cedo Prime).
-
-**Meta de cierre:** Cedo Prime con mods galvanizados (stacks máximos) + un arma Incarnon simple — ambos verificados contra valores reales del juego.
 
 ---
 
