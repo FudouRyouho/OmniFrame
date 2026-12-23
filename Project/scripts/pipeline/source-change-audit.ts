@@ -289,7 +289,10 @@ export async function readPreviousAuditReport<TKind extends string>(
   try {
     const raw = await fs.readFile(reportFilePath, 'utf8')
     return JSON.parse(raw) as SourceChangeAuditReport<TKind>
-  } catch {
+  } catch (error) {
+    // Optional: without a previous report there is nothing to compare against. A broken one still fails.
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    console.warn(`⚠️  optional input not found: ${reportFilePath}`)
     return null
   }
 }
