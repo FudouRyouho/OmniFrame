@@ -21,10 +21,10 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
+              22.5,
               45,
-              60
+              67.5,
+              90
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -668,12 +668,12 @@
         "values": [
           {
             "base_value": [
-              5,
               10,
-              15,
               20,
-              25,
-              30
+              30,
+              40,
+              50,
+              60
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -1125,12 +1125,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -1179,12 +1179,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -1983,12 +1983,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -2138,12 +2138,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -2273,12 +2273,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -2409,12 +2409,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -2446,12 +2446,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -2807,12 +2807,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -2912,12 +2912,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -2971,12 +2971,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -3363,12 +3363,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -3958,12 +3958,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -4924,12 +4924,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -5253,12 +5253,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -5661,12 +5661,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -6726,12 +6726,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -7625,12 +7625,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -7679,12 +7679,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -7753,12 +7753,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -8783,12 +8783,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -9298,12 +9298,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -9658,12 +9658,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -10364,12 +10364,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -10699,12 +10699,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -10720,12 +10720,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -12058,17 +12058,17 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90,
-              105,
-              120,
-              135,
+              100,
+              125,
               150,
-              165
+              175,
+              200,
+              225,
+              250,
+              275
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -12939,12 +12939,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -12960,12 +12960,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -13261,12 +13261,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -13586,10 +13586,10 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
+              22.5,
               45,
-              60
+              67.5,
+              90
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -13971,12 +13971,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -14144,12 +14144,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -14202,12 +14202,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -14239,12 +14239,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
+              20,
+              40,
               60,
-              75,
-              90
+              80,
+              100,
+              120
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
@@ -15084,12 +15084,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -16030,12 +16030,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
@@ -16150,12 +16150,12 @@
         "values": [
           {
             "base_value": [
-              20,
-              40,
+              30,
               60,
-              80,
-              100,
-              120
+              90,
+              120,
+              150,
+              180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
@@ -17858,12 +17858,12 @@
         "values": [
           {
             "base_value": [
-              15,
-              30,
-              45,
-              60,
+              25,
+              50,
               75,
-              90
+              100,
+              125,
+              150
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
