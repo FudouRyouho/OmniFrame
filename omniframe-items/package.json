@@ -24,7 +24,7 @@
     "snapshot:manifest": "node build/manifest-snapshot.mjs",
     "test": "pnpm run test:inputs && pnpm run test:wiki",
     "test:inputs": "node --test build/lib/input-shape.test.mjs build/lib/input-contract.test.mjs build/lib/wiki-build.test.mjs build/lib/raw-inputs.test.mjs && tsx --test build/lib/wikia-scraper.test.mjs",
-    "test:wiki": "node --test build/wikia/luaData.test.mjs build/wikia/prime-vault.test.mjs",
+    "test:wiki": "node --test build/wikia/luaData.test.mjs build/wikia/WeaponScraper.test.mjs build/wikia/prime-vault.test.mjs",
     "test:images": "node --test build/image-assets.test.mjs build/image-cache.test.mjs build/image-wiki.test.mjs build/manifest-snapshot.test.mjs build/image-identity.test.mjs build/image-judge.e2e.test.mjs build/image-exceptions.test.mjs",
     "pilot:weapons": "node build/weapons-pilot.mjs",
     "stage:weapons": "node build/weapons-stages.mjs"
