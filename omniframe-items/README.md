@@ -111,7 +111,7 @@ El orden es DE, caché DE válida, wiki, excepción declarada y copia previa. La
 inyectado y un servidor HTTP en `127.0.0.1`; verifican dimensiones y píxeles decodificados. Incluye pruebas
 de la CLI pública (salida, stderr, exit code, no sobrescribir, Sonar omitida). Las dos pruebas de la
 cadena real (jpeg/png) **fallan visiblemente** si faltan los binarios nativos de `imagemin`
-(`jpegtran`, `pngquant`); se ejecutan en Docker.
+(`jpegtran`, `pngquant`); se ejecutan en el contenedor de `node Project/scripts/verify.mjs --images`.
 
 Dependencias nuevas: `sharp`, `imagemin`, `imagemin-jpegtran`, `imagemin-pngquant` (versiones fijadas
 en el lock y usadas en la comparación de la muestra con `warframe-items`).
@@ -227,7 +227,7 @@ seed     → candidato aislado (requiere revisión humana, puede quedar obsoleto
 
 ## Probar (Docker offline, entradas readonly)
 
-La suite usa `/input-project`, `/input-items` y `/workspace/Project/node_modules`; por eso debe ejecutarse en Docker y no hay un script `npm test` para el host. Desde la raíz del checkout, indicá la ruta absoluta de un `omniframe-items` con cosecha local y una imagen ya construida con las dependencias del `Dockerfile` del proyecto. La cosecha no está versionada.
+La suite usa `/input-project`, `/input-items` y `/workspace/Project/node_modules`; por eso debe ejecutarse en Docker y no hay un script `npm test` para el host. Desde la raíz del checkout, indicá la ruta absoluta de un `omniframe-items` con cosecha local y una imagen de Node con las dependencias del workspace instaladas en `/workspace` (`pnpm install --frozen-lockfile`). El repo no versiona un `Dockerfile` para esa imagen, y `verify.mjs` no corre estas pruebas porque necesitan la cosecha, que tampoco está versionada.
 
 ```bash
 ITEMS_CON_COSECHA=/ruta/absoluta/a/omniframe-items

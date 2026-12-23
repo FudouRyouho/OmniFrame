@@ -18,7 +18,9 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'jsdom',
+    // Ningún test usa el DOM, y levantar jsdom por archivo triplicaba la duración de la suite. Un test
+    // de componentes lo pide con `// @vitest-environment jsdom`.
+    environment: 'node',
     globals: true,
     setupFiles: ['./src/test-setup.ts'],
     exclude: [
