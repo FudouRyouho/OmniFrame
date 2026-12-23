@@ -23,6 +23,7 @@ import { FAILED_IMAGES } from './failed-images.ts'
 import stringify from '../harvest/build/stringify.ts'
 import { copyFossilEnemies } from './lib/fossil-enemies.mjs'
 import { writeInputReport } from './lib/input-shape.mjs'
+import { CATEGORIES } from '../contract.mjs'
 import type {
   ApiCategory,
   CategoryData,
@@ -168,26 +169,14 @@ function dedupImageNames(data: Record<string, Item[]>, manifest: ImageManifest, 
  * Medido, no supuesto: se rastreó de qué categoría del raw viene cada ítem que termina en
  * `public/data`. Estas 15 lo alimentan; las otras 8 no aportan un solo ítem a ningún artefacto.
  *
+ * La lista vive en `contract.mjs`, que la carga también exige.
+ *
  * ⚠️ **El filtro es de EMISIÓN, no de parseo.** `dedupImageNames` corre antes y sobre *todas* las
  * categorías: es lo que resuelve las colisiones de `imageName` entre ellas. Filtrar aguas arriba
  * cambiaría los `imageName` de lo que sí emitimos y rompería `get-img.mjs`, que lee el `data/img` de
  * upstream por ese nombre.
  */
-const EMITTED = new Set([
-  // armas → weapons.json (Misc aporta las modulares; SentinelWeapons las de compañero)
-  'Primary', 'Secondary', 'Melee', 'Misc', 'SentinelWeapons',
-  'Arch-Gun', 'Arch-Melee', // → archwing-weapons.json
-  'Archwing', 'Railjack', // → vehicles.json (necramechs incluidos)
-  'Warframes', // → warframes.json + vehicles.json
-  'Pets', 'Sentinels', // → companions.json
-  'Mods', 'Arcanes', // → mods.json / arcanes.json
-  'Enemy', // → enemies.json (el fósil; ver gaps.md §G-2)
-
-  // Sin consumidor HOY, se emite igual: es `ExportRegions` — nivel y facción de los 269 nodos del
-  // Star Chart, el único dato de enemigos fresco que sobrevive al fósil. Cuesta 1,2 MB y es el
-  // candidato a anclar el nivel de simulación a misiones reales. Ver gaps.md §G-3.
-  'Node',
-])
+const EMITTED = new Set(CATEGORIES)
 
 /** No se emiten: Fish · Gear · Glyphs · Quests · Relics · Resources · Sigils · Skins (~15 MB). */
 

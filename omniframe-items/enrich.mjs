@@ -5,16 +5,11 @@
 //
 // Merge QUIRÚRGICO: Object.assign sólo agrega los campos cosechados (los perdidos),
 // no pisa lo que la base ya provee.
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { WIKI_SHAPES, readRequired } from './contract.mjs'
 
-function loadCache(name) {
-  try {
-    return JSON.parse(readFileSync(fileURLToPath(new URL(`./data/${name}.json`, import.meta.url)), 'utf8'))
-  } catch {
-    return null
-  }
-}
+const loadCache = (name) =>
+  readRequired(fileURLToPath(new URL(`./data/${name}.json`, import.meta.url)), WIKI_SHAPES[name], 'pnpm run build')
 
 /**
  * Enriquece items in-place. `abilities` es un array (merge por ability.uniqueName);
@@ -29,9 +24,9 @@ function loadCache(name) {
  * @returns {any} items (misma referencia)
  */
 export function enrichItems(items, { fields = false } = {}) {
-  const abilities = loadCache('abilities') || []
+  const abilities = loadCache('abilities')
   const fieldMaps = fields
-    ? [loadCache('weapons'), loadCache('mods'), loadCache('warframes'), loadCache('arcanes')].filter(Boolean)
+    ? [loadCache('weapons'), loadCache('mods'), loadCache('warframes'), loadCache('arcanes')]
     : []
   // ENEMIGOS — merge por NOMBRE, no por uniqueName. El wiki indexa por el path del *Agent*
   // (`.../Desert/BladeSawman`), el export por el del *Avatar* (`.../Avatars/BladeSawmanAvatarLeader`):
@@ -39,9 +34,6 @@ export function enrichItems(items, { fields = false } = {}) {
   // Avatar/AvatarLeader (mismo nombre, distinto uniqueName) reciben la MISMA data wiki — es
   // correcto, son la misma unidad con variante de escuadrón. Ver OQ-DATA-16 fase-2.
   const enemies = fields ? loadCache('enemies') : null
-
-  const hasAbilities = abilities.length > 0
-  if (!fieldMaps.length && !hasAbilities && !enemies) return items
 
   for (const item of items) {
     const key = item?.uniqueName
@@ -69,7 +61,7 @@ export function enrichItems(items, { fields = false } = {}) {
       }
     }
     // Habilidades (merge por ability.uniqueName/name, réplica del hook del fork)
-    if (hasAbilities && Array.isArray(item?.abilities) && item.abilities.length) {
+    if (Array.isArray(item?.abilities) && item.abilities.length) {
       item.abilities = item.abilities.map((ability) => {
         const w = abilities.find(
           (a) => a.uniqueName === ability.uniqueName || a.name === ability.name,

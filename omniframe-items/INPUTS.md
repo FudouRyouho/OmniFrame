@@ -35,3 +35,21 @@ los JSON de ambas cosechas son idénticos byte a byte a los de `master` en la mi
   comparables sin revisar qué filtra cada una.
 - El reporte se sobrescribe: todavía no hay comparación automática entre corridas.
 - Que un campo esté en el 100 % de los registros hoy no prueba que sea obligatorio en la fuente.
+
+## Forma exigida en la carga
+
+Definida en `contract.mjs`: solo los campos que nuestro código lee y que estaban en el 100 % de los
+registros al medir. Una ausencia, un JSON roto, cero registros o un registro sin esos campos detienen la
+carga con la ruta y el comando que lo regenera.
+
+| Insumo | Campos exigidos |
+|---|---|
+| `data/json/<categoría>.json` (las 16) | `uniqueName`, `name`, `category` |
+| `data/abilities.json` | `name` |
+| `data/weapons.json` | `weaponClass` |
+| `data/mods.json` | `maxRank` |
+| `data/warframes.json` | `energy`, `initialEnergy`, `maxRank`, `playstyle`, `themes` |
+| `data/arcanes.json` | `upgradeTypes` |
+| `data/enemies.json` | `wikiFaction` |
+
+Opcional: `data/cache/.export.json`. Si falta se avisa; si está roto, falla.
