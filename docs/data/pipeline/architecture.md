@@ -80,7 +80,7 @@ prioridad.
 | `pnpm run generate:data` | normalización y JSON + imágenes desde DE |
 | `pnpm run generate:data:json` | sólo los JSON — **no** toca `public/images` |
 | `pnpm run get:img` | sólo las imágenes, contra los JSON ya generados |
-| `pnpm run audit:data` | salud de los 4 pilares taxonómicos en los artefactos |
+| `pnpm run audit:data` | salud de los 4 pilares taxonómicos y números imposibles en los artefactos; falla si encuentra algo |
 | `pnpm run verify:abilities` · `verify:polarity` | conformidad de `ability-stats.override.json` / normalización de polaridad |
 
 Los comandos de la tabla se ejecutan desde `Project/` y **no vuelven a cosechar**. La cosecha se ejecuta antes, desde `omniframe-items/`, con `pnpm run build:raw` (raw) y `pnpm run build` (wiki complementaria). Esa etapa corre en el host y consulta el Public Export y la wiki. Para los requisitos que todavía aporta el clon, ver [OQ-DATA-16](../../governance/open-questions.md#oq-data-16).

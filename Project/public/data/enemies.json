@@ -2823,7 +2823,7 @@
   {
     "unique_name": "/Lotus/Types/Enemies/TennoReplicants/RelayBoss/TennoReplicantEmberAvatar",
     "name": "Ember Specter",
-    "faction": "Orokin",
+    "faction": "Anarchs",
     "base_level": 1,
     "health": 1800,
     "armor": 200,
@@ -4898,7 +4898,7 @@
   {
     "unique_name": "/Lotus/Types/Enemies/TennoReplicants/RelayBoss/TennoReplicantGunslingerAvatarRelayBoss",
     "name": "Mesa Specter",
-    "faction": "Orokin",
+    "faction": "Anarchs",
     "base_level": 1,
     "health": 1800,
     "armor": 200,
@@ -8569,7 +8569,7 @@
   {
     "unique_name": "/Lotus/Types/Enemies/TennoReplicants/RelayBoss/TennoReplicantVoltAvatar",
     "name": "Volt Specter",
-    "faction": "Orokin",
+    "faction": "Anarchs",
     "base_level": 1,
     "health": 1125,
     "armor": 200,

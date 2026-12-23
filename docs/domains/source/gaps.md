@@ -4,7 +4,7 @@ Rol: "Catálogo de gaps y bugs de las fuentes ajenas — síntoma, alcance, repr
 Impacto_ID: "D-Source-Gaps"
 Fidelidad_Fisica: "omniframe-items/build/"
 Fecha_de_creacion: "2026-07-23"
-Fecha_de_actualizacion: "2026-07-23"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Gaps y bugs de la fuente
@@ -162,6 +162,26 @@ No es desactualización: `attacks[0]` es *un modo de disparo*, mientras el expor
 arma. En armas de modo único coinciden 334 de 343.
 
 **Estado: no es un gap.** Cerrado.
+
+---
+
+## G-6 · Daño imposible en componentes modulares
+
+**Síntoma.** `ExportWeapons` publica valores del orden de `4,4e16` en tres posiciones de
+`damagePerShot` (cold, toxin y energyDrain), con `totalDamage: 0`. Parece memoria sin inicializar.
+
+**Alcance.** 180 entradas del export, todas `productCategory: "Pistols"` y sin daño propio: piezas de
+Zaw, Kitgun, compañeros y otros modulares. 131 llegan a `weapons.json`. Antes DE publicaba 0 ahí.
+
+**Reproducir.** Buscar en `ExportWeapons` entradas con algún `damagePerShot` mayor que `1e6`. Si da
+cero, DE lo arregló.
+
+**Impacto acá:** la pieza mostraría un daño de miles de billones, y el engine lo tomaría en una sin
+`attacks[]`.
+
+**Estado: vigente en DE · no llega a nuestro raw.** `dropImpossibleDamage`
+(`omniframe-items/build/lib/impossible-damage.mjs`) quita el `damage` derivado y deja el crudo intacto.
+`audit:data` falla si un número así vuelve a aparecer en los datos publicados.
 
 ---
 

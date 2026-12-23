@@ -243,7 +243,7 @@
       "madurai"
     ],
     "tags": [],
-    "description": "Banshee’s call heralds death. She maintains crowd control and identifies enemy weak points with sonic attacks. Few can hold their position when struck by her force.",
+    "description": "Banshee's call heralds death. She maintains crowd control and identifies enemy weak points with sonic attacks. Few can hold their position when struck by her force.",
     "stats": {
       "health": 270,
       "shield": 270,
@@ -251,7 +251,7 @@
       "energy": 175,
       "sprint_speed": 1.1
     },
-    "passive_description": "Weapon noises are hushed so that enemies cannot hear them.",
+    "passive_description": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max <DT_PUNCTURE_COLOR>Puncture Status Effect. Additionally, Banshee's weapon noise is hushed.",
     "is_prime": false,
     "aura": "madurai",
     "sex": "Female",
@@ -307,7 +307,7 @@
       "energy": 215,
       "sprint_speed": 1.15
     },
-    "passive_description": "Weapon noises are hushed so that enemies cannot hear them.",
+    "passive_description": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max <DT_PUNCTURE_COLOR>Puncture Status Effect. Additionally, Banshee's weapon noise is hushed.",
     "is_prime": true,
     "aura": "madurai",
     "sex": "Female",
@@ -450,6 +450,62 @@
     "subsumed": null,
     "themes": "Monk, Pacifist",
     "tactical": "Lull"
+  },
+  {
+    "id": "/Lotus/Powersuits/Brysko/Brysko",
+    "name": "Brysko",
+    "image_name": "Brysko.png",
+    "unique_name": "/Lotus/Powersuits/Brysko/Brysko",
+    "domain": "warframe",
+    "kind": "warframe",
+    "family": "warframe",
+    "category": "Warframes",
+    "type": "Warframe",
+    "mastery_req": 0,
+    "polarities": [
+      "omni",
+      "vazarin"
+    ],
+    "tags": [],
+    "description": "The name's Brysko. A stranger in his own city, he sticks to the shadows of Fornax backed up only by his hat, his gun, and his hound. Ready to deal a Deadman's Hand at the first sign of trouble.",
+    "stats": {
+      "health": 675,
+      "shield": 200,
+      "armor": 600,
+      "energy": 175,
+      "sprint_speed": 1.1
+    },
+    "passive_description": "CORE RETRIEVER: Upon receiving fatal damage, take control of Laika to collect the sentient cores needed to revive Brysko.",
+    "is_prime": false,
+    "aura": "vazarin",
+    "sex": "Male",
+    "introduced": "Update 45",
+    "wikia_thumbnail": null,
+    "wikia_url": "https://wiki.warframe.com/w/Brysko",
+    "abilities": [
+      {
+        "unique_name": "/Lotus/Powersuits/Brysko/Abilities/BryskoCardsAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Brysko/Abilities/BryskoHoundAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Brysko/Abilities/BryskoGritAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Brysko/Abilities/BryskoRevolverAbility"
+      }
+    ],
+    "passive": "/Lotus/Powersuits/Brysko/Brysko",
+    "max_rank": 30,
+    "playstyle": [
+      "damage",
+      "crowd control"
+    ],
+    "progenitor": "Electricity",
+    "subsumed": "Deadman's Hand",
+    "themes": "Chimera Sentient, Detective Noir, Gambler, Houndmaster",
+    "tactical": "Takedown"
   },
   {
     "id": "/Lotus/Powersuits/Sentient/Sentient",
@@ -727,6 +783,62 @@
     ],
     "progenitor": "Magnetic",
     "subsumed": "Fractured Blast",
+    "themes": "Crystalline, Geode, Mineral Manipulation",
+    "tactical": "Prismatic Gem"
+  },
+  {
+    "id": "/Lotus/Powersuits/Geode/CitrinePrime",
+    "name": "Citrine Prime",
+    "image_name": "CitrinePrime.png",
+    "unique_name": "/Lotus/Powersuits/Geode/CitrinePrime",
+    "domain": "warframe",
+    "kind": "warframe",
+    "family": "prime",
+    "category": "Warframes",
+    "type": "Warframe",
+    "mastery_req": 0,
+    "polarities": [
+      "vazarin",
+      "madurai",
+      "naramon"
+    ],
+    "tags": [],
+    "description": "The crystalline citadel ascends. Citrine Prime captivates with refined radiance, her brilliant gems set within the finest gold filigree.",
+    "stats": {
+      "health": 400,
+      "shield": 270,
+      "armor": 325,
+      "energy": 150,
+      "sprint_speed": 1
+    },
+    "passive_description": "Citrine grants nearby allies |BASE| health regeneration per second. Pick up a Health Orb to increase regeneration by |HPS|, up to a maximum of |MAX|.",
+    "is_prime": true,
+    "aura": "naramon",
+    "sex": "Female",
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": null,
+    "wikia_url": "https://wiki.warframe.com/w/Citrine%2FPrime",
+    "abilities": [
+      {
+        "unique_name": "/Lotus/Powersuits/Geode/Abilities/GeodeShardsAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Geode/Abilities/GeodeShellAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Geode/Abilities/GeodeCrystalAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Geode/Abilities/GeodeGrowthsAbility"
+      }
+    ],
+    "passive": "/Lotus/Powersuits/Geode/CitrinePrime",
+    "max_rank": 30,
+    "playstyle": [
+      "support"
+    ],
+    "progenitor": "Magnetic",
+    "subsumed": null,
     "themes": "Crystalline, Geode, Mineral Manipulation",
     "tactical": "Prismatic Gem"
   },
@@ -1359,7 +1471,7 @@
       "vazarin"
     ],
     "tags": [],
-    "description": "When Frost steps onto the battlefield, enemies experience a chill. Frost’s attacks control crowds, protect objectives, and increase survivability. Wield the biting cold.",
+    "description": "When Frost steps onto the battlefield, enemies experience a chill. Frost's attacks control crowds, protect objectives, and increase survivability. Wield the biting cold.",
     "stats": {
       "health": 270,
       "shield": 455,
@@ -2149,7 +2261,7 @@
       "vazarin"
     ],
     "tags": [],
-    "description": "Strength is Hildryn’s virtue. Her unique high-damage abilities are powered by her Shields, which can be recharged with Energy. Hildryn proves that a strong offense is a good defense.",
+    "description": "Strength is Hildryn's virtue. Her unique high-damage abilities are powered by her Shields, which can be recharged with Energy. Hildryn proves that a strong offense is a good defense.",
     "stats": {
       "health": 180,
       "shield": 1280,
@@ -2264,8 +2376,8 @@
     "tags": [],
     "description": "Hydroid summons the power of the ocean depths. He provides crowd control with aqueous attacks. His enemies will meet a watery demise.",
     "stats": {
-      "health": 270,
-      "shield": 365,
+      "health": 365,
+      "shield": 270,
       "armor": 240,
       "energy": 140,
       "sprint_speed": 1.05
@@ -2319,10 +2431,10 @@
       "naramon"
     ],
     "tags": [],
-    "description": "Command the ocean’s fury with this king of gold and silver. Featuring altered mod polarities for greater customization.",
+    "description": "Command the ocean's fury with this king of gold and silver. Featuring altered mod polarities for greater customization.",
     "stats": {
-      "health": 270,
-      "shield": 550,
+      "health": 550,
+      "shield": 270,
       "armor": 290,
       "energy": 175,
       "sprint_speed": 1.05
@@ -2851,6 +2963,61 @@
       }
     ],
     "passive": "/Lotus/Powersuits/PaxDuviricus/PaxDuviricus",
+    "max_rank": 30,
+    "playstyle": [
+      "damage"
+    ],
+    "progenitor": "Heat",
+    "subsumed": "Wrathful Advance",
+    "themes": "Betrayal, Criminal, Daggered Dax, Knife Block",
+    "tactical": "Storm of Ukko"
+  },
+  {
+    "id": "/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
+    "name": "Kullervo Prime",
+    "image_name": "KullervoPrime.png",
+    "unique_name": "/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
+    "domain": "warframe",
+    "kind": "warframe",
+    "family": "prime",
+    "category": "Warframes",
+    "type": "Warframe",
+    "mastery_req": 0,
+    "polarities": [
+      "madurai",
+      "madurai"
+    ],
+    "tags": [],
+    "description": "The golden promise of Kullervo's origin was cruelly undercut by his treacherous fate. Restore his dignity, and guide him to a new, better destiny.",
+    "stats": {
+      "health": 1005,
+      "shield": 0,
+      "armor": 625,
+      "energy": 200,
+      "sprint_speed": 1.1
+    },
+    "passive_description": "Kullervo boasts +|EFFICIENCY|% Heavy Attack Efficiency and +|WINDUP|% Heavy Attack Wind Up Speed on all melee weapons.",
+    "is_prime": true,
+    "aura": "naramon",
+    "sex": "Male",
+    "introduced": "Update 45",
+    "wikia_thumbnail": null,
+    "wikia_url": "https://wiki.warframe.com/w/Kullervo%2FPrime",
+    "abilities": [
+      {
+        "unique_name": "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxBladesAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxLinkAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxFieldAbility"
+      }
+    ],
+    "passive": "/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
     "max_rank": 30,
     "playstyle": [
       "damage"
@@ -3491,7 +3658,7 @@
       "madurai"
     ],
     "tags": [],
-    "description": "Dazzle the opposition with this golden master of illusion and mayhem. Featuring altered mod polarities allow for greater customization.",
+    "description": "Dazzle the opposition with this golden master of illusion and mayhem. Featuring altered mod polarities for greater customization.",
     "stats": {
       "health": 200,
       "shield": 310,
@@ -3529,6 +3696,62 @@
     "subsumed": null,
     "themes": "Harlequin, Illusionist",
     "tactical": "Sleight of Hand"
+  },
+  {
+    "id": "/Lotus/Powersuits/Duelist/Duelist",
+    "name": "Narin",
+    "image_name": "Narin.png",
+    "unique_name": "/Lotus/Powersuits/Duelist/Duelist",
+    "domain": "warframe",
+    "kind": "warframe",
+    "family": "warframe",
+    "category": "Warframes",
+    "type": "Warframe",
+    "mastery_req": 0,
+    "polarities": [
+      "madurai",
+      "vazarin"
+    ],
+    "tags": [],
+    "description": "Narin descends in swirling eddies, her blade keen and deadly as an icy wind. She wields ice to defend as deftly as her swift rapier strikes.",
+    "stats": {
+      "health": 270,
+      "shield": 550,
+      "armor": 165,
+      "energy": 200,
+      "sprint_speed": 1.1
+    },
+    "passive_description": "Each stack of <DT_FREEZE_COLOR>Cold Status Effect on enemies increase chance to spawn Sangodae pickup by |CHANCE|%, granting <DT_FREEZE_COLOR>Extra Cold Damage on Primary and Secondary weapons for |DURATION|s. Narin also gains Cold Damage for her abilities.",
+    "is_prime": false,
+    "aura": "naramon",
+    "sex": "Female",
+    "introduced": "Update 44.0",
+    "wikia_thumbnail": null,
+    "wikia_url": "https://wiki.warframe.com/w/Narin",
+    "abilities": [
+      {
+        "unique_name": "/Lotus/Powersuits/Duelist/Abilities/DuelistThrustAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Duelist/Abilities/DuelistRiposteAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Duelist/Abilities/DuelistLeapAbility"
+      },
+      {
+        "unique_name": "/Lotus/Powersuits/Duelist/Abilities/DuelistBladeDanceAbility"
+      }
+    ],
+    "passive": "/Lotus/Powersuits/Duelist/Duelist",
+    "max_rank": 30,
+    "playstyle": [
+      "damage",
+      "crowd control"
+    ],
+    "progenitor": "Cold",
+    "subsumed": "Neote",
+    "themes": "Blade Dancer, Red-Crowned Crane, Winter",
+    "tactical": "Hakchum"
   },
   {
     "id": "/Lotus/Powersuits/Necro/Necro",
@@ -3602,7 +3825,7 @@
       "naramon"
     ],
     "tags": [],
-    "description": "Death's new master. Featuring altered mod polarities allow for greater customization.",
+    "description": "Death's new master. Featuring altered mod polarities for greater customization.",
     "stats": {
       "health": 270,
       "shield": 455,
@@ -4444,8 +4667,8 @@
     "type": "Warframe",
     "mastery_req": 0,
     "polarities": [
-      "vazarin",
       "madurai",
+      "naramon",
       "omni"
     ],
     "tags": [],
@@ -5120,7 +5343,7 @@
     "mastery_req": 0,
     "polarities": [
       "vazarin",
-      "madurai",
+      "naramon",
       "omni"
     ],
     "tags": [],
@@ -5688,7 +5911,7 @@
       "madurai"
     ],
     "tags": [],
-    "description": "A proud fighter emerges unscarred by time or malice. Featuring altered mod polarities allow for greater customization.",
+    "description": "A proud fighter emerges unscarred by time or malice. Featuring altered mod polarities for greater customization.",
     "stats": {
       "health": 650,
       "shield": 135,
@@ -5974,7 +6197,7 @@
       "energy": 100,
       "sprint_speed": 0.94999999
     },
-    "passive_description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf’s unique Passive power.",
+    "passive_description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power.",
     "is_prime": false,
     "aura": "vazarin",
     "sex": "Female",
@@ -6031,7 +6254,7 @@
       "energy": 130,
       "sprint_speed": 1.2
     },
-    "passive_description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf’s unique Passive power.",
+    "passive_description": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power.",
     "is_prime": true,
     "aura": "vazarin",
     "sex": "Female",
