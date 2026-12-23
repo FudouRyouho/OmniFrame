@@ -13,9 +13,9 @@
  *   charged:   final = (5.0 + 1.2) × 1 = 6.2   (base innato + total_flat)
  *   partially: final = (0   + 1.2) × 1 = 1.2   (sin innato, solo el mod)
  *
- * Matiz del dato: el raw de Lanka trae `speed: null` / `fire_rate: 0` (arma de carga) →
- * el fire rate base del nodo es 0 y el final queda 0 aunque el bucket reciba +30.
- * Por eso el dual-stat se aserta por bucket (lógica), no por final.
+ * Matiz del dato: el `FireRate` de Lanka es solo el valor del Arsenal (`CalcIgnoresFireRate` en la
+ * wiki) y la base cambia según la cosecha: 0 cuando la fuente traía infinito, 1 desde que trae 1.
+ * Por eso el dual-stat se aserta por bucket (lógica), no por base ni por final.
  * Ref: references/wiki/mechanics/punch-through.md
  */
 import { loadEngineData } from '../bootstrap/engine-data';
@@ -90,10 +90,9 @@ describe('Lanka — recoil por buckets (nodo Capa 4, base sintética 100)', () =
 // El bucket mods_add_pct los suma: 30 − 36 = −6. Demuestra stacking aditivo cross-mod.
 
 describe('Lanka — fire rate: dos dual-stats apilados (por bucket)', () => {
-  it('Shred +30 − Vile Precision 36 = −6 en mods_add_pct (base 0 → final 0, ver JSDoc)', () => {
+  it('Shred +30 − Vile Precision 36 = −6 en mods_add_pct (ver JSDoc)', () => {
     const fr = charged().node('WEAPON_ADD_FIRE_RATE');
     expect(fr.mods_add_pct).toBeCloseTo(-6, 0);
-    expect(fr.base).toBe(0);  // matiz del dato: speed null / fire_rate 0 (arma de carga)
   });
 });
 
@@ -122,7 +121,7 @@ describe('Lanka — borde de C1 (preguntas abiertas)', () => {
   it.todo('C2: barreras impenetrables (Nullifier, Arctic Eximus) ignoran el valor — requiere modelo de target [punch-through.md]');
   it.todo('C2: projectile speed alimenta leading/falloff-range/multishot off-center — geometría balística [projectile-speed.md §Interacciones]');
   it.todo('recoil: ¿clamp de sobre-reducción? −90 + (otro −X) podría dar final < 0; el juego clampea a 0. ¿ley de C1 o presentación de D? [recoil.md; OQ-ENGINE-7]');
-  it.todo('C1-gap: fire rate de armas de carga — raw trae speed:null/fire_rate:0; ¿el juego deriva 1/charge_time? [dato, no engine]');
+  it.todo('C1-gap: fire rate de armas de carga — #129');
 });
 
 // ─── Sniper Shot Combo Counter (3ra mecánica de familia — arch-decisions §10) ─────
