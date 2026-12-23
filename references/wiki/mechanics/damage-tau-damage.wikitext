@@ -10,26 +10,45 @@
 '''{{D|Tau}} Damage''', also known as '''Sentient Damage''', is a special damage type exclusive to only a few [[Sentient]]-related equipments. Similar to {{D|Void}} Damage, it is neutral to all health types, meaning its damage is neither increased or decreased against any target, though Warframes are able to gain {{D|Tau}} Resistance from the [[Set Mods#Umbral Mod Set|Umbral Mod Set]]. Its [[Status Effect]] applies [[Status Chance]] vulnerability.
 
 ==[[Status Effect]]s==
-The status effect of {{D|Tau}} damage is '''Status Chance Vulnerability'''. It increases [[Status Chance]] received from all other status sources by '''10%''' per stack for up to '''10''' stacks and lasts for '''8''' seconds, with each stack having its own duration. Any stacks applied after the 10th will replace the oldest stack.
+The status effect of {{D|Tau}} damage is '''Status Chance Vulnerability'''. It increases [[Status Chance]] received from all other status sources by '''10%''' per stack for up to '''10''' stacks and lasts for '''8''' seconds, with each stack having its own duration. Any stacks applied after the 10th will replace the oldest stack. The effect is multiplicative to the status chance of the source.
 
-*For example: Enemies with 5 stacks (50% Status Chance Vulnerability) will receive 150% the amount of status procs when they are attacked. Enemies with 10 stacks will receive double the amount of status procs.
-
+*''Example: If an enemy with '''5''' Tau stacks is attacked with a weapon that has '''210%''' status chance this would result in a hit with '''315%''' status chance. If that same weapon attacks an enemy with '''10''' stacks it would result in a hit with '''420%''' status chance.
+''
 [[Status Effect#Forced Procs|Forced Procs]] (such as {{Weapon|Hystrix}}'s forced elemental procs) will not create additional procs due to this vulnerability.
 
 ==Tau Sources==
-*[[Sentient]]s
+===Weapons===
+{{Main|:Category:Tau Damage Weapons}}
+{{DamageTypeTable|Tau}}
+<gallery>
+VenatoPrime.png|link=Venato Prime|{{Weapon|Venato Prime}}<br />(Status Effect only)|alt=Venato Prime (Status Effect only)
+</gallery>
+===Enemies===
+*{{Faction|Sentient}}s
 *[[Amalgam#Corpus Amalgams|Corpus Amalgams]]
+
+===Abilities===
+{{#tag:tabber|Caliban =
+{{#tag:tabber|Razor Gyre =
+{{:Razor Gyre}}
+{{!}}-{{!}}Sentient Wrath =
+{{:Sentient Wrath}}
+{{!}}-{{!}}Lethal Progeny =
+{{:Lethal Progeny}}
+{{!}}-{{!}}Fusion Strike =
+{{:Fusion Strike}}
+}}
+{{!}}-{{!}}Trinity =
+{{#tag:tabber|Link=
+''<nowiki>*</nowiki>{{D|Tau}} only via [[Damage Redirection]]''
+{{:Link}}
+}}
+}}
+===Environment===
 *Gates in [[Archon Hunt]]s
-*[[Orowyrm]] in [[The Duviri Paradox]]
-*{{WF|Caliban}}'s ability kit
-**{{A|Razor Gyre}}
-**{{A|Sentient Wrath}}
-**{{A|Lethal Progeny}}
-**{{A|Fusion Strike}}
-*{{Weapon|Venato Prime}} (Status Effect only)
-*{{Weapon|Haalvu}}
-*{{WF|Trinity}}'s {{A|Link}} via [[Damage Redirection]]
-*{{Resource|Vomval Trumpet}}
+*{{Resource|Vomval Trumpet}} in [[Deepmines]]
+**Upon pickup, player weapons inflict {{D|Tau}} Damage.
+*The Orowyrm used during [[The Duviri Paradox]] quest deals {{D|Tau}} Damage against the other Orowyrms.
 
 ==Sources of Tau Resistances==
 
@@ -60,6 +79,8 @@ Tau’s Status Effect inflicts '''Status Chance Vulnerability*''' to enemies aff
 }}
 
 {{DamageNav}}
+[[ru:Урон/Тау]]
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]
+[[Category:Tau Damage]]

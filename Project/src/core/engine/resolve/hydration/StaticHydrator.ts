@@ -224,8 +224,10 @@ export class StaticHydrator {
     // el buff nace en el warframe (source, de donde se lee el scaling × Ability Strength) y
     // aterriza en las ARMAS equipadas (targets, donde vive el pool de facción — Roar es
     // ALL-scope). Corre acá, POST-loop, por la misma razón que los shards: necesita todas
-    // las entidades construidas para conocer los ids de arma. El source-state vivo (duración)
-    // = gate G-a diferido; hoy la ability es asumida-activa (proyección estática, §15).
+    // las entidades construidas para conocer los ids de arma. El source-state vivo = gate G-a
+    // diferido; hoy la ability es asumida-activa (proyección estática, §15) — la duración
+    // declarada SÍ viaja (`ModifierBase.window`), pero nadie la lee: sin `t` en el contexto,
+    // el motor no puede preguntar por vigencia.
     // El destino ya no se precomputa: cada token del `.md` declara su propio `{cuál}` y el repo
     // lo resuelve contra las entidades construidas (`channel-routing`). Un buff de habilidad puede
     // aterrizar en el warframe mismo (`AVATAR_ADD_MOVEMENT_SPEED`), en una sola arma

@@ -210,27 +210,35 @@ Atlas= {{PassivesHeader|Atlas|true|NoAnchor=true}}
 }}
 
 {{!}}-{{!}}Augmented={{#tag:tabber|
-Hallowed Reckoning=
+
+Banshee=
+[[File:SonicSiphonMod.png|200px|left]]
+{{main|Sonic Siphon}}
+{{#lst:Sonic Siphon|intro}}
+{{#lsth:Sonic Siphon|Stats}}
+
+{{!}}-{{!}}Grendel=
+[[File:GourmandMod.png|200px|left]]
+{{main|Gourmand}}
+{{#lst:Gourmand|intro}}
+{{#lsth:Gourmand|Stats}}
+
+{{!}}-{{!}}Oberon=
 [[File:HallowedReckoningMod.png|200px|left]]
 {{main|Hallowed Reckoning}}
 {{#lst:Hallowed Reckoning|intro}}
 {{#lsth:Hallowed Reckoning|Stats}}
 
-{{!}}-{{!}}Ironclad Charge=
+{{!}}-{{!}}Rhino=
 [[File:IroncladChargeMod.png|200px|left]]
 {{main|Ironclad Charge}}
 {{#lst:Ironclad Charge|intro}}
 {{#lsth:Ironclad Charge|Stats}}
-
-{{!}}-{{!}}Gourmand=
-[[File:GourmandMod.png|200px|left]]
-{{main|Gourmand}}
-{{#lst:Gourmand|intro}}
-{{#lsth:Gourmand|Stats}}
 }}}}</div>
 
 ===Arcanes===
 <gallery captionposition="below" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF" captionalign="center">
+ArcaneCircumvent.png|link=Arcane Circumvent|{{Arcane|Arcane Circumvent}} 
 ArcaneGuardian.png|link=Arcane Guardian|{{Arcane|Arcane Guardian}}
 ArcaneReaper.png|link=Arcane Reaper|{{Arcane|Arcane Reaper}}
 ArcaneTanker.png|link=Arcane Tanker|{{Arcane|Arcane Tanker}}
@@ -331,7 +339,7 @@ Most armor strip effects removes a percentage of the maximum value. For {{D|Heat
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
 CorrosiveProjectionMod.png|link=Corrosive Projection|{{M|Corrosive Projection}} is an Aura mod that decreases armor by '''18%''', up to '''72%''' when paired with a full squad.
 SharpenedClawsMod.png|link=Sharpened Claws|{{M|Sharpened Claws}} is a [[Kavat]] mod that allows the Kavat to perform a highly damaging strike while removing '''120%''' armor.
-File:ViciousBondMod.png|{{M|Vicious Bond}} is a [[Companion]] mod that allows the Companion to remove '''15%''' armor with melee attacks
+ViciousBondMod.png|link=Vicious Bond|{{M|Vicious Bond}} is a [[Companion]] mod that allows the Companion to remove '''15%''' armor with melee attacks
 </gallery>
 
 ====Abilities====
@@ -345,10 +353,8 @@ This ability augment makes {{A|Shuriken}} find weaknesses in the target's armor,
 
 {{!}}-{{!}}
 
-Banshee =
-[[File:SonicFractureMod.png|160px|right]]
-{{Main|Sonic Fracture}}
-This ability augment makes {{A|Sonic Boom}} strain the targets' armor, permanently reducing their armor values by {{Stat|Ability Strength|icon=only}}'''70%'''. At '''143%''' {{Stat|Ability Strength}}, Sonic Fracture can remove all armor.{{clr}}
+Banshee = {{:Sonic Boom}}
+This ability knocks down enemies in a cone near {{WF|Banshee}}, permanently reducing their armor values by {{Stat|Ability Strength|icon=only}}'''70%'''. At '''143%''' {{Stat|Ability Strength}}, Sonic Boom can remove all armor.
 
 {{!}}-{{!}}
 

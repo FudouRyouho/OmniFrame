@@ -5,7 +5,7 @@
 | caption=''Holster Amp,'' one of the mods that grants a universal weapon damage buff.
 }}
 
-While most buffs in [[WARFRAME]] only apply to the [[Warframe]] or to a certain category of [[weapons]], '''Universal Bonuses''' are special in that they apply to a broad variety of weapons. They affect almost all ranged weapons, including all [[Primary Weapon|primary]] and [[Pistol|secondary weapons]], some [[melee]] weapon projectiles, and even a small selection of Warframe abilities (usually ones that are [[projectile]]-based). These affected abilities are often referred to as "Weapon Damage Abilities," as the game treats them like weapons for the purposes of which buffs they are eligible for.
+While most buffs in [[WARFRAME]] only apply to the [[Warframe]] or to a certain category of [[weapons]], '''Universal Bonuses''' are special in that they apply to a broad variety of weapons. They affect almost all types of ranged weapons, including all [[Primary Weapon|primary]] and [[Pistol|secondary weapons]], some [[melee]] weapon projectiles, and even a small selection of Warframe abilities (usually ones that are [[projectile]]-based). These affected abilities are often referred to as "Weapon Damage Abilities," as the game treats them like weapons for the purposes of which buffs they are eligible for.
 
 ==Sources of Universal Bonuses==
 
@@ -33,14 +33,15 @@ Sometimes these sources explicitly mention "Weapon Damage":
 
 ===Critical Chance===
 {{Main|Critical Chance}}
-Abilities affected by universal critical chance often have a base critical chance of 0%, and so will not always be affected by sources of crit that are not "flat". Because of this, many abilities will only be affected by absolute sources of crit such as {{Arcane|Arcane Avenger}}.
+Most weapon damage abilities have a base critical chance of '''0%''', and so will not be affected by multiplicative increases like {{Arcane|Arcane Hot Shot}}. Absolute bonuses like {{Arcane|Arcane Avenger}} instead '''add''' a flat amount of critical chance, allowing abilities with a base critical chance of '''0%''' to land critical hits. 
+* Certain abilities, such as {{A|Fireball}}, are completely incapable of landing critical hits even when given absolute bonuses. These abilities have their critical chance marked with a ❌ in the list of weapon damage abilities.
 
 ====Absolute Critical Chance====
 * {{Arcane|Arcane Avenger}} - '''45%'''
 * {{Companion|Smeeta Kavat}}'s {{M|Charm}} - '''200%'''
 ** {{Companion|Adarza Kavat}}'s {{M|Cat's Eye}} does '''not''' work, however.
 * {{WF|Harrow}}'s {{A|Covenant}} - Up to '''50%''' ('''200%''' on [[headshot]]s)
-** Both the headshot crit and the normal crit apply to abilities affected by universal boosts, depending on where the ability hits.
+** Both the headshot crit and the normal crit apply to weapon damage abilities, depending on where the ability hits.
 
 ====Modded Critical Chance====
 * {{Arcane|Arcane Hot Shot}} - Up to '''300%'''
@@ -67,11 +68,15 @@ Universal Absolute Crit Damage does not apply to any of {{WF|Gyre}}'s abilities.
 * {{WF|Ivara}}'s {{M|Empowered Quiver}} Augment - {{Stat|Ability Strength|icon=only}}'''100%'''
 
 ===Elemental Damage===
-While many [[Warframe Augment Mods]] will give the user an elemental damage buff, such as {{M|Fireball Frenzy}}, most ability augments that provide an elemental damage buff apply to neither exalted weapons nor Universal buff-able abilities such as the ones on this page. 
+While some weapon damage abilities are not affected by certain types of universal buffs, like base damage or critical chance, elemental bonuses affect '''all''' weapon-coded abilities (with the sole exception of {{WF|Chroma}}'s {{A|Spectral Scream}}). This makes universal elemental buffs the most reliable way to determine if an ability is affected by universal weapon bonuses.
+* While many [[Warframe Augment Mods]] will give the user an elemental damage buff, such as {{M|Fireball Frenzy}}, most of these augments apply to neither exalted weapons nor weapon damage abilities, such as the ones listed on this page. 
 
-====Any====
+====Any Element====
 * {{WF|Lavos}}'s {{M|Valence Formation}} - '''200%'''
 ** Also increases DoT damage by '''200%''' for the selected element (if applicable), due to how elemental damage increases DoT damage. This DoT damage increase applies to any source of status application.
+
+====Combined Elements====
+* [[Alchemy#Pressure|Crucible Overflow]] (Alchemy missions) - '''100%'''
 
 ====Viral====
 * {{WF|Grendel}}'s {{A|Nourish}} - {{Stat|Ability Strength|icon=only}}'''75%''' ({{Stat|Ability Strength|icon=only}}'''45%''' on the subsumed version)
@@ -79,12 +84,17 @@ While many [[Warframe Augment Mods]] will give the user an elemental damage buff
 ====Corrosive====
 * {{WF|Hydroid}}'s {{A|Plunder}} - Up to {{Stat|Ability Strength|icon=only}}'''200%'''
 
+====Impact====
+* '''Unairu Initiative Buff''' ([[The Perita Rebellion#Focus School|Perita Rebellion]]) - '''200%''' per completed order
+** Despite being a physical damage type, the {{D|Impact}} buff scales like an elemental mod, i.e. it uses total base damage rather than only increasing the Impact damage that's already present. This means it can also affect weapons and abilities with no innate Impact damage.
+** The in-game UI lists the buff as '''25%''' per order, but it's actually '''100%''' per order for weapons, and '''200%''' on abilities which are affected by Universal Weapon Bonuses.
+
 ===Status Chance===
 {{Main|Status Chance}}
-Status chance bonuses only work on abilities with actual status chance. Guaranteed status procs are '''not''' increased.
+Status chance bonuses only work on abilities with a base status chance above '''0%'''. Weapon damage abilities can proc whatever damage types the ability inflicts, including ones added via universal elemental buffs like {{A|Nourish}}. Forced status procs are '''not''' affected by status chance bonuses, and the damage type of a forced status proc '''cannot''' be changed by adding elemental bonuses.
 * {{WF|Citrine}}'s {{A|Prismatic Gem}} - {{Stat|Ability Strength|icon=only}}'''100%'''
 ** Despite gaining the status chance bonus like a weapon would, affected abilities still '''cannot''' trigger prismatic beam attacks like a weapon can.
-* '''Vazarin Initiative Buff''' (only in [[The Perita Rebellion]]) - '''25%''' per completed Order
+* '''Vazarin Initiative Buff''' ([[The Perita Rebellion#Focus School|Perita Rebellion]]) - '''25%''' per completed Order
 
 ===Status Duration===
 * {{WF|Ash}}'s Passive - '''50%''' (slash procs only)
@@ -123,108 +133,129 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 * {{Decree|Critical Frost}} - usable through e.g. {{Arcane|Arcane Avenger}} or {{WF|Gyre}}'s passive.
 
 
-==List of Abilities Affected by Universal Bonuses==
-{| class="wikitable sortable"
+==List of Weapon Damage Abilities==
+{| class="wikitable sortable stickyHeader" style="text-align: center;"
 |+
 |-
-! Warframe !! Ability !! Base Damage !! Damage Type(s) !! Status Chance !! Guaranteed Status(es) !! Critical Chance !! Critical Multiplier !! Notes
+! Warframe !! Ability !! Base Damage !! Damage Type(s) !! Status Chance !! Forced Procs !! Critical Chance !! Critical Multiplier !! Affected by Base Damage Buffs & Multipliers? !! Notes
 |-
-| {{WF|Ash}} || {{A|Shuriken}} || 750 || {{D|Slash}} ||10% ||1 {{D|Slash}}||0% ||1.0x || -
+| {{WF|Ash}} || {{A|Shuriken}} || 750 || {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ ||
 |-
-| {{WF|Baruuk}} || {{A|Desolate Hands}} || 250 || {{D|Blast}} ||0% ||- ||N/A ||- || -
+
+| {{WF|Baruuk}} || {{A|Desolate Hands}} || 250 || {{D|Blast}} || 0% || ❌ || ❌ || ❌ || ✅ ||
 |-
+
 | rowspan=2 | {{WF|Chroma}}
-| {{A|Spectral Scream}} || 400 per second || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} ||0% ||1 per second (selected element) ||N/A ||- || Not affected by elemental damage bonuses like Nourish. Is affected by base damage bonuses like Arcane Arachne and Vex Armor, and damage multipliers like Eclipse.
+| {{A|Spectral Scream}} || 400 per second || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} || 0% || 1 per second (selected element) || ❌ || ❌ || ✅ || Not affected by elemental damage bonuses like Nourish.
 |-
-| {{M|Afterburn}} || 0 - 500 || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} ||0% || - || 0% || 1.0x || Damage gradually builds up from 0 to 500 (scaling with strength) over 5 seconds of {{A|Spectral Scream}} being used. Is affected by elemental damage bonuses, unlike {{A|Spectral Scream}}.
+| {{M|Afterburn}} || 0 - 500 || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} || 0% || ❌ || 0% || 1.0x || ✅ || Is affected by elemental damage bonuses, unlike {{A|Spectral Scream}}.
+|-
 
-|-
 | rowspan=2 | {{WF|Ember}} || rowspan=2 | {{A|Fireball}}
-| 800 - 5200 direct hit damage || {{D|Heat}} || 0% || - ||N/A ||- || -
+| 800 - 5200 direct hit damage || {{D|Heat}} || 0% || ❌ || ❌ || ❌ || ✅ ||
 |-
-| 300 - 1950 AoE damage || {{D|Heat}} || 100% || - ||N/A ||- || -
+| 300 - 1950 AoE damage || {{D|Heat}} || 100% || ❌ || ❌ || ❌ || ✅ ||
+|-
 
+| {{WF|Excalibur}} || {{A|Radial Javelin}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ ||
 |-
-| {{WF|Excalibur}} || {{A|Radial Javelin}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} ||10% ||1 {{D|Slash}}||0% ||1.0x || -
-|-
+
 | rowspan=2 | {{WF|Garuda}}
-| {{A|Dread Mirror}}'s explosion damage || '''<u>100%</u>''' of stored damage || {{D|Impact}} || 100% || - ||0% ||1.0x || -
+| {{A|Dread Mirror}}'s explosion damage || '''<u>100%</u>''' of stored damage || {{D|Impact}} || 100% || ❌ || 0% || 1.0x || ✅ || Damage can be further increased by charging the orb before throwing it.
 |-
-| {{A|Seeking Talons}}'s contact damage || 300 || {{D|Slash}} || 100% ||- ||0% ||1.0x || Seeking Talons enemy debuff can give guaranteed slash statuses, but this does not occur on the same hit as a natural slash proc (possibly a bug).
+| {{A|Seeking Talons}}'s talon damage || 300 || {{D|Slash}} || 100% || ❌ || 0% || 1.0x || ✅ || Seeking Talons' forced slash procs cannot trigger on the same hit as natural slash procs.
+|-
 
+| {{WF|Gauss}} || {{A|Redline}}'s bolts || 400 || 80% {{D|Impact}} and 20% {{D|Puncture}} || 25% || ❌ || 0% || 1.0x || ✅ ||
 |-
-| {{WF|Gauss}} || {{A|Redline}}'s bolts || 400 || 81.25% {{D|Impact}} and 18.75% {{D|Puncture}} ||25% ||- ||0% ||1.0x || -
+
+| rowspan=2 | {{WF|Inaros}}
+| {{A|Sandstorm}} || 125 per 0.25 seconds || {{D|Slash}} || ~15% || ❌ || ❌ || ❌ || ❌ ||
 |-
-| {{WF|Koumei}} || {{A|Kumihimo}}'s threads || 25 * dice roll || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} ||0% ||1 (Random primary or secondary element) ||N/A ||- || -
+| {{M|Elemental Sandstorm}} || 125 per 0.25 seconds || Same as equipped melee || {{Stat|Ability Strength|icon=only}}100% || ❌ || ❌ || ❌ || ❌ || When exceeding 100% status chance, all inflicted procs on a given hit will be the same damage type, rather than each proc rolling its own damage type. 
 |-
-| {{WF|Mag}} || {{A|Polarize}}'s shard damage || 50 plus <u>'''25%'''</u> total [[Shield|shields]] or [[armor]] drained || Evenly split between {{D|Puncture}} and {{D|Slash}} ||100% ||- ||0% ||1.0x || -
+
+| {{WF|Koumei}} || {{A|Kumihimo}}'s threads || 25 * dice roll || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 random primary or secondary element. With triple sixes: 1 stack of all 10 primary / secondary elements || ❌ || ❌ || ✅ ||
+|-
+
+| {{WF|Mag}} || {{A|Polarize}}'s shard damage || 50 plus <u>'''25%'''</u> total [[Shield|shields]] or [[armor]] drained || Evenly split between {{D|Puncture}} and {{D|Slash}} || 100% || ❌ || 0% || 1.0x || ✅ ||
+|-
+
+| {{WF|Narin}} || {{A|Nurinarim}}'s ice aura || 500 damage per second || {{D|Cold}} || 200% || ❌ || ❌ || ❌ || ✅ ||
 |-
 
 | rowspan=2 | {{WF|Nekros}} || rowspan=2 | {{A|Soul Punch}} 
-| 50 projectile direct hit || {{D|Impact}} ||~10% || - || 0% || 1.0x || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
+| <u>'''50'''</u> projectile direct hit || {{D|Impact}} || ~10% || ❌ || 0% || 1.0x || ✅ || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
 |-
-| 200 projectile AoE || {{D|Impact}} || ~10% || - || 0% || 1.0x || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
-|-
-
-| {{WF|Nezha}} || {{A|Warding Halo}}'s damage || 125 per second || {{D|Slash}} ||0% ||- ||N/A ||- || -
+| <u>'''200'''</u> projectile AoE || {{D|Impact}} || ~10% || ❌ || 0% || 1.0x || ✅ || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
 |-
 
-| {{WF|Nokko}} || {{A|Sporespring}} || 2500 in a 3m AoE, scales exponentially with each bounce || {{D|Toxin}} || 0% || 1 {{D|Toxin}}|| 75% || 2.0x || Affected by {{Arcane|Arcane Crepuscular}} but no other bonuses. Crit chance and multiplier scale with bounces as default ability behavior. 
+| rowspan=2 | {{WF|Nezha}}
+| {{A|Blazing Chakram}} || 250 || {{D|Heat}} || 10% || 1 {{D|Heat}} || 0% || 1.0x || ❌ || Applies {{Stat|Ability Strength|icon=only}}'''100%''' damage vulnerability. Can also be charged up to increase its base damage to 1000.
+|-
+| {{A|Warding Halo}}'s AoE damage || 125 per second || {{D|Slash}} || 0% || ❌ || ❌ || ❌ || ✅ ||
 |-
 
 | rowspan=2 | {{WF|Nova}}
-| {{A|Null Star}} || 300 || {{D|Blast}} ||100% ||- ||0% ||1.0x || -
+| {{A|Null Star}} || 300 || {{D|Blast}} || 100% || ❌ || 0% || 1.0x || ✅ ||
 |-
-| {{M|Neutron Star}} || 240 || {{D|Heat}} ||0% ||1 {{D|Heat}}||0% ||1.0x || AoE Heat damage is a separate, additional damage instance from normal Null Star damage. Also adds an extra AoE instance of Null Star's {{D|Blast}} status and damage ('''bug''').
-|-
-
-| {{WF|Oraxia}} || {{A|Widow's Brood}}'s darts || 750 || {{D|Toxin}} || 0% || 4 {{D|Toxin}}|| 0% || 1.0x || -
-|-
-| {{WF|Revenant}} || {{A|Enthrall}}'s homing projectiles || 1000 || {{D|Impact}} || 50% || - || 5% || 1.5x || -
+| {{M|Neutron Star}} || 240 || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ || AoE Heat damage is a separate, additional damage instance from normal Null Star damage. Also adds an extra AoE instance of Null Star's {{D|Blast}} status and damage ('''bug''').
 |-
 
-| {{WF|Sirius}} || {{A|Jade Stars}} || 500 || {{D|Heat}} || {{Stat|Ability Strength|icon=only}}100% || - || 0% || 1.0x || '''Is''' affected by elemental bonuses like {{A|Nourish}}, as well as flat critical bonuses. Is '''not''' affected by damage bonuses like {{Arcane|Arcane Arachne}} or damage multipliers like {{A|Eclipse}}. 
+| {{WF|Oraxia}} || {{A|Widow's Brood}}'s darts || 750 || {{D|Toxin}} || 0% || 4 {{D|Toxin}}|| 0% || 1.0x || ✅ ||
+|-
+
+| {{WF|Revenant}} || {{A|Enthrall}}'s homing projectiles || 1000 || {{D|Impact}} || 37% || ❌ || 3% || 1.5x || ✅ ||
+|-
+
+| {{WF|Sirius}} || {{A|Jade Stars}} || 500 || {{D|Heat}} || {{Stat|Ability Strength|icon=only}}100% || ❌ || 0% || 1.0x || ❌ || '''Is''' affected by elemental bonuses like {{A|Nourish}}, as well as flat critical bonuses.
 |-
 
 | rowspan=3 | {{WF|Styanax}}
-| {{A|Axios Javelin}} direct hit || 1250 || {{D|Puncture}} || 10% || - || 0% || 1.0x || Only the direct hit damage benefits from universal weapon bonuses, not the AoE. Also works on extra spears from {{M|Axios Javelineers}}.
+| {{A|Axios Javelin}} direct hit || 1250 || {{D|Puncture}} || 10% || ❌ || 0% || 1.0x || ✅ || Only the direct hit damage benefits from universal weapon bonuses, not the AoE. Also works on extra spears from {{M|Axios Javelineers}}.
 |-
 | rowspan=2 | {{A|Final Stand}} 
-| 1500 direct hit || {{D|Slash}} || 50% || - || N/A || - || -
+| 1500 direct hit || {{D|Slash}} || 50% || ❌ || ❌ || ❌ || ✅ ||
 |-
-| 1500 AoE || {{D|Blast}} || 0% || 1 {{D|Slash}} || N/A || - || -
-|-
-
-| {{WF|Temple}} || {{A|Pyrotechnics}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} ||0% ||1 {{D|Heat}}|| N/A || - || -
+| 1500 AoE || {{D|Blast}} || 0% || 1 {{D|Slash}} || ❌ || ❌ || ✅ ||
 |-
 
-| {{WF|Uriel}} || Gulphagor latch circle of fire || 200 per half second || {{D|Heat}} || 500% || - || N/A || - || Buffs must be applied to Uriel himself in order to affect the fire field. Buffs on Gulphagor will have no effect.
+| {{WF|Temple}} || {{A|Pyrotechnics}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}} || ❌ || ❌ || ✅ ||
 |-
 
-| rowspan=2 | {{WF|Vauban}}
-| Orb direct hit damage for all 4 of Vauban's abilities || 15 || {{D|Blast}} || 10% || - || 0% || 1.0x || -
+| rowspan=3 | {{WF|Uriel}}
+| Gulphagor latch circle of fire || 200 per 0.5 seconds || {{D|Heat}} || 500% || ❌ || ❌ || ❌ || ✅ || Buffs must be applied to Uriel himself in order to affect the fire field. Buffs on Gulphagor will have no effect. Nourish will apply viral to the circle of pain.
 |-
-| {{A|Minelayer|Tether-Flechette Orb}} || 300 * level scaling multiplier || {{D|Puncture}} ||5% ||1 {{D|Puncture}}|| 50% || 2.0x || -
+| rowspan=2 | {{M|Infernum}}
+| 1500 direct hit || {{D|Heat}} || 0% || ❌ || 0% || 1.0x || ✅ ||
+|-
+| 1500  AoE || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ ||
 |-
 
-| {{WF|Voruna}} || {{A|Ulfrun's Descent}} || 5000 || {{D|Slash}} || 0% ||{{D|Slash}} and {{D|Knockdown}}|| 20% || 1.5x || Affected by {{Arcane|Arcane Crepuscular}} but no other bonuses. Damage, crit chance and crit multiplier scale with kills as default ability behavior. 
+| rowspan=3 | {{WF|Vauban}}
+| Orb direct hit damage for all 4 of Vauban's abilities || 15 || {{D|Blast}} || 10% || ❌ || 0% || 1.0x || ✅ ||
+|-
+| {{A|Minelayer|Tether-Flechette Orb}} || 300 * level scaling multiplier || {{D|Puncture}} || 5% || 1 {{D|Puncture}} || 50% || 2.0x || ✅ ||
+|-
+| {{A|Bastille|Vortex}} || 12.5 per 0.25 seconds || {{D|Magnetic}} || {{Stat|Ability Strength|icon=only}}40% || ❌ || ❌ || ❌ || ❌ ||
 |-
 
 | rowspan=2 | {{WF|Wisp}} 
-| {{A|Breach Surge}} sparks || {{Stat|Ability Strength|icon=only}}2.0x the proccing hit's damage || {{D|Radiation}} || {{Stat|Ability Strength|icon=only}}20% || - || 100% || 1.5x || -
+| {{A|Breach Surge}} sparks || {{Stat|Ability Strength|icon=only}}2.0x the proccing hit's damage || {{D|Radiation}} || {{Stat|Ability Strength|icon=only}}20% || ❌ || 100% || 1.5x || ✅ ||
 |-
-| {{M|Cataclysmic Gate}} Sun Portal damage per half second || 500 per half second || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}}, 1 {{D|Radiation}}, and 1 {{D|Corrosive}} (with Haste Mote active) per half second || N/A || - || Initial 5000 AoE damage is not affected, only the damage per half second. Ability deals IPS damage instead of Heat damage like the mod card states (bug).
+| {{M|Cataclysmic Gate}} Sun Portal damage per 0.5 seconds || 500 per half second || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}}, 1 {{D|Radiation}}, and 1 {{D|Corrosive}} (with Haste Mote active) per half second || ❌ || ❌ || ✅ || Initial 5000 AoE damage is not affected, only the damage per half second. Ability deals IPS damage instead of Heat damage like the mod card states (bug).
 |-
 
-| {{WF|Zephyr}} || {{A|Airburst}} direct hits || 500 (+'''<u>35%</u>''' per enemy hit) || 18.75% {{D|Impact}}, 12.75% {{D|Puncture}}, and 67.5% {{D|Slash}} || 50% || - || 0% || 1.0x || -
+| rowspan=2 | {{WF|Zephyr}} 
+| {{A|Airburst}} direct hits || 500 (+'''<u>35%</u>''' per enemy hit) || 20% {{D|Impact}}, 10% {{D|Puncture}}, and 70% {{D|Slash}} || 50% || ❌ || 0% || 1.0x || ✅ ||
+|-
+| {{A|Tornado}} || 40 per 0.25 seconds || 25% {{D|Impact}}, 25% {{D|Puncture}}, and 50% {{D|Slash}} || 10% || ❌ || ❌ || ❌ || ❌ || Tornadoes absorb weapon attacks, changing the tornado's damage type to whichever type has been absorbed the most. Universal Elemental buffs like Nourish can add an additional damage type that is dealt alongside the tornado's current element.
 |-
 |}
 
-=== Notes ===
-* Abilities with "N/A" as their listed critical chance are completely incapable of landing critical hits, even when buffed with flat critical chance bonuses like {{Arcane|Arcane Avenger}}.
-** Most listed abilities have 0% critical chance, meaning they '''require''' a flat critical chance bonus in order to be able to critically hit.
-* If an ability affected by universal weapon bonuses has status chance greater than 0%, it can apply elements that are added via elemental buffs ({{M|Valence Formation}}, {{A|Nourish}}, and {{A|Plunder}}). The added element will compete with the base element of the ability for which element will be proc'd when a status is applied.
-** Guaranteed status procs on the other hand '''cannot''' be changed by these elemental buffs.
+=== Table Notes ===
+* Abilities with ❌ as their listed critical chance are completely incapable of landing critical hits, even when buffed with flat critical chance bonuses like {{Arcane|Arcane Avenger}}.
+** Most abilities in the table have '''0%''' critical chance, meaning they '''require''' a flat critical chance bonus in order to be able to land critical hits.
 
 {{MechNav}}
 [[Category:Mechanics]]

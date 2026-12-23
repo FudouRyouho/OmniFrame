@@ -4,7 +4,7 @@
 > Rol: habilidad 2 de Grendel — buff de escuadrón con tres efectos separados, entre ellos daño Viral a todas las armas
 > Fuente de verdad de: los tres efectos y sus valores por rank · **que el daño Viral es aditivo con los mods elementales e IPS**, no un multiplicador aparte · el prerrequisito de un enemigo tragado · los valores y la fórmula al subsumirla
 > No usar para: los stats base de Grendel · *Feast* ni el resto de sus habilidades · la ley del status Viral (ver [`../../mechanics/status-effects.md`](../../mechanics/status-effects.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Nourish
 > Fuente actualizada: 2026-07-10
 > Raw: nourish.wikitext

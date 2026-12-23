@@ -5863,7 +5863,7 @@
             "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
           }
         ],
-        "condition": "on_headshot",
+        "condition": "on_weakpoint_hit",
         "notes": [
           "engine:note — while_aiming; duration: 12s"
         ]

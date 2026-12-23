@@ -483,7 +483,7 @@ es el de §2.2.1: *sacá todos los participantes y mirá qué queda*.
 | Condición | Ejemplos | De quién es |
 |---|---|---|
 | **Buckets de distancia** | `0-10m`, `10-20m` — falloff, AoE | **la relación** source ↔ target, no el mundo |
-| **Punto de impacto** | `Head`, `Body`, `Weakpoint` | **la instancia** — es el slot ③ de [`arch-decisions.md`](arch-decisions.md) §21 |
+| **Punto de impacto** | `Head`, `Body`, `Weakpoint` | **la instancia** — es el slot ③ de [`arch-decisions.md`](arch-decisions.md) §21; la distinción entre headshot, weakpoint y critical headshot sigue en diseño (#83) |
 | **Estados de postura** | `In Air`, `Sliding` | **el participante** — sacás al jugador y desaparecen |
 | **Zonas de efecto** | `Inside Magnetize Bubble` | **otra entidad** — la habilidad que las creó |
 

@@ -2,6 +2,8 @@
 '''{{D|Ragdoll}}''' is a [[Status Effect]]/physics state that causes enemies to be [[wikipedia:Ragdoll physics|ragdolled]]. During this state, enemies cannot move, attack or perform any actions, and become susceptible to [[Finisher|ground finisher]] attacks.
 
 * Enemies which are immune to (complete) crowd control are also immune to being ragdolled. These include [[bosses]], [[Acolytes]], and units protected by [[Overguard]].
+* Enemies that are currently ragdolled cannot be inflicted with {{D|Impact}} statuses. Any status proc that rolls the Impact damage type will instead inflict no status.
+** {{M|Hemorrhage}} and {{M|Internal Bleeding}} can still trigger, despite no Impact status actually being inflicted.
 * Enemies that remain in ragdoll for an extended amount of time (excluding sources of slow that decrease enemy animation speed, such as {{A|Gloom}} or {{A|Rhino Stomp}}) are instantly killed after some time. This is to prevent potentially bugged enemies from taking up the enemy spawn pool.
 
 ==Sources of Ragdoll==
@@ -15,6 +17,7 @@
 *{{WF|Grendel}}'s {{A|Regurgitate}}
 *{{WF|Gyre}}'s {{A|Coil Horizon}}
 *{{WF|Hydroid}}'s {{A|Tidal Surge}} and {{A|Tentacle Swarm}}
+*{{WF|Inaros}}' {{A|Sandstorm}}
 *{{WF|Khora}}'s {{A|Strangledome}}
 *{{WF|Mag}}'s {{A|Pull}}
 *{{WF|Nekros}}' {{A|Soul Punch}}

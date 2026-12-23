@@ -22,14 +22,14 @@ Note that bonuses to Sprint Speed may not affect movement speed while under cert
 
 ===Mods===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
-AmalgamSerrationMod.png|link=Amalgam Serration|{{M|Amalgam Serration}}
-Amar'sAnguishMod.png|link=Amar's Anguish|{{M|Amar's Anguish}}
-ArmoredAgilityMod.png|link=Armored Agility|{{M|Armored Agility}}
-RushMod.png|link=Rush|{{M|Rush}}
-SpeedDriftMod.png|link=Speed Drift|{{M|Speed Drift}}
-SprintBoostMod.png|link=Sprint Boost|{{M|Sprint Boost}}
-RuntimeMod.png|link=Runtime|{{M|Runtime}}
-HastenedStepsMod.png|link=Hastened Steps|{{M|Hastened Steps}} ([[Conclave]] only)
+AmalgamSerrationMod.png|link=Amalgam Serration|{{M|Amalgam Serration}}|alt=Amalgam Serration
+Amar'sAnguishMod.png|link=Amar's Anguish|{{M|Amar's Anguish}}|alt=Amar's Anguish
+ArmoredAgilityMod.png|link=Armored Agility|{{M|Armored Agility}}|alt=Armored Agility
+RushMod.png|link=Rush|{{M|Rush}}|alt=Rush
+SpeedDriftMod.png|link=Speed Drift|{{M|Speed Drift}}|alt=Speed Drift
+SprintBoostMod.png|link=Sprint Boost|{{M|Sprint Boost}}|alt=Sprint Boost
+RuntimeMod.png|link=Runtime|{{M|Runtime}}|alt=Runtime
+HastenedStepsMod.png|link=Hastened Steps|{{M|Hastened Steps}} ([[Conclave]] only)|alt=Hastened Steps (Conclave only)
 </gallery>
 
 ===Warframe Abilities===
@@ -41,24 +41,25 @@ Helminth=
 
 ===Arcanes===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
-MagusCadence.png|link=Magus Cadence|{{Arcane|Magus Cadence}}<br />([[Operator]])
+MagusCadence.png|link=Magus Cadence|{{Arcane|Magus Cadence}}<br />([[Operator]])|alt=Magus Cadence(Operator)
 </gallery>
 
 ===Weapon Passives===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
-Ack&BruntIncarnonGenesis.png|link=Ack & Brunt Incarnon Genesis|{{Resource|Ack & Brunt Incarnon Genesis}} (+20% from Incarnon Form)
-AnkuIncarnonGenesis.png|link=Anku Incarnon Genesis|{{Resource|Anku Incarnon Genesis}} (+25% from Incarnon Form)
-BoIncarnonGenesis.png|link=Bo Incarnon Genesis|{{Resource|Bo Incarnon Genesis}} (+20% from Incarnon Form)
-CeramicDaggerIncarnonGenesis.png|link=Ceramic Dagger Incarnon Genesis|{{Resource|Ceramic Dagger Incarnon Genesis}} (+25% from Incarnon Form)
-DualIchorIncarnonGenesis.png|link=Dual Ichor Incarnon Genesis|{{Resource|Dual Ichor Incarnon Genesis}} (+20% from Incarnon Form)
-FuraxIncarnonGenesis.png|link=Furax Incarnon Genesis|{{Resource|Furax Incarnon Genesis}} (+25% from Incarnon Form)
-HateIncarnonGenesis.png|link=Hate Incarnon Genesis|{{Resource|Hate Incarnon Genesis}} (+20% from Incarnon Form)
-Innodem.png|link=Innodem|{{Weapon|Innodem}} (+30% if [[Innodem#Evolution|Striking Swiftness]] is selected)
-MagistarIncarnonGenesis.png|link=Magistar Incarnon Genesis|{{Resource|Magistar Incarnon Genesis}} (+10% from Incarnon Form)
-NamiSoloIncarnonGenesis.png|link=Nami Solo Incarnon Genesis|{{Resource|Nami Solo Incarnon Genesis}} (+20% from Incarnon Form)
-Praedos.png|link=Praedos|{{Weapon|Praedos}} (+20% if [[Praedos#Evolution|Drifting Grace]] is selected)
-SibearIncarnonGenesis.png|link=Sibear Incarnon Genesis|{{Resource|Sibear Incarnon Genesis}} (+10% from Incarnon Form)
-SkanaIncarnonGenesis.png|link=Skana Incarnon Genesis|{{Resource|Skana Incarnon Genesis}} (+20% from Incarnon Form)
+File:Ack&BruntIncarnonGenesis.png|link=Ack_&_Brunt_Incarnon_Genesis|alt=Ack & Brunt Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Ack & Brunt Incarnon Genesis}} (+20% from Incarnon Form)
+File:AnkuIncarnonGenesis.png|link=Anku_Incarnon_Genesis|alt=Anku Incarnon Genesis (+25% from Incarnon Form)|{{Resource|Anku Incarnon Genesis}} (+25% from Incarnon Form)
+File:BoIncarnonGenesis.png|link=Bo_Incarnon_Genesis|alt=Bo Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Bo Incarnon Genesis}} (+20% from Incarnon Form)
+File:CeramicDaggerIncarnonGenesis.png|link=Ceramic_Dagger_Incarnon_Genesis|alt=Ceramic Dagger Incarnon Genesis (+25% from Incarnon Form)|{{Resource|Ceramic Dagger Incarnon Genesis}} (+25% from Incarnon Form)
+File:DualIchorIncarnonGenesis.png|link=Dual_Ichor_Incarnon_Genesis|alt=Dual Ichor Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Dual Ichor Incarnon Genesis}} (+20% from Incarnon Form)
+File:FuraxIncarnonGenesis.png|link=Furax_Incarnon_Genesis|alt=Furax Incarnon Genesis (+25% from Incarnon Form)|{{Resource|Furax Incarnon Genesis}} (+25% from Incarnon Form)
+File:HateIncarnonGenesis.png|link=Hate_Incarnon_Genesis|alt=Hate Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Hate Incarnon Genesis}} (+20% from Incarnon Form)
+File:Innodem.png|link=Innodem|alt=Innodem (+30% if Striking Swiftness is selected)|{{Weapon|Innodem}} (+30% if [[Innodem#Evolution|Striking Swiftness]] is selected)
+File:MagistarIncarnonGenesis.png|link=Magistar_Incarnon_Genesis|alt=Magistar Incarnon Genesis (+10% from Incarnon Form)|{{Resource|Magistar Incarnon Genesis}} (+10% from Incarnon Form)
+File:NamiSoloIncarnonGenesis.png|link=Nami_Solo_Incarnon_Genesis|alt=Nami Solo Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Nami Solo Incarnon Genesis}} (+20% from Incarnon Form)
+File:ObexIncarnonGenesis.png|link=Obex_Incarnon_Genesis|{{Resource|Obex Incarnon Genesis}} (+20% from Incarnon Form)
+File:Praedos.png|link=Praedos|alt=Praedos (+20% if Drifting Grace is selected)|{{Weapon|Praedos}} (+20% if [[Praedos#Evolution|Drifting Grace]] is selected)
+File:SibearIncarnonGenesis.png|link=Sibear_Incarnon_Genesis|alt=Sibear Incarnon Genesis (+10% from Incarnon Form)|{{Resource|Sibear Incarnon Genesis}} (+10% from Incarnon Form)
+File:SkanaIncarnonGenesis.png|link=Skana_Incarnon_Genesis|alt=Skana Incarnon Genesis (+20% from Incarnon Form)|{{Resource|Skana Incarnon Genesis}} (+20% from Incarnon Form)
 </gallery>
 
 ==Increasing Movement Speed==

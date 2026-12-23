@@ -2,12 +2,12 @@
 
 > Estado: activo
 > Rol: la mecánica de Snow Globe — su fórmula de Health, los valores por rank y que el Health es de una entidad desplegada
-> Fuente de verdad de: que la fórmula es **idéntica** a la de Iron Skin · el cap de 1.000.000 recasteable · la sinergia con la pasiva de Frost
+> Fuente de verdad de: que la fórmula es **idéntica** a la de Iron Skin · el cap de 1.000.000 recasteable · la sinergia con la pasiva de Frost · qué cambia el augment *Cold Front* (Update 44)
 > No usar para: el modelado hacia el motor
-> Última actualización: 2026-07-30
-> Fuente: https://wiki.warframe.com/w/Snow_Globe
-> Fuente actualizada: 2025-12-09
-> Raw: snow-globe.wikitext
+> Última actualización: 2026-11-27
+> Fuente: https://wiki.warframe.com/w/Snow_Globe · https://wiki.warframe.com/w/Update_44:_Iceblade_of_Narin
+> Fuente actualizada: 2026-11-13
+> Raw: snow-globe.wikitext · ../../sources/update-44.wikitext
 
 ## La misma fórmula que Iron Skin
 
@@ -40,12 +40,28 @@ del warframe.
 | Break damage | 50 | 100 | 125 | **150** |
 | Invulnerability duration | 1s | 2s | 3s | **4s** |
 
+- Los enemigos que entran a un globo formado reciben un estado Cold **cada 3 s** (la tabla de la
+  página lo expresa como 0.33 por segundo); al romperse, **3** Cold más.
 - Cap: **1.000.000** de health combinado, recasteable dentro del propio globo — mismo patrón de
   acumulación con tope que Light Verse, pero sobre Health y sobre el objeto, no sobre el warframe.
 - Sinergia: la pasiva de Frost da **+50 armor por enemigo con Cold status en rango** — y como la
   fórmula lee el armor total, ese bonus entra al mismo bracket.
 
+## Augment: Cold Front
+
+El parche de la Update 44 ([`update-44.wikitext`](../../sources/update-44.wikitext)) introduce
+*Cold Front* para Snow Globe, con tres efectos:
+
+- **El globo queda adjunto a Frost**, en vez de quedar desplegado en el punto de cast.
+- **Con un radio menor**, y sube la movilidad de Frost (*Parkour Velocity*). Por eso puede equiparse
+  también en la ranura Exilus.
+- **Cada kill sobre un enemigo congelado suma un 4% a la Health del globo.**
+
+El detalle por rank del mod vive en su propia página, no capturada todavía. La página de Snow Globe
+**no menciona** el augment.
+
 ## Fuentes
 
 - https://wiki.warframe.com/w/Snow_Globe
+- https://wiki.warframe.com/w/Update_44:_Iceblade_of_Narin
 - [`../../Rhino/Iron-Skin/Iron-Skin.md`](../rhino/iron-skin.md) — misma fórmula, otro recurso/entidad

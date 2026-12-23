@@ -1,4 +1,5 @@
-{{For|Information about the movement speed|Sprint Speed}}
+{{Navigation|Shock|Speed|Electric Shield|Discharge}}
+{{For|information about the movement speed|Sprint Speed}}
 <onlyinclude>{{AbilityU10.3
 | name = Speed
 | gameimage = Speed.png
@@ -31,9 +32,6 @@
 *Can be used to avoid enemy fire due to reduced enemy accuracy and to dodge almost all Corpus due to their weapons' projectile travel time.
 *Can reduce recharge delay for {{Weapon|Cycron}} or a [[Kitgun]] equipped with {{Arcane|Pax Charge}}, however, it does '''not''' affect recharge rate.
 *Using Speed before switching to Archwing mode significantly boost Archwing's flight speed, including underwater.
-<noinclude>
-| max = {{WFmax|main|volt2}}
-</noinclude>|
 }}
 </onlyinclude>
 

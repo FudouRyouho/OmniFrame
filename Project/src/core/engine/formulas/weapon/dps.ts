@@ -33,7 +33,7 @@ export interface DpsInputs {
  */
 export function weaponDps(i: DpsInputs): { burst: number; sustained: number } {
   const burst = i.damagePerShot * i.fireRate;
-  const shotsInMag = i.magSize / i.multishot;
+  const shotsInMag = i.magSize;
   const timeToEmpty = shotsInMag / i.fireRate;
   const sustained = (i.damagePerShot * shotsInMag) / (timeToEmpty + i.reloadTime);
   return { burst, sustained };

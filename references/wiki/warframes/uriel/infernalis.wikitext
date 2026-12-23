@@ -1,0 +1,73 @@
+{{Navigation|Infernalis|Remedium|Demonium|Brimstone}}
+<onlyinclude>{{AbilityU10.3
+| name           = Infernalis
+| gameimage      = 
+| cardimage      = 
+| hotkey         = 1
+| energy         = 25
+| description    = Manifest an aura of flames inflicting {{D|Heat}} Damage and Status Effects on nearby enemies. Tap Dodge while airborne to take flight as a flaming meteor of destruction.
+| strength       = 1,500 {{D|Heat}} damage on cast<br/>100 / 150 / 200 / 250 {{D|Heat}} damage per second<br>100 Catenach Chain Damage per second<br>50% Catenach {{D|Slow}}
+| range          = 1.25m / 1.5m / 1.75m / 2m Range<br>6m Catenach Chain Range
+| duration       = 20 / 25 / 30 / 35 s Duration<br>10 s Catenach Chain Duration
+| misc           = 100% {{D|Heat}} [[Status Chance]]<br>16 m/s (flight speed)<br>{{D|Knockdown}} and {{D|Stagger}} immunity during flight<br>6m Catenach Target Range<br>2 Catenach Minimum Chained Enemies<br>5 Catenach Maximum Chained Enemies<br>15m Catenach Chain Range<br>100% Catenach Chain Damage Redirection<br>95% Catenach {{D|Slow}} Cap
+| subsumable     = true
+| cardonly       = {{{1|}}}
+|info = 
+*{{WF|Uriel}} expends {{Stat|Ability Efficiency|icon=only}}'''25''' [[energy]] to light himself ablaze with hellfire for {{Stat|Ability Duration|icon=only}}'''20 / 25 / 30 / 35''' seconds, inflicting {{Stat|Ability Strength|icon=only}}'''1,500''' {{D|Heat}} damage on cast and then {{Stat|Ability Strength|icon=only}}'''100 / 150 / 200 / 250''' {{D|Heat}} damage with <u>'''100%'''</u> [[Status Chance]] per second to enemies within {{Stat|Ability Range|icon=only}}'''1.25 / 1.5 / 1.75 / 2''' meters. While Infernalis is active, [[rolling]] airborne will cause Uriel to take as a flying fiery comet, moving at '''16''' m/s and gaining {{D|Knockdown}} and {{D|Stagger}} immunity with flight-based movement as he continuously spirals. Hold down the ability button to end Infernalis early.
+**Firing ranged weapons, flying into a surface, meleeing (including ground slams to forcibly land), double jumping, rolling, or [[aim gliding]] will stop Uriel's flight.
+***[[Reload]], weapon switching, and [[Alternate Fire]] functions do '''not''' interrupt flight, neither firing using the mouse scroll wheel.
+***Double jump and Aim Glide duration are refreshed when entering flight mode.
+**While in flight mode, Uriel activates "while airborne" conditions (e.g. {{M|Aerodynamic}}, {{M|Agility Drift}}), but '''not''' "aim glide" conditions (e.g. [[Aero Set]]).
+**Abilities cannot be cast while in flight mode.
+**[[Mission Item]]s will '''not''' be dropped during flight, and Uriel can interact with touch-based pickups (e.g. [[Convergence Orb]]).
+**Flight speed is affected by [[Parkour Velocity]] and [[Dodge Speed]], which stack multiplicatively with each other.
+***Temporary buffs such as {{Arcane|Arcane Consequence}}, {{A|Infested Mobility}}, and {{M|Proton Pulse}} will be snapshotted at the start of Uriel's flight and be maintained until he cancels it, even if the buff expires in the meantime.
+***Not affected by [[Movement Speed]] bonuses such as {{A|Molt}} and {{A|Speed}}.
+**While activated by rolling, flying does not count as actively rolling, and will '''not''' constantly re-trigger bonuses such as {{Arcane|Arcane Circumvent}}. 
+***However, the initiation of flight does count as a roll so if the roll button is quickly double-tapped it will maintain flight and trigger roll effects at will. 
+*When casting this ability, Uriel says "'''''RAZUL!'''''" ([[Voidtongue]]).
+| interactions =
+*Infernalis unlocks his [[Uriel/Abilities/Passive|Passive]] demon '''Catenach'''. When Catenach is within <u>'''6'''</u> meters of an enemy target, and at least <u>'''2'''</u> enemies are <u>'''15'''</u> meters from each other, he flicks a cursed chain attached to his spinal cord to shackle them together, enchaining total <u>'''5'''</u> enemies for {{Stat|Ability Duration|icon=only}}'''10''' seconds. Enchained enemies receive {{Stat|Ability Strength|icon=only}}'''100''' damage per second and {{Stat|Ability Strength|icon=only}}'''50%'''{{D|Slow}}. Any damage dealt to an enchained enemy is spread to other enchained enemies at <u>'''100%'''</u> of the initial damage instance.
+**Slow is capped at <u>'''95%'''</u>, achievable with '''190%''' {{Stat|Ability Strength}}.
+**Catenach hovers in place several meters above his primary target while enchaining them. Catenach is still targetable by enemies and vulnerable to damage while enchained. While enchained, if teleported to Uriel from far away, Catenach is freed to move about and follow him.
+**Catenach will <u>'''not'''</u> target already enchained enemies. Enchain must end before Catenach casts it on a new group of enemies.
+**Replacing Infernalis through the [[Helminth]] will '''not''' remove Catenach. However, if Infernalis is replaced, Catenach will no longer be affected by modded ability stats and will use the default values.
+*Demons from his Passive and {{A|Demonium}} are also set ablaze and apply a {{D|Heat}} aura to enemies.
+| tips = 
+*Use this ability to quickly move between pickups and objectives (e.g. [[Power Cell]]s for [[Excavator]]s).
+*The constant {{D|Heat}} aura from {{A|Infernalis}} can break crates.
+*With enough {{Stat|Ability Range}}, the aura will break [[Sensor Bar]]s and vents before Uriel walks or flies through them.
+*Increase [[Casting Speed]] or [[Aim Glide]] duration for easier shooting of enemies and casting of {{A|Demonium}} in the air.
+*Equip "while airbone" damage reduction mods (e.g. {{M|Aviator}}) to increase survivability.
+*The {{Weapon|Coda Catabolyst}} has particularly good synergy with Infernalis due to a bug with the reload grenades that allows them to be spammed when the reload animation is cancelled by a roll. 
+| bugs = 
+*Due to the flight and roll being bound, Uriel's roll without Infernalis active is unaffected by movement mods. The flight itself is still properly scaled with mods however. 
+*There are several bugs that occur during flight and/or whilst reloading: 
+**Uriel can skip the casting animation of his abilities aside Brimstone by aiming the camera straight down whilst in flight, hitting the respective ability button as he makes contact with the ground. 
+**Single-bullet reloads (e.g. {{Weapon|Zarr}}) get stuck in the reload animation during flight.
+**Spearguns can only be thrown once during flight. 
+**Heavy attack slamming immediately after canceling the flight will cause Uriel to resume flying immediately afterward without input, however no actions can be performed during the flight and when canceled Uriel will be forced into a heavy attack slam animation without effects or a hitbox. 
+**Uriel can use alternate fire while flying with Infernalis, and can also fire non-held weapons using the mouse scroll wheel if firing is bound to the wheel (as well).
+**If teleported or knocked down, Uriel will perform the appropriate animation then assume a neutral standing pose and keep flying.
+| localization=
+{{AutoLocalizationTable
+| path=/Lotus/Language/Suits/DemonFrameInfernalisAbilityName
+| ja_roman =
+| ko_roman = Inpeleunalliseu
+| ru_roman = Infernalis
+| tc_roman = Yán shù
+| th_roman =
+| uk_roman = Inferniyi
+| zh_roman = Liànyù huǒ
+}}
+{{AutoLocalizationTable|path=/Lotus/Language/Suits/DemonFrameInfernalisAbilityDesc}}
+|}}
+</onlyinclude>
+
+==See Also==
+*{{WF|Uriel}}
+
+__NOTOC__
+[[Category:Warframe Abilities]]
+[[Category:Update 41]]
+[[Category:Heat Damage]]

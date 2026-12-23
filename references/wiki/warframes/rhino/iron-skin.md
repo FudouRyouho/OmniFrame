@@ -1,6 +1,6 @@
 # Iron Skin — Rhino (habilidad 2)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Iron_Skin
 > Fuente actualizada: 2026-07-10
 > Raw: iron-skin.wikitext
@@ -46,8 +46,8 @@ El `× 2` es `1 + Armor Mods` (Steel Fiber +100% armor → `1 + 1.0`). El `× 1.
 
 ## Propiedades relevantes (no modeladas, anotadas para no asumir)
 
-- **Overguard "de ability", no "real":** removible por efectos de null (Nullifier, Comba/Scrambus,
-  Stalker dispel) — a diferencia de overguard de arcano/mod, que no se disipa así.
+- **Overguard ligado a Iron Skin:** removible por efectos que anulan habilidades — a diferencia del
+  Overguard de Recompense o Secondary Fortifier.
 - **Sinergia con Rhino Charge:** con Iron Skin activo, el daño de Charge tiene 100% status chance de
   Blast — cruce entre dos abilities del mismo warframe, no modelado.
 - **Ironclad Charge (augment de Charge)** aplica su bonus de armadura a Iron Skin si el cast de Iron

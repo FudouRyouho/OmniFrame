@@ -29,24 +29,23 @@
 *Can be bought from [[Bird 3]] of [[Cavia]] for {{sc|7,500}}, requiring '''Rank 4 - Scholar'''.}}
 
 ==Notes==
-*Damage is affected by {{M|Condition Overload}} and [[Critical Hit#Critical Multiplier|critical multiplier]].
-**Damage spread by Melee Influence receives a damage bonus from Condition Overload based on the number of status effects on the original target; the number of status effects on enemies being damaged by Melee Influence is not part of the Condition Overload calculation.
 *Eligible status effects that can be spread by Melee Influence include:
 **Primary Elemental ({{D|Cold}}, {{D|Electricity}}, {{D|Heat}}, {{D|Toxin}})
 **Secondary Elemental ({{D|Blast}}, {{D|Corrosive}}, {{D|Gas}}, {{D|Magnetic}}, {{D|Radiation}}, {{D|Viral}})
-*Spread radius extends from the position of the enemy hit.
-**Thrown weapons like {{Weapon|Xoris}} and gunblades like {{Weapon|Redeemer}} greatly benefit from this 
 *Melee Influence cannot spread the following:
 **Physical ({{D|Impact}}, {{D|Puncture}}, {{D|Slash}})
 **{{D|Void}}, {{D|Tau}}, {{D|Knockdown}}, {{D|Stagger}}, {{D|Ragdoll}}, {{D|Lifted}}, and {{D|Microwave}}
+*When an elemental Status Effect is spread by Melee Influence, affected enemies are also dealt damage equal to that element's damage from the original attack.
+**Example: When a melee attack that deals 100 physical base damage modded with {{M|Shocking Touch}} and {{M|Magnetic Rush}} procs Magnetic, every other enemy within Melee Influence's range will receive 60 Magnetic damage and a Magnetic status effect.
+**Damage spread is based on the amount of matching elemental damage after quantization, including effects such as {{M|Condition Overload}} and [[Critical Hit#Critical Multiplier|critical multiplier]].
+***For damage spread by Melee Influence, Condition Overload's damage bonus is based on the number of status effects on the target directly struck by the attack that caused Melee Influence damage to be spread; the number of status effects on the enemies receiving Melee Influence damage is not part of the calculation.
+** Performing a finisher with a forced elemental proc will not spread any [[Finisher]] damage, as 0% of the damage dealt is made up of the elemental status that was procced.
+*Spread radius extends from the position of the enemy hit.
+**Thrown weapons like {{Weapon|Xoris}} and gunblades like {{Weapon|Redeemer}} greatly benefit from this 
 *Melee Influence only triggers from direct melee strikes. Secondary melee effects such as {{D|Magnetic}}'s breakage effect and {{Weapon|Dual Ichor|Dual Ichor Incarnon}}'s toxin fields cannot trigger Melee Influence.
 **Melee ''projectiles'' passing through {{A|Electric Shield}}, {{Weapon|Mutalist Quanta}}'s alternate fire, or {{M|Conductive Sphere}} can also trigger Melee Influence.
 ***Does not work with [[Glaive (Weapon Type)]] weapons
 ***Examples of this are {{Weapon|Nepheri}}, {{Resource|Hate Incarnon Genesis}}, {{Resource|Ceramic Dagger Incarnon Genesis}}, or {{Weapon|Syam}}'s projectiles.
-*This arcane not only transfers Status Effects to nearby enemies, but also deals damage equal to the amount of the procced elemental damage present on your melee's stat screen.
-**Example: A melee with 100 base damage modded with {{M|Shocking Touch}}; if Melee Influence procs, it will deal an extra 90 electricity dmg to the primary target.
-**Damage spread is based on the amount of matching elemental damage after quantization.
-** Performing a finisher with a forced elemental proc will not spread any [[Finisher]] damage, as 0% of the damage dealt is made up of the elemental status that was procced.
 *Proccing multiple elements at the same time will show the sum of the spread damage.
 *Due to the nature of [[Faction Damage Bonus|Faction Damage Bonuses]], they are applied '''twice''' on damage done by Melee Influence and '''thrice''' on damaging status procs caused by it.
 ** A melee with 100 base damage modded with {{M|Shocking Touch}} and with a 55% Increased Faction Damage Bonus, will deal 294 Hit damage, with a 228 Electricity Proc Damage. If Melee Influence procs, the spread Electricity procs will deal 353 damage. 
@@ -55,9 +54,11 @@
 ** A hit that procs {{D|Viral}} will do {{Math|120 {{mul}} (1 + 1.2) {{mul}} (0.6 + 0.6)|mt=y}} {{D|Viral}} damage to all enemies in range and apply a {{D|Viral}} proc.
 ** A hit that procs {{D|Slash}} will do nothing.
 **A hit that procs {{D|Electricity}} and {{D|Viral}} will do {{Math|120 {{mul}} (1 + 1.2) {{mul}} (0.6)|mt=y}} {{D|Electricity}} damage and {{Math|120 {{mul}} (1 + 1.2) {{mul}} (0.6 + 0.6)|mt=y}} {{D|Viral}} damage to all enemies in range, then apply a {{D|Viral}} proc and an {{D|Electricity}} proc dealing {{Math|120 {{mul}} (1 + 1.2) {{mul}} (1 + 0.6) {{div}} 2|mt=y}} {{D|Electricity}} damage per tick.
-*It is generally optimal to focus one elemental type as adding additional types makes it less likely for your weapon's highest damage type to trigger.
 *The AoE ignores the [[Rift Plane]], affecting all enemies within range regardless of what plane the attack was made from.
 *Elemental damage gained through abilities such as {{M|Smite Infusion}} will also be spread by Melee Influence.
+
+==Tips==
+*It can sometimes be strategic to focus on only one elemental type, since adding additional types makes it less likely for your weapon's highest elemental damage type to trigger. But it can also be strategic to use multiple elemental types; for example, Viral procs can multiply the damage of subsequent Electric procs, and more types of status procs means increased damage bonuses from Condition Overload.
 
 == Weapons With Forced Electric Procs==
 
@@ -77,12 +78,12 @@ Weapons that have a chance or guaranteed electricity status effect independent o
 *{{Weapon|Korumm}}: Unique block combo (100%)
 
 ==Bugs==
-*The following non-melee weapons and precepts can trigger Melee Influence:
+*Hits that one-hit-kill enemies cannot trigger nor benefit from Melee Influence.
+*Melee Influence works with [[Unattributed Damage|Unattributed Damage Sources]] causing certain abilities, decrees and weapons to benefit from it whilst not usually being able to. Some examples are:
 **{{M|Electro Pulse}}
 **{{M|Synergized Prospectus}} only on clients.
-*While Melee Influence is active, a {{D|Cold}} {{A|Elemental Ward}} will count reflected bullet damage as melee damage, reflecting {{D|Cold}} procs to surrounding enemies who shoot at you.
-*Hits that one-hit-kill enemies cannot trigger nor benefit from Melee Influence.
-*Decrees can also use Melee Influence's effect. These Decrees are of note:
+**{{A|Breach Surge}} only on clients.
+**{{A|Elemental Ward}} on {{D|Cold}}
 **{{Decree|Wyrmling's Aid}}
 
 ==Patch History==

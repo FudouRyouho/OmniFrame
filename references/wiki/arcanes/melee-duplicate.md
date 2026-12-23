@@ -4,7 +4,7 @@
 > Rol: arcano melee — chance de que un crítico BASE (amarillo) inflija una segunda instancia de daño
 > Fuente de verdad de: tabla de chance por rank, reglas de reroll, fórmula de crit óptimo, bugs conocidos
 > No usar para: catálogo de armas/stances compatibles
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Melee_Duplicate
 > Fuente actualizada: 2026-05-28
 > Raw: melee-duplicate.wikitext
@@ -51,7 +51,8 @@ Dos salvedades que la wiki declara por separado:
 ## Interacciones (notas de la wiki)
 
 - **Exodia Contagion:** el efecto puede dispararse, **salvo** que la primera ráfaga de daño mate al
-  enemigo (o lo haga one-shot).
+  enemigo (o lo haga one-shot). Los golpes duplicados sólo afectan la explosión y el impacto
+  directo, no el daño periódico del proyectil incrustado.
 - **Seeking Talons:** el golpe duplicado **no** aplica el status forzado de ese mod.
 
 ## Bugs conocidos

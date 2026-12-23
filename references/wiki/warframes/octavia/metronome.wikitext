@@ -1,3 +1,4 @@
+{{Navigation|Mallet|Resonator|Metronome|Amp (Ability)}}
 <onlyinclude>{{AbilityU10.3
 | name = Metronome
 | gameimage = MalletIcon.png
@@ -62,9 +63,6 @@ How to Synchronize with Metronome:
 *Similar to Octavia's other abilities, without a melody this skill will do nothing.
 *The longer the pause is between notes, the higher is the percentage gained per successful action.
 *The intensity of light rings is determined by the number of notes in a particular column.
-<noinclude>
-| max = {{WFmax|main|octavia3}} 
-</noinclude>
 }}
 
 </onlyinclude>

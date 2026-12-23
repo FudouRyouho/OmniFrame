@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { parsePrimeVault, withPrimeVaultScraper } from './prime-vault.mjs'
+import { parsePrimeVault } from './prime-vault.mjs'
 
 const tabs = [
   ['Vaulted Items', '<span data-param-name="Ash Prime">Ash&nbsp;Prime</span>', '2017-05-30'],
@@ -28,19 +28,4 @@ test('rechaza una sección ausente o ambigua, una fila incompleta y nombres dupl
   assert.throws(() => parsePrimeVault(render([...tabs, tabs[0]])), /Vaulted Items: se esperaba una tabla/)
   assert.throws(() => parsePrimeVault(render([['Vaulted Items', '<a>Ash Prime</a>', ''], ...tabs.slice(1)])), /Ash Prime.*sin fecha/)
   assert.throws(() => parsePrimeVault(render([...tabs.slice(0, 3), ['Never Vaulted', '<a>Ash Prime</a>', '']])), /Ash Prime.*duplicado/)
-})
-
-test('acota el adaptador a una ejecución y restaura upstream tanto al pasar como al fallar', async () => {
-  class FakeVault {
-    async scrape() { return 'upstream' }
-  }
-  const original = FakeVault.prototype.scrape
-  const run = () => new FakeVault().scrape()
-  const fetchHtml = async () => render(tabs)
-  assert.deepEqual(await withPrimeVaultScraper(FakeVault, fetchHtml, run), parsePrimeVault(render(tabs)))
-  assert.equal(FakeVault.prototype.scrape, original)
-  const error = new Error('falló otro scraper')
-  await assert.rejects(withPrimeVaultScraper(FakeVault, fetchHtml, async () => { throw error }), err => err === error)
-  assert.equal(FakeVault.prototype.scrape, original)
-  assert.equal(await run(), 'upstream')
 })

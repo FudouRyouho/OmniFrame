@@ -4,7 +4,7 @@
 > Rol: los cuatro estados físicos que el juego aplica a un enemigo (o al jugador) — stagger, knockdown, lifted y ragdoll: qué los separa, qué habilita cada uno y cuáles se rompen entre sí
 > Fuente de verdad de: que los cuatro son **status effects** (los cubre Status Immunity) · **cuál habilita Ground Finisher y cuál no** · la duración de Lifted escalada por combo · la escalada stagger→knockdown del self-stagger · la ventana de recuperación de 433 ms · resistencia ≠ velocidad de recuperación · el auto-kill del ragdoll prolongado
 > No usar para: el **umbral de Mercy del Parazon**, que es otra ejecución — ver [`damage-physical.md`](damage-physical.md) §Impact · el catálogo de habilidades que causa cada estado (son galerías completas en los raws) · los valores de resistencia por mod (están en la página de cada mod)
-> Última actualización: 2026-07-31
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Knockdown · https://wiki.warframe.com/w/Stagger · https://wiki.warframe.com/w/Lifted · https://wiki.warframe.com/w/Ragdoll
 > Fuente actualizada: 2026-06-22
 > Raw: knockdown.wikitext · stagger.wikitext · lifted.wikitext · ragdoll.wikitext
@@ -98,8 +98,7 @@ animación. La severidad **escala con la distancia al centro**: de un flinch bre
 > lapso de un mismo flinch**, el stagger **se convierte en Knockdown completo**. Las AoE de cadencia
 > muy alta son las peores en esto — la Akarius es el ejemplo que la wiki destaca.
 
-El destello de energía del self-stagger aparece **hacia el final** de la animación de backflip;
-saltar durante el destello **cancela** el stagger.
+Saltar o rodar durante la animación **cancela** el self-stagger.
 
 ### Otras fuentes de self-stagger
 
@@ -184,6 +183,8 @@ expuesto a **Ground Finisher**.
 
 - **Inmunes:** los mismos que son inmunes al CC completo — **bosses, Acolytes y unidades con
   Overguard**.
+- Un enemigo en ragdoll no recibe status de **Impact**: un proc que tire Impact no aplica status.
+  **Hemorrhage** e **Internal Bleeding** aún pueden activarse.
 - **Un ragdoll que dura demasiado mata al enemigo.** Es una medida contra enemigos bugueados que
   ocuparían el spawn pool. **Se excluyen las fuentes de slow** que bajan la velocidad de animación,
   como Gloom o el propio Rhino Stomp.
@@ -191,7 +192,7 @@ expuesto a **Ground Finisher**.
 Su lista de fuentes es larga y casi toda de habilidades: Landslide (Atlas), Serene Storm (Baruuk),
 **Snow Globe** (Frost), Shattered Lash (Gara), Dread Mirror (Garuda), Mach Rush con Mach Crash
 (Gauss), Regurgitate (Grendel), Coil Horizon (Gyre), Tidal Surge y Tentacle Swarm (Hydroid),
-Strangledome (Khora), Pull (Mag), Soul Punch (Nekros), Divine Spears (Nezha), Larva (Nidus),
+Sandstorm (Inaros), Strangledome (Khora), Pull (Mag), Soul Punch (Nekros), Divine Spears (Nezha), Larva (Nidus),
 **Rhino Charge**, Embrace (Sevagoth's Shadow), Axios Javelin, Spellbind, Bastille, Rip Line,
 Electric Shield, Riptide, Tornado, Arch Line, Meathook, Exalted Ironbride.
 

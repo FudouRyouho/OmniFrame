@@ -4,7 +4,7 @@
 > Rol: fórmula de shields, DR inherente, recarga con sus dos delays, shield gating (jugador y enemigo) y overshields
 > Fuente de verdad de: cálculo de Total Shields, quién recibe el 50% de DR, delays y tasa de recarga, la **fórmula** de duración del shield gate, el gate del enemigo, caps de overshield
 > No usar para: escalado de shields de enemigos por nivel (→ `enemy-level-scaling.md`) · el catálogo completo de fuentes de restauración (está en el raw)
-> Última actualización: 2026-08-08 (re-destilado §Overshields contra el raw: faltaban el orden de consumo, las sinergias gateadas por presencia y la cláusula de Brief Respite)
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Shield
 > Fuente actualizada: 2026-07-05
 > Raw: shield.wikitext · ../arcanes/arcane-aegis.wikitext · ../mods/brief-respite.wikitext
@@ -75,6 +75,8 @@ segundos, y a partir de ahí crece muy poco — **ni con 10.000 de shields super
 
 **Enemigos:** sus shields tardan **máximo 3 segundos** en empezar a regenerar, según cuánto se les
 haya agotado.
+
+La wiki también lista *Fass Canticle* entre los mods de recarga de shields.
 
 ### Arcane Aegis anula el delay
 

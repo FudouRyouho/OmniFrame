@@ -4,7 +4,7 @@ Rol: "Registrar preguntas abiertas cross-cutting del proyecto"
 Impacto_ID: "G-OQ"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: "2026-04-13"
-Fecha_de_actualizacion: "2026-11-28"
+Fecha_de_actualizacion: "2026-12-03"
 ---
 
 # Open Questions (Preguntas Abiertas)
@@ -37,7 +37,7 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-DATA-13` | Íconos de habilidad/shard: presentación duplicada/divergente | ui-ux / presentation | abierta — no bloquea |
 | `OQ-DATA-14` | Armas modulares: ensamblaje de DNA desde piezas | data / hidratación | abierta — no bloquea |
 | `OQ-DATA-15` | Campo `faction` contaminado del enemigo (scaling + FACTION_BONUS) | data / "0" → engine | abierta — síntoma resuelto en el consumidor (cascada); **causa raíz en el parser de upstream**, alcance fuera del enemigo sin medir |
-| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — el raw es propio y Project lo consume; las **imágenes** siguen saliendo del clon de upstream (605 MB) y los iconos de habilidades no existen en ninguna fuente resuelta; no bloquea |
+| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw propio; tipos y `Enemy.json` locales, el clon sigue aportando imágenes. Normalización en `Project`; no bloquea |
 | `OQ-DATA-17` | Escuelas de enfoque: cero dato, y antes hay que decidir si el operador es un participante | data / fuente + engine / Capa A | abierta — **gated por cosecha**; hoy el bridge fabrica `zenurik` hardcodeado |
 | `OQ-UI-2` | Dónde vive el estado de sesión/UI | ui-ux / arquitectura de estado | abierta — no bloquea |
 | `OQ-UI-3` | Footer: acciones contextuales + confirmación | ui-ux / interacción | abierta — **bloquea flujo BUILD** |
@@ -49,7 +49,7 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-ENGINE-11` | Exaltadas: intención estructural en A1 | engine / Capa A | abierta — diferida |
 | `OQ-ENGINE-12` | Puncture (crit condicional) no aplica a AoE/habilidades de warframe | engine / C2 | gateada — sin AoE modelado, gancho cerrado (`DC-OQ-ENGINE-12`) |
 | `OQ-ENGINE-14` | Alcance del modelado melee | engine / C1 + C2 | promovida a diseño |
-| `OQ-ENGINE-15` | DR de armor enemigo: conflicto de 3 vías | engine / C2 | abierta — `√3a/100` provisional |
+| `OQ-ENGINE-15` | DR de armor enemigo: validación in-game | engine / C2 | abierta — `√3a/100` provisional |
 | `OQ-ENGINE-16` | N-declarado vs timers reales de stacks | engine / C1 + C2 | abierta — no bloquea |
 | `OQ-ENGINE-18` | Status Duration en DoT: ¿más ticks o estirados? | engine / C1-timeline | abierta — gated por test in-game |
 | `OQ-ENGINE-19` | Generador discreto de N proc-slots a SC >100% | engine / C1-población | abierta — gated por dato in-game |
@@ -595,47 +595,16 @@ hits de arma y no hay AoE modelado todavía. Se gatea cuando exista AoE.
 **Vínculo:** [`../domains/engine/design/melee-combo.md`](../domains/engine/design/melee-combo.md), `../domains/engine/design/arch-decisions.md` §8/§9/§10, `references/wiki/mechanics/melee-combo.md`.
 **Fuente:** pausa teórica 2026-07-04 + estrés/promoción 2026-07-05.
 
-## OQ-ENGINE-15 — Fórmula de DR de armor enemigo: conflicto de 3 vías — **ABIERTO (2026-07-06)**
+## OQ-ENGINE-15 — Fórmula de DR de armor enemigo: validación in-game — **ABIERTO**
 **Dominio:** engine / C2 (mitigación del target)
 
-**Contexto.** Al modelar el escalado de enemigo (contraste #0, Arid Butcher), la fuente que trae los stats escalados —el **gadget del calculador del wiki** (`references/temp/ext.gadget.enemyinfoboxslider-script-0.js`)— computa la DR de armor como `DR = √(3·AR)/100`. Eso **contradice** dos capturas previas de `references/*`, que a su vez se contradicen entre sí:
+El engine usa provisionalmente `DR = √(3·AR)/100` para enemigos. El calculador de la wiki y `enemy-resistances.md` coinciden con `damage-calculation.wikitext`, cuya expresión `0.9·√(AR/2700)` es algebraicamente equivalente. La fórmula del jugador `AR/(AR+300)` corresponde a Tenno, no a enemigos: `damage-reduction.md` la muestra junto a la de enemigo y no hay que confundirlas.
 
-| Fórmula | Fuente | DR @AR 200 | @2700 |
-|---|---|---|---|
-| `√(3·AR)/100` | gadget del calculador (adoptada) | 24,49% | 90% |
-| `0.9·AR/2700` (lineal U36) | `enemy-resistances.md` (SSoT declarada) + decisión provisional 2026-07-02 | 6,67% | 90% |
-| `AR/(AR+300)` (era vieja) | pre-U36 | 40% | 90% |
+**En código:** el CLI oráculo (lente `enemy`) usa la DR adoptada vía `formulas/enemy/effective-health.ts`. `formulas/enemy/ehp.ts` (`EHP = Health×(Armor+300)/300`) computa la DR de Tenno bajo `enemy/`, no tiene consumidor y queda para cuando exista EHP de jugador.
 
-Las tres coinciden en el cap (90% @2700) pero divergen fuerte abajo. La propia wiki está **auto-desincronizada** entre sus páginas y su gadget — no es un problema nuestro de resolver, sino de **normalizar** cuál adoptar.
+**Pendiente:** contrastar la mitigación con un popup de daño real contra Arid Butcher; la coincidencia entre fuentes de la wiki no sustituye la medición in-game (#82). La pregunta permanece abierta hasta ese contraste.
 
-**Decisión provisional (usuario, 2026-07-06):** el engine adopta **`√(3·AR)/100`** (`damageReductionFromArmor`, `EnemyRepository.ts`) — es la fuente más honesta HOY: la que usa el calculador del wiki y la comunidad como referencia. **NO se deprecan** las otras capturas ni se toca `references/*` por ahora (la reconciliación queda para este OQ). El #0 valida contra el calculador (health exacto; DR/EHP reproducen el calculador, cuya DR es esta fórmula provisional).
-
-**Condición para resolver:** contraste **#1** (un popup de daño real contra Arid Butcher) — el primer número de mitigación que el juego SÍ muestra. Ahí se confirma o se tira `√(3·AR)/100` contra el juego, y recién entonces se normaliza `references/*` (reconciliar `enemy-resistances.md` ↔ `enemy-level-scaling.md`) y se cierra este OQ.
-
-**Precisión añadida (verificación de estabilidad, 2026-07-09):** la fila `AR/(AR+300)` de la tabla NO es
-"era vieja" en abstracto — `references/wiki/mechanics/{armor.md,damage-reduction.md}` confirman que es
-la fórmula **vigente y correcta para Tenno** (jugador), coeficiente 300 explícitamente descrito como
-"escala estándar para Tenno". El conflicto de 3 vías es exclusivamente sobre DR de **enemigo**; no hay
-conflicto en la fórmula de jugador. Esto re-diagnostica (no resuelve) el checkpoint 2 de la
-reconciliación de `resolveHit` (`damage-status-model.md`): la fórmula vieja que tenía `resolveHit` no
-era "una DR incorrecta" sin más — era la fórmula de Tenno aplicada a un target enemigo.
-
-**Manifestación en código:** `formulas/enemy/ehp.ts` (`EHP = Health×(Armor+300)/300`, huérfana) computa exactamente la DR "era vieja"/Tenno de esta tabla, mal ubicada bajo `enemy/`. El CLI oráculo (lente `enemy`) usa la DR adoptada vía la primitiva correcta `formulas/enemy/effective-health.ts`. `ehp.ts` queda disponible (sin consumidor) para cuando exista EHP de jugador, con docstring corregido para no confundir.
-
-**⭐ Cuarta fuente, y coincide con la adoptada.** `references/wiki/mechanics/damage-calculation.wikitext`
-da el damage modifier canónico como `DM = 1 − 0.9·√(AR/2700)`, que es **algebraicamente idéntica** a
-`√(3·AR)/100` (`0.9/√2700 = √3/100 = 0.017320`). No es una cuarta vía del conflicto: es la misma ley
-escrita de otra forma, en una página que ninguna de las tres capturas previas citaba.
-
-**Qué cambia y qué no.** La adoptada deja de ser *"la del gadget"* y pasa a estar respaldada por la
-**página de cálculo de daño de la wiki**, que es fuente de mecánica y no herramienta de comunidad —
-sube el piso de confianza sin cerrar la OQ. **La condición para resolver sigue siendo el contraste #1**
-(popup de daño real): dos fuentes que coinciden entre sí no son el juego, y `enemy-resistances.md`
-sigue sosteniendo la lineal. Lo que sí queda descartado es que la adoptada fuera la opción *menos*
-respaldada de las tres.
-
-**Vínculo:** `references/wiki/mechanics/{enemy-level-scaling.md §Armor, enemy-resistances.md §DR, armor.md, damage-reduction.md}`, `references/temp/ext.gadget.enemyinfoboxslider-script-0.js`, `Project/src/core/engine/formulas/enemy/{armor-mitigation.ts (movido de EnemyRepository.ts en P1, 2026-07-09), effective-health.ts, ehp.ts}`.
-**Fuente:** eje enemigo / contraste #0 (2026-07-06); verificación de estabilidad pre-C1 (2026-07-09).
+**Vínculo:** `references/wiki/mechanics/{enemy-level-scaling.md, enemy-resistances.md, armor.md, damage-reduction.md, damage-calculation.wikitext}`, `Project/src/core/engine/formulas/enemy/{armor-mitigation.ts, effective-health.ts, ehp.ts}`.
 
 ---
 
@@ -909,11 +878,14 @@ vecino). Realización: `enemy-scaling.ts` (fallback + comentarios), `contracts/d
 
 ---
 
-## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — el raw es propio y Project lo consume; falta que las imágenes también lo sean**
+<a id="oq-data-16"></a>
+<a id="oq-data-16--fuente-de-datos-propia-estructura-a-medida-vs-el-fork-wfcditems--abierta--el-raw-es-propio-y-project-lo-consume-falta-que-las-imágenes-también-lo-sean"></a>
+
+## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — raw propio; desacople y contrato compartido pendientes**
 
 **Dominio:** data / pipeline / fuente
 
-**Contexto:** el raw lo emite **`omniframe-items`** con cosecha propia y código derivado de upstream; Project lo normaliza. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado: las declaraciones compatibles son locales. El clon sigue siendo necesario para imágenes (#93), el script opcional archivado y verificaciones históricas de paridad. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream.
+**Contexto:** `omniframe-items` es dueño de la cosecha y `Project` de la normalización final. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado; el clon sigue siendo necesario para imágenes (#93), el script opcional archivado y las verificaciones históricas de paridad.
 
 **Pregunta (a INVESTIGAR, no a resolver):** ¿la "estructura a medida" **elimina** normalización o sólo la **mueve** aguas arriba? (mismo riesgo que `OQ-DATA-9`: mover-no-eliminar). ¿Qué del fork hay que replicar para no perderlo, y qué **no** conviene replicar?
 
@@ -924,65 +896,47 @@ vecino). Realización: `enemy-scaling.ts` (fallback + comentarios), `contracts/d
 3. **⚠️ `compat_name` no se replica tal cual — replicarlo hereda su defecto.** Sobre 1.803 mods mezcla **cinco naturalezas** en un `string | null`: clase de arma, clase de entidad, **slot**, vehículo y nombre propio de warframe, más **223 `null`**. No expresa clase de entidad, así que no responde *"¿este mod es de arma o de compañero?"* sin una matriz `compat_name → clase` que el proyecto **deliberadamente no tiene** (`UpgradeView.tsx`: *"data-driven, no matriz hardcodeada"*). El contraste vive en el repo: los arcanos sí tienen vocabulario cerrado (`ArcaneCompatName`, 11 valores). **El hueco es del dato, no de la lectura: es la fuente la que debe emitir la clase.**
 4. **Ese hueco ya tiene consumidor en el motor, no sólo en la UI.** Tres fuentes vivas no se pueden modelar hasta que exista la clase: `Rifle Amp` (*"Rifle Damage"* — una escopeta es primaria y no lo recibe), `Dead Eye` (*"Sniper Rifle Damage"*) y los cuatro `Scavenger`. La sub-familia del token D-6 es el **slot**, y mapearlos a `primary` mediría de más — examen en [`../semantic/upgrade-tokens.md`](../semantic/upgrade-tokens.md) §*sub-familia clase* y `arch-decisions.md` §18. El eje falta también del lado del arma: `kind`/`category`/`type`/`family` se solapan y ninguno es la clase de compatibilidad.
 
-### Dirección (investigada, NO decidida)
+### Estado de la cosecha y la generación
 
-No es "fuente propia vs fork" como binario, sino un **repo-superset de cosecha**: ingest derivado de upstream, con código local, y N módulos Lua que `@wfcd` deja sobre la mesa (opt-in — cada módulo es superficie de mantenimiento propia), emitiendo sólo lo que OmniFrame necesita.
-
-**Dos motivaciones a NO amalgamar:** (a) cosecha-superset = lo que carga la decisión del repo; (b) reducir peso del output se resuelve HOY project-side en los builders de `generate-data` y **no** justifica repo nuevo por sí solo.
-
-**Forma — tres hermanos** (organización interna de `omniframe-items` diferida a propósito):
-
-```
-fuentes remotas ─► omniframe-items (cosecha y raw local) ─► Project (consume)
-warframe-items/ (clon) ─► imágenes y verificaciones históricas optativas
-```
-
-`warframe-items` **no se sube** al repo y no es requisito del build de JSON. El pipeline de datos corre en **HOST, no en Docker**; la cosecha necesita acceso a las fuentes remotas.
-
-**Estado:** el raw propio y la cosecha de enemigos ya están (`AbilityScraper` y `EnemyScraper` viven en `omniframe-items`; `generate-data`/`generate-enemies` lo consumen). Decisiones tomadas al promover, para no re-litigarlas: **stats base de warframe = core del export**, no wiki (diferían en 2 warframes); la pérdida de `tags` en Dark Split-Sword y los campos `wikia_*` de arma (muertos, sin consumidor) quedaron **aceptados**.
+`omniframe-items` materializa su propio raw en `data/json/`. `build/raw-build.ts` usa el scraper y el parser de `harvest/` (derivados del clon; procedencia y licencia MIT en [`THIRD_PARTY_NOTICES.md`](../../omniframe-items/THIRD_PARTY_NOTICES.md)); `build/build.mjs` cosecha la wiki complementaria en `data/*.json`. El loader de `omniframe-items` aplica ese enriquecimiento al leer el raw, sin materializarlo. `Project/scripts/generate-data.ts` carga una sola instancia de `Items`, normaliza y emite los JSON consumidos por la app, incluido `enemies.json`, y los incorpora a la auditoría salvo `passives.json`.
 
 <a id="fase-3--omniframe-items-genera-su-propio-raw-planificada-no-arrancada"></a>
 
-### Fase-3 — `omniframe-items` genera su propio raw
+### Fase-3 — Raw propio en uso; desacople del clon incompleto
 
-**Tesis: enriquecer no alcanza, el gap se traslada.** El build propio materializa el raw en disco y permite corregir derivaciones en esa frontera. El `type` contaminado del enemigo (`OQ-DATA-15`) sigue con una cascada en el consumidor; su corrección en la fuente permanece pendiente.
-
-```
-fuentes remotas ──► omniframe-items ──► generate-data.ts ──► dataset final
-                     build y raw propio   normalización
+```text
+Public Export + wiki → omniframe-items (raw en disco + enriquecimiento al cargar)
+                     → Project (normalización, JSON finales y auditoría)
 ```
 
-Materializar el raw hace **diffeable cada frontera**: un breakage se bisecta en un paso en vez de ejecutar código.
+El raw en disco es un artefacto inspeccionable: permite distinguir un cambio de cosecha de uno de normalización. Sólo se emiten las categorías seleccionadas (`EMITTED` en `raw-build.ts`); la cosecha no pide `components`, `ducats` ni `drops`, y `i18n.json` no se emite. `failedImage` sale de `FAILED_IMAGES` (`build/failed-images.ts`).
 
-**Build propio, NO wrapper.** El wrapper es lo que ya teníamos y es lo que **no** protegió: el incidente que costó la migración fue un cambio de **contenido** (upstream dejó de cosechar campos), no de forma — un wrapper lo recibe idéntico. El discriminador no es el riesgo de mantenimiento (existe en ambas) sino el **control de acción**: elegir qué se genera, corregir derivaciones, aligerar el raw.
+`runtime-data-artifacts.ts` mapea `health`, `shield`, `armor` y `sprintSpeed` de los warframes desde el ítem base. El raw de los warframes no trae `energy` (sí `power`): `energy` la completa el enriquecimiento (`enrichItems` con `fields: true`) desde el `warframes.json` cosechado de la wiki, y el runtime toma `raw.energy ?? raw.power`. El enriquecimiento sólo completa campos ausentes de ítems existentes. Los stats base de enemigos **no** los publica el Public Export: el `Enemy.json` del raw sale de `omniframe-items/snapshots/Enemy.json`, copia byte a byte del fósil del clon, y el enriquecimiento wiki de enemigos se aplica por nombre, sólo sobre ítems de categoría Enemy y llenando faltantes.
 
-**Sin pin de versión, a propósito.** Un pin sin política de bump es deuda que driftea en silencio (mismo patrón por el que se retiró el campo `Version` de los docs). El criterio sano es por versión del juego y exige maquinaria que hoy sería over-engineering. **El pin es consecuencia de esta fase, no requisito**: el sello de versión nativo (`.export.json`) es su insumo. Mientras tanto el árbitro es el golden-master — detección, no prevención.
+Layout en disco, tres hermanos:
 
-| # | Paso | Árbitro |
-|---|---|---|
-| 0 | **Fusión del pipeline.** `generate-enemies.mjs` → `buildEnemiesArtifacts`; `enemies.json` se emite desde `generate-data` y entra al `source-change-audit`. Independiente del source: **se puede hacer ya** | `git diff public/data/enemies.json` vacío; un solo `new Items()` |
-| 1 | **Build propio.** Orquestador en `omniframe-items` que emite `data/json/*` con maquinaria local derivada de upstream | comparar `public/data` con insumos idénticos y explicar diferencias |
-| 2 | **Control de acción.** Elegir categorías **y locales** (el fetch baja los 15; Project consume 1) | diff vacío en lo consumido + peso del output |
-| 3 | **Las correcciones suben de capa.** Censo del matcher por substring (`OQ-DATA-15`) → corregir `type` en el raw → **borrar la cascada de `faction`** | diff **no** vacío: esperado y explicado ítem por ítem |
+```text
+OmniFrame/  Project/   omniframe-items/   warframe-items/ (clon, no versionado)
+```
 
-**Estado de la fase 0:** `generate-data` usa un solo `new Items()`, genera `enemies.json` e incluye enemigos en el audit.
+El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (imágenes y verificaciones optativas) se toma en su HEAD, sin pin. La instalación ya no lo enlaza.
 
-**Forma actual:** `omniframe-items` emite `data/json/` y `data/cache/.export.json` con `scraper` y `parser` locales derivados de upstream; no emite `All.json` ni `i18n.json` y omite `saveImages`. El snapshot `snapshots/Enemy.json` conserva los bytes del fósil; el build lo lee y serializa al raw como antes. Su origen y SHA-256 constan en `omniframe-items/THIRD_PARTY_NOTICES.md`; su reemplazo está diferido a #99.
+**Drift declarado — desacople del clon.** Vale: el destino es código propio, con el clon sólo como referencia de scraping. El código hoy: el clon aún aporta las imágenes (`get-img.mjs`); el `Enemy.json` fósil y los tipos ya son copias locales (ver *Residuales*). Lo reconcilian #93 (imágenes) y #99 (enemigos).
 
-**Código local, no import del clon.** `omniframe-items` contiene las utilidades, tipos, scrapers y parser derivados que utiliza y declara sus dependencias. La licencia MIT y la procedencia se conservan en el paquete. Las pruebas históricas de fidelidad y equivalencia siguen usando el clon como referencia optativa.
+**El pin de versión del clon sigue diferido.** Un pin sin política de actualización es deuda que driftea en silencio: el criterio sano es por versión del juego y exige maquinaria que hoy sería sobreingeniería. El sello nativo `.export.json` es su insumo.
 
-**Diferido con gate:** normalización dentro de `omniframe-items` (gated por sacar el tipado de `@shared` a un paquete reusable) · frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`) · pin y maquinaria de versión.
+Para cortes sin cambio funcional, el árbitro es comparar los artefactos de `Project/public/data`; cualquier diferencia se explica antes de dar el corte por equivalente.
+
+**Diferido con gate:** normalización dentro de `omniframe-items` (condicionada a extraer un contrato de tipos reutilizable) y frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`). Las correcciones de `type`/facción en el raw siguen abiertas (`OQ-DATA-15`).
 
 ### Residuales abiertos
 
-- **Imágenes — la asimetría que sostiene el clon (#93).** El raw es propio pero las imágenes salen de `warframe-items/data/img` (605 MB) vía `get-img.mjs`. El manifest de DE (19.690 entradas) las cubriría y haría innecesaria esa dependencia. Coherente mientras el parser propio conserve la derivación de `imageName` del parser de upstream; si esa derivación se toca, `get-img` es el primer damnificado.
-- **Los iconos de habilidad no son el mismo problema, y no se resuelven por ahora** (ningún consumidor los reclama). Las 507 referencias de `ability-stats.override.json` **no están en el manifest de DE**: son **títulos de wiki**, no nombres de archivo — y el título real lleva paréntesis que la normalización del wiki oculta, así que no matchean ni contra un directorio local. El mecanismo existe (API MediaWiki `imageinfo`, verificada), pero el consumidor real es `DataRegistry.hydrateAbility` leyendo el override: arreglarlo toca **tres** piezas (scraper + override + resolver), no una.
-- **Locales.** El fetch baja los 15 idiomas aunque se consuma `en`; `locales` se lee a nivel de módulo del scraper de upstream, así que recortarlo exige reimplementar `fetchResources` en `omniframe-items`, algo que la absorción permite sin tocar el clon. **Diferido:** no es rentable por ahorro (29 MB de raw contra 1,7 GB del clon), sí lo será por **control** cuando haga falta el pin.
-- **`wikia_thumbnail` sin consumidor.** Nadie lo lee y ensucia el árbitro del dataset (scrape en vivo). Se conserva como único puntero a la imagen remota. Cobertura: 73% armas, 49% companions, 0% warframes/mods/arcanes.
-- **Tipos de compatibilidad:** `omniframe-items/types/catalogo-compat.d.ts` conserva localmente las declaraciones de upstream; `@wfcd/items` ya no es dependencia instalada del workspace. El script optativo `Project/scripts/archive/generate-mod-overrides.mjs` sigue importando el clon.
-- **Entradas wiki-only:** el export no trae ninguna unidad de Narmer/Anarchs/Murmur/Techrot/Scaldra (115 en el wiki). Emitirlas exige cosechar también sus stats base del wiki → **cambia la procedencia del stat base** (hoy siempre export). Ver `OQ-DATA-15`.
-- **Datos estáticos:** `failedImage` se conserva localmente; las imágenes todavía dependen de `data/img` del clon y pueden envejecer en silencio.
-- **Normalizaciones `?? []` a auditar:** compensaban la incompletitud del fork (ej. `incompatibility_tags`, vacío en 1660/1801 mods) y el dato fresco las puede volver innecesarias. No son overrides a remover: son defaults defensivos a revisar.
+- **Imágenes de ítems (#93).** `Project/scripts/get-img.mjs` copia imágenes del clon, ligadas al `imageName` que produce la cosecha propia. El manifest de DE es el candidato para reemplazar esa copia; su cobertura no está verificada. Los iconos de habilidad no son el mismo problema, y no se resuelven por ahora (ningún consumidor los reclama). Las 507 referencias de `ability-stats.override.json` **no están en el manifest de DE**: son **títulos de wiki**, no nombres de archivo — y el título real lleva paréntesis que la normalización del wiki oculta, así que no matchean ni contra un directorio local. El mecanismo existe (API MediaWiki `imageinfo`, verificada), pero el consumidor real es `DataRegistry.hydrateAbility` leyendo el override: arreglarlo toca **tres** piezas (scraper + override + resolver), no una.
+- **Tipos.** `omniframe-items/types/catalogo-compat.d.ts` conserva localmente las declaraciones de upstream; `@wfcd/items` ya no es dependencia instalada del workspace. Extraer un contrato de tipos propio sigue abierto (`OQ-DATA-9`). Los tests de fidelidad/equivalencia de `harvest/`, `build/diff-raw.mjs` y `Project/scripts/archive/generate-mod-overrides.mjs` consultan el clon como verificación u operación aparte.
+- **Enemigos (#99).** El raw lee el snapshot local del fósil (procedencia y SHA-256 en `THIRD_PARTY_NOTICES.md`). Reemplazarlo sigue diferido por dos motivos vigentes: el Public Export no publica stats base de enemigos, y reemplazarlo exige identidad entre variantes que el cruce por nombre no resuelve. El raw no trae ninguna unidad de Narmer, Anarchs, Murmur, Techrot ni Scaldra; emitirlas es el caso sólo-wiki de `OQ-DATA-15`.
+- **Locales.** La cosecha itera los locales configurados (`harvest/config/locales.json`) y el raw no emite `i18n.json`; qué locales consume `Project` no está verificado. El recorte de locales sigue diferido.
+- **`wikia_thumbnail`.** `runtime-data-artifacts.ts` lo copia al JSON y los tipos lo declaran; no hay otro lector en `Project/src`. Es un scrape en vivo, así que puede introducir diferencias entre cosechas.
+- **Normalizaciones `?? []` a auditar.** No son overrides a remover: son defaults defensivos a revisar. Sin listado exhaustivo.
 
 ### Dirección candidata para el contrato — NO comprometida
 
@@ -1559,8 +1513,8 @@ si el multiplicador se mueve, no se sabe cuál lo movió. Descarta a la Nukor pa
 innato → aplica los dos a la vez). `Lifted` (heavy slam) y `Knockdown` (jump kick) se inducen **sin aplicar
 ningún status elemental**, que es la propiedad que se necesita.
 
-**3. Enemigo sin armor.** Para no arrastrar la fórmula de DR, que sigue en conflicto de 3 vías
-(`OQ-ENGINE-15`). Sin armor, la cadena entre daño moddeado y daño aplicado tiene un eslabón menos.
+**3. Enemigo sin armor.** Para no depender de la fórmula de DR provisional, pendiente de validación
+in-game (`OQ-ENGINE-15`). Sin armor, la cadena entre daño moddeado y daño aplicado tiene un eslabón menos.
 
 **Predicción falsable:** con CO activo y **cero** status normales sobre el enemigo, aplicar sólo un
 `Lifted` o un `Knockdown` debe mover el daño si la wiki tiene razón, y no moverlo si el parche existió.

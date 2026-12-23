@@ -1,0 +1,70 @@
+{{ModBox}}
+<section begin=intro />
+'''Infernum''' is a [[Warframe Augment Mod]] for {{WF|Uriel}}'s {{A|Infernalis}} that causes volleys of fireballs to be released during Infernalis's flight, with the volleys growing larger for a short time after collecting a {{A|Demonium}} Rune.
+<section end=intro />
+== Stats ==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Strength|icon=only}}Fireball AoE {{D|Heat}} Damage
+! {{Stat|Ability Duration|icon=only}}Volley Duration
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 1000 || 5s || 6
+|-
+| 1 || 1250 || 5s || 7
+|-
+| 2 || 1350 || 5s || 8
+|-
+| 3 || 1500 || 5s || 9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''General''' under {{Faction|Steel Meridian}}, or the rank of '''Partner''' under {{Faction|The Perrin Sequence}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*While flying with {{A|Infernalis}}, Uriel releases <u>'''4'''</u> fireballs per second which [[Homing|home]] onto targets in [[Line of Sight]] within <u>'''50'''</u> meters. Fireballs deal {{Stat|Ability Strength|icon=only}}'''1500''' {{D|Heat}} direct hit damage, plus an additional {{Stat|Ability Strength|icon=only}}'''1500''' {{D|Heat}} AoE damage in a <u>'''5'''</u> meter radius with a forced {{D|Heat}} proc. 
+**The AoE damage has '''100%''' damage falloff over its radius.
+**If there are no targets, fireballs will shoot in the direction of the aiming reticle with a '''~45&deg;''' spread to either side.
+**The fireballs will '''not''' target {{E|Nullifier Crewman}}-type enemies. 
+***You can fly at the ground near a nullifier to aim the fireballs and damage the globe with explosions.
+***If another enemy is under a nullifier globe, the fireballs '''will''' target it, swirl around the orb unable to penetrate it, then eventually explode and damage the globe. 
+*Picking up a rune from {{A|Demonium}} will increase Uriel's output to <u>'''12'''</u> fireballs per second for {{Stat|Ability Duration|icon=only}}'''5''' seconds.
+**The rune does '''not''' need to be collected during flight to trigger the effect, despite the mod description. It may be picked up on the ground and the bonus will apply during any time Uriel is in flight over the next {{Stat|Ability Duration|icon=only}}'''5''' seconds.
+**Recasting Infernalis during the buff will prematurely reset the fireball rate back to normal.
+**Duration is calculated at the time of pickup, allowing the use of {{Arcane|Arcane Concentration}}.
+**The duration of the buff '''is''' still affected by Uriel's modded {{Stat|Ability Duration}} even if {{A|Demonium}} has been replaced via [[Helminth]], despite the rune's weapon buff being locked to '''100%''' duration in this case.
+*Fireball direct hit and AoE damage are both affected by [[Universal Weapon Bonuses]] such as {{Arcane|Arcane Avenger}}, {{Arcane|Arcane Arachne}}, and {{A|Nourish}}.
+**Fireballs have '''0%''' critical chance and '''1.0x''' critical damage, requiring additive bonuses in order to gain any effect.
+**Both the direct hit and AoE damage have '''0%''' status chance (although the AoE has a forced heat proc), so Nourish will only increase the direct hit and AoE damage. It will not allow for {{D|Viral}} procs nor will it increase the resulting heat status damage. 
+***For example, at 100% ability strength a subsumed Nourish will increase the total damage of a single fireball from 6750 damage (1500 direct hit + 1500 AoE + [5s * 750 heat status damage per tick] = 6750) to 8100 damage (1.45 Nourish damage multiplier * [1500 direct hit + 1500 AoE] + [5s * 750 heat status damage per tick] = 8100). 
+**Even though Uriel can swap weapons during flight, he will only equip the weapon upon landing or when interrupting the flight with an aim glide. {{M|Vigorous Swap}} consequently '''cannot''' be refreshed during flight.
+**Using flat critical chance buffs like Arcane Avenger, the fireballs may trigger {{Arcane|Arcane Acceleration}}, {{Arcane|Arcane Fury}}, {{Arcane|Arcane Momentum}}, {{Arcane|Arcane Tempo}}, and {{Arcane|Arcane Velocity}}.
+*Each fireball direct hit grants <u>'''1%'''</u> {{A|Brimstone}} charge.
+*Fireballs have a flight speed of <u>'''40m/s'''</u> and a lifespan of <u>'''3s'''</u> before disappearing.
+*Uriel's Infernalis flight speed does '''not''' affect the cast rate of fireballs.
+*Fireballs '''can''' hit weak points, allowing them to activate arcanes such as {{Arcane|Arcane Consequence}}, {{Arcane|Arcane Precision}}, and {{Arcane|Arcane Rage}}.
+**The parkour velocity from Arcane Consequence will '''not''' be applied during flight however, requiring the flight to be stopped then restarted to gain the bonus. 
+**"On headshot kill" and "on weakpoint kill" conditions '''cannot''' be triggered by the fireballs.
+
+==Tips==
+* For quick completion of low level missions, combine {{Arcane|Arcane Arachne}} and {{M|Proton Pulse}} to gain a large fireball damage boost and massive Infernalis flight speed boost, both from a simple wall latch + wall dash maneuver.
+**Conversely, if one desires more Brimstone charge it is worth considering removing sources of parkour velocity so that more fireballs will be launched towards groups Uriel passes by. 
+* {{M|Archon Vitality}} can be used to increase the number of heat procs to two per fireball.
+* If one intends to spend an extensive time flying, it is advisable to avoid free-roam companions such as Kubrows, Kavats, Predasites, or Vulpaphylas as they will spend much of their time attempting to catch up, unlike a sentinel.
+**Furthermore, usage of aerial mods such as {{M|Agility Drift}}, {{M|Aerial Bond}}, {{M|Aviator}}, {{M|Aerodynamic}} and so forth may be advisable in these conditions. 
+***Note that kills from fireballs will not count for {{M|Aerial Bond}}'s recovery timer reduction but the cold aura works and accumulates properly.
+*Sacred Annihilation from The Descendia applies to the fireballs, allowing them to potentially instant kill targets with each hit.
+*The runes from other Uriel's {{A|Demonium}} will also trigger the increased fireball rate.
+
+== Bugs ==
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44.1.2}}
+*Fixed Uriel's Infernum Augment using the incorrect SFX for the explosion sounds.
+
+{{ver|44.0}}
+*Introduced.
+}}
+{{AugmentNav}}

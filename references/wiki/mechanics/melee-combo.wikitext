@@ -91,7 +91,7 @@ The Bonus Damage Multiplier starts at 2.0x after 20 consecutive hits. The multip
 |-
 |}
 *''{{Weapon|Venka Prime}} has a passive ability that allows it to reach 240 consecutive hits for a 13.0x multiplier.''</br>
-*''{{Weapon|Dex Nikana}} has a passive ability that reduces required consecutive hits down to 110 at the cost of lowering max multiplier to 11.0x''
+*''{{Weapon|Dex Nikana}} has a passive ability that reduces required hits per combo tier to 11 at the cost of lowering max multiplier to 11.0x at 110 hits.''
 
 ==Combo Duration==
 {{Quote|Melee Combo resets after this time. Refresh the timer by adding to the Combo Count with melee hits or blocks.|In-game Description}}Combo Duration extends the combo timer from its default of '''5''' seconds, increasing the time a combo takes to reset. Visually, the combo timer is represented by a grey horizontal bar below the combo counter. 
@@ -125,25 +125,11 @@ With the {{Focus|Power Spike}} passive from the {{Focus|Naramon}} focus school, 
 *{{Weapon|Ack & Brunt}} with {{Resource|Ack & Brunt Incarnon Genesis}} installed can pause their combo timer while holstered with Evolution III, Perk 2: '''Abiding Hold'''.
 *{{Weapon|Mk1-Furax}}/{{Weapon|Furax}}/{{Weapon|Furax Wraith}} with {{Resource|Furax Incarnon Genesis}} installed can pause their combo timer while holstered with Evolution III, Perk 3: '''Standoff'''.
 *{{Weapon|Okina}}/{{Weapon|Okina Prime}} with {{Resource|Okina Incarnon Genesis}} installed can pause their combo timer while holstered with Evolution III, Perk 2: '''Standoff'''.
+*{{Weapon|Obex}}/{{Weapon|Prisma Obex}} with {{Resource|Obex Incarnon Genesis}} installed can pause their combo timer while holstered with Evolution III, Perk 3: '''Standoff'''. 
 *{{Weapon|Guandao Prime}}  has an increased base combo duration of 6 seconds.
 *{{Weapon|Pulmonars}} has an increased base combo duration of 9 seconds.
 *{{Weapon|Vitrica}} has an increased base combo duration of 10 seconds.
 *Getting a kill with your secondary weapon with {{M|Combo Killer}} installed will reset your [[Glaive (Weapon Type)|Glaive's]] combo timer.
-
-==Heavy Attack Efficiency==
-'''Heavy Attack Efficiency''' (previously known as "Combo Efficiency") reduces the cost of heavy attacks to below 100% combo points. For example, 40% heavy attack efficiency will change the amount spent to 60% combo points. This effect stacks additively and is capped at 90%; with both {{M|Focus Energy}} and {{M|Reflex Coil}}, 10% of the combo counter will still be consumed with a heavy attack. 
-
-{{WF|Kullervo}}'s passive provides 75% Heavy Attack Efficiency to melee weapons he wields. 
-
-[[Riven Mods]] can include heavy attack efficiency. (See: [[Riven Mods#Attributes]] for values.)
-
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-FocusEnergyMod.png|link=Focus Energy|{{M|Focus Energy}}
-FocusRadonMod.png|link=Focus Radon|{{M|Focus Radon}}
-GalvanizedReflexMod.png|link=Galvanized Reflex|{{M|Galvanized Reflex}}
-ReflexCoilMod.png|link=Reflex Coil|{{M|Reflex Coil}}
-Lycath'sHuntIcon.png|link=Lycath's Hunt|{{A|Lycath's Hunt}} (hold)
-</gallery>
 
 ==Initial Combo==
 Initial Combo grants a minimum value of combo points when idle or after a combo reset. Heavy attacks spend initial combo, which regenerates at a rate of 40 combo points per second. 
@@ -157,6 +143,112 @@ GalvanizedReflexMod.png|link=Galvanized Reflex|{{M|Galvanized Reflex}}
 ReadySteelMod.png|link=Ready Steel|{{M|Ready Steel}}
 MeleeCrescendo.png|link=Melee Crescendo|{{Arcane|Melee Crescendo}}
 </gallery>
+
+[[Incarnon]] melee weapons can also receive a bonus to Initial Combo through their Evolutions:
+
+{| class="wikitable"
+! Incarnon Weapon
+! Evolution
+! Effects
+|-
+| {{Resource|Magistar Incarnon Genesis}}
+| EVO 1 - Incarnon Form
+| +30 Initial Combo
+|-
+| {{Resource|Ceramic Dagger Incarnon Genesis}}
+| EVO 2 - Gun and Blade
+| On Primary Kill: +1 Initial Combo. Stacks up to 100x.
+|-
+| {{Resource|Ceramic Dagger Incarnon Genesis}}
+| EVO 3 - Adept Reflexes
+| +20 Initial Combo
+|-
+| {{Resource|Destreza Incarnon Genesis}}
+| EVO 3 - Adept Reflexes
+| +20 Initial Combo
+|-
+| {{Weapon|Praedos}}
+| EVO 3 - Adept Reflexes
+| +20 Initial Combo
+|-
+| {{Weapon|Ruvox}}
+| EVO 3 - Adept Reflexes
+| +20 Initial Combo
+|-
+| {{Weapon|Thalys}}
+| EVO 3 - Adept Reflexes
+| +20 Initial Combo
+|-
+| {{Resource|Hate Incarnon Genesis}}
+| EVO 3 - Stalker's Legacy
+| With {{Weapon|Dread}} and {{Weapon|Despair}} equipped, +30 Initial Combo
+|-
+| {{Resource|Sibear Incarnon Genesis}}
+| EVO 4 - Mounting Avalanche
+| On Killing Enemy With 3+ {{D|Cold}} Stacks: +15 Initial Combo for 10s. Stacks up to 4x.
+|}
+
+==Heavy Attack Efficiency==
+A Heavy Attack normally consumes all melee combo, but this can be reduced by increasing '''Heavy Attack Efficiency''' (previously known as "Combo Efficiency"). This stat increases combo retained after the attack, and is measured as a percentage of current combo. For example, if a weapon has 40% Heavy Attack Efficiency and makes a Heavy Attack while at 160 combo points (9x), the weapon will retain 40% of current combo, resulting in a melee combo of 64 points (4x) afterwards. This effect is capped at 90%.
+
+In [[Melee_Combo#Initial_Combo|Initial Combo]] Heavy Attack builds, this stat effectively '''enables more frequent attacks''', thereby increasing total damage output over time. After a Heavy Attack, an Initial Combo melee build takes time (40 combo per second) to rebuild the combo multiplier. If a Heavy Attack is made before the combo multiplier has been rebuilt, it will deal significantly less damage. By retaining some or most of the combo through Heavy Attack Efficiency, Heavy Attacks can be launched at full power more frequently.   
+
+*Without Heavy Attack Efficiency, it takes 3 seconds to rebuild a 7x combo, and 5.5 seconds to rebuild a 12x combo.
+**At 50% Heavy Attack Efficiency, it would take 1.5 seconds to rebuild 7x combo, and 2.75 seconds to rebuild 12x combo.
+**At 90% Heavy Attack Efficiency, it would take only 0.3 seconds and 0.55 seconds.
+<div class="tabber-borderless">
+{{#tag:tabber|
+Mods= 
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+FocusEnergyMod.png|link=Focus Energy|{{M|Focus Energy}}<br>+40% Efficiency
+FocusRadonMod.png|link=Focus Radon|{{M|Focus Radon}}<br>+40% Efficiency
+GalvanizedReflexMod.png|link=Galvanized Reflex|{{M|Galvanized Reflex}}<br>+50% Efficiency
+ReflexCoilMod.png|link=Reflex Coil|{{M|Reflex Coil}}<br>+60% Efficiency
+RivenModTemplate.png|link=Riven Mods|[[Riven Mods]]<br>+27.5% to +136% Efficiency
+</gallery>
+{{!}}-{{!}}
+
+Abilities=
+<div class="tabber-borderless">
+{{#tag:tabber|
+Kullervo=
+{{:Kullervo/Abilities/Passive}}
+{{!}}-{{!}}
+
+Voruna=
+{{:Lycath's Hunt}}
+{{!}}-{{!}}
+}}
+</div>
+{{!}}-{{!}}
+
+Weapons=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+BoIncarnon.png|link=Bo Incarnon Genesis|{{Resource|Bo Incarnon Genesis}}<br>+50% Efficiency, Incarnon Form<br>+20% Efficiency, EVO 3 Overhand|alt=Bo Incarnon Genesis
+Corufell.png|link=Corufell|{{Weapon|Corufell}}<br>+20% Efficiency with {{WF|Citrine}} ({{WF|Citrine Prime|Prime}})|alt=Corufell
+DestrezaIncarnon.png|link=Destreza Incarnon Genesis|{{Resource|Destreza Incarnon Genesis}}<br>+30% Efficiency, EVO 3 Overhand|alt=Destreza Incarnon Genesis
+DualKeres.png|link=Dual Keres|{{Weapon|Dual Keres}} ({{Weapon|Dual Keres Prime|Prime}})<br>+20% Efficiency with {{WF|Khora}} ({{WF|Khora Prime|Prime}})|alt=Dual Keres
+FuraxWraithIncarnon.png|link=Furax Incarnon Genesis|{{Resource|Furax Incarnon Genesis}}<br>+90% Efficiency for [[Melee#Heavy Slams|Heavy Slams]] only, Incarnon Form<br>+20% Efficiency, EVO 3 Overhand|alt=Furax Incarnon Genesis
+Innodem.png|link=Innodem|{{Weapon|Innodem}}<br>+40% Efficiency on Finisher, EVO 5 Blood Anointed|alt=Innodem
+Praedos.png|link=Praedos|{{Weapon|Praedos}}<br>+50% Efficiency on Slide Kill, EVO 5 Transfigured Momentum|alt=Praedos
+Ruvox.png|link=Ruvox|{{Weapon|Ruvox}}<br>+40% Efficiency on Impaling 5 Enemies, EVO 5 Brutal Efficiency|alt=Ruvox
+SkanaIncarnon.png|link=Skana Incarnon Genesis|{{Resource|Skana Incarnon Genesis}}<br>+80% Efficiency with Overshields, EVO 2 Guardian's Promise|alt=Skana Incarnon Genesis
+</gallery>
+}}
+</div>
+
+==Melee Incarnon Weapons==
+Melee [[Incarnon]] weapons enter Incarnon form if a heavy attack is performed while Combo Tier is at 6x or higher (5x for {{Weapon|Innodem}} and {{Weapon|Praedos}}, or 3x with certain Evolutions). When an untransformed weapon with an Incarnon form reaches a Combo Tier high enough to transform, a high-pitched sound cue plays and the Melee Combo area of the UI begins to surge and overflow with Void energy. 
+
+This state alters the appearance of the weapon and unlocks unique offensive capabilities, such as the {{D|Heat}}-dealing spectral blades launched by {{Resource|Hate Incarnon Genesis}}'s forward and neutral combos, or the lingering fields of {{D|Cold}} created by the heavy slam attacks of {{Resource|Sibear Incarnon Genesis}}.
+
+Naturally Void-touched melee Incarnon weapons from the Zariman, Sanctum Anatomica, and Isleweaver typically receive +3 Range and +40 Attack Speed, and have a transformation lasting 90 seconds. An [[Incarnon#Acquisition|Incarnon Gensis Adapter]] can be applied to certain non-Void touched weapons, and those instead receive the following buffs during a melee weapon transformation lasting for 180 seconds:
+
+*+100% Melee Damage
+*+20% [[Sprint Speed]]
+*+20% [[Maneuvers#Parkour_Velocity|Parkour Velocity]]
+
+When the time is up, any transformation buffs are removed and the weapon returns to its original state. Transforming between modes does not reset the Melee Combo (other than any combo spent on the heavy attack), and the weapon may be instantly transformed back to its Incarnon mode if the melee combo is sufficiently high. 
 
 ==Combo Scaling Effects==
 {{CleanUp|This list is missing examples of Warframe Abilities that scale with Melee Combo.}}

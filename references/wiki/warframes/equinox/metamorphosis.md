@@ -4,7 +4,7 @@
 > Rol: habilidad 1 de Equinox — cambia de forma (día/noche) y da bonos **que decaen linealmente hasta cero** durante su duración
 > Fuente de verdad de: los bonos de cada forma y sus valores por rank · **que decaen linealmente cada segundo hasta valer cero al expirar** · que los de Night Form son **flat post-mods** y los de Day Form **aditivos al pool de mods**, con sus cuatro fórmulas · que el bonus de daño **no aplica a melee** · que cambiar de forma borra los bonos de la anterior
 > No usar para: los stats base de Equinox · el resto de sus habilidades · la ley de movement speed (ver [`../../mechanics/movement-speed.md`](../../mechanics/movement-speed.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Metamorphosis
 > Fuente actualizada: 2026-05-31
 > Raw: metamorphosis.wikitext

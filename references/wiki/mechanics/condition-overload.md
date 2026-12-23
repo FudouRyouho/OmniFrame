@@ -4,7 +4,7 @@
 > Rol: la familia de bonus que escala con los status activos del enemigo — sus cinco comportamientos, cómo apilan y qué formas de daño los reciben
 > Fuente de verdad de: los dos ejes de comportamiento (stacking × application), la matemática de "Adding" y "Multiplying", qué multiplicadores ignora el CO aditivo, qué formas de ataque aplican CO y cuáles no
 > No usar para: el catálogo por arma y ataque (son ~500 líneas del raw) ni el listado completo de fuentes
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Condition_Overload_(Mechanic)
 > Fuente actualizada: 2026-08-05
 > Raw: condition-overload.wikitext
@@ -35,7 +35,15 @@ otras formas de daño en área sí lo reciben.
 | Galvanized Savvy | shotgun | +40% por status, hasta **2** stacks (+80%) |
 | Galvanized Shot | secundaria | +40% por status, hasta **3** stacks (+120%) |
 
-El raw lista varias más (45%, 60%, 33%, 30% por status según la fuente).
+El raw lista varias más (45%, 60%, 33%, 30% por status según la fuente), entre ellas Secondary Shiver
+(+45% por stack de Freeze, en pistola o archgun), Cedo y Cedo Prime (+60%) y el decreto **Shattering
+Frost** (+80% contra Frozen, hasta +240%): éste afecta habilidades que no son armas exaltadas y suma
+aditivamente con los efectos de Ability Damage como los de los Violet Archon Shards. Shiver suma
+aditivamente con Galvanized Shot, y el bonus de Dread Incarnon con poca vida suma aditivamente con
+Shattering Frost.
+
+Las **archguns** sólo reciben un bono de CO por **dos** vías: Secondary Shiver y Shattering Frost en
+Koumei (la captura anterior nombraba sólo Shiver).
 
 ## Los cinco comportamientos — dos ejes, no uno
 
@@ -97,6 +105,14 @@ que resulte aditivo respecto a él.
 > - Primary Compression, en armas de proyectil
 > - Duality (Equinox)
 > - Furious Javelin (Excalibur)
+> - la pasiva de Garuda
+> - Eclipse y el modificador de daño de Hall of Mirrors (Mirage)
+> - Parasitic Link (Nidus)
+> - Overdriver de Minelayer (Vauban)
+>
+> Tampoco entran en la recalculación los aumentos de daño base de las Incarnon Genesis, algunos
+> multiplicadores de stance en inputs de varios golpes, ni algunas estadísticas naturales del arma
+> como la carga de los arcos.
 
 ## Qué formas de daño aplican CO
 

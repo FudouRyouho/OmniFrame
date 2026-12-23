@@ -4,7 +4,7 @@
 > Rol: la mecánica de Scarab Shell — cuánto armor da, con qué escala y cómo se paga
 > Fuente de verdad de: que el bonus de armor escala **sólo** con Strength · el costo en Health (25 HP por 1% de carga) y su ramp · la carga parcial
 > No usar para: el modelado hacia el motor
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Scarab_Shell
 > Fuente actualizada: 2026-05-02
 > Raw: scarab-shell.wikitext

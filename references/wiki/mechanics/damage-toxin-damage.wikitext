@@ -50,7 +50,7 @@ To give a concrete example, a non-critical body shot that procs {{D|Toxin}} agai
 
 As can be seen in the above calculations for tick damage, Faction Damage is applied twice to Toxin ticks, making their effective bonus to tick damage equal to (1 + Faction Bonus)^2. Which is +69% for the 1.3x Faction Damage mods, and +140.25% for the 1.55x Primed Faction Damage mods.
 
-Multiple instances of the Toxin status effect can stack on the same target, with each instance having its own timer. To preserve game performance, a maximum of 10 tick numbers are shown at once.
+Multiple instances of the effect can stack on the same target with each instance having its own timer, but only up to 10 tick numbers are actually shown. The rest are hidden to save performance. The 10 ticks will add up to the current total damage per second of all active stacks.
 
 Enemies afflicted by a {{D|Toxin}} proc have a green sickly substance leaking from their bodies.
 {| class="wikitable"
@@ -89,6 +89,7 @@ Lesion.png|link=Lesion|{{Weapon|Lesion}}<br>(from buff triggered by a status pro
 Mios.png|link=Mios|{{Weapon|Mios}}<br />(Slam Radial Damage)|alt=Mios(Slam Radial Damage)
 Pathocyst.png|link=Pathocyst|{{Weapon|Pathocyst}}<br />(Slam Radial Damage)|alt=Pathocyst(Slam Radial Damage)
 Scoliac.png|link=Scoliac|{{Weapon|Scoliac}}<br />(Slam Radial Damage)|alt=Scoliac(Slam Radial Damage)
+Spinnerex.png|link=Spinnerex|{{Weapon|Spinnerex}}<br />(Forced Proc when unique effect triggered)|alt=Spinnerex(Forced Proc when unique effect triggered)
 </gallery>
 Do also note that [[Adversary#Adversary Weapons|adversary weapons]] such as the {{Weapon|Kuva Nukor}} may come with a Toxin damage benefit of up to 60% as long as the progenitor matches. In this case, {{WF|Saryn}} would be a valid Toxin progenitor amongst others, see [[Adversary#Progenitor Warframe|the progenitor list]] for all valid options.
 
@@ -163,6 +164,7 @@ VenomousRiseMod.png|link=Venomous Rise|{{M|Venomous Rise}} ([[Conclave]] only-Co
 </gallery>
 |-|Companion =
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+AnabolicPollinationMod.png|link=Anabolic Pollination|{{M|Anabolic Pollination}}
 VenomTeethMod.png|link=Venom Teeth|{{M|Venom Teeth}}
 </gallery>
 </tabber>
@@ -324,6 +326,7 @@ Screenshot_508.png|An enemy affected by a toxin proc|link=File:Screenshot_508.pn
 [[de:Schaden 2.0/Giftschaden]]
 [[es:Daño Toxina]]
 [[fr:Dégâts/Dégâts Poison]]
+[[ru:Урон/Токсин]]
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]

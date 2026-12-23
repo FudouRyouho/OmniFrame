@@ -50,13 +50,14 @@ Archon Shards can also have '''Tauforged''' variants, which are more difficult t
 *One normal Crimson, Amber, and Azure Archon Shard that rotates its color weekly can be purchased from [[Bird 3]] of {{Faction|Cavia}} for {{sc|30,000}}, requiring players to be at '''Rank 5 - Illuminate''' to purchase.
 *Crimson, Amber, and Azure Archon Shards are available as common loot from the [[Netracells]] or [[Deep Archimedea]], with their Tauforged variants able to be rolled as rare loot.
 *{{Resource|Topaz Archon Shard|Topaz}}, {{Resource|Violet Archon Shard|Violet}}, and {{Resource|Emerald Archon Shard|Emerald}} Archon Shards are primarily obtainable through [[Archon Shard#Coalescent Fusion|Coalescent Fusion]] of two Crimson, Amber, and Azure Shards.
-*All normal shards, including the coalescent shards, are possible prizes from the [[1999 Calendar]] after completing certain challenges and tasks.
-*All normal shards, not including the coalescent shards, are possible prizes from the Steel Path version of [[The Descendia]] after completing Infernum 21.
-*All shards, including Coalescent and Tauforged Shards, can be obtained as rewards from [[Temporal Archimedea]].
+*All shards are possible prizes from the [[1999 Calendar]] after completing certain challenges and tasks.
+*Crimson, Amber and Azure Archon Shards are possible prizes from the Steel Path version of [[The Descendia]] after completing Infernum 21.
+*All shards including their Tauforged variant can be obtained as rewards from [[Temporal Archimedea]].
+*Crimson, Amber and Azure Archon Shards are available as uncommon loot from the chests of [[The Icebind]].
 
 {| style="width: 100%;" class="article-table" cellspacing="1" cellpadding="1" border="0" align="center"
 |-
-! style="text-align:center; width: 27.5%;" colspan=2 | Source
+! style="text-align:center;" colspan=2 | Source
 ! style="text-align:center" | Reward
 ! style="text-align:center" | Chance
 ! style="text-align:center" | Expected
@@ -223,6 +224,8 @@ When selecting the Coalescent Fusion option in the Archon Shard menu, the player
 
 '''The fusion is permanent and cannot be reversed.''' The player is prompted to type '''CONFIRM''' before fusing.
 
+If the player acquires a Violet, Topaz, or Emerald Archon Shard through other means, they will not be able to equip them to a warframe unless they have the Helminth Coalescent Segment installed.
+
 ====Ascent Fusion====
 '''Ascent Fusion''' allows fusing three Shards of the same color to convert them into a Tauforged.
 
@@ -240,7 +243,7 @@ When selecting the Ascent Fusion option in the Archon Shard menu, the player wil
 ===Shard Buffs===
 Stats in parenthesis refer to Tauforged Archon Shards.
 
-{| class="wikitable sortable" width="100%"
+{| class="wikitable sortable stickyHeader" width="100%"
 |-
 ! width="20%" class="unsortable" | Shard
 ! class="unsortable" | Buff
@@ -265,11 +268,11 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 |-
 | +10% (+15%) [[Ability Strength]]
 |
-*Bonus is additive with similar buffs
+*Bonus is additive with similar buffs.
 |-
 | +10% (+15%) [[Ability Duration]]
 |
-*Bonus is additive with similar buffs
+*Bonus is additive with similar buffs.
 |-<section end="crimson_archon_shard_buffs" />
 <section begin="amber_archon_shard_buffs" />
 | rowspan=5 | {{Resource|Amber Archon Shard}}<br />({{Resource|Tauforged Amber Archon Shard}})
@@ -282,27 +285,25 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 *Bonus impacts health gained from [[Universal Orb]]s.
 *Bonus is additive with similar buffs such as {{M|Mending Shot}} and {{M|Restorative Bond}}
 **Bonus is multiplicative with {{WF|Dagath}}'s Passive.
-*Bonus does not affect {{M|Equilibrium}}'s conversion.
-**Bonus does affect {{M|Equilibrium}}'s conversion on Health Orbs from dispensers in [[Arena]] gamemodes.
-* Bonus '''does not''' interact with Violet Shard buffs Health orbs give bonus energy nor vice versa
+*Bonus does not affect {{M|Equilibrium}}'s or Violet Shard's conversion.
+**Bonus does affect {{M|Equilibrium}}'s conversion on Health Orbs from dispensers in [[Arena]] game modes.
 |-
 | +50% (+75%) Effectiveness on [[File:IconEnergy.gif]][[Energy Orb]]s
 |
 *Bonus impacts {{Stat|Energy}} gained from [[Universal Orb]]s.
 *Bonus is additive with similar buffs such as {{M|Energizing Shot}}
 **Bonus is multiplicative with {{WF|Dagath}}'s Passive.
-*Bonus does not affect {{M|Equilibrium}}'s conversion.
-**Bonus does affect {{M|Equilibrium}}'s conversion on Energy Orbs from dispensers in [[Arena]] gamemodes.
+*Bonus does not affect {{M|Equilibrium}}'s or Violet Shard's conversions.
+**Bonus does affect {{M|Equilibrium}}'s conversion on Energy Orbs from dispensers in [[Arena]] game modes.
 *{{Focus|Zenurik}}'s {{Focus|Energy Pulse}} is applied after the effects. With one Shard, Energy Pulse will grant {{Math|floor|25 * 1.5 * 0.5|t=y}} energy over 5 seconds, as opposed to {{Math|floor|25 * 0.5|t=y}}.
-* Bonus '''does not''' interact with Violet Shard buffs Health orbs give bonus energy nor vice versa
 |-
 | +25% (+37.5%) [[Casting Speed]]
 |
-*Bonus is additive with similar buffs such as {{M|Natural Talent}}
+*Bonus is additive with similar buffs such as {{M|Natural Talent}}.
 |-
 | +15% (+22.5%) [[Parkour]] Velocity
 |
-*Bonus is additive with similar buffs such as {{M|Mobilize}}
+*Bonus is additive with similar buffs such as {{M|Mobilize}}.
 |-<section end="amber_archon_shard_buffs" />
 <section begin="azure_archon_shard_buffs" />
 | rowspan=5 | {{Resource|Azure Archon Shard}}<br />({{Resource|Tauforged Azure Archon Shard}})
@@ -312,21 +313,21 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 |-
 | +150 (+225) {{Stat|Shield}} Capacity
 |
-*Flat value increase after all bonuses are applied
-*Not eligible for {{WF|Inaros}}, {{WF|Kullervo}}, and {{WF|Nidus}}, as they don't possess Shields
+*Flat value increase after all bonuses are applied.
+*Not eligible for {{WF|Inaros}}, {{WF|Kullervo}}, and {{WF|Nidus}}, as they don't possess Shields.
 |-
 | +50 (+75) {{Stat|Energy}} Max
 |
-*Flat value increase after all bonuses are applied
-*Not eligible for {{WF|Hildryn}} and {{WF|Lavos}}, as they don't use {{Stat|Energy}} as a resource
+*Flat value increase after all bonuses are applied.
+*Not eligible for {{WF|Hildryn}} and {{WF|Lavos}}, as they don't use {{Stat|Energy}} as a resource.
 |-
 | +150 (+225) {{Stat|Armor}}
 |
-*Flat value increase after all bonuses are applied, can be multiplied by {{A|Renewal}}
+*Flat value increase after all bonuses are applied, can be multiplied by {{A|Renewal}}.
 |-
 | +5 (+7.5) {{Stat|Health}}/s [[Healing|Regenerated]] 
 |
-*Flat value increase after all bonuses are applied
+*Flat value increase after all bonuses are applied.
 |-<section end="azure_archon_shard_buffs" />
 <section begin="emerald_archon_shard_buffs" />
 | rowspan=4 | {{Resource|Emerald Archon Shard}}<br />({{Resource|Tauforged Emerald Archon Shard}})
@@ -337,6 +338,8 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 |-
 | Recover +2 (+3) {{Stat|Health}} each time enemies are damaged by a {{D|Toxin}} Status Effect.
 |
+*Effect caps at 10 {{D|Toxin}} stacks per enemy, granting +20 (+30) {{Stat|Health}} recovery per shard.
+*{{D|Toxin}} status applied by companions will also grant recovery.
 |-
 | Gain +10% (+15%) Ability Damage on enemies affected by {{D|Corrosion}} Status.
 |
@@ -354,7 +357,7 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 | rowspan=4 | {{Resource|Topaz Archon Shard}}<br />({{Resource|Tauforged Topaz Archon Shard}})
 | Gain 1 (2) Max {{Stat|Health}} per enemy killed with {{D|Blast}} Damage. Max 300 (450) Health.
 |
-*Flat value increase after all bonuses are applied
+*Flat value increase after all bonuses are applied.
 *Bonus is reset upon consuming a revive.
 |-
 | Regenerate +5 (+7.5) {{Stat|Shield}} when you kill an enemy with {{D|Blast}} Damage.
@@ -411,8 +414,16 @@ Stats in parenthesis refer to Tauforged Archon Shards.
 ==Trivia==
 *[[Pazuul]] has a Topaz Archon Shard jammed across his skull, while there are no Archons associated with the Emerald and Violet Archon Shards.
 
+==Gallery==
+<gallery>
+File:Amber Archon Shard, pre-Update 35.png|The appearance of the Amber Archon Shard upon its release
+</gallery>
+
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|43.5}}
+*Fixed a script error when installing an Archon Shard in Sirius & Orion.
+
 {{ver|42}}
 *Fixed Arcane Battery not interacting with the Melee Critical Damage bonus from Violet Archon Shards.
 *Fixed max energy increase from Arcane Battery’s not counting towards the energy needed for Violet Archon Shard’s damage boost. 

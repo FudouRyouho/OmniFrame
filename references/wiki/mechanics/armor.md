@@ -4,7 +4,7 @@
 > Rol: fórmula de armor, reducción de daño (Tenno y enemigo) y fuentes (planas vs porcentuales)
 > Fuente de verdad de: cálculo de Total Armor, las **dos** fórmulas de DR por armor, EHP, clamps del armor enemigo, taxonomía de armor stripping, distinción flat post-escala vs porcentaje
 > No usar para: tablas completas de armor por warframe · cálculo de Effective Health detallado (→ `health.md`) · fuentes de DR que no son armor (→ `damage-reduction.md`)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Armor
 > Fuente actualizada: 2026-07-29
 > Raw: armor.wikitext · mods/steel-fiber.wikitext
@@ -112,7 +112,7 @@ Si fuera pre-escala: `(450 + 225) × 2 = 1350` — resultado que el juego no pro
 | Azure Archon Shard | +150 cada uno |
 | Tauforged Azure Archon Shard | +225 cada uno |
 | Stone Skin (Focus — Unairu) | +50 / 100 / 150 / 200 |
-| Arcanos de armor | Guardian, Reaper, Tanker, Ultimatum, Melee Fortification · Magus Husk (solo Operator) |
+| Arcanos de armor | Circumvent, Guardian, Reaper, Tanker, Ultimatum, Melee Fortification · Magus Husk (solo Operator) |
 
 > **Stone Skin** no está descripto en la página `Armor` (viene transcluido). Según
 > `https://wiki.warframe.com/w/Focus/Unairu`: el bonus es plano, se suma **después de mods y
@@ -128,6 +128,8 @@ Temporales (duran mientras la habilidad está activa), se suman en el mismo buck
 | Feast (pasiva) | Grendel | Armor por enemigo engullido |
 | Parasitic Armor (augment) | Nidus | Convierte stacks en armor temporalmente |
 | Plunder | Yareli | Roba armor de enemigos — plano |
+
+La wiki también lista los augments Sonic Siphon (Banshee) y Gourmand (Grendel) como fuentes de armor.
 
 ## Fuentes de Mod Multiplier (porcentaje)
 
@@ -162,7 +164,7 @@ Sin diminishing returns: dos casts de un strip del 50% lo quitan todo.
 | Corrosive Projection (aura) | −18%, hasta **−72%** con escuadra completa |
 | Sharpened Claws (Kavat) | −120% |
 | Vicious Bond (companion) | −15% con ataques melee |
-| Habilidades de warframe | según la habilidad — **siempre sobre el total** |
+| Habilidades de warframe | según la habilidad — **siempre sobre el total**; Sonic Boom reduce 70%, escalable con Ability Strength |
 
 ### 2 — Porcentaje del armor **actual**
 

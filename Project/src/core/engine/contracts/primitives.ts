@@ -50,6 +50,37 @@ export interface ModifierBase {
   // (buff source→target, ej. Roar: warframe strength → pool de facción del arma; arch-decisions §15).
   // Default = target_entity (deja intacto el escalado intra-entidad histórico).
   source_entity?: EntityId;
+  /**
+   * LA VENTANA DECLARADA — cuánto dura el hecho que este modifier expresa. **No es la ventana**
+   * (`time-model.md` §1: una ventana es `{at, until}`): le falta el `at`, que lo pone el cast, y el
+   * cast todavía no existe como suceso. Es el **material** de la ventana, congelado del lado del
+   * emisor — `time-model.md` §4: *magnitud · duración · cap son snapshot de lo que C1 compuso*, y los
+   * tres son independientes entre sí (*magnitud ⊥ ventana*).
+   *
+   * ⚠️ **EL MOTOR NO LO LEE** — igual que `owner`, viaja y nadie lo consume. `SimulationEngine` no
+   * conoce `t` (`SimulationContext` no lo lleva), así que un modifier con ventana se aplica igual que
+   * uno sin ella: la habilidad sigue siendo **asumida-activa**. Cerrar eso es G-a
+   * (`decision-frontier §4`); esto es el escalón de dato que lo precede.
+   *
+   * **Viaja cruda, como la magnitud.** `AbilityRepository.getModifiers` corre en la hidratación, ANTES
+   * de `resolve()`: ahí `AVATAR_ADD_ABILITY_DURATION` todavía no compuso sus mods, así que escalarla
+   * en el repositorio daría el número base disfrazado de final. El factor lo aplica quien la consuma,
+   * post-resolve, con el mismo `final/base` que el grafo usa para `source_attribute`.
+   *
+   * 🔴 **`duration_s` es el caso común, no la forma general.** `time-model.md` §3 mide que `until`
+   * tiene tres formas —número · ∞ (Xoris) · predicado (canalizadas: *"until energy is completely
+   * depleted"*)— y que **coexisten**: el shield gate cierra por número Y por predicado, y gana el
+   * primero. Tipar esto como `number` excluye por construcción a las otras dos. Se acepta porque el
+   * dato de habilidad publica hoy una sola forma —237 duraciones en segundos en el override— y porque
+   * la que la fuerce va a ser una mecánica concreta, no una previsión: cuando llegue, este campo se
+   * ensancha a un conjunto de condiciones de cierre.
+   */
+  window?: {
+    /** Duración declarada por la carta, en segundos y SIN escalar. */
+    duration_s: number;
+    /** Nodo del emisor del que sale el factor `final/base` (hoy siempre `AVATAR_ADD_ABILITY_DURATION`). */
+    scale_attribute?: AttributeId;
+  };
   condition?: ConditionInput;
 }
 

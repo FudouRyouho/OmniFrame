@@ -1,0 +1,54 @@
+{{ModBox}}
+<section begin=intro />
+'''Cold Front''' is a [[Warframe Augment Mod|Warframe Augment]]/[[:Category:Exilus Mods|Exilus mod]] for {{WF|Frost|Frost's}} {{A|Snow Globe}} that changes it to become attached to Frost with a smaller radius while increasing [[Parkour Velocity]]. A percentage of Snow Globe's health is also restored upon killing {{D|Freeze|Frozen}} enemies. <section end=intro />
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Globe Health per Kill 
+! [[Mods#Mod Power Cost|Cost]]
+|- 
+| 0 || 1% || 6
+|-
+| 1 || 2% || 7
+|-
+| 2 || 3% || 8
+|-
+| 3 || 4% || 9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''General''' under {{Faction|Steel Meridian}}, or the rank of '''Genius''' under {{Faction|Cephalon Suda}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*Provides a '''25%''' increase to parkour velocity while {{A|Snow Globe}} is active.
+*Base {{Stat|Ability Range}} is reduced to '''2.25m''' and [[mods]], such as {{M|Stretch}}, scale off this value.
+*Kills on {{D|Freeze|Frozen}} enemies restores '''4%''' of Snow Globe's health and scales with {{Stat|Ability Strength}}.
+
+==Tips==
+
+
+==Maximization==
+{{MaximizationCalculator|Snow Globe}}
+
+==Bugs==
+
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44.0}}
+*Introduced.
+}}
+
+{{AugmentNav}}
+{{ExilusMods}}
+__NOTOC__
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Augment Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Frost]]
+[[Category:Update 44]]
+[[Category:Zenurik Mods]]
+[[Category:Warframe Mods]]

@@ -20,14 +20,9 @@
 
 ==Sources of True Damage==
 *{{Weapon|Basmu}}'s 10 meter healing pulse.
-* All {{D|Finisher}} attacks deal True damage
 
 ===Abilities dealing True Damage===
 {{#tag:tabber|
-
-Ash =
-{{:Blade Storm}}
-{{!}}-{{!}}
 
 Dagath =
 {{:Doom}}
@@ -75,6 +70,7 @@ __NOTOC__
 [[de:Schaden/Finishingschaden]]
 [[es:Daño Verdadero]]
 [[fr:Dégâts/Dégâts Brut]]
+[[ru:Урон/Истинный Урон]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]
 [[Category:Mechanics]]

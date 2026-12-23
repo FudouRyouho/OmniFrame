@@ -1,0 +1,3 @@
+All of {{WF|Banshee}}'s abilities inflict <u>'''5'''</u> {{D|Puncture}} [[Status Effect]]s to all enemies within <u>'''20'''</u> meters of her.
+
+Additionally, all of her equipped weapons, including [[Gunblade]]s such as {{Weapon|Redeemer}}, and weapons equipped on [[Sentinel]]s should they be present, are treated as [[Noise Level|silent]].

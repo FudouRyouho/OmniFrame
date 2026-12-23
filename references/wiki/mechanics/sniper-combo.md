@@ -4,7 +4,7 @@
 > Rol: las dos mecánicas propias de los sniper rifles — el Shot Combo Counter (logarítmico base 3, con `Minimum Combo` por arma) y los buffs por nivel de zoom
 > Fuente de verdad de: fórmula del multiplier y su inversa, qué cuenta como hit, decay 1-a-1 y duración 2 s (Lanka 6 s), gate de scope, la tabla de `Minimum Combo` **y** de zoom buffs por arma, que los zoom buffs **stackean aditivamente** con los mods
 > No usar para: catálogo de sniper mods (transclusión aparte) · falloff de snipers (→ [`damage-falloff.md`](damage-falloff.md))
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Sniper_Rifle
 > Fuente actualizada: 2026-06-06
 > Raw: sniper-combo.wikitext

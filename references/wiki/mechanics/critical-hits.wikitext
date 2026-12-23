@@ -117,7 +117,6 @@ BitingFrostMod.png|link=Biting Frost|{{M|Biting Frost}}
 Champion'sBlessingMod.png|link=Champion's Blessing|{{M|Champion's Blessing}}
 CriticalSurgeMod.png|link=Critical Surge|{{M|Critical Surge}}
 EnragedMod.png|link=Enraged|{{M|Enraged}}
-PiercingNavigatorMod.png|link=Piercing Navigator|{{M|Piercing Navigator}}
 PrimalRageMod.png|link=Primal Rage|{{M|Primal Rage}}
 SmokeShadowMod.png|link=Smoke Shadow|{{M|Smoke Shadow}}
 TeemingVirulenceMod.png|link=Teeming Virulence|{{M|Teeming Virulence}}
@@ -183,6 +182,7 @@ Warframe Abilities =
 Warframe Augments = <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 BallisticBullseyeMod.png|link=Ballistic Bullseye|{{M|Ballistic Bullseye}}
 ConcentratedArrowMod.png|link=Concentrated Arrow|{{M|Concentrated Arrow}}
+PiercingNavigatorMod.png|link=Piercing Navigator|{{M|Piercing Navigator}}
 ShadowHazeMod.png|link=Shadow Haze|{{M|Shadow Haze}}
 </gallery>
 {{!}}-{{!}}
@@ -442,7 +442,10 @@ So for a Paris without any critical mods, the damage is multiplied by 1.3 on ave
 With the 2 basic critical mods, the damage is multiplied by 3.55 on average; yellow crits of 4.4x for 75% of the shots.
 
 ==Notes==
-*Most Warframe abilities cannot inflict critical hits. Exceptions include [[Exalted Weapon]]s, {{WF|Voruna}}'s {{A|Ulfrun's Descent}}, {{WF|Gyre}}'s abilities through her [[Gyre/Abilities|Passive]] and {{WF|Nokko}}'s {{A|Sporespring}}.
+*Most Warframe abilities cannot inflict critical hits. 
+**Exceptions include [[Exalted Weapon]] abilities, [[Exalted_Weapon#Pseudo-Exalted|Psuedo-Exalted Weapon]] abilities, {{WF|Voruna}}'s {{A|Ulfrun's Descent}}, {{WF|Gyre}}'s abilities through her [[Gyre/Abilities|Passive]] and {{WF|Nokko}}'s {{A|Sporespring}}.
+**Some abilities create [[Summons]] and [[Specter|Specters]] that can crit, like {{WF|Titania}}'s Razorfly allies during {{A|Razorwing}}, {{WF|Khora}}'s {{A|Venari}} Kavat, and the weapon-wielding clones from {{WF|Sirius & Orion}}'s passive and {{WF|Wukong}}'s {{A|Celestial Twin}}.
+***For a full list of abilities that have a base critical chance and damage, see [[Universal_Weapon_Bonuses#List_of_Abilities_Affected_by_Universal_Bonuses|Universal Weapon Bonuses]].
 **Even if an ability can't normally be a critical hit, it may still be able to critically hit through enemy weakpoints with Critical Tier increase properties. These abilities have a critical damage multiplier of 1x that can be increased with {{Arcane|Arcane Crepuscular}}.
 **Prior to {{ver|33.6}}, some abilities had 100% critical chance with a multiplier of 1x. This only served to provide visual feedback.
 *As of {{ver|35.0.9}}, enemies cannot inflict critical hits.

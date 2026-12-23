@@ -26,29 +26,55 @@
 **Infernum 20 awards 3.
 
 ==Notes==
+*Arcane Persistence's damage cap takes effect after all sources of [[Damage Reduction]].
+**Damage exceeding 500/s after [[Damage Reduction]] is reduced to 500 by Arcane Persistence. Damage reduced below the cap does not trigger the arcane.
+**When damage taken reaches the cap instantly (500 at max rank), there's a period where no damage is taken that includes status damage effects. This in effect creates a strong recommendation to have slightly greater than a multiple of 500 health, like 501 or 1001 health. That additional 1 health over the next multiple provides functionally another second of survivability when damage is scaled high enough to usually reach the damage cap.<!---
+*Damage Redirection will be applied after arcane persistence , meaning a 90% damage redirection will inflict only 50 dmg/s -->
 *Arcane Persistence's effects can be lost if the user's {{Stat|Armor}} is reduced below 700, such as from {{D|Corrosive}} or {{D|Heat}} status effects.
 **To fully withstand {{D|Corrosive}}(-26%), a minimum of only 946 {{Stat|Armor}} is needed.
+***This is notable when using {{Arcane|Arcane Ice}} if 946 is easy to reach.
 **To fully withstand {{D|Heat}}(-50%), a minimum of 1400 {{Stat|Armor}} is needed.
 **With both status effects together(-63%), a minimum of 1892 {{Stat|Armor}} is needed.
-*Arcane Persistence is disabled if the user receives a {{D|Magnetic}} status effect or is within an ability nullification field such as {{E|Nullifier Crewman|Nullifiers}}.
+*Arcane Persistence is disabled if the user receives a {{D|Magnetic}} status effect or is subjected to ability nullification, such as a {{E|Nullifier Crewman|Nullifiers}} bubble or {{E|Violence|Violence's}}'s {{A|Silence}} ability.
+**This can be mitigated by using {{Arcane|Arcane Nullifier}}.
 *Despite the phrasing, the arcane will function with exactly 700 {{Stat|Armor}}.
+**Armor does round to the next whole armor value. Verified with Warcry subsumed and ~1399.7 armor.
 *Does not work on self-inflicted sources of damage;
 **{{WF|Garuda}}'s {{A|Bloodletting}} will not reduce the health drain. 
 *Changes [[Hijack]]'s [[Shield]] drain to [[Health]] drain.
-*This Arcane is detrimental for [[Archwing|Archwings]]; since no Archwing can reach the minimum threshold of 700 {{Stat|Armor}} (outside of using {{Resource|Azure Archon Shard}}s), it will disable the player's shields without granting any benefits, leaving them vulnerable.
+*This Arcane applies to [[Archwing|Archwings]], but no Archwing can innately reach 700 {{Stat|Armor}}.
+**There are ways around this by using a combination of the following effects while using [[Amesha]]:
+***{{M|Stand United}} in combination with {{M|Coaction Drift}}.
+***{{M|Raider Matrix}} in combination with {{M|Coaction Drift}}.
+***{{Focus|Stone Skin}}.
+****While using {{M|Stand United}}, {{M|Coaction Drift}}, {{Focus|Stone Skin}}, {{M|Argon Plating}}, and another teammate has {{M|Stand United}}, this will enable [[Amesha]] to have over 700 armor unconditionally. Along with healing, status immunity, and energy regeneration, this makes it the best Archwing for this use case.
+**Another way around this is by using Warframe arcanes such as: 
+***{{Arcane|Arcane Guardian}}.
+***{{Arcane|Arcane Ultimatum}}.
+***{{Arcane|Arcane Reaper}}.
+***{{Arcane|Arcane Circumvent}} can trigger by blinking through some enemies while in Archwing.
+**{{Resource|Azure Archon Shard}} {{Stat|Health}} and {{Stat|Armor}} do not apply to Archwing.
 
 ==Tips==
 *{{M|Health Conversion}} allows any Warframe to meet the 700 {{Stat|Armor}} condition.
+**Any frame capable of gaining [[Overguard]] or [[Invulnerability]], such as {{WF|Frost}}, {{WF|Dante}} or {{WF|Oberon}}, can protect Health Conversion from being removed on taking damage, while also making themself immune to status effects.
 *4x {{Resource|Azure Archon Shard}} grants +600 {{Stat|Armor}}. 3x {{Resource|Azure Archon Shard|Tauforged Azure Archon Shard}} grants +675 {{Stat|Armor}}.
 *{{Arcane|Arcane Grace}} requires 8334 {{Stat|Health}} to reach 500 Health/second. This assumes 100% uptime on Grace which is unrealistic, so more health to give the arcane a chance to trigger is advised.
 *{{WF|Inaros}} can easily keep {{Arcane|Arcane Persistence}} active by healing with {{A|Sandstorm}}, and gaining enough {{Stat|Armor}} and [[Status Immunity]] with {{A|Scarab Shell}}.
-*{{WF|Nidus}} also greatly benefit from {{Arcane|Arcane Persistence}} especially when combined with {{M|Parasitic Vitality}} .
-**With {{A|Ravenous}} he can easily outheal the maximum of 500 damage/sec all while being protected from negative status effects .
-**{{A|Parasitic Link}} when casted on an enemy, will redirect all negative status effects towards the target , offering {{WF|Nidus}} another way to protect himself from a potential {{Arcane|Arcane Persistence}} deactivation.
+**{{A|Scarab Shell}} is also immune to nullifiers making the status immunity and armor very reliable.
+*{{WF|Nidus}} also greatly benefit from {{Arcane|Arcane Persistence}} especially when combined with {{M|Parasitic Vitality}}.
+**With {{A|Ravenous}} he can easily outheal the maximum of 500 damage/sec all while being protected from negative status effects.
+**If cast on an enemy, {{A|Parasitic Link}} will redirect all negative status effects towards the linked enemy, offering {{WF|Nidus}} another means of status immunity.
+*Using {{Weapon|Hirudo}}, {{Weapon|Coda Hirudo}}, or {{Weapon|Valkyr Talons}} in combination with this Arcane allows you to recover during the effective health gating period, recovering lost health ''before'' allowing the player to take more damage.
+**{{Weapon|Valkyr Talons}} specifically recover a flat amount of health on hit instead of being based on a percentage of damage, meaning damage values higher than 0 are not required to recover in most cases.
+*The removal of shields allows {{M|Rage}} and {{M|Hunter Adrenaline}}'s damage on health to [[Energy]] conversion to always be active.
+*[[Torment]] is a common source of {{D|Corrosive}} in Steel Path missions. In combination with several Eximus units applying {{D|Heat}}, that makes a potential problem maintaining {{Arcane|Arcane Persistence}}'s buff if you're only reaching 1400 armor.
+*{{M|Rapid Resilience}} can be used to dramatically reduce the impact of status damage by only causing any damaging status effect to only do one tick of damage. 
+**Also reduces the likelihood of having a simultaneous {{D|Heat}} and {{D|Corrosive}} status effect and therefore the need for more than 1400 armor.
 
 ==Bugs==
-*Works with {{D|Overguard}} from any source, but only caps the damage of the first hit every '''1''' second to 500.
-**This makes it unviable to utilize as a survival tool for frames that rely mostly on their shields or overguard to stay alive, such as {{WF|Styanax}} with his [[Intrepid Stand]] augment.
+*Works with [[Overguard]] from any source, but only caps the damage of the first hit every '''1''' second to 500.
+**This means that if you are rapidly hit by two strong attacks in less than a second, you can lose far more Overguard than anticipated.
 *Works with {{M|Quick Thinking}} and {{M|Gladiator Finesse}}, but only caps the damage of each hit to 500, not the damage per second.
 <!-- it was fixed
 *The arcane's effect may fail to work if the player is not the Host of a mission.
@@ -68,3 +94,5 @@
 }}
 
 {{ArcaneNav}}
+
+[[ru:Мистическая Устойчивость]]

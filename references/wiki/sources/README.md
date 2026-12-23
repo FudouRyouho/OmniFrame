@@ -5,7 +5,7 @@
 > Fuente de verdad de: qué hay capturado acá, qué tan vivo está y quién es su dueño
 > No usar para: qué dice el juego (eso está en `mechanics/` y en los directorios de entidad) ni para
 > el estado del pipeline del proyecto (→ `docs/domains/source/`)
-> Última actualización: 2026-07-31
+> Última actualización: 2026-11-27
 
 Los demás directorios de `wiki/` destilan **páginas**. Acá viven las **fuentes de datos** que la wiki
 publica como módulos Lua ejecutables o como captura de un endpoint. La diferencia importa: una página
@@ -22,7 +22,8 @@ siete campos: llevan `> Fuente:` · `> Fuente actualizada:` · `> Extraído:` ·
 |---|---|---|---|
 | `Module:Enemies/infobox` | `enemies-infobox.lua` | [`enemies-infobox.md`](enemies-infobox.md) | 2026-06-25 🟢 |
 | `Module:Enemies/data` | `enemies-data.lua` | ídem *(fuente citada)* | 2026-04-09 🟢 |
-| `Module:Version/data` | `version-data.lua` | [`version-data.md`](version-data.md) | 2026-07-17 🟢 |
+| `Module:Version/data` | `version-data.lua` | [`version-data.md`](version-data.md) | 2026-10-28 🟢 |
+| `Update 44: Iceblade of Narin` *(página de parche, no módulo)* | `update-44.wikitext` | los `.md` que la declaran en `> Raw:` *(fuente citada)* — [`../warframes/banshee/`](../warframes/banshee/passive.md) y [`../warframes/frost/snow-globe.md`](../warframes/frost/snow-globe.md) | 2026-11-13 🟢 |
 | `Module:DamageTypes/data` | `damage-types-data.lua` | [`damage-types-data.md`](damage-types-data.md) | 2026-07-04 🟢 |
 | `Module:TextIcons/data` | `text-icons-data.lua` | [`text-icons-data.md`](text-icons-data.md) | 2026-05-26 🟢 |
 | `Module:TextIcons` | `text-icons.lua` | ídem *(renderer, fuente citada)* | — |
@@ -43,8 +44,8 @@ siete campos: llevan `> Fuente:` · `> Fuente actualizada:` · `> Extraído:` ·
 ### Los dos congelados son los de habilidades
 
 `Maximization/data` no se toca desde **2021-05** y `Ability/data/stats` desde **2022-07**. Cuando el
-primero se congeló el juego iba por Hotfix 30.2.2; hoy va por 43.0.8 — **302 versiones después**,
-incluido el rework completo a Damage 3.0.
+primero se congeló el juego iba por Hotfix 30.2.2; hoy va por 44.1.4.1 —
+**cientos de versiones después**, incluido el rework completo a Damage 3.0.
 
 **No es casualidad temática: el corte es específico de habilidades.** Los otros módulos siguen
 mantenidos. Un módulo Lua sirve como **pista a verificar** contra la página vigente, nunca como censo —
@@ -66,6 +67,10 @@ está completo sin `.md` hermano.
   capturar sólo las de interés dejaba dato vivo sin raw que lo respalde — las gunblades salen de
   `melee`, y su spread había entrado al dataset sin warrant. La regla que esto fija: **un raw se
   captura por lo que el consumidor lee, no por lo que el tema sugiere.**
+- **`update-44.wikitext`** — las notas de la Update 44 *Iceblade of Narin*, de 44.0 a 44.1.4.1. No es un
+  módulo sino una página de parche, y vive en `sources/` porque su categoría natural es la de versiones.
+  **Fuente citada**: no lleva `.md`; la citan los destilados de `warframes/banshee/` (el rework de
+  Banshee) y `warframes/frost/snow-globe.md` (el augment *Cold Front*), que la declaran en su `> Raw:`.
 - **`mods-data.lua` (930 KB)** — capturado, sin `.md` y **sin consumidor conocido**. Éste sí es un raw
   sin dueño: nadie declara qué se le pide. Antes de apoyarse en él hay que escribirlo.
 - **`public-export.wikitext`** — captura de la página que documenta el endpoint de DE. Su análisis vive

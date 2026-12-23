@@ -69,12 +69,15 @@ Because of their immunity to crowd control, Overguarded enemies are a threat tha
 {{UpdateMe}}
 *{{D|Cold}} procs (up to 4 stacks)
 *{{D|Void}} procs bullet effect
+*{{D|Silence}} status effect from {{WF|Banshee}}'s {{A|Silence}} or {{WF|Dante}}'s {{A|Noctua}} with {{M|Noctua Swarm}}. 
+**Will silence through Overguard, but does not apply the asssociated stun from those abilities. 
 *{{WF|Loki}}'s {{A|Switch Teleport}} - will not make enemy disoriented upon teleport
 *Effects that [[Taunt]] or have increased [[Threat Level]] (i.e. presence of Overguard will not affect [[Enemy Behavior]]):
 **{{WF|Loki}}'s {{A|Decoy}}
 **{{WF|Nyx}}'s {{A|Chaos}}
 **{{WF|Octavia}}'s {{A|Mallet}} 
 **{{WF|Titania}}'s {{A|Razorwing|Razorflies}}
+**{{WF|Dante}}'s {{M|Noctua Swarm}}
 *{{WF|Volt}}'s {{A|Discharge}} will stop enemy movement, but will not affect their actions.
 *{{WF|Follie}}'s {{A|Shadowgraph}} - Defense Capsule will distract part of enemies
 *[[Dax]] enemies ([[Dax Arcus]], [[Dax Equitem]], [[Dax Gladius]], [[Dax Herald]], and [[Dax Malleus]]) suffer a forced knockdown if their special attacks are interrupted by gunfire. Overguard does not stop this knockdown.
@@ -98,30 +101,33 @@ affect them like normal:
       Final Verse={{:Final Verse}}
    }}
 |-|Kullervo={{:Recompense}}
+|-|Narin={{:Naraemagi}}
 |-|Nyx={{:Psychic Bolts}}
 |-|Rhino={{:Iron Skin}}
 </tabber>
 
 ;Mods
 <gallery captionalign="center" captionposition="below" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-IcyAvalancheMod.png               |link=Icy Avalanche         |{{M|Icy Avalanche}}
-IntrepidStandMod.png              |link=Intrepid Stand        |{{M|Intrepid Stand}}
-RumbledMod.png                    |link=Rumbled               |{{M|Rumbled}} ({{WF|Atlas}} only)
-HealingFlameMod.png               |link=Healing Flame         |{{M|Healing Flame}} ({{WF|Ember}} only)
-RhythmGuardMod.png                |link=Rhythm Guard          |{{M|Rhythm Guard}} ({{WF|Temple}} only)
-PackLeaderMod.png                 |link=Pack Leader           |{{M|Pack Leader}} (Companion only)
-PrimedPackLeaderMod.png           |link=Primed Pack Leader    |{{M|Primed Pack Leader}} (Companion only)
+IcyAvalancheMod.png               |link=Icy Avalanche         |{{M|Icy Avalanche}}|alt=Icy Avalanche
+IntrepidStandMod.png              |link=Intrepid Stand        |{{M|Intrepid Stand}}|alt=Intrepid Stand
+RumbledMod.png                    |link=Rumbled               |{{M|Rumbled}} ({{WF|Atlas}} only)|alt=Rumbled ( Atlas only)
+HealingFlameMod.png               |link=Healing Flame         |{{M|Healing Flame}} ({{WF|Ember}} only)|alt=Healing Flame ( Ember only)
+RhythmGuardMod.png                |link=Rhythm Guard          |{{M|Rhythm Guard}} ({{WF|Temple}} only)|alt=Rhythm Guard ( Temple only)
+PackLeaderMod.png                 |link=Pack Leader           |{{M|Pack Leader}} (Companion only)|alt=Pack Leader (Companion only)
+PrimedPackLeaderMod.png           |link=Primed Pack Leader    |{{M|Primed Pack Leader}} (Companion only)|alt=Primed Pack Leader (Companion only)
 </gallery>
 
 ;Miscellaneous
-*{{Arcane|Arcane Circumvent}}
-*{{Arcane|Secondary Fortifier}}
-*{{Gear|Archgun Deployer}}
+*{{Arcane|Arcane Circumvent}} - 50% of max enemy Overguard stolen on roll, max 10,000 Overguard
+*{{Arcane|Secondary Fortifier}} - 1% stolen Overguard on secondary weapon damage, max 15,000 Overguard
+*{{Gear|Archgun Deployer}} - 2,000 Overguard on deployment
 *[[Decree]] - Killer's Confidence
 *[[Riding Intrinsic]] Rank 6 - {{A|Steadfast Dismount}}
+*{{Focus|Rift Waters}}
 
 ==Notes==
 *Players with Overguard will be immune to [[energy]] draining effects such as the [[Ancient Disruptor]]'s aura, [[Disruption]]'s energy drain debuff, [[Netracells]]' Exhaustion Keyglyph, [[Deep Archimedea|Deep]] and [[Temporal Archimedea]]'s Concussive Drain and Energy Exhaustion Personal Modifiers.
+*When a source of Overguard has a 'maximum' Overguard amount, that source cannot restore Overguard above that level. Combining multiple sources of Overguard does affect max Overguard. 
 
 ==Sources of Crowd Control==
 {{UpdateMe}}

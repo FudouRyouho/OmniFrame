@@ -100,9 +100,9 @@ Cobertura: **175** token · **0** null · **539** ausente (714 stats). 69 tokens
 
 `IncarnonRepository.getModifiers(uniqueName, evolutionPerks, targetId)` → `Modifier[]`.
 
-> **Deuda:** el repository todavía lee el formato viejo `perk.upgrades[]`. Tras la migración
-> a `stats[]`, devuelve `[]` en runtime. La actualización para consumir `stats` + respetar `condition`
-> (default-activo, D-15) es fase posterior, al conectar engine↔UI. Fuera de scope del trabajo de datos.
+El repository lee `stats[]` y omite los stats cuyo `upgrade_type` está ausente o es `null`.
+Para tokens reconocidos genera modificadores y les transmite `condition`. Esto por sí solo no
+implementa eventos, duración ni stacking.
 
 ## Convención de variantes per-arma
 

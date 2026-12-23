@@ -4,7 +4,7 @@
 > Rol: índice de efectos temporales — qué ejes de buff y debuff existen, a quién alcanzan, y qué los concede
 > Fuente de verdad de: el catálogo de ejes de buff/debuff y sus fuentes · a quién alcanza cada eje según la fuente · la agrupación por forma de composición (aditivo / multiplicativo / flat) donde la wiki la declara · qué efectos tienen ícono en pantalla
 > No usar para: los valores numéricos de cada fuente (viven en la página del mod, arcano o habilidad) · las leyes de cada mecánica ([`armor.md`](armor.md), [`damage-reduction.md`](damage-reduction.md), [`movement-speed.md`](movement-speed.md), [`status-effects.md`](status-effects.md), [`maneuvers.md`](maneuvers.md)) · listas de enemigos por facción
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Buff_%26_Debuff · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Offense · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Defense · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Healing · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Utility · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Mobility · https://wiki.warframe.com/w/Buff_%26_Debuff/Buffs/Misc · https://wiki.warframe.com/w/Buff_%26_Debuff/Debuffs · https://wiki.warframe.com/w/Buff_%26_Debuff/Debuffs/CC · https://wiki.warframe.com/w/Buff_%26_Debuff/Debuffs/Curse · https://wiki.warframe.com/w/Buff_%26_Debuff/Debuffs/Misc · https://wiki.warframe.com/w/Buff_%26_Debuff/Icons
 > Fuente actualizada: 2026-06-18
 > Raw: buff-debuff.wikitext · buff-debuff-buffs.wikitext · buff-debuff-buffs-offense.wikitext · buff-debuff-buffs-defense.wikitext · buff-debuff-buffs-healing.wikitext · buff-debuff-buffs-utility.wikitext · buff-debuff-buffs-mobility.wikitext · buff-debuff-buffs-misc.wikitext · buff-debuff-debuffs.wikitext · buff-debuff-debuffs-cc.wikitext · buff-debuff-debuffs-curse.wikitext · buff-debuff-debuffs-misc.wikitext · buff-debuff-icons.wikitext
@@ -123,7 +123,7 @@ Gauss *Kinetic Plating* (Impact, Puncture, Slash, Cold, Heat, Blast) · *Adaptat
 
 **Dodge** · `User`
 Chance de que proyectiles y ataques melee atraviesen al jugador sin daño.
-Baruuk *Elude* · pasiva de Xaku y *The Vast Untime* · Koumei *Omamori*
+Baruuk *Elude* · Dagath *Grave Spirit* · pasiva de Xaku y *The Vast Untime* · Koumei *Omamori*
 
 **Energy as Health** · `Player`
 Con daño letal, el daño va al pool de energía en vez de a health.
@@ -156,7 +156,7 @@ Incluye efectos físicos: staggers, stuns y knockdowns.
 - *Indirecto (spawnea orbes):* Atlas *Ore Gaze* · Citrine *Fractured Blast* · Dagath *Grave Spirit* · Hydroid *Pilfering Swarm* · Ivara *Prowl* · Khora *Pilfering Strangledome* · Nekros *Desecrate* · Nezha *Blazing Chakram* · Oberon *Reckoning* · Oraxia *Mercy's Kiss* · Protea *Dispensary* · Trinity *Pool of Life* · pasiva de Uriel · Voruna *Lycath's Hunt* · pasiva de Wukong · Chesa Kubrow *Retrieve* · Sahasa Kubrow *Dig* · *Blood For Life* · *Synth Deconstruct* · pasiva de Broken Scepter
 
 **Shield Restoration** · `Player` — ver [`shield.md`](shield.md)
-- *Instantáneo:* Caliban *Razor Gyre* · Chroma *Elemental Ward* (Electricity) · Equinox *Mend & Maim* (noche) · Excalibur *Purging Slash* · Harrow *Condemn* · Hildryn *Balefire Surge*, *Pillage*, *Blazing Pillage* y *Haven* · Koumei *Omamori* (con health llena) · Mag *Polarize* y *Crush* · Nokko *Reroot* · Nyx *Psychic Bolts* · Revenant *Reave* y *Danse Macabre* · Styanax *Rally Point* · Temple *Ripper's Wail* · Trinity *Vampire Leech* y *Blessing* · Uriel *Remedium* · Valkyr *Hysterical Fixation* · Volt *Recharge Barrier* y *Capacitance* · Voruna *Ulfrun's Descent* · *Master's Summons* · *Rebuild Shields* · Smeeta Kavat *Charm* · set Augur · *Brief Respite* · *Guardian* · *Molecular Conversion* · *Protect* · pasiva de Rakta Dark Dagger · arcano *Barrier* · efecto Sequence (Perrin) · Squad Shield Restore · cores Sentient
+- *Instantáneo:* Caliban *Razor Gyre* · Chroma *Elemental Ward* (Electricity) · Equinox *Mend & Maim* (noche) · Excalibur *Purging Slash* · Harrow *Condemn* · Hildryn *Balefire Surge*, *Pillage*, *Blazing Pillage* y *Haven* · Koumei *Omamori* (con health llena) · Mag *Polarize* y *Crush* · Narin *Naraemagi* · Nokko *Reroot* · Nyx *Psychic Bolts* · Revenant *Reave* y *Danse Macabre* · Styanax *Rally Point* · Temple *Ripper's Wail* · Trinity *Vampire Leech* y *Blessing* · Uriel *Remedium* · Valkyr *Hysterical Fixation* · Volt *Recharge Barrier* y *Capacitance* · Voruna *Ulfrun's Descent* · *Master's Summons* · *Rebuild Shields* · Smeeta Kavat *Charm* · set Augur · *Brief Respite* · *Guardian* · *Molecular Conversion* · *Protect* · pasiva de Rakta Dark Dagger · arcano *Barrier* · efecto Sequence (Perrin) · Squad Shield Restore · cores Sentient
 - *Over-time:* Caliban *Lethal Progeny* · Jade *Symphony of Mercy* · Nokko *Reroot* · Protea *Grenade Fan* · *Shield Charger* · arcano *Aegis* · Vazarin *Guardian Break* · Shield Ospreys aliados
 
 ## Utility
@@ -293,7 +293,7 @@ Excalibur *Radial Blind* · pasiva de Gara · Inaros *Desiccation* · Mesa *Muzz
 
 > Raw: `buff-debuff-debuffs-curse.wikitext` — *"efecto negativo temporal o permanente que merma capacidades ofensivas o defensivas"*
 
-**Armor Reduction** · `Enemy` — ver [`armor.md`](armor.md). Ash *Seeking Shuriken* · Banshee *Sonic Fracture* · Ember *Fire Blast* · Frost *Avalanche* · Gauss *Thermal Sunder* con *Redline* · Hildryn *Pillage* · Hydroid *Corroding Barrage* (vía procs de Corrosive) · Mag *Polarize* y *Fracturing Crush* · Nekros *Terrify* · Nyx *Psychic Bolts* · Oberon *Reckoning* · Saryn *Spores* (indirecto) · Trinity *Abating Link* · Vauban *Bastille* · Wisp *Sol Gate* con Haste mote (vía Corrosive) · Xaku *The Lost* (Gaze) · *Amalgam Argonak Metal Auger* · *Sharpened Claws* · *Shattering Impact* · Unairu *Caustic Strike* · **procs de Corrosive y Heat**
+**Armor Reduction** · `Enemy` — ver [`armor.md`](armor.md). Ash *Seeking Shuriken* · Banshee *Sonic Boom* · Ember *Fire Blast* · Frost *Avalanche* · Gauss *Thermal Sunder* con *Redline* · Hildryn *Pillage* · Hydroid *Corroding Barrage* (vía procs de Corrosive) · Mag *Polarize* y *Fracturing Crush* · Nekros *Terrify* · Nyx *Psychic Bolts* · Oberon *Reckoning* · Saryn *Spores* (indirecto) · Trinity *Abating Link* · Vauban *Bastille* · Wisp *Sol Gate* con Haste mote (vía Corrosive) · Xaku *The Lost* (Gaze) · *Amalgam Argonak Metal Auger* · *Sharpened Claws* · *Shattering Impact* · Unairu *Caustic Strike* · **procs de Corrosive y Heat**
 
 **Armor Reduction** · `Player` — auras de Denial y Drover Bursa · procs de Corrosive y Heat
 

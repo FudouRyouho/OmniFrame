@@ -4,7 +4,7 @@
 > Rol: mecánica de los mods de daño por facción (Bane/Expel/Cleanse/Smite) — fórmula, double-dipping en DoTs, mapeo de facciones
 > Fuente de verdad de: cómo compone el faction bonus, qué facciones tienen mod y con qué particularidades, las excepciones de mapeo
 > No usar para: la matriz de vulnerabilidades por facción (→ `enemy-resistances.md`) · el orden general de mods (→ `calculating-bonuses.md`) · la ley completa de escalado de DoT (→ `damage-over-time.md`)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Faction_Damage_Bonus
 > Fuente actualizada: 2026-08-13
 > Raw: faction-damage.wikitext
@@ -36,14 +36,27 @@ Daño vs facción = Daño total × (1 + FactionBonus)
 | **Sentient** | ✔️ **sólo melee**, polaridad **Umbra**, bonus **menor** — con set effect al equipar Sacrificial Pressure + Sacrificial Steel |
 | Anarchs · Narmer · Scaldra · Techrot · Stalker · Wild | ❌ ninguno |
 
-**Paracesis** tiene una pasiva innata (que se desbloquea en cada rango sobre 30) que aumenta su daño
-contra Sentients.
+> Verificado contra la wiki el 2026-11-27: la lista de facciones sin mod es la de esa fecha. Los
+> datos de facción cambian con los parches; no es una lista cerrada.
+
+### Otras fuentes
+
+- **Paracesis** tiene una pasiva innata (que se desbloquea en cada rango sobre 30) que da hasta **60%**
+  de faction damage contra Sentients.
+- **Damage Blessing** de la Fuente del True Master: **25%** de faction damage universal durante 3 horas
+  para todos los jugadores afectados.
+- **Rivens**: pueden traer aumentos o reducciones de faction damage como rasgo —Grineer, Corpus e
+  Infested como rasgos normales; Orokin, Scaldra y Techrot como rasgos *spliced*—. El valor base es de
+  **45%**, luego modificado por la fórmula de atributo de Riven Mods.
 
 ### Excepciones de mapeo
 
 Los mods de Grineer, Corpus e Infested **no tienen efecto** sobre sus contrapartes **Corrupted** ni
 **Narmer**: Bane of Grineer funciona sobre un Lancer, pero no sobre un Corrupted Lancer ni un Narmer
 Lancer. Del mismo modo, los mods de **Infested no afectan a Techrot**.
+
+Los mods de Grineer, Corpus e Infested **sí** aplican a **Kuva Grineer**, **Corpus Amalgam** e
+**Infested Deimos**, respectivamente.
 
 ## Double-dipping en DoTs
 

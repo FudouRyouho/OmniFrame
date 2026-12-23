@@ -20,7 +20,7 @@
         "condition": { "any": ["while_sliding", "while_aim_gliding"] },
         "notes": [
           "engine:note — arcano de Warframe con weapon-type gate: WEAPON_ADD_AMMO_EFFICIENCY sólo activa cuando el arma equipada es un Dual Pistol. Restricción no modelable en el schema actual (no existe campo weapon_type_gate). Candidato a OQ cross-domain cuando el engine consuma arcanes de Warframe.",
-          "engine:note — sinergia conocida con Zazvat-Kar (mod exclusivo Akstilleto): juntos alcanzan 100% ammo efficiency. Dato relevante para tests de stacking cuando se modele."
+          "engine:note — sinergia conocida con Zazvat-Kar (mod exclusivo Akstilleto): el Ammo Efficiency de múltiples fuentes queda limitado al tope de 75% desde Hotfix 44.1.3 (references/wiki/sources/update-44.wikitext:284-288). La contribución conjunta exacta no está confirmada. Dato relevante para tests de stacking cuando se modele."
         ]
       }
     ]
@@ -1109,7 +1109,7 @@
     "name": "Arcane Precision",
     "stats": [
       {
-        "label": "On Headshot: |val1|% Damage for 18s on Secondary Weapon",
+        "label": "On Weak Point Hit: |val1|% Damage for 18s on Secondary Weapon",
         "values": [
           {
             "base_value": [
@@ -1123,7 +1123,7 @@
             "upgrade_type": "WEAPON_SECONDARY_ADD_DAMAGE"
           }
         ],
-        "condition": "on_headshot",
+        "condition": "on_weakpoint_hit",
         "notes": [
           "engine:note — duration:18s"
         ]
@@ -1919,12 +1919,12 @@
         "values": [
           {
             "base_value": [
-              12,
-              24,
-              36,
-              48,
-              60,
-              72
+              12.5,
+              25,
+              37.5,
+              50,
+              62.5,
+              75
             ],
             "upgrade_type": "WEAPON_ADD_AMMO_EFFICIENCY"
           }
@@ -2168,7 +2168,7 @@
     "name": "Longbow Sharpshot",
     "stats": [
       {
-        "label": "On Headshot: Gain |val1|% damage on your next shot.",
+        "label": "On Weak Point Hit: Gain |val1|% damage on your next shot.",
         "values": [
           {
             "base_value": [
@@ -2182,9 +2182,9 @@
             "upgrade_type": "WEAPON_ADD_DAMAGE"
           }
         ],
-        "condition": "on_headshot",
+        "condition": "on_weakpoint_hit",
         "notes": [
-          "engine:note — 1-charge buff: el bonus aplica al SIGUIENTE disparo individual tras el headshot y se consume. Si cada disparo consecutivo es headshot, el buff se reaplica inmediatamente (se mantiene activo indefinidamente con headshots consecutivos). Sin cooldown.",
+          "engine:note — 1-charge buff: el bonus aplica al SIGUIENTE disparo individual tras un impacto en weak point y se consume. Si cada disparo consecutivo impacta un weak point, el buff se reaplica inmediatamente (se mantiene activo indefinidamente con impactos consecutivos en weak point). Sin cooldown.",
           "engine:note — weapon-type gate: exclusivo de bows. NO aplica a crossbows (Attica, Nagantaka Prime, Zhuge Prime). WEAPON_ADD_DAMAGE correcto como token pero el engine necesita modelar el patrón '1-charge' (buff de un solo disparo, no de duración temporal)."
         ]
       }

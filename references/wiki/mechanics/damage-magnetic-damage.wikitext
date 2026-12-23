@@ -76,6 +76,7 @@ ThraxCenturion.png|link=Thrax Centurion|[[Thrax Centurion]]
 ThraxLegatus.png|link=Thrax Legatus|[[Thrax Legatus]]
 VayHekPortrait.png|link=Councilor Vay Hek|[[Councilor Vay Hek]]<br />(Drone Form)
 DoorSensor.png|link=Sensor Bar|[[Sensor Bar]]
+DEHyenaTh.png|link=Hyena_Pack#Hyena_TH_(Thorium)|[[Hyena_Pack#Hyena_TH_(Thorium)|Hyena Pack TH (Thorium)]]<br>Forced Magnetic procs in 10m aura
 </gallery>
 
 ===Mods===
@@ -94,6 +95,7 @@ MagnetizedCoreMod.png|link=Magnetized Core|{{M|Magnetized Core}}|alt=Magnetized�
 MagnetizedCycleMod.png|link=Magnetized Cycle|{{M|Magnetized Cycle}}|alt=Magnetized Cycle
 ThermagneticShellsMod.png|link=Thermagnetic Shells|{{M|Thermagnetic Shells}}|alt=Thermagnetic Shells
 BioticRoundsMod.png|link=Biotic Rounds|{{M|Biotic Rounds}} (on Weak Point Kill)|alt=Biotic Rounds (on Weak Point Kill)
+RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />90% Magnetic as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 
 ===Abilities===
@@ -202,6 +204,7 @@ Magnetic has received a few buffs to increase its effectiveness against Shields 
 
 [[es:Daño Magnético]]
 [[fr:Dégâts/Dégâts Magnétique]]
+[[ru:Урон/Магнит]]
 {{DISPLAYTITLE:Magnetic Damage}}
 [[Category:Magnetic Damage]]
 [[Category:Damage 3.0]]

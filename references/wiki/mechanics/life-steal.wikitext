@@ -36,6 +36,7 @@ File:SanctiMagistar.png|{{Weapon|Sancti Magistar}}
 
 ===Mods===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+BloodthirstMod.png|link=Bloodthirst|{{M|Bloodthirst}}|alt=Bloodthirst
 AmalgamDaikyuTargetAcquiredMod.png|link=Amalgam Daikyu Target Acquired|{{M|Amalgam Daikyu Target Acquired}}|alt=Amalgam Daikyu Target Acquired
 LifeStrikeMod.png|link=Life Strike|{{M|Life Strike}}|alt=Life Strike
 WindsofPurityMod.png|link=Winds of Purity|{{M|Winds of Purity}}|alt=Winds of Purity

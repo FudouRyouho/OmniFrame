@@ -1,3 +1,4 @@
+{{Navigation|Rip Line|Warcry|Paralysis|Hysteria}}
 <onlyinclude>{{AbilityU10.3
 | name = Paralysis
 | gameimage = ParalysisPanel.png
@@ -17,7 +18,8 @@
 ***If the enemy cannot be attacked with a Finisher (either due to positioning or the enemy type), it will be susceptible to [[Stealth#Damage_Multipliers|Stealth Damage Multipliers]] from melee attacks for the duration of the stun. As with other stealth attacks, coming into physical contact with the enemy while attacking will temporarily remove the damage bonus.
 **Line of sight checks come from camera position, rather than Valkyr's position.
 **Can destroy [[Objects]], which does '''not''' require line of sight.
-| synergies =
+**Enemies with {{D|Overguard}} are affected by the Melee Vulnerability, but not by the slow. 
+| interactions =
 * Paralysis enables Finisher attacks, which provides the biggest increase to [[Valkyr/Abilities#Passive|Rage]].
 | augment = [[File:ProlongedParalysisMod.png|200px|left]]
 {{main|Prolonged Paralysis}}
@@ -25,12 +27,9 @@
 {{#lsth:Prolonged Paralysis|Stats}}
 {{clr}}
 | tips =
-* The way Paralysis is treated is similar to {{WF|Banshee}}'s {{A|Sonic Boom}}, dealing a blast with tremendous knockback, but doing a full 360 angle of damage with half of the original range.
+* Paralysis deals a blast with tremendous knockback, doing a full 360 angle of damage with half of the original range.
 * A single use of Paralysis is typically sufficient to destroy all the fuel injectors in a [[Sabotage]] mission.
 * Paralysis's ability to enable reliable Finishers synergizes well with {{Arcane|Arcane Trickery}}, allowing Valkyr to benefit from stealth attacks and {{Arcane|Arcane Crepuscular}}.
-<noinclude>
-|max = {{WFmax|main|valkyr3}}
-</noinclude>
 | bugs = *When Paralysis is used repeatably, Valkyr's accompanying scream may sometimes skip over itself and not play. This is merely an auditory bug.
 *Enemies don't get opened to Finishers if they are animation-locked (e.g. under {{D|Heat|Heat's}} panic effect, {{D|Cold|Frozen}}, {{D|Electricity|Electricuted}}).
 *Paralysis can slow enemies that have {{D|Overguard}}.|

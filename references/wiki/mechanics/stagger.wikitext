@@ -13,7 +13,7 @@ All weapons with a radial area of effect can cause [[Tenno]] to stagger if the u
 
 Radial area weapons with a very rapid fire rate can be much more severe in this aspect. If the Tenno is hit by more than one blast at flinch range within the timespan of one flinch, it is upgraded to a full {{D|Knockdown}}. The {{Weapon|Akarius}} is a particularly noteworthy example of this.
 
-Towards the end of the backflip stagger animation, the Warframe will flash in their energy colors briefly. Jumping during the flash will cancel the stagger, allowing players to act earlier.
+Jumping or rolling during the animation will cancel the stagger, allowing players to act earlier.
 
 ==Other==
 *{{M|Quick Thinking}}/{{M|Gladiator Finesse}} staggers the user when draining [[energy]].
@@ -23,8 +23,8 @@ Towards the end of the backflip stagger animation, the Warframe will flash in th
 These sources prevent self-staggering completely or provide a chance to ignore self-staggering effects.
 
 ===Passives===
-*[[Atlas/Abilities|Immovable]] &ndash; {{WF|Atlas}}
-*[[Lavos/Abilities|Valence Block]] &ndash; {{WF|Lavos}}
+*[[Atlas/Abilities/Passive|Immovable]] &ndash; {{WF|Atlas}}
+*[[Lavos/Abilities/Passive|Valence Block]] &ndash; {{WF|Lavos}}
 
 ===Abilities===
 ;Abilities with unconditional stagger prevention as long as they are active
@@ -135,7 +135,7 @@ HandspringMod.png|link=Handspring|{{M|Handspring}}
 
 ==Sources of Stagger==
 ===Enemies With Staggering Attacks===
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF" perrow="3">
+<gallery>
 Aerolyst.png|link=Aerolyst|[[Aerolyst]]
 AmalgamHeqet.png|link=Amalgam Heqet|[[Amalgam Heqet]]
 AmalgamArcaHeqet.png|link=Amalgam Arca Heqet|[[Amalgam Arca Heqet]]
@@ -162,7 +162,13 @@ TekGravityMod.png|link=Tek Gravity|{{M|Tek Gravity}}
 </gallery>
 
 ==Bugs==
-*Enemies with special attacks (like a [[Heavy Gunner]]'s slam attack) will still happen if the stagger happens during any point of the enemy charging up the attack. 
+*Enemies with special attacks (like a [[Heavy Gunner]]'s slam attack) will still happen if the stagger happens during any point of the enemy charging up the attack.
+
+==Media==
+<gallery widths="300" position="center" spacing="small">
+Interrupt.gif|The different levels of Self-Stagger.
+InterruptCancel.gif|Canceling a Self-Stagger early.
+</gallery>
 
 ==Patch History==
 {{Scrollbox/Article|

@@ -4,7 +4,7 @@
 > Rol: qué buffs alcanzan a "casi toda arma" y a qué habilidades, la clase **Weapon Damage Ability**, y la tabla de habilidades afectadas con sus stats de emisión
 > Fuente de verdad de: la partición arma ↔ habilidad-tratada-como-arma ↔ habilidad normal ↔ exalted; **qué habilidades** son elegibles para bonus universales; qué bonus existe por categoría y con qué exclusiones
 > No usar para: **los valores de daño de una habilidad** — la fuente primaria es `ability-stats.override.json` vía `references/game-ui/` (`docs/data/rules/ssot.md`) · fórmulas de daño (→ `damage-calculation.md`) · combinación elemental (→ `damage-types.md` en `docs/semantic/`) · Ability Strength, que es un stat separado
-> Última actualización: 2026-08-14
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Universal_Weapon_Bonuses
 > Fuente actualizada: 2026-08-11
 > Raw: universal-weapon-bonuses.wikitext · ability-damage.wikitext
@@ -83,8 +83,14 @@ ni a exalted ni a las habilidades de esta página. Sí aplican:
 | Elemento | Fuente | Valor |
 |---|---|---|
 | cualquiera | Valence Formation (Lavos) | 200% |
+| Combinados | Crucible Overflow (Alchemy) | 100% |
+| Impact | Unairu Initiative (Perita Rebellion) | 200% por orden en habilidades; 100% en armas |
 | Viral | Nourish (Grendel) | 75% (45% subsumido) |
 | Corrosive | Plunder (Hydroid) | hasta 200% |
+
+La fuente presenta los bonus elementales como aplicables a todas las habilidades tratadas como arma,
+salvo Spectral Scream. El bonus Impact de Unairu escala como elemental sobre el daño base total, incluso
+sin Impact innato; la UI indica 25% por orden.
 
 Valence Formation también sube el DoT 200% del elemento elegido, *"due to how elemental damage
 increases DoT damage"* — y ese incremento aplica a cualquier fuente de aplicación de status.
@@ -142,29 +148,35 @@ Base damage, tipos, status y crit tal como esta página los publica.
 | Excalibur | Radial Javelin | 1000 | I/P/S en partes iguales | 10% | 1 Slash | 0% | 1.0x |
 | Garuda | Dread Mirror (explosión) | 100% del daño guardado | Impact | 100% | — | 0% | 1.0x |
 | Garuda | Seeking Talons (contacto) | 300 | Slash | 100% | — | 0% | 1.0x |
-| Gauss | Redline (bolts) | 400 | 81.25% Impact + 18.75% Puncture | 25% | — | 0% | 1.0x |
+| Gauss | Redline (bolts) | 400 | 80% Impact + 20% Puncture | 25% | — | 0% | 1.0x |
+| Inaros | Sandstorm | 125/0.25s | Slash | ~15% | — | N/A | — |
+| Inaros | Elemental Sandstorm | 125/0.25s | como el melee equipado | 100% | — | N/A | — |
 | Koumei | Kumihimo (hilos) | 25 × tirada | I/P/S en partes iguales | 0% | 1 (elemento primario o secundario al azar) | N/A | — |
 | Mag | Polarize (fragmentos) | 50 + 25% de shields/armor drenados | Puncture + Slash | 100% | — | 0% | 1.0x |
+| Narin | Nurinarim (aura) | 500/s | Cold | 200% | — | N/A | — |
 | Nekros | Soul Punch (directo) | 50 | Impact | ~10% | — | 0% | 1.0x |
 | Nekros | Soul Punch (AoE) | 200 | Impact | ~10% | — | 0% | 1.0x |
+| Nezha | Blazing Chakram | 250 | Heat | 10% | 1 Heat | 0% | 1.0x |
 | Nezha | Warding Halo | 125/s | Slash | 0% | — | N/A | — |
-| Nokko | Sporespring | 2500 (3m AoE, exponencial por rebote) | Toxin | 0% | 1 Toxin | 75% | 2.0x |
 | Nova | Null Star | 300 | Blast | 100% | — | 0% | 1.0x |
 | Nova | Neutron Star | 240 | Heat | 0% | 1 Heat | 0% | 1.0x |
 | Oraxia | Widow's Brood (dardos) | 750 | Toxin | 0% | 4 Toxin | 0% | 1.0x |
-| Revenant | Enthrall (proyectiles) | 1000 | Impact | 50% | — | 5% | 1.5x |
+| Revenant | Enthrall (proyectiles) | 1000 | Impact | 37% | — | 3% | 1.5x |
 | Sirius | Jade Stars | 500 | Heat | 100% | — | 0% | 1.0x |
 | Styanax | Axios Javelin (directo) | 1250 | Puncture | 10% | — | 0% | 1.0x |
 | Styanax | Final Stand (directo) | 1500 | Slash | 50% | — | N/A | — |
 | Styanax | Final Stand (AoE) | 1500 | Blast | 0% | 1 Slash | N/A | — |
 | Temple | Pyrotechnics | 1000 | I/P/S en partes iguales | 0% | 1 Heat | N/A | — |
 | Uriel | Gulphagor (círculo de fuego) | 200/0.5s | Heat | 500% | — | N/A | — |
+| Uriel | Infernum (directo) | 1500 | Heat | 0% | — | 0% | 1.0x |
+| Uriel | Infernum (AoE) | 1500 | Heat | 0% | 1 Heat | 0% | 1.0x |
 | Vauban | Orbe (directo, las 4 habilidades) | 15 | Blast | 10% | — | 0% | 1.0x |
 | Vauban | Tether-Flechette Orb | 300 × escala de nivel | Puncture | 5% | 1 Puncture | 50% | 2.0x |
-| Voruna | Ulfrun's Descent | 5000 | Slash | 0% | Slash + Knockdown | 20% | 1.5x |
+| Vauban | Vortex | 12.5/0.25s | Magnetic | 40% | — | N/A | — |
 | Wisp | Breach Surge (chispas) | 2.0x el daño del hit que lo dispara | Radiation | 20% | — | 100% | 1.5x |
 | Wisp | Cataclysmic Gate (Sun Portal) | 500/0.5s | I/P/S en partes iguales | 0% | 1 Heat + 1 Radiation + 1 Corrosive (con Haste Mote) | N/A | — |
-| Zephyr | Airburst (directo) | 500 (+35%/enemigo) | 18.75% Impact, 12.75% Puncture, 67.5% Slash | 50% | — | 0% | 1.0x |
+| Zephyr | Airburst (directo) | 500 (+35%/enemigo) | 20% Impact, 10% Puncture, 70% Slash | 50% | — | 0% | 1.0x |
+| Zephyr | Tornado | 40/0.25s | 25% Impact, 25% Puncture, 50% Slash | 10% | — | N/A | — |
 
 Las que llevan el ícono de Ability Strength en la fuente escalan con ese stat; el `.wikitext` marca
 cuáles con `{{Stat|Ability Strength}}`.
@@ -175,7 +187,7 @@ cuáles con `{{Stat|Ability Strength}}`.
   (Arcane Arachne, Vex Armor) y multiplicadores (Eclipse). Afterburn, en la misma habilidad, **sí**
   recibe los elementales.
 - **Jade Stars** — al revés: **sí** elementales y crit plano, **no** Arcane Arachne ni Eclipse.
-- **Sporespring** y **Ulfrun's Descent** — sólo Arcane Crepuscular, ningún otro bonus.
+- **Sandstorm, Elemental Sandstorm, Blazing Chakram, Jade Stars, Vortex y Tornado** — no reciben bonus de daño base ni multiplicadores. Elemental Sandstorm resuelve todos los procs de un mismo hit con el mismo tipo.
 - **Soul Punch** — no escala con Ability Strength, pero duplica su daño por cada enemigo atravesado.
 - **Axios Javelin** — sólo el impacto directo recibe los bonus, no el AoE.
 - **Cataclysmic Gate** — sólo el daño por medio segundo, no los 5000 iniciales. La carta declara

@@ -48,8 +48,6 @@ Nyx=
 {{:Absorb|cardonly}}
 {{!}}-{{!}}
 Oberon=
-{{:Smite|cardonly}}
-*One target is knocked down
 {{:Reckoning|cardonly}}
 {{!}}-{{!}}
 Rhino=
@@ -72,6 +70,9 @@ Yareli=
 {{!}}-{{!}}
 Zephyr=
 {{:Tailwind|cardonly}}
+{{!}}-{{!}}
+Sirius & Orion=
+{{:Event Horizon|cardonly}}
 {{!}}-{{!}}
 
 }}
@@ -157,6 +158,12 @@ ConstitutionMod.png|link=Constitution|{{M|Constitution}}
 ===Miscellaneous===
 *{{Focus|Poise}}
 *{{Decree|Stable Stance}}
+
+==Media==
+<gallery widths="300" position="center" spacing="small">
+Interrupt.gif|The Warframe Knockdown animation.
+InterruptCancel.gif|Canceling a Knockdown early.
+</gallery>
 
 ==Patch History==
 {{Scrollbox/Article|

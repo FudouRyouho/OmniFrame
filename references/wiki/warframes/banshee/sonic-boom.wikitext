@@ -1,0 +1,48 @@
+{{Navigation|Sonic Boom|Sonar|Silence|Sound Quake}}
+<onlyinclude>{{AbilityU10.3
+| name           = Sonic Boom
+| gameimage      = BansheeSonicBoom.png
+| cardimage      = SonicBoomModU15.jpeg
+| hotkey         = 1
+| energy         = 25
+| description    = Banshee emits a sonic shockwave that pushes targets in range with enough force to incapacitate attackers and reduce their Armor.
+| cost           = 0 / 1 / 2 / 3
+| strength         = 175 / 200 / 225 / 250 ({{D|Impact}} damage)<br>70% (Armor Reduction)<br>5 (Push Force)
+| range          = 10 / 12 / 13 / 15 m
+| duration       = N/A
+| misc           = 180° (cone angle)<br>{{D|Stagger}} on hit
+| cardonly       = {{{1|}}}
+|info     = 
+*Banshee expends {{Stat|Ability Efficiency|icon=only}}'''25''' [[energy]] to emit a sonic shockwave that propagates forward in a <u>'''180°'''</u> cone in front of her, hitting enemies up to {{Stat|Ability Range|icon=only}}'''10 / 12 / 13 / 15''' meters away. Enemies caught by the wave receive {{Stat|Ability Strength|icon=only}}'''175 / 200 / 225 / 250''' {{D|Impact}} damage with a guaranteed {{D|Impact}} proc, have {{Stat|Ability Strength|icon=only}}'''70%''' of their [[Armor]] permanently removed, and are pushed away from Banshee with a Push Force of {{Stat|Ability Strength|icon=only}}'''5''', leaving them momentarily {{D|Stagger|staggered}} afterwards.
+**Sonic Boom is a one-handed action, allowing Banshee to move, shoot, reload, and perform most other actions while casting. 
+**Requires [[Line of Sight]] to the target.
+*Can be used to break [[Storage Container]]s and other breakable decorations in the environment.
+| interactions = *Enemies within <u>'''20'''</u> meters of Banshee when she casts Sonic Boom [[Banshee/Abilities/Passive|passively]] receive <u>'''5'''</u> {{D|Puncture}} [[Status Effect]]s.
+|augment =
+[[File:SonicSiphonMod.png|200px|left]]
+{{main|Sonic Siphon}}
+{{#lst:Sonic Siphon|intro}}
+{{#lsth:Sonic Siphon|Stats}}
+{{clr}}
+|tips = 
+*Can be used effectively as a source of instant crowd control to get large amounts of enemies out of your face incredibly quickly.
+*When combined with {{M|Energy Siphon}} and [[Maximized Ability Range]], this ability can be used continuously to keep large crowds of enemies off their feet until death. This is one of the most energy efficient crowd-control effects in the game.
+*Since Sonic Boom can knock most enemies back, it can be used to instantly kill enemies by sending them down a bottomless pit.
+|bugs =
+|localization = {{AutoLocalizationTable|path=/Lotus/Language/Suits/PushAbilityDesc}}
+}}</onlyinclude>
+
+==See Also==
+*{{WF|Banshee}}
+__NOTOC__
+[[de:Schallexplosion]]
+[[es:Explosión sónica]]
+[[ru:Звуковой Удар]]
+[[fr:Explosion Sonique]]
+[[Category:Warframe Abilities]]
+[[Category:Banshee]]
+[[Category:Update 7]]
+[[Category:Impact Damage]]
+[[Category:Line Of Sight Abilities]]
+[[Category:Conal Area of Effects]]
+[[uk:Звуковий удар]]

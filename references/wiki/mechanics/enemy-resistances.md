@@ -4,7 +4,7 @@
 > Rol: modelo vigente de vulnerabilidades/resistencias de enemigos — facción×elemento, bypasses de capa, DR de armor enemigo
 > Fuente de verdad de: matriz facción×elemento (±50% uniforme), multiplicadores especiales por capa, fórmula de DR de armor enemigo, orden de composición del daño, discrepancia de era con `warframe-items/Enemy.json`
 > No usar para: armor/DR del jugador (ver `armor.md`) ni escalado por nivel (ver `enemy-level-scaling.md`)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage/Overview_Table
 > Fuente actualizada: 2026-07-09
 > Raw: damage-overview-table.wikitext
@@ -23,15 +23,13 @@ Desde **Update 36.0** el modelo de resistencias es **por facción**, no por clas
 - Facciones del modelo — la Overview Table tiene **15 columnas**: **Tenno**, Grineer, Kuva Grineer,
   Corpus, Corpus Amalgam, Infested, Infested Deimos, Orokin, Sentient, Narmer, The Murmur,
   Zariman, Scaldra, Techrot, Anarchs.
-- **La columna Tenno está vacía para los 16 tipos de daño.** Los Tenno no tienen vulnerabilidades ni
+- **La columna Tenno está vacía para los 17 tipos de daño.** Los Tenno no tienen vulnerabilidades ni
   resistencias por tipo: todo daño que reciben es neutral (×1.0). Por eso el lado del jugador no
   necesita matriz — sólo armor y DR.
 
 ## Matriz facción×elemento
 
-> ✅ **Verificada contra el raw, celda por celda** (16 tipos × 15 facciones). Coincide en 15 de los
-> 16 tipos con la verificación visual previa; la única corrección fue **Radiation resistente a
-> Orokin**, que faltaba.
+> Matriz contrastada con el raw el 2026-11-27: 17 tipos × 15 facciones.
 
 | Tipo | Vulnerable (+, ×1.5) | Resistente (−, ×0.5) |
 |---|---|---|
@@ -51,6 +49,7 @@ Desde **Update 36.0** el modelo de resistencias es **por facción**, no por clas
 | Void | Zariman | — |
 | Tau | — | — |
 | True | — | — |
+| Finisher | — | — |
 
 ## Bypasses y multiplicadores especiales de capa
 

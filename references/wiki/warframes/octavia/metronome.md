@@ -4,7 +4,7 @@
 > Rol: habilidad 3 de Octavia — aura melódica con un buff pasivo de armadura y cuatro buffs que cada jugador gana sincronizando acciones
 > Fuente de verdad de: los cinco buffs y sus valores por rank · qué acción activa cada uno · que los sync buffs son **per-player** y el de armadura es de aura · las reglas de sincronización (progreso, penalización por fallar, efecto del espaciado de la melodía) · dónde componen el multishot de Opera y el daño de Forte
 > No usar para: los stats base de Octavia · el resto de sus habilidades · cómo componer melodías en el Mandachord
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Metronome
 > Fuente actualizada: 2026-05-08
 > Raw: metronome.wikitext

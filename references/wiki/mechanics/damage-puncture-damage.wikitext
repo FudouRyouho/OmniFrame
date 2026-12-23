@@ -99,14 +99,11 @@ ProtectorPostureMod.png|link=Protector Posture|{{M|Protector Posture}}
 
 ===Abilities===
 {{#tag:tabber|
+Banshee =
+{{:Banshee/Abilities/Passive}}
+{{!}}-{{!}}
 Excalibur =
 {{:Radial Javelin}}
-{{!}}-{{!}}
-Loki =
-{{:Decoy}}
-{{!}}-{{!}}
-Oberon =
-{{:Smite}}
 {{!}}-{{!}}
 Revenant =
 {{:Enthrall}}
@@ -186,6 +183,7 @@ Weakened Status Effect Additions:
 
 [[es:Daño Perforación]]
 [[fr:Dégâts/Dégâts Perforation]]
+[[ru:Урон/Пронзание]]
 {{DISPLAYTITLE:Puncture Damage}}
 [[Category:Mechanics]]
 [[Category:Update 11]]

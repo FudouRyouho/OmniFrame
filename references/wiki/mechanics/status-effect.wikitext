@@ -29,63 +29,89 @@ Enemies also possess the ability to inflict status effects on players. For examp
 |-
 | {{D|Impact}}
 | <code>PT_KNOCKBACK</code>
-| '''Knockback'''<br />On Enemy: Causes target to flinch and staggers movement for '''1''' second and increases the health threshold at which they can be [[Parazon]] Mercy Killed by '''8%''' per proc. Stacks up to '''5''' times.<br />On Player: No effect.
+| '''Knockback'''
+* On Enemy: Causes target to flinch and staggers movement for '''1''' second and increases the health threshold at which they can be [[Parazon]] Mercy Killed by '''8%''' per proc. Stacks up to '''5''' times.
+* On Player: No effect.
+* Cannot be active with {{D|Ragdoll}}.
 |-
 | {{D|Puncture}}
 | <code>PT_FRAILTY</code>
-| '''Weakened'''<br />On Enemy: Reduces any damage dealt by '''40%''' for '''10''' seconds. Stacks up to '''5''' times, with subsequent procs reducing damage by '''10%''' to a total of '''80%'''. The victim receives '''5%''' increased weapon [[Critical Chance]] per proc up to '''25%''' at max stacks. This bonus is additive after mods, but does not apply to area of effect damage or Warframe abilities.<br />On Player: Reduces any damage dealt to '''30%''' for '''10''' seconds.
+| '''Weakened'''
+* On Enemy: Reduces any damage dealt by '''40%''' for '''10''' seconds. Stacks up to '''5''' times, with subsequent procs reducing damage by '''10%''' to a total of '''80%'''. The victim receives '''5%''' increased weapon [[Critical Chance]] per proc up to '''25%''' at max stacks. This bonus is additive after mods, but does not apply to area of effect damage or Warframe abilities.
+* On Player: Reduces any damage dealt to '''30%''' for '''10''' seconds.
 |-
 | {{D|Slash}}
 | <code>PT_BLEEDING</code>
-| '''Bleed'''<br />On Enemy: Deals '''35%''' of the base damage per second over '''6''' seconds. This damage bypasses [[Armor]].<br />On Player: Deals '''10%''' of the base damage per second over '''6''' seconds. This damage bypasses Armor.
+| '''Bleed'''
+* On Enemy: Deals '''35%''' of the base damage per second over '''6''' seconds. This damage bypasses [[Armor]].
+* On Player: Deals '''10%''' of the base damage per second over '''6''' seconds. This damage bypasses Armor.
 |-
 | {{D|Heat}}
 | <code>PT_IMMOLATION</code>
-| '''Ignite'''<br />On Enemy: Deals '''50%''' of the base damage as {{D|Heat}} damage per second over '''6''' seconds while causing the target to panic for '''4''' seconds and gradually stripping up to '''50%''' [[Armor]].<br />On Player: Deals '''50%''' base {{D|Heat}} damage over '''6''' seconds and strips up to '''50%''' Armor.
+| '''Ignite'''
+* On Enemy: Deals '''50%''' of the base damage as {{D|Heat}} damage per second over '''6''' seconds while causing the target to panic for '''4''' seconds and gradually stripping up to '''50%''' [[Armor]].
+* On Player: Deals '''50%''' base {{D|Heat}} damage over '''6''' seconds and strips up to '''50%''' Armor.
 |-
 | {{D|Cold}}
 | <code>PT_CHILLED</code>
-| '''Freeze'''<br />On Enemy: Reduces Movement Speed, [[Fire Rate]], and [[Attack Speed]] by '''50%''' for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing slow by '''5%''' to a total of '''90%''' on the 9th stack. The target receives '''+0.1''' increased [[Critical Multiplier]] on initial proc and '''+0.05''' per subsequent proc to a maximum of '''+0.5''' on the 9th stack. This bonus is additive after mods, but does '''not''' apply to [[:Category:Weapons with Area of Effect|area of effect]] damage. On the 10th stack, enemies become frozen solid, their [[Shield]] recharge is negated, and their received Critical Multiplier is increased to '''+1.0''', for '''3''' seconds.<br />On Player: Reduces Movement Speed, Fire Rate, and Attack Speed by '''25%''' for '''6''' seconds.
+| '''Freeze'''
+* On Enemy: Reduces Movement Speed, [[Fire Rate]], and [[Attack Speed]] by '''50%''' for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing slow by '''5%''' to a total of '''90%''' on the 9th stack. The target receives '''+0.1''' increased [[Critical Multiplier]] on initial proc and '''+0.05''' per subsequent proc to a maximum of '''+0.5''' on the 9th stack. This bonus is additive after mods, but does '''not''' apply to [[:Category:Weapons with Area of Effect|area of effect]] damage. On the 10th stack, enemies become frozen solid, their [[Shield]] recharge is negated, and their received Critical Multiplier is increased to '''+1.0''', for '''3''' seconds.
+* On Player: Reduces Movement Speed, Fire Rate, and Attack Speed by '''10%''' for '''6''' seconds, stacking up to '''4''' times with each stack having its own duration.
 |-
 | {{D|Electricity}}
 | <code>PT_ELECTROCUTION</code>
-| '''Tesla Chain'''<br />On Enemy: Deals '''50%''' of the base damage as{{D|Electricity}} damage per second over '''6 '''seconds to enemies within '''3''' meters of the target and stuns the affected target for '''3''' seconds.<br />On Player: Deals '''50%''' base {{D|Electricity}} damage to allies within '''3''' meters of the target.
+| '''Tesla Chain'''
+* On Enemy: Deals '''50%''' of the base damage as{{D|Electricity}} damage per second over '''6 '''seconds to enemies within '''3''' meters of the target and stuns the affected target for '''3''' seconds.
+* On Player: Deals '''50%''' base {{D|Electricity}} damage to allies within '''3''' meters of the target.
 |-
 | {{D|Toxin}}
 | <code>PT_POISONED</code>
-| '''Poison'''<br />Universal: Deals '''50% '''of the base damage as {{D|Toxin}} damage per second over '''6''' seconds. This damage can bypass [[Shield]]s.
+| '''Poison'''
+* Universal: Deals '''50% '''of the base damage as {{D|Toxin}} damage per second over '''6''' seconds. This damage can bypass [[Shield]]s.
 |-
 | {{D|Blast}}
 | <code>PT_FLASHBANG</code>
-| '''Detonate'''<br />On Enemy: Deals '''30%''' of base damage after '''1.5''' seconds. On maximum '''10''' stacks or when the target dies, premature detonation occurs and all stacks are dealt simultaneously as enemies within '''5''' meters are dealt '''300%''' of base damage per proc. The increased damage from premature detonation only applies to surrounding enemies hit by the explosion, but '''not''' the initial target.
+| '''Detonate'''
+* On Enemy: Deals '''30%''' of base damage after '''1.5''' seconds. On maximum '''10''' stacks or when the target dies, premature detonation occurs and all stacks are dealt simultaneously as enemies within '''5''' meters are dealt '''300%''' of base damage per proc. The increased damage from premature detonation only applies to surrounding enemies hit by the explosion, but '''not''' the initial target.
 |-
 | {{D|Corrosive}}
 | <code>PT_CAUSTIC_BURN</code>
-| '''Corrosion'''<br />On Enemy: Reduces [[armor]] by '''26%''' for '''8''' seconds. Stacks up to '''10''' times, with subsequent procs reducing armor by '''6%''' to a total of '''80%'''.<br />On Player: Reduces armor by '''26%''' for '''8''' seconds.
+| '''Corrosion'''
+* On Enemy: Reduces [[armor]] by '''26%''' for '''8''' seconds. Stacks up to '''10''' times, with subsequent procs reducing armor by '''6%''' to a total of '''80%'''.
+* On Player: Reduces armor by '''26%''' for '''8''' seconds.
 |-
 | {{D|Gas}}
 | <code>PT_ASPHYXIATION</code>
-| '''Gas Cloud'''<br />Universal: Deals '''50%''' of the base damage as {{D|Gas}}  damage per second over '''6''' seconds in a '''3''' meter radius. Stacks up to '''10''' times, with subsequent procs increasing radius by '''0.3''' meters to a total of '''6''' meters.
+| '''Gas Cloud'''
+* Universal: Deals '''50%''' of the base damage as {{D|Gas}}  damage per second over '''6''' seconds in a '''3''' meter radius. Stacks up to '''10''' times, with subsequent procs increasing radius by '''0.3''' meters to a total of '''6''' meters.
 |-
 | {{D|Magnetic}}
 | <code>PT_MAGNETIZED</code>
-| '''Disrupt'''<br />On Enemy: Amplifies damage dealt to [[Shield]]s and {{D|Overguard}} by '''100%''' and nullifies shield regeneration for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage to shields by '''25%''' to a total of '''325%'''. On removing Shields or Overguard, inflict an {{D|Electricity}} proc equal to '''3%''' of the target's maximum shields/overguard per {{D|Magnetic}} stack to a maximum of '''30%'''.<br />On Player: Amplifies damage dealt to shields by '''100%''', nullifies shield regeneration, drains '''20''' [[Energy]] per second and scrambles the interface for '''4''' seconds. Due to player overguard granting status immunity, procs do not result in additional damage. 
+| '''Disrupt'''
+* On Enemy: Amplifies damage dealt to [[Shield]]s and {{D|Overguard}} by '''100%''' and nullifies shield regeneration for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage to shields by '''25%''' to a total of '''325%'''. On removing Shields or Overguard, inflict an {{D|Electricity}} proc equal to '''3%''' of the target's maximum shields/overguard per {{D|Magnetic}} stack to a maximum of '''30%'''.
+* On Player: Amplifies damage dealt to shields by '''100%''', nullifies shield regeneration, drains '''20''' [[Energy]] per second and scrambles the interface for '''4''' seconds. Due to player overguard granting status immunity, procs do not result in additional damage. 
 |-
 | {{D|Radiation}}
 | <code>PT_RAD_TOX</code>
-| '''Confusion'''<br />On Enemy: Attacks any closest enemy and will be attacked in return while dealing '''100%''' additional damage to allied units for '''12''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage by '''50%''' to a total of '''550%'''.<br />On Player: Reduces firing accuracy, able to damage and be damaged by allies for '''4''' seconds.
+| '''Confusion'''
+* On Enemy: Attacks any closest enemy and will be attacked in return while dealing '''100%''' additional damage to allied units for '''12''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage by '''50%''' to a total of '''550%'''.
+* On Player: Reduces firing accuracy, able to damage and be damaged by allies for '''4''' seconds.
 |-
 | {{D|Viral}}
 | <code>PT_INFECTED</code>
-| '''Virus'''<br />On Enemy: Amplifies damage dealt to [[health]] by '''100%''' for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage to health by '''25%''' to a total of '''325%'''.<br />On Player: Amplifies damage dealt to health by '''100%''' for '''6''' seconds.
+| '''Virus'''
+* On Enemy: Amplifies damage dealt to [[health]] by '''100%''' for '''6''' seconds. Stacks up to '''10''' times, with subsequent procs increasing damage to health by '''25%''' to a total of '''325%'''.
+* On Player: Amplifies damage dealt to health by '''100%''' for '''6''' seconds.
 |-
 | {{D|Void}}
 | <code>PT_RADIANT</code>
-| '''Bullet Attractor'''<br />On Enemy: Creates a '''2.5''' meter radius field which attracts projectiles for '''3''' seconds.
+| '''Bullet Attractor'''
+* On Enemy: Creates a '''2.5''' meter radius field which attracts projectiles for '''3''' seconds.
 |-
 | {{D|Tau}}
 | <code>PT_SENTIENT</code>
-| '''Status Vulnerability'''<br />On Enemy: The victim receives '''10%''' increased [[Status Chance]] per proc for '''8''' seconds up to '''100%''' at '''10''' stacks.
+| '''Status Vulnerability'''
+* On Enemy: The victim receives '''10%''' increased [[Status Chance]] per proc for '''8''' seconds up to '''100%''' at '''10''' stacks.
 |-
 | {{D|True}}
 | N/A
@@ -94,66 +120,92 @@ Enemies also possess the ability to inflict status effects on players. For examp
 |}
 
 ===Independent from Damage===
-{{UpdateMe|Hidden status effects need more research}}
+{{UpdateMe|PT_PARRIED needs more research}}
 {{Community}}
 {| class="wikitable"
 ! Status Effect !! Internal Name !! Description
 |-
 | {{D|Big Stagger}}
 | <code>PT_BIG_STAGGER</code>
-| Universal: Target is staggered for a longer duration? Can be applied by {{Weapon|Opticor}}, {{Weapon|Opticor Vandal}}, {{Weapon|Vulkar}}, and {{Weapon|Vulkar Wraith}}.
+|
+* Universal: Target is staggered for a longer duration. Can be applied by 5 stacks of {{D|Impact}}, as well as {{Weapon|Opticor}}, {{Weapon|Opticor Vandal}}, {{Weapon|Vulkar}}, and {{Weapon|Vulkar Wraith}}.
+* Cannot be active with {{D|Ragdoll}}.
+|-
+| {{D|Countered}}
+| <code>PT_COUNTERED</code>
+|
+* On Enemy: Target recoils from a parry, opening them to melee [[Finisher]]s. Exclusive to parries performed by the [[Drifter]] in [[Duviri]].
 |-
 | {{D|Disarmed}}
 | <code>PT_DISARMED</code>
-| Universal: Target is disarmed of their equipped weapon. Can be applied by {{Weapon|Halikar}} and {{Weapon|Halikar Wraith}}?
+|
+* On Enemy: Target is disarmed of their equipped weapon, forcing them into melee. Can be applied by {{Weapon|Halikar}} and {{Weapon|Halikar Wraith}}.
 |-
 | {{D|Impair}}<br />([[Conclave|PvP]] only)
 | <code>PT_ROOTS</code>
-| Universal: Restricts the target's movement for '''2''' seconds, disabling jumps and decreases movement speed. After Impair duration ends, players will be immune to the same status effect and knockdowns for 2 seconds.
+|
+* Universal: Restricts the target's movement for '''2''' seconds, disabling jumps and decreases movement speed. After Impair duration ends, players will be immune to the same status effect and knockdowns for 2 seconds.
 |-
 | {{D|Knockdown}}
 | <code>PT_KNOCKED_DOWN</code>
-| Universal: Players and enemies fall to the ground. Counts as an individual status for {{M|Condition Overload}}, {{M|Galvanized Aptitude}},  {{M|Galvanized Savvy}}, and {{M|Galvanized Shot}}.
+|
+* On Enemy: Target falls to the ground, leaving them vulnerable to [[Ground Finisher]]s. Counts as an individual status for any bonus that uses the [[Condition Overload (Mechanic)|Condition Overload mechanic]].* On Player: Target is staggered into a backward roll.
+* Cannot be active with {{D|Lifted}}.
 |-
 | {{D|Lifted}}
 | <code>PT_LIFT_HIT</code>
-| Universal: Briefly suspends targets in mid-air. Counts as an individual status for {{M|Condition Overload}}, {{M|Galvanized Aptitude}}, {{M|Galvanized Savvy}}, and {{M|Galvanized Shot}} (or any bonus that uses [[Condition Overload (Mechanic)]]).
+|
+* On Enemy: Briefly suspends targets in mid-air. Counts as an individual status for any bonus that uses the [[Condition Overload (Mechanic)|Condition Overload mechanic]].
+* On Player: {{D|Knockdown}}.
+* Cannot be active with {{D|Knockdown}}.
 |-
 | {{D|Microwave}}
 | <code>PT_MICROWAVE_BURN</code>
-| Universal: Enlarges an enemy's body part when shot at. Has infinite duration and counts as an individual status for {{M|Condition Overload}}, {{M|Galvanized Aptitude}}, {{M|Galvanized Savvy}}, and {{M|Galvanized Shot}}. Exclusive to {{Weapon|Nukor}} and {{Weapon|Kuva Nukor}}.
+|
+* Universal: Enlarges an enemy's body part when shot at. Has infinite duration and counts as an individual status for any bonus that uses the [[Condition Overload (Mechanic)|Condition Overload mechanic]]. Exclusive to {{Weapon|Nukor}} and {{Weapon|Kuva Nukor}}.
 |-
 | {{D|Parried}}
 | <code>PT_PARRIED</code>
-| Universal: Target is open to finishers? Can be applied through {{M|Parry}}?
+| ? <!-- '''3''' seconds<br/>On player: '''1.5''' seconds -->
 |-
 | {{D|Ragdoll}}
 | <code>PT_RAGDOLL</code>
-| Universal: Body is launched into the air, incapacitating the player or enemy.
+|
+* On Enemy: Target falls over, temporarily leaving them in a ragdoll physics state and vulnerable to [[Ground Finisher]]s.
+* On Player: Falls over into a ragdoll physics state (only possible when falling off [[K-Drive]]).
+* Cannot be active with {{D|Stagger}}, {{D|Big Stagger}}, or {{D|Knockback}}.
 |-
 | {{D|Silence}}
 | <code>PT_SILENCED</code>
-| Universal: Active abilities are disabled. Casting new abilities is prevented.
+|
+* Universal: Active abilities are disabled. Casting new abilities is prevented.
 |-
 | {{D|Sleep}}
 | <code>PT_SLEEP</code>
-| On enemy: Target is temporarily put to sleep.
+|
+* On Enemy: Target is temporarily put to sleep.
 |-
 | {{D|Slow}}
 | <code>PT_GLUE</code>
 |
+* On Player: Reduces [[Movement Speed]] by '''5%''' for '''5''' seconds, up to a maximum of '''20%'''.
 |-
 | {{D|Stagger}}
 | <code>PT_STAGGERED</code>
-| Universal: Players and enemies get staggered for a brief moment.
+|
+* On Enemy: Target will briefly stagger backwards.
+* Cannot be active with {{D|Ragdoll}}.
 |-
 | {{D|Stun}}
 | <code>PT_STUNNED</code>
-| Universal: Players and enemies get stunned in-place temporarily and cannot move or shoot.<br />On Enemy: Target is opened to melee finishers for '''3''' seconds.
+|
+* On Enemy: Target becomes dazed temporarily and cannot move or shoot. They are opened to melee [[Finisher]]s for '''3''' seconds. Counts as an individual status for any bonus that uses the [[Condition Overload (Mechanic)|Condition Overload mechanic]].
+* On Player: {{D|Big Stagger}}.
 |-
-| ?
+| Void <!--{{D|PT_VOID}}-->
 | <code>PT_VOID</code>
-| 
+|
+* On Enemy: Resets {{Faction|Sentient}} adaptation. Not exclusive to {{D|Void}} Damage.
 |-
 |}
 
@@ -238,13 +290,72 @@ For example, if the weapon outlined above were used against an enemy with Corros
 {{#lsth:Damage over Time|DoT Damage Scaling}}
 
 ==Status Duration==
-{{UpdateMe|Table is outdated.}}
+{{UpdateMe|Negative Duration Table is outdated.}}
 Status effects have a duration over which they apply to their target, and some of them even deal [[Damage over Time]]. A status effect's duration can be increased or decreased with mods that affect status duration (e.g. {{M|Lasting Sting}}).
 
 Damage-dealing status effects will benefit from modifiers on [[Enemy Body Parts|headshots]] and [[Critical Hit|critical hits]].
 
-Damage duration can be '''negative''' (over -100% duration through [[Riven Mods]]). This causes all proc effects which have a duration or deal damage over time to be nullified. All instant procs or those who deal instant damage occur. The following table shows this in more detail:
+{| class="wikitable"
+!Damage Type
+!Default Duration
+!Increased Duration Status Effects
+|-
+| {{D|Stagger}}
+| 6 seconds
+| Increases duration of status, but does not increase duration of stagger animation. 
+|-
+| {{D|Weakened}}
+| 10 seconds
+| Increases duration of weakened status. 
+|-
+| {{D|Bleed}}
+| 6 seconds
+| Increases DoT duration. 
+|-
+| {{D|Freeze}}<br>{{D|Freeze|Frozen}}
+| 6 seconds<br>3 seconds
+| Increases slow duration. <br> Increases duration of fully frozen status and subsequent {{D|Cold}} status. 
+|-
+| {{D|Tesla Chain}}
+| 6 seconds
+| Increases DoT duration. Stun duration is unaffected.
+|-
+| {{D|Ignite}}
+| 6 seconds 
+| Increases DoT duration. Ramp up and ramp down times for armor strip lengthened.  
+|-
+| {{D|Poison}}
+| 6 seconds
+| Increases DoT duration. 
+|-
+| {{D|Detonate}}
+| 1.5 seconds
+| Increases fuse duration, delaying detonation. 
+|-
+| {{D|Corrosion}}
+| 8 seconds
+| Increases armor strip duration.
+|-
+| {{D|Gas Cloud}}
+| 6 seconds
+| Increases gas cloud's duration.
+|-
+| {{D|Disrupt}}
+| 6 seconds
+| Increases duration of shield vulnerability and negation of shield regen. Subsequent {{D|Electricity}} proc on shield break has increased DoT duration with the stun unaffected.
+|-
+| {{D|Confusion}}
+| 12 seconds
+| Increases status and enemy damage bonus duration.
+|-
+| {{D|Virus}}
+| 6 seconds
+| Increases damage vulnerability duration.
+|}
 
+===Negative Status Duration===
+Damage duration can be '''negative''' (over -100% duration through [[Riven Mods]]). This causes all proc effects which have a duration or deal damage over time to be nullified. All instant procs or those who deal instant damage occur. The following table shows this in more detail:
+{{CustomCollapsible|Negative Status Duration Effects|NegativeDuration}}
 {| class="wikitable"
 |-
 ! Damage Type
@@ -304,6 +415,7 @@ Damage duration can be '''negative''' (over -100% duration through [[Riven Mods]
 | ''Visual effects''
 |-
 |}
+{{CustomCollapsible/End}}
 
 <small>''Note: The information above is based on this [https://forums.warframe.com/topic/722745-negative-status-duration-and-procs-riven-mod/?do=findComment&comment=8678964 forum post from EDFScout] and may need further confirmation. Non-consistent observations as mentioned in the post have been changed to the more likely effect, i.e. for impact stagger should not appear, but knockback, and for electricity stun should not be triggered.''</small>
 
@@ -340,18 +452,19 @@ Status Damage itself is any damage dealt through a Status Effect tick ({{D|Slash
 *Stacks additively with other Status Damage bonuses: {{Resource|Emerald Archon Shard}} stacks additively with [[Elementalist Mods]]
 ==== <big>Sources of Status Damage</big> ====
 <gallery>
+Ash.png|link=Ash|{{WF|Ash}}|alt=Ash
+Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
+BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
+ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
+EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
+EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
 GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}|alt=Galvanized Elementalist
 MeleeElementalistMod.png|link=Melee Elementalist|{{M|Melee Elementalist}}|alt=Melee Elementalist
 PistolElementalistMod.png|link=Pistol Elementalist|{{M|Pistol Elementalist}}|alt=Pistol Elementalist
+ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
 RifleElementalistMod.png|link=Rifle Elementalist|{{M|Rifle Elementalist}}|alt=Rifle Elementalist
 ShotgunElementalistMod.png|link=Shotgun Elementalist|{{M|Shotgun Elementalist}}|alt=Shotgun Elementalist
-BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
-EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
-ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
-Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
-EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
-Ash.png|link=Ash|{{WF|Ash}}|alt=Ash
-ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
+File:RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#General_Traits|Riven Splicer]]<br />90% Status Damage as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 *{{Resource|Emerald Archon Shard}} only gives {{D|Toxin}} Status Damage.
 *{{WF|Ash}} only gives {{D|Slash}} Status Damage.
@@ -363,6 +476,12 @@ ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Condu
 Forced Procs<ref>Despite not being formally used in-game, internally the developers do use the term to refer to guaranteed procs independent from chance</ref> are status effects that are guaranteed to occur regardless of the status chance and damage distribution of the weapon. They are independent from normally occurring procs which can also take place alongside forced procs.
 
 Note that this is not the same as having 100% status chance.
+
+For melee weapons, information about forced procs on [[Stance#Melee_Combos|light attack combos]] can be viewed on Stance pages. For example, the [[Claws (Melee)|Claws]] Stance mod {{M|Malicious Raptor}} in its Neutral Combo applies both {{D|Bleed}} and {{D|Knockback}} on its first two attacks, and then {{D|Lifted}} followed by {{D|Knockdown}} on its third attack. 
+
+Heavy attacks, aerial attacks, and [[Finisher|finishers]] can also sometimes apply forced procs. These are stanceless moves, meaning their properties are determined by weapon type rather than stance, and will be the same for all weapons of that type. For example, all slides and aerial attacks of [[Scythe]]-type weapons will apply {{D|Knockback}}, and all heavy attacks will apply {{D|Bleed}} and {{D|Knockback}}.
+
+Attacks that apply a forced proc are also capable of inflicting a regular status effect. 
 
 Forced procs have negative interactions with some Warframe abilities such as Zephyr's {{A|Tornado}} where forced procs do not apply to enemies caught within the tornadoes, and instead apply to the tornadoes themselves which can then proc the Status Effect the tornadoes are effected with.
 
@@ -463,7 +582,7 @@ The values given by this formula will be different from the '''Status Chance''' 
 Together, the values given by '''Average Amount per Shot''' and '''At-least-one Chance''' formulas give a helpful profile of the weapon's ability to apply status effects.
 -->
 
-==Status Mods==
+==Status Mods and Effects==
 Status chance mods affect the base status chance of the weapon, i.e. the status chance value displayed in the Codex that is the probability, for the unmodded weapon, that ''each'' projectile will inflict a status effect.
 
 ===Status Chance===
@@ -479,6 +598,7 @@ ProtonJetMod.png|link=Proton Jet|{{M|Proton Jet}}
 RifleAptitudeMod.png|link=Rifle Aptitude|{{M|Rifle Aptitude}}
 RimeRoundsMod.png|link=Rime Rounds|{{M|Rime Rounds}}
 ThermiteRoundsMod.png|link=Thermite Rounds|{{M|Thermite Rounds}}
+CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
 </gallery>
 
 {{!}}-{{!}}Shotgun=
@@ -491,6 +611,7 @@ ScatteringInfernoMod.png|link=Scattering Inferno|{{M|Scattering Inferno}}
 ShellShockMod.png|link=Shell Shock|{{M|Shell Shock}}
 ShotgunSavvyMod.png|link=Shotgun Savvy|{{M|Shotgun Savvy}}
 ToxicBarrageMod.png|link=Toxic Barrage|{{M|Toxic Barrage}}
+CrimsonArchonShard.png|link=Crimson Archon Shard|{{Resource|Crimson Archon Shard}}|alt=Crimson Archon Shard
 </gallery>
 
 {{!}}-{{!}}Pistol=
@@ -513,8 +634,10 @@ SureShotMod.png|link=Sure Shot|{{M|Sure Shot}}
 CarnisMandibleMod.png|link=Carnis Mandible|{{M|Carnis Mandible}}
 DriftingContactMod.png|link=Drifting Contact|{{M|Drifting Contact}}
 EnduringAfflictionMod.png|link=Enduring Affliction|{{M|Enduring Affliction}}
+GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}
 JugulusBarbsMod.png|link=Jugulus Barbs|{{M|Jugulus Barbs}}
 MeleeProwessMod.png|link=Melee Prowess|{{M|Melee Prowess}}
+Nira'sContemptMod.png|link=Nira's Contempt|{{M|Nira's Contempt}}
 ProtonSnapMod.png|link=Proton Snap|{{M|Proton Snap}}
 SaxumThoraxMod.png|link=Saxum Thorax|{{M|Saxum Thorax}}
 ViciousFrostMod.png|link=Vicious Frost|{{M|Vicious Frost}}
@@ -522,13 +645,12 @@ VirulentScourgeMod.png|link=Virulent Scourge|{{M|Virulent Scourge}}
 VolcanicEdgeMod.png|link=Volcanic Edge|{{M|Volcanic Edge}}
 VoltaicStrikeMod.png|link=Voltaic Strike|{{M|Voltaic Strike}}
 WeepingWoundsMod.png|link=Weeping Wounds|{{M|Weeping Wounds}}
-Nira'sContemptMod.png|link=Nira's Contempt|{{M|Nira's Contempt}}
 </gallery>
 
 {{!}}-{{!}}Exalted Weapon=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-ReactiveStormMod.png|link=Reactive Storm|{{M|Reactive Storm}}
 ChromaticBladeMod.png|link=Chromatic Blade|{{M|Chromatic Blade}}
+ReactiveStormMod.png|link=Reactive Storm|{{M|Reactive Storm}}
 </gallery>
 
 {{!}}-{{!}}Archgun=
@@ -536,9 +658,9 @@ ChromaticBladeMod.png|link=Chromatic Blade|{{M|Chromatic Blade}}
 ChargedBulletsMod.png|link=Charged Bullets|{{M|Charged Bullets}}
 ContaminationCasingMod.png|link=Contamination Casing|{{M|Contamination Casing}}
 HypothermicShellMod.png|link=Hypothermic Shell|{{M|Hypothermic Shell}}
+MagmaChamberMod.png|link=Magma Chamber|{{M|Magma Chamber}}
 MarkedTargetMod.png|link=Marked Target|{{M|Marked Target}}
 ModifiedMunitionsMod.png|link=Modified Munitions|{{M|Modified Munitions}}
-MagmaChamberMod.png|link=Magma Chamber|{{M|Magma Chamber}}
 </gallery>
 
 {{!}}-{{!}}Archmelee=
@@ -553,31 +675,48 @@ SearingSteelMod.png|link=Searing Steel|{{M|Searing Steel}}
 
 ===Status Damage===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+Ash_Thumb.png|link=Ash/Abilities|{{WF|Ash}}'s Passive|alt=Ash
+Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
+BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
+ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
+EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
+EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
 GalvanizedElementalistMod.png|link=Galvanized Elementalist|{{M|Galvanized Elementalist}}|alt=Galvanized Elementalist
+ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
 MeleeElementalistMod.png|link=Melee Elementalist|{{M|Melee Elementalist}}|alt=Melee Elementalist
 PistolElementalistMod.png|link=Pistol Elementalist|{{M|Pistol Elementalist}}|alt=Pistol Elementalist
 RifleElementalistMod.png|link=Rifle Elementalist|{{M|Rifle Elementalist}}|alt=Rifle Elementalist
 ShotgunElementalistMod.png|link=Shotgun Elementalist|{{M|Shotgun Elementalist}}|alt=Shotgun Elementalist
-BurningHateMod.png|link=Burning Hate|{{M|Burning Hate}}|alt=Burning Hate
-EmpoweredBladesMod.png|link=Empowered Blades|{{M|Empowered Blades}}|alt=Empowered Blades
-ImmunityResistanceMod.png|link=Immunity Resistance|{{M|Immunity Resistance}}|alt=Immunity Resistance
-Boreal'sContemptMod.png|link=Boreal's Contempt|{{M|Boreal's Contempt}}|alt=Boreal's Contempt
-EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard}}|alt=Emerald Archon Shard
-Ash_Thumb.png|link=Ash/Abilities|{{WF|Ash}}'s Passive|alt=Ash
-ConductiveSphereMod.png|link=Conductive Sphere|{{M|Conductive Sphere}}|alt=Conductive Sphere
 </gallery>
 
 ===Status Duration===
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
 AugurSeekerMod.png|link=Augur Seeker|{{M|Augur Seeker}}|alt=Augur Seeker
+Bubonico.png|link=Bubonico|{{Weapon|Bubonico}}'s alt fire explosion (+9s pre-mods)|alt=Bubonico
 ContinuousMiseryMod.png|link=Continuous Misery|{{M|Continuous Misery}}|alt=Continuous Misery
 FrenziedPostureMod.png|link=Frenzied Posture|{{M|Frenzied Posture}}|alt=Frenzied Posture
 HunterTrackMod.png|link=Hunter Track|{{M|Hunter Track}}|alt=Hunter Track
 LastingStingMod.png|link=Lasting Sting|{{M|Lasting Sting}}|alt=Lasting Sting
+Lavos_Thumb.png|link=Lavos/Abilities|{{WF|Lavos}}'s Passive|alt=Lavos
 LingeringTormentMod.png|link=Lingering Torment|{{M|Lingering Torment}}|alt=Lingering Torment
 PerpetualAgonyMod.png|link=Perpetual Agony|{{M|Perpetual Agony}}|alt=Perpetual Agony
 RapidResilienceMod.png|link=Rapid Resilience|{{M|Rapid Resilience}}|alt=Rapid Resilience
+Saryn_Thumb.png|link=Saryn/Abilities|{{WF|Saryn}}'s Passive|alt=Saryn
 ToxicSequenceMod.png|link=Toxic Sequence|{{M|Toxic Sequence}}|alt=Toxic Sequence
+</gallery>
+
+===Status Spread ===
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+ContagiousBondMod.png|link=Contagious Bond|{{M|Contagious Bond}}|alt=Contagious Bond
+divineRetributionMod.png|link=Divine Retribution|{{M|Divine Retribution}}|alt=Divine Retribution
+fangsofRaksh.png|link=Fangs of Raksh|{{A|Fangs of Raksh}}|alt=Fangs of Raksh
+mechaEmpoweredMod.png|link=Mecha Empowered|{{M|Mecha Empowered}}|alt=Mecha Empowered
+mechaOverdriveMod.png|link=Mecha Overdrive|{{M|Mecha Overdrive}}|alt=Mecha Overdrive
+mechaPulseMod.png|link=Mecha Pulse|{{M|Mecha Pulse}}|alt=Mecha Pulse
+mechaRechargeMod.png|link=Mecha Recharge|{{M|Mecha Recharge}}|alt=Mecha Recharge
+secondaryIrradiate.png|link=Secondary irradiate|{{Arcane|Secondary Irradiate}}|alt=Secondary Irradiate
+ShiveringContagionMod.png|link=Shivering Contagion|{{M|Shivering Contagion}}|alt=Shivering Contagion
+stormofUkko.png|link=Storm of Ukko|{{A|Storm of Ukko}}|alt=Storm of Ukko
 </gallery>
 
 {{Ver/Lu|29.5}}
@@ -617,21 +756,23 @@ Note that sources of [[Invulnerability]] and [[Overguard]] also protect against 
       {{!}}-{{!}}
       Link={{:Link}}
    }}
+|-|Valkyr = {{:Hysteria}}
 |-|Voruna = {{#lsth:Voruna/Abilities|Passive}}
 |-|Amesha = {{:Warding Grace}}
 </tabber>
 
 ;Mods
 <gallery captionalign="center" captionposition="below" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+CarnisCarapaceMod.png|link=Carnis Carapace|{{M|Carnis Carapace}}|alt=Carnis Carapace
+CarnisMandibleMod.png|link=Carnis Mandible|{{M|Carnis Mandible}}|alt=Carnis Mandible
+CarnisStingerMod.png|link=Carnis Stinger|{{M|Carnis Stinger}}|alt=Carnis Stinger
 EmpoweredQuiverMod.png|link=Empowered Quiver|{{M|Empowered Quiver}}|alt=Empowered Quiver
 HeartyNourishmentMod.png|link=Hearty Nourishment|{{M|Hearty Nourishment}}|alt=Hearty Nourishment
 NegateMod.png|link=Negate|{{M|Negate}}|alt=Negate
 PurifyingFlamesMod.png|link=Purifying Flames|{{M|Purifying Flames}}|alt=Purifying Flames
 ShieldofShadowsMod.png|link=Shield of Shadows|{{M|Shield of Shadows}}|alt=Shield of Shadows
 TidalImpunityMod.png|link=Tidal Impunity|{{M|Tidal Impunity}}|alt=Tidal Impunity
-CarnisMandibleMod.png|link=Carnis Mandible|{{M|Carnis Mandible}}|alt=Carnis Mandible
-CarnisCarapaceMod.png|link=Carnis Carapace|{{M|Carnis Carapace}}|alt=Carnis Carapace
-CarnisStingerMod.png|link=Carnis Stinger|{{M|Carnis Stinger}}|alt=Carnis Stinger
+
 </gallery>
 
 ;Miscellaneous
@@ -673,7 +814,12 @@ TidalImpunityMod.png|link=Tidal Impunity|{{M|Tidal Impunity}}|alt=Tidal Impunit
 Unlike sources of status immunity, these provide a percent chance to ignore an incoming proc on the player.
 
 <gallery>
-SanctiMagistar.png|link=Sancti Magistar|Holding {{Weapon|Sancti Magistar}}, 20% to resist any incoming procs
+ArcaneDeflection.png|link=Arcane Deflection|{{Arcane|Arcane Deflection}}|alt=Arcane Deflection
+ArcaneHealing.png|link=Arcane Healing|{{Arcane|Arcane Healing}}|alt=Arcane Healing
+ArcaneIce.png|link=Arcane Ice|{{Arcane|Arcane Ice}}|alt=Arcane Ice
+ArcaneNullifier.png|link=Arcane Nullifier|{{Arcane|Arcane Nullifier}}|alt=Arcane Nullifier
+ArcaneResistance.png|link=Arcane Resistance|{{Arcane|Arcane Resistance}}|alt=Arcane Resistance
+ArcaneWarmth.png|link=Arcane Warmth|{{Arcane|Arcane Warmth}}|alt=Arcane Warmth
 EmpoweredQuiverMod.png|link=Empowered Quiver|{{M|Empowered Quiver}}<br/>(chance affected by ability strength and mod rank)|alt=Empowered Quiver(chance affected by ability strength and mod rank)
 FortitudeMod.png|link=Fortitude|{{M|Fortitude}}|alt=Fortitude
 MotusImpactMod.png|link=Motus Impact|{{M|Motus Impact}}|alt=Motus Impact
@@ -682,26 +828,21 @@ MotusSignalMod.png|link=Motus Signal|{{M|Motus Signal}}|alt=Motus Signal
 PowerDriftMod.png|link=Power Drift|{{M|Power Drift}}|alt=Power Drift
 PrimedSureFootedMod.png|link=Primed Sure Footed|{{M|Primed Sure Footed}}|alt=Primed Sure Footed
 ResoluteFocusMod.png|link=Resolute Focus|{{M|Resolute Focus}}|alt=Resolute Focus
+SanctiMagistar.png|link=Sancti Magistar|Holding {{Weapon|Sancti Magistar}}, 20% to resist any incoming procs
 SureFootedMod.png|link=Sure Footed|{{M|Sure Footed}}|alt=Sure Footed
-ArcaneDeflection.png|link=Arcane Deflection|{{Arcane|Arcane Deflection}}|alt=Arcane Deflection
-ArcaneHealing.png|link=Arcane Healing|{{Arcane|Arcane Healing}}|alt=Arcane Healing
-ArcaneIce.png|link=Arcane Ice|{{Arcane|Arcane Ice}}|alt=Arcane Ice
-ArcaneNullifier.png|link=Arcane Nullifier|{{Arcane|Arcane Nullifier}}|alt=Arcane Nullifier
-ArcaneResistance.png|link=Arcane Resistance|{{Arcane|Arcane Resistance}}|alt=Arcane Resistance
-ArcaneWarmth.png|link=Arcane Warmth|{{Arcane|Arcane Warmth}}|alt=Arcane Warmth
 </gallery>
 
 ==Status Immune Enemies==
 {{UpdateMe}}
 ===Full Immunity===
 <gallery>
-RegulatorDE.png|[[Regulator]]
+ArbiterDrone.png|[[Arbitration Shield Drone]]
 DesertSkateDE.png|[[Desert Skate]]
-Teralyst.png|[[Eidolon]]s, including [[Vomvalyst]]s
 ExploiterOrb.png|[[Exploiter Orb]]
 ProfitTakerOrb.png|[[Profit-Taker Orb]]
+RegulatorDE.png|[[Regulator]]
 Ropalolyst.png|[[Ropalolyst]]
-ArbiterDrone.png|[[Arbitration Shield Drone]]
+Teralyst.png|[[Eidolon]]s, including [[Vomvalyst]]s
 TuskThumper.png|[[Tusk Thumper]]
 TuskThumperBull.png|[[Tusk Thumper Bull]]
 TuskThumperDoma.png|[[Tusk Thumper Doma]]
@@ -711,21 +852,21 @@ TuskThumperDoma.png|[[Tusk Thumper Doma]]
 ; To {{D|Viral}} procs
 <gallery>
 CodexAmbulas.png|link=Ambulas|[[Ambulas]]
+BasalDiploid.png|link=Basal Diploid|[[Basal Diploid]]
 AshenAvatar.png|link=Deimos Carnis|[[Deimos Carnis]]
 InfestedBigDropShipAvatar.png|link=Deimos Genetrix|[[Deimos Genetrix]]
 BoneBladeAvatar.png|link=Deimos Jugulus|[[Deimos Jugulus]]
 AncientTankMicroPlanetAvatar.png|link=Leaping Thrasher|[[Leaping Thrasher|Deimos Leaping Thrasher]]
-AncientShellAvatar.png|link=Deimos Therid|[[Deimos Therid]]
 InfestedFemurAvatar.png|link=Deimos Saxum|[[Deimos Saxum]]
-LeapingThrasher.png|link=Leaping Thrasher|[[Leaping Thrasher]]
-Juggernaut.png|link=Juggernaut|[[Juggernaut]]
+AncientShellAvatar.png|link=Deimos Therid|[[Deimos Therid]]
 DemolisherBoiler.png|link=Boiler|[[Boiler|Demolisher Boiler]]
-DemolisherThrasher.png|link=Leaping Thrasher|[[Leaping Thrasher|Demolisher Leaping Thrasher]]
 DemolisherCharger.png|link=Charger|[[Charger|Demolisher Charger]]
 DemolisherJuggernaut.png|link=Juggernaut|[[Juggernaut|Demolisher Juggernaut]]
-Mitosid.png|link=Mitosid|[[Mitosid]]
-BasalDiploid.png|link=Basal Diploid|[[Basal Diploid]]
+DemolisherThrasher.png|link=Leaping Thrasher|[[Leaping Thrasher|Demolisher Leaping Thrasher]]
 FeralDiploid.png|link=Feral Diploid|[[Feral Diploid]]
+Juggernaut.png|link=Juggernaut|[[Juggernaut]]
+LeapingThrasher.png|link=Leaping Thrasher|[[Leaping Thrasher]]
+Mitosid.png|link=Mitosid|[[Mitosid]]
 UndyingFlyer.png|link=Undying Flyer|[[Undying Flyer]]
 </gallery>
 

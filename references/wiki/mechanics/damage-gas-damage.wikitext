@@ -81,45 +81,45 @@ A {{D|Gas}} proc briefly creates a dark green cloud on the afflicted.
 ===Weapons===
 {{Main|:Category:Gas Damage Weapons}}
 {{DamageTypeTable|Gas}}
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
-Cyanex.png|link=Cyanex|{{Weapon|Cyanex}} (Primary Fire)
+<gallery>
+Cyanex.png|link=Cyanex|{{Weapon|Cyanex}}<br />(Primary Fire)
 DualViciss.png|link=Dual_Viciss|{{Weapon|Dual Viciss}}
 </gallery>
 
 ===Weapons with forced Gas Status Effect===
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
-Purgator1.png|link=Purgator_1|{{Weapon|Purgator 1}} (Forced Gas status effect on direct hit kill)
-TelosBoltor.png|link=Telos_Boltor|{{Weapon|Telos Boltor}} (Truth Effect)
-TelosAkbolto.png|link=Telos_Akbolto|{{Weapon|Telos Akbolto}} (Truth Effect)
+<gallery>
+Purgator1.png|link=Purgator_1|{{Weapon|Purgator 1}}<br />(Forced Gas status effect on direct hit kill)
+TelosBoltor.png|link=Telos_Boltor|{{Weapon|Telos Boltor}}<br />(Truth Effect)
+TelosAkbolto.png|link=Telos_Akbolto|{{Weapon|Telos Akbolto}}<br />(Truth Effect)
 </gallery>
 
 ===Mods===
 
-{{#tag:tabber|Weapons = <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+{{#tag:tabber|Weapons = <gallery>
 AvengingTruthMod.png|link=Avenging_Truth|{{M|Avenging Truth}}
 BladeofTruthMod.png|link=Blade of Truth|{{M|Blade of Truth}}
 GildedTruthMod.png|link=Gilded Truth|{{M|Gilded Truth}}
 StingingTruthMod.png|link=Stinging_Truth|{{M|Stinging Truth}}
 Truth'sFlameMod.png|link=Truth's Flame|{{M|Truth's Flame}}
 LeadedGasMod.png|link=Leaded Gas|{{M|Leaded Gas}}
-
+RivenSplicer.png|link=Riven_Splicer|{{Resource|Riven Splicer}}<br />90% Gas as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 
 {{!}}-{{!}}
-Warframe = <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
-File:GastroMod.png|link=Gastro|{{M|Gastro}}
-File:ValenceFormationMod.png|link=Valence Formation|{{M|Valence Formation}}
+Warframe = <gallery>
+GaseousQuakeMod.png|link=Gaseous Quake|{{M|Gaseous Quake}}
+GastroMod.png|link=Gastro|{{M|Gastro}}
+GastroparesisMod.png|link=Gastroparesis|{{M|Gastroparesis}}
+ValenceFormationMod.png|link=Valence Formation|{{M|Valence Formation}}
 </gallery>
 }}
 
 ===Enemies===
-<gallery captionposition="below" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-Juggernaut.png|link=Juggernaut|[[Juggernaut]] can launch noxious spores that deal {{D|Gas}} damage.
-LasrianShieldLancer.png|link=Scaldra Barbican|[[Scaldra Barbican]] can fire a glob of Efervon that explodes after embedding on a surface.
-LasrianNox.png|Link=Scaldra Dedicant|[[Scaldra Dedicant]] is armed with twin Efervon grenade launchers.
-LasrianGoonadier.png|Link=Scaldra Eradicator|[[Scaldra Eradicator]] throws two Efervon grenades at a time and can set up a Efervon chemspire.
-
-
+<gallery>
+Juggernaut.png|link=Juggernaut|{{E|Juggernaut}} can launch noxious spores that deal {{D|Gas}} damage.
+LasrianShieldLancer.png|link=Scaldra Barbican|{{E|Scaldra Barbican}} can fire a glob of Efervon that explodes after embedding on a surface.
+LasrianNox.png|Link=Scaldra Dedicant|{{E|Scaldra Dedicant}} is armed with twin Efervon grenade launchers.
+LasrianGoonadier.png|Link=Scaldra Eradicator|{{E|Scaldra Eradicator}} throws two Efervon grenades at a time and can set up a Efervon chemspire.
 </gallery>
 
 ===Abilities===
@@ -132,16 +132,19 @@ LasrianGoonadier.png|Link=Scaldra Eradicator|[[Scaldra Eradicator]] throws two E
 
 ==Sources of Gas Resistances==
 ===Peely Pix===
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
-File:Sticker21.png|[[Temporal Archimedea#Peely Pix|Breathless]]: Gain '''100%''' resistance to {{D|Gas}} and {{D|Toxin}} for '''30s'''. Collected Health Orbs add '''10s / 15s / 20s'''.
+<gallery>
+Sticker21.png|[[Temporal Archimedea#Peely Pix|Breathless]]: Gain '''100%''' resistance to {{D|Gas}} and {{D|Toxin}} for '''30s'''. Collected Health Orbs add '''10s / 15s / 20s'''.
 </gallery>
 
+==Bugs==
+*{{D|Gas Cloud}} is misaligned on all units with a {{E|Heavy Gunner}}-type body, both the procs applied through a headshot and the lingering clouds from dead enemies often miss the head.
+
 ==Trivia==
-*Gas damage, with its brown color, damage over time, and its extra lethality to Deimos {{Faction|Infested}}, is likely a reference or callback to [[w:c:darksector:Enferon|Enferon]], a gas that is highly lethal to creatures infected by the [[w:c:darksector:Technocyte Virus|Technocyte Virus]] but not uninfected humans in Digital Extremes' earlier title, [[wikipedia:Dark_Sector|Dark Sector]].
+*Gas damage, with its brown color, damage over time, and its extra lethality to [[Deimos]] {{Faction|Infested}}, is likely a [[Dark Sector References|reference]] or callback to [https://darksector.fandom.com/wiki/Enferon Enferon], a gas that is highly lethal to creatures infected by the [https://darksector.fandom.com/wiki/Technocyte_Virus Technocyte Virus] but not uninfected humans in [[Digital Extremes]]' earlier title, [[w:Dark_Sector|''Dark Sector'']].
 **This is further expanded with the weakness {{Faction|Techrot}} possess, as well as the existence of [[Efervon Sample|Efervon]], a very similarly named substance used by {{Faction|Scaldra}} against the Techrot. Scaldra are also resistant to Gas damage.
 
 ==Media==
-<gallery widths="300" position="center" spacing="small">
+<gallery>
 Screenshot_515.png|Gas visuals on a melee weapon
 Screenshot_516.png|Gas procs on an enemy 
 </gallery>
@@ -195,6 +198,7 @@ Gas often lacked effective readability, making it difficult to distinguish its p
 
 [[es:Daño Gas]]
 [[fr:Dégâts/Dégâts_Gaz]]
+[[ru:Урон/Газ]]
 {{DISPLAYTITLE:Gas Damage}}
 [[Category:Gas Damage]]
 [[Category:Damage 3.0]]

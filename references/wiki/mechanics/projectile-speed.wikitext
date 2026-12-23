@@ -30,13 +30,13 @@ TerminalVelocityMod.png|link=Terminal Velocity|{{M|Terminal Velocity}}
 FatalAccelerationMod.png|link=Fatal Acceleration|{{M|Fatal Acceleration}}
 LethalMomentumMod.png|link=Lethal Momentum|{{M|Lethal Momentum}}
 WhirlwindMod.png|link=Whirlwind|{{M|Whirlwind}}
-EntropyFlightMod.png|link=Entropy Flight|{{M|Entropy Flight}}
 JetStreamMod.png|link=Jet Stream|{{M|Jet Stream}}
 GalvanizedAccelerationMod.png|link=Galvanized Acceleration|{{M|Galvanized Acceleration}}
 </gallery>
 
 ; Weapon specific
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" perrow="3" bordersize="none" bordercolor="#FFFFFF">
+EntropyFlightMod.png|link=Entropy Flight|{{M|Entropy Flight}}
 StaticAlacrityMod.png|link=Static Alacrity|{{M|Static Alacrity}}
 FocusedAccelerationMod.png|link=Focused Acceleration|{{M|Focused Acceleration}}
 PrecisionMunitionMod.png|link=Precision Munition|{{M|Precision Munition}}

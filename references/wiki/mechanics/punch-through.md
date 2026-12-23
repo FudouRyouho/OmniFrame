@@ -4,7 +4,7 @@
 > Rol: mecánica de penetración — geometry punch through, infinite body punch through y el caso bloqueado de las AoE
 > Fuente de verdad de: qué mide el stat y en qué unidad, las tres variantes de la mecánica, qué no se penetra por diseño, valores de referencia
 > No usar para: el catálogo completo de armas con punch through innato ni la tabla de rangos mínimos de mod (están en el raw)
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Punch_Through
 > Fuente actualizada: 2026-07-19
 > Raw: punch-through.wikitext
@@ -60,6 +60,9 @@ primer contacto.
 
 > Y en las AoE **de proyectil** (a diferencia de las hitscan) el stat de punch through **no se puede
 > modificar**. El arsenal lo muestra con un **ícono de candado** junto al valor.
+
+Las AoE con comprobación de línea de visión (como Lenz) aplican el punch through a sus efectos de
+área independientemente del proyectil que los origina, incluso si el stat del proyectil está bloqueado.
 
 Algunas armas tienen varios modos, donde el modo AoE no aprovecha el punch through pero otro sí.
 

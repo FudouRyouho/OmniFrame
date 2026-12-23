@@ -4,7 +4,7 @@
 > Rol: el sistema Damage 3.0 — las familias de daño con sus nombres internos, las reglas de combinación elemental y su jerarquía de orden, y qué es un tipo de daño frente a un status
 > Fuente de verdad de: que las resistencias dependen **de la facción**, no del tipo de salud (Damage 3.0, v36) · tabla de tipos con `DT_*` / `PT_*` · la jerarquía de combinación elemental y la regla HCET · qué se puede y no se puede añadir por mod · la ortogonalidad daño↔status
 > No usar para: fórmulas de proc y stacking detallado — ver [`status-effects.md`](status-effects.md) · la matriz de multiplicadores por facción — ver [`faction-damage.md`](faction-damage.md) y [`enemy-resistances.md`](enemy-resistances.md)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Damage
 > Fuente actualizada: 2026-08-09
 > Raw: damage-types.wikitext
@@ -63,6 +63,14 @@ Detalle por tipo, con las fórmulas de tick: [`damage-physical.md`](damage-physi
 > **El daño físico no se puede añadir.** Un arma sin componente de Impact, Puncture o Slash **no se
 > ve afectada** por los mods de ese tipo. Es la asimetría con los elementales, que sí se agregan.
 > Hay armas sin nada de físico (Glaxion, Phage).
+
+Un mod físico **sólo aumenta el daño de su tipo**: el efecto es `daño base × % de distribución de ese
+tipo × valor del mod`. Cuanto más concentrada esté el arma en un tipo físico, más rinde. Ejemplo
+textual de la wiki con Piercing Hit (+90% Puncture) sobre 40 de daño base: Reconifex (60% Puncture) →
++21.6; Supra Vandal (75%) → +27; AX-52 (100%, efectividad máxima) → +36. Un mod elemental, en cambio,
+rinde siempre al 100% aunque el elemento sea nuevo para el arma. Con más de 75% de un tipo físico
+(Desert Wind), un mod raro como Collision Force (+120%) supera a un elemental típico de +90%, ventaja
+que se pierde al considerar las versiones Primed.
 
 Los mods de daño general (Serration) afectan **todos** los tipos base del arma; los de facción
 (Expel Grineer) son un multiplicador sobre el **total** contra esa facción.
@@ -141,18 +149,18 @@ No están disponibles como daño base de ningún arma normal ni se agregan por m
 
 | Tipo | Interno | Qué es |
 |---|---|---|
-| **Finisher** | `DT_FINISHER` | el de los finishers. **Ignora la DR de armadura**, modificadores neutros |
+| **Finisher** | `DT_FINISHER` | el de los finishers y algunas habilidades de warframe (notablemente Ash). Daña salud, escudos y Overguard; **saltea la DR de armadura** |
 | **Void** | `DT_RADIANT` | Operador (post *The War Within*) y Xaku. **+daño a Zariman**, neutro contra el resto, con propiedades especiales contra ciertos Sentients. Proc **Bullet Attract** (`PT_RADIANT`): campo de **2.5 m** por **3 s** que redirige todas las balas a su centro |
 | **Tau** | `DT_SENTIENT` | ataques de energía de los Sentients, Caliban y la Haalvu. Proc: **+10% de probabilidad de recibir status**, hasta 10 stacks = **+100%** |
-| **Cinematic** | `DT_CINEMATIC` | el que aplican los procs de **Slash**. Ignora la DR de armadura, modificadores neutros |
+| **Cinematic** | `DT_CINEMATIC` | el que aplican los procs de **Slash** (`PT_BLEEDING`). Daña salud, escudos y Overguard; **saltea la DR de armadura** |
 | **Shield Drain** | `DT_SHIELD_DRAIN` | ciertas habilidades de warframe |
-| **True** | `DT_HEALTH_DRAIN` | ciertas habilidades y algunas armas. **Sólo aplica a salud y Overguard**, y saltea la DR de armadura |
+| **True** | `DT_HEALTH_DRAIN` | ciertas habilidades y algunas armas. **Sólo aplica a salud y Overguard**: saltea la DR de armadura **y los escudos**. Sin modificadores de facción |
 | **Energy Drain** | `DT_ENERGY_DRAIN` | procs de **Magnetic** y el aura del Ancient Disruptor. Drena energía igual al daño hecho; **la mayoría de las fuentes de DR no lo afectan** |
 | **Suicide** | `DT_SUICIDE` | `/suicide`, requiere privilegios de admin |
 | wrappers | `DT_PHYSICAL` · `DT_BASE_ELEMENTAL` · `DT_COMPOUND_ELEMENTAL` · `DT_ANY` · `DT_INVALID` | la wiki los cataloga como *posibles* clases genéricas, sin confirmar |
 
-> **`True` no es "ignora todo".** Saltea la reducción por armadura, pero está acotado a **salud y
-> Overguard** — no es un daño universal.
+> **`True` no es "ignora todo".** Saltea la reducción por armadura y los escudos, pero está acotado a
+> **salud y Overguard** — no es un daño universal.
 
 ## Empyrean — otro sistema de status
 

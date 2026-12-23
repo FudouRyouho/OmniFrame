@@ -1,3 +1,4 @@
+{{Navigation|Rip Line|Warcry|Paralysis|Hysteria}}
 <onlyinclude>{{AbilityU10.3
 | name = Warcry
 | gameimage = WarcryPanel.png
@@ -18,20 +19,17 @@
 **The armor buff is based off of the affected Warframe's ''base'' armor value, and therefore stacks additively with other armor bonuses.
 ***For example, a Valkyr with a max rank {{M|Steel Fiber}}, 130% Ability Strength, and while using Warcry increases her armor to:<br/>{{MathText|Base Armor {{mul}} (1 + Armor Mods + Warcry Modifier {{mul}} (1 + Strength Mods)) {{eql}}}}<br/>{{Math|855 {{mul}} (1 + 1 + 0.5 {{mul}} (1 + 0.3))|mt=y}}
 **Warcry affects other Warframes, [[Companions]], [[Rescue|Hostages]], [[Defense]] objectives, [[Shadows Of The Dead|Shadows]], and [[Specter]]s.
-| synergies =
-**Warcry's armor bonus is increased by <u>'''3x'''</u> when used while {{A|Hysteria}} is active.
-**Warcry's melee attack speed bonus increases the charge rate of Valkyr's Rage passive, making it easier to reach the death prevention threshold while she is still invulnerable after a fatal hit.
+| interactions =
+* Warcry's armor bonus is multiplied by <u>'''3x'''</u> when used while {{A|Hysteria}} is active.
+* Warcry's melee attack speed bonus allows Valkyr to charge her Rage passive faster, making it easier to reach the death prevention threshold while she is still invulnerable after a fatal hit.
 | helminth =
-*Subsuming Valkyr to the [[Helminth]] will offer Warcry and its augments to be used by other Warframes.
-**However, Subsumed Warcry's attack speed bonus is reduced to {{Stat|Ability Strength|icon=only}}'''9% / 12% / 15% / 30%'''.
+* Subsuming Valkyr to the [[Helminth]] will offer Warcry and its augments to be used by other Warframes.
+** However, Subsumed Warcry's attack speed bonus is reduced to {{Stat|Ability Strength|icon=only}}'''9% / 12% / 15% / 30%'''.
 | augment = [[File:EternalWarMod.png|200px|left]]
 {{main|Eternal War}}
 {{#lst:Eternal War|intro}}
 {{#lsth:Eternal War|Stats}}
 {{clr}}
-<noinclude>
-|max = {{WFmax|main|valkyr2}}
-</noinclude>|
 }}</onlyinclude>
 
 ==See Also==

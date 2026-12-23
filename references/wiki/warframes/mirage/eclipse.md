@@ -4,7 +4,7 @@
 > Rol: habilidad 3 de Mirage — **dos casteos** sobre una misma tecla: tap da reducción de daño, hold da daño de arma
 > Fuente de verdad de: que el modo lo elige el casteo (tap/hold), no el entorno · los valores por rank de ambos modos y el cap del 90% · que el bonus de daño es un **multiplicador único** y su fórmula · que **no** lo multiplica el CO aditivo · que se aplica **una sola vez** al daño de status (a diferencia del faction damage) · que compañeros y hologramas **no** lo reciben sin el augment · los valores al subsumirla
 > No usar para: los stats base de Mirage · *Hall of Mirrors* ni el resto de sus habilidades · la ley de Damage Reduction (ver [`../../mechanics/damage-reduction.md`](../../mechanics/damage-reduction.md))
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Eclipse
 > Fuente actualizada: 2026-02-25
 > Raw: eclipse.wikitext
@@ -51,9 +51,9 @@ Se aplica **dos veces** con *Exodia Contagion* y con las explosiones de glaive.
 
 ## Sinergia con *Prism*
 
-- **Lunar** (tap) **reduce a la mitad** el costo por segundo de *Prism*, aplicado *después* de Ability
-  Efficiency y Ability Duration.
-- **Solar** (hold) aumenta el daño de *Prism* en **100%**.
+- **Lunar** (tap) reduce a la mitad el costo base de *Prism* a **25 de energía** y su drenaje
+  base a **5 de energía por segundo**.
+- **Solar** (hold) duplica el bonus de daño por impacto de *Prism* a **+50%**.
 
 ## Helminth
 

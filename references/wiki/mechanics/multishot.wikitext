@@ -8,17 +8,15 @@
 Each damage instance has its own chance to apply Critical Hits or Status Effects.|In-game Description}}
 '''Multishot''' is a stat describing the number of projectiles (bullets, pellets, bolts, missiles, etc.) fired simultaneously per unit of [[ammo]]. Not only will this increase the weapon's damage, but each projectile has an independent chance to proc [[Status Effect]]s and/or result in a [[Critical Hit]].
 
-The multishot term for [[Melee]] weapons is called '''Multihit'''.
-
 ==Mechanics==
-All ranged weapons in [[WARFRAME]] have a '''base Multishot''' stat. On a majority of weapons, base Multishot is listed as 1, which stands for the original projectile and simply means no additional projectiles per round of ammunition, and on a minority it's higher than 1 (usually called '''innate Multishot''', although in strict technical terms, Multishot is innate to all ranged weapons, being a base stat – but as long as its value is 1, it has no effect). The latter weapons are typically categorized or described as [[:Category:Shotgun|shotguns]], but are not limited to them. 
+All ranged weapons in [[WARFRAME]] have a '''base Multishot''' stat. On a majority of weapons, base Multishot is listed as 1, which stands for the original projectile and simply means no additional projectiles per round of ammunition, and on a minority it's higher than 1 (usually called '''innate Multishot''', although in strict technical terms, Multishot is innate to all ranged weapons, being a base stat – but as long as its value is 1, it has no effect). The latter weapons are typically categorized or described as [[Shotgun]]s, but are not limited to them.
 
 The weapon's Multishot stat can be increased with the '''Multishot bonus''', generally present on mods. The bonus is a percentage increase of the base Multishot value. The resulting value's integer component expresses the number of shots, and the fractional component (the value after the decimal point) expresses the chance that one more additional projectile will be fired (e.g. "1.2" means one projectile with a 20% chance of an additional one).
 
 The effectiveness of the Multishot bonus is affected by a weapon's [[Accuracy#Effects on Performance|Accuracy]] stat (see article for details).
 
 ===Continuous Weapons===
-On [[Continuous Weapon]]s, additional beams that hit the same target instead merge into a singular damage tick. This combined tick has damage '''and''' [[Status Chance]] equal to the '''sum''' of the individual beams, but the [[Critical Chance]] is still equal to that of a single beam. As such, the total output of damaging status effects ({{D|Slash}}, {{D|Heat}}, {{D|Toxin}}, {{D|Electricity}}, and {{D|Gas}}) is affected '''twice''' by multishot on all continuous weapons. Forced status effects, such as from {{M|Hunter Munitions}} or {{A|Seeking Talons}}, are applied after the damage instances are merged. Because of this their damage output is not affected twice by multishot, instead being equivalent to use on standard weapons. This also results in the number of forced procs being lower than expected, as an enemy can only receive one proc per interval, rather than an amount equal to multishot.
+On [[Continuous Weapon]]s, additional beams that hit the same target instead merge into a singular damage tick. This combined tick has damage '''and''' [[Status Chance]] equal to the '''sum''' of the individual beams, but the [[Critical Chance]] is still equal to that of a single beam. As such, the total damage output of damaging status effects ({{D|Slash}}, {{D|Heat}}, {{D|Toxin}}, {{D|Electricity}}, {{D|Blast}}, and {{D|Gas}}) is affected '''twice''' by multishot on all continuous weapons. Forced status effects, such as from {{M|Hunter Munitions}} or {{A|Seeking Talons}}, are applied after the damage instances are merged. Because of this their damage output is not affected twice by multishot, instead being equivalent to use on standard weapons. This also results in the number of forced procs being lower than expected, as an enemy can only receive one proc per interval, rather than an amount equal to multishot.
 
 The above is true even for ''continuous weapons with innate Multishot'', such as {{Weapon|Quanta}}, which fires two beams. Each beam can hit separate targets, but multiple beams hitting the same target is considered a single damage instance with extra chances of status effects per beam. 
 
@@ -31,7 +29,7 @@ As an example of how multishot affects status chance, a continuous weapon with a
 * When multishot rolls a value of 3, the status chance of that damage instance would be <math>\text{3} \times \text{40}\% = \text{120}\%</math>
 
 ===Spearguns===
-Multishot has no effect on the thrown component of [[:Category:Speargun|spearguns]]. Multishot affects primary attack as normal.
+Multishot has no effect on the thrown component of [[Speargun]]s. Multishot affects primary attack as normal.
 
 ==Calculating Multishot==
 You can calculate a weapon's projectile count using the following equation;
@@ -140,7 +138,7 @@ Mandonel.png|link=Mandonel|{{Weapon|Mandonel}} <br>(Uncharged Shot)<br>Multishot
 ==Sources of Multishot Bonus==
 {{:Metronome}}
 <div class="tabber-borderless">{{#tag:tabber|Multishot for Rifles and Bows=
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="true" position="center" bordersize="none" bordercolor="#FFFFFF">
+<gallery>
 GalvanizedChamberMod.png|link=Galvanized Chamber|{{M|Galvanized Chamber}}*
 SplitChamberMod.png|link=Split Chamber|{{M|Split Chamber}}*
 SplitFlightsMod.png|link=Split Flights|{{M|Split Flights}}*†
@@ -156,9 +154,10 @@ DecreeChurlishChatter.png|link=Churlish Chatter|{{Decree|Churlish Chatter}}⸸
 <small>''**Can be installed on [[:Category:Archwing Gun|Archguns]].''</small><br>
 <small>''⸸Affects both Primary and Secondary Weapons, but adds 15 degrees of [[Spread]].''</small>
 {{!}}-{{!}}Multishot for Shotguns =
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+<gallery>
 GalvanizedHellMod.png|link=Galvanized Hell|{{M|Galvanized Hell}}*
 Hell'sChamberMod.png|link=Hell's Chamber|{{M|Hell's Chamber}}*
+VigilanteArmamentsMod.png|link=Viginante Armaments|{{M|Vigilante Armaments}}*
 ScatteredJusticeMod.png|link=Scattered Justice|{{M|Scattered Justice}}†
 ClipDelegationMod.png|link=Clip Delegation|{{M|Clip Delegation}}‡
 ShotgunVendetta.png|link=Shotgun Vendetta|{{Arcane|Shotgun Vendetta}}⸸
@@ -179,17 +178,16 @@ ConjunctionVoltage.png|link=Conjunction Voltage|{{Arcane|Conjunction Voltage}}�
 <small>''*Indicated Mods are mutually exclusive with one another.''</small><br>
 <small>''†Only compatible with the {{Weapon|Marelok}} and {{Weapon|Vaykor Marelok}}, and usable in [[Conclave]] matches.''</small><br>
 <small>''‡Can be installed on [[:Category:Archwing Gun|Archguns]].''</small>
-{{!}}-{{!}}Multihit for Melees =
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
-MeleeDuplicate.png|link=Melee Duplicate|{{Arcane|Melee Duplicate}}
+{{!}}-{{!}}Multishot for Melees =
+<gallery>
 DecreeMajesticStrike.png|link=Majestic Strike|{{Decree|Majestic Strike}}
 </gallery>
 {{!}}-{{!}}Multishot for Amps =
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+<gallery>
 Hayan-DaborMod.png|link=Hayan-Dabor|{{M|Hayan-Dabor}}
 </gallery>
 {{!}}-{{!}}Multishot for Archguns =
-<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
+<gallery>
 ContainmentBreachMod.png|link=Containment Breach|{{M|Containment Breach}}
 DualRoundsMod.png|link=Dual Rounds|{{M|Dual Rounds}}*
 PrimedDualRoundsMod.png|link=Primed Dual Rounds|{{M|Primed Dual Rounds}}*
@@ -201,9 +199,9 @@ In addition, [[Riven Mods]] with the ''Sati-/-can'' affix grant a variable Multi
 
 ==Locking Multishot==
 [[File:PrimaryAcuityMod.png|frameless|right|180px]]
-{{ver|38.0}} introduced  '''Acuity Mods''' that prevent the selected weapon's multishot value from being modified by any means (even penalties from Riven Mods), in exchange for increasing [[Damage]] and [[Critical Chance]] towards [[Weak Point]]s.  While an Acuity Mod is installed, the arsenal UI will have a padlock next to the Multishot value.
+{{ver|38.0}} introduced  '''Acuity Mods''' that prevent the selected weapon's multishot value from being modified by any means (even penalties from Riven Mods), in exchange for increasing [[Damage]] and [[Critical Chance]] towards [[Weak Point]]s. While an Acuity Mod is installed, the arsenal UI will have a padlock next to the Multishot value.
 
-As of {{ver|41.0}}, only two Acuity mods can be found and used: {{M|Primary Acuity}} for [[:Category:Rifle|Rifles]] and {{M|Pistol Acuity}} for [[:Category:Secondary Weapons|Secondary Weapons]].
+As of {{ver|44.0}}, only two Acuity mods can be found and used: {{M|Primary Acuity}} for [[Rifle]]s and {{M|Pistol Acuity}} for [[Secondary Weapon]]s.
 {{clr}}
 
 ==See Also==
@@ -211,7 +209,6 @@ As of {{ver|41.0}}, only two Acuity mods can be found and used: {{M|Primary Acui
 
 {{MultishotMods}}
 {{DamageNav}}
-{{MechNav}}
 [[es:Multidisparo]]
 [[de:Multischuss]]
 [[Category:Mechanics]]

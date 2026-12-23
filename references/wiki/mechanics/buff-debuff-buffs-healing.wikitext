@@ -198,6 +198,7 @@ Players will have their [[Shield]]s restored while under these effects:<br />
 *{{WF|Hildryn}}'s {{M|Balefire Surge}}, {{A|Pillage}}, {{M|Blazing Pillage}}, and {{A|Haven}}
 *{{WF|Koumei}}'s {{A|Omamori}} (when health is full)
 *{{WF|Mag}}'s {{A|Polarize}} and {{A|Crush}}
+*{{WF|Narin}}'s {{A|Naraemagi}}
 *{{WF|Nokko}}'s {{A|Reroot}} (Fungal Spores pickups)
 *{{WF|Nyx}}'s {{A|Psychic Bolts}}
 *{{WF|Revenant}}'s {{A|Reave}} and {{A|Danse Macabre}}

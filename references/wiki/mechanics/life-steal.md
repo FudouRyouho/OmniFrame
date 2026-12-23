@@ -4,7 +4,7 @@
 > Rol: mecánica de recuperación de vida por daño infligido — alcance ranged y melee
 > Fuente de verdad de: definición, sobre qué daño se calcula, y el catálogo de fuentes por categoría
 > No usar para: valores exactos de % por fuente — están en la página de cada mod/arma/habilidad
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Life_Steal
 > Fuente actualizada: 2026-01-28
 > Raw: life-steal.wikitext · ../arcanes/exodia-might.wikitext
@@ -24,7 +24,7 @@ daño efectivo, no el bruto.
 |---|---|
 | **Habilidades** | Penance (Harrow) · Ophidian Bite (Lavos) · Gloom (Sevagoth) · Consume (Sevagoth's Shadow) |
 | **Armas** | Hema · Coda Hema · Hirudo · Coda Hirudo · Sancti Magistar |
-| **Mods** | Life Strike (melee) · Amalgam Daikyu Target Acquired (rifle) · Winds of Purity (pistola) |
+| **Mods** | Bloodthirst · Life Strike (melee) · Amalgam Daikyu Target Acquired (rifle) · Winds of Purity (pistola) |
 | **Arcanos** | Exodia Might (Zaw) |
 | **Otros** | Lohk Surge |
 

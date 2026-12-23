@@ -1,6 +1,6 @@
 # Rhino Charge — Rhino (habilidad 1)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Rhino_Charge
 > Fuente actualizada: 2026-07-10
 > Raw: rhino-charge.wikitext
@@ -35,7 +35,8 @@ que Charge es una ability "simple" de un solo cast.
 ## Sinergias (no modeladas, cross-ability)
 
 - Con Iron Skin activo: el daño de Charge tiene 100% status chance de Blast.
-- Contra enemigos afectados por Rhino Stomp: +100% daño.
+- Contra enemigos afectados por Rhino Stomp: +100% daño. Exodia Contagion aplica el mismo efecto
+  que Stomp y también aumenta el daño de Charge.
 - Ironclad Charge (augment): bonus de armadura temporal que, si se cronometra con el cast de Iron
   Skin, alimenta el Armor Multiplier de Iron Skin (ver `../Iron-Skin/Iron-Skin.md`).
 

@@ -66,6 +66,7 @@ BrightPurityMod.png|link=Bright Purity|{{M|Bright Purity}}
 DisarmingPurityMod.png|link=Disarming Purity|{{M|Disarming Purity}}
 LastingPurityMod.png|link=Lasting Purity|{{M|Lasting Purity}}
 WindsofPurityMod.png|link=Winds of Purity|{{M|Winds of Purity}}
+RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />90% Corrosive as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 †Denotes a source of corrosive damage that does not inflict the status effect on enemies.
 {{!}}-{{!}}
@@ -121,6 +122,7 @@ EmeraldArchonShard.png|link=Emerald Archon Shard|{{Resource|Emerald Archon Shard
 
 ==Tips==
 *{{D|Corrosive}} damage can be combined with {{D|Viral}} damage (when applicable) to create a deadly damage combo against enemies with armor, especially the [[Grineer]]. The reduction of armor will lessen the reduction of damage, while viral procs will increase damage dealt even further.
+*Using one {{Resource|Tauforged Emerald Archon Shard}} with +3 max {{D|Corrosive}} status selected results in 98% Armor reduction at maximum (13) {{D|Corrosive}} stacks against most enemies.
 
 ==Media==
 <gallery widths="300" position="center" spacing="small">
@@ -166,6 +168,7 @@ CorrosiveOld.png|Old corrosive status icon.
 {{DamageNav}}
 [[es:Daño Corrosivo]]
 [[fr:Dégâts/Dégâts Corrosif]]
+[[ru:Урон/Коррозия]]
 {{DISPLAYTITLE:Corrosive Damage}}
 [[Category:Corrosive Damage]]
 [[Category:Damage 3.0]]

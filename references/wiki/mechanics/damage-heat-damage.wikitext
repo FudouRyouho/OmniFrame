@@ -60,28 +60,50 @@ As can be seen in the above calculations for tick damage, Faction Damage is appl
 |-
 |}
 
+====Stack Combining and Status Duration====
+Repeated application of Heat procs will stack tick damage differently from other damage over time (DoT) [[Status Effect|status effects]] like {{D|Toxin}}, {{D|Electricity}}, or {{D|Slash}}. Rather than each stack inflicting its own damage instance every second, all heat procs affecting a target will be '''combined''' into one tick of damage per second. Inflicting a Heat proc an enemy already affected by Heat status will add the new proc's damage per second onto the existing Heat DoT, while also '''refreshing''' the duration of all previous stacks. This allows for Heat status to be stacked up '''indefinitely''', so long as new Heat procs are always applied before the '''6''' second status duration runs out.
+
+Due to Heat status procs all being consolidated into one damage tick, [[Status Effect#Status Duration|Status Duration]] also works differently from other status effects. When a new stack is applied to an existing Heat status, the status duration is reset to the longest status duration out of any of the existing Heat stacks affecting the target. In other words, applying Heat statuses from any source with increased status duration will cause all '''current''' Heat stacks to be refreshed to the new higher duration; all '''future''' Heat stacks will also use the increased status duration, even if the source of those new stacks does not have increased status duration. 
+
 ====Heat Inherit====
 {{Community|"Heat Inherit" is a community term}}
-{{UpdateMe|Clarify Heat inherit mechanic. There is no mention of first application's modded Heat percentage bonus and Faction Damage applying to all subsequent procs.}}
-'''"Heat Inherit"''' is a community-created term that describes the interaction of {{D|Heat}} status application between various weapons.  Repeated application of Heat procs do not stack tick damage in the same way other damage over time (DoT) [[Status Effect|status effects]] like {{D|Toxin}}, {{D|Electricity}}, or {{D|Slash}} do. Instead, a Heat proc both adds a stack '''and''' refreshes the duration of '''all''' currently active heat stacks on the target. This allows for ramping up Heat tick damage indefinitely (scaling up linearly) as long as heat status is kept refreshed within the 6 second effect duration (modified by [[Status Effect#Status Duration|Status Duration]]). Additionally, all Heat status stacks are automatically consolidated into one tick of damage per second, with new heat procs refreshing and further adding to this tick damage. 
-*Modded bonuses that can apply to the damage of the Heat status, such as {{M|Hellfire}} and [[Faction Damage Mods]], will be lost if the first Heat proc on the enemy is from a source without any such Heat modifiers, like Warframe abilities or [[Manifold Bond]], hindering the performance of Weapons that rely on Heat status to deal damage. 
-**To avoid this, the first Heat proc on the enemy must always come from a Weapon that has those modifiers.
-**Warframes that can widely apply Heat, such as [[Ember]], can make this a difficult task.
-**Status damage mods such as {{M|Rifle Elementalist}} are excepted, and will count towards the Heat status damage from their weapon regardless of modifiers on the first proc.
+
+'''"Heat Inherit"''' is a community-created term that describes a unique interaction that occurs when applying {{D|Heat}} statuses from multiple different sources. When adding Heat stacks to an enemy already affected by the Heat status effect, certain damage bonuses will be "inherited" from the source that applied the '''first''' Heat stack, '''overwriting''' the bonuses present on the source of the new stack. These bonuses are applied to '''all subsequent Heat procs''' on the target until the Heat status effect is cleansed or its duration runs out. '''Heat inherit only applies to the Heat status effect's damage over time'''; the initial hit that triggers a Heat status will be unaffected, regardless of whether the attack deals Heat damage or not.
+
+The bonuses that can be inherited are '''Heat Elemental Damage''' (e.g. {{M|Heated Charge}}) and '''[[Faction Damage Bonus|Faction Damage]]''' (e.g. {{M|Bane of Grineer}}).
+
+{{CustomCollapsible|View  detailed example|ARI|&nbsp;}}
+The {{Weapon|Panthera}} modded with {{M|Hellfire}} and {{M|Primed Bane of Corpus}} applies a Heat status to a {{E|Crewman}}. Panthera has 100 base damage, so the proc will do (100 / 2) * (1 + 0.9) * (1 + 0.55)^2 = 228 damage per second. The {{Weapon|Silva & Aegis Prime}} with no mods equipped then applies another stack of Heat status to the Crewman. Silva & Aegis Prime has 318 base damage, so its Heat proc should add 318 / 2 = 159 damage per second. Instead, it inherits the +90% Heat damage and +55% faction damage from the Panthera's Heat proc, increasing the proc to 159 * (1 + 0.9) * (1 + 0.55) = 468 damage per second. This damage is then added to the existing Heat status from Panthera, giving a total damage per second of 228 + 468 = 696. 
+
+Using the weapons in the reverse order yields a different result. Using Silva & Aegis Prime to inflict the first Heat status, the resulting proc deals 159 damage per second, as previously calculated. When Panthera inflicts the second Heat proc, the resulting DoT will not benefit from the Panthera's Hellfire mod, and the Primed Bane of Corpus mod will only be applied once, rather than double dipping. This gives the Panthera's proc a damage per second of (100 / 2) * (1 + 0.55) = 78, rather than 228 in the previous example. Combining the two Heat procs together yields a total damage per second of 159 + 78 = 237, which is significantly lower than the 696 damage per second from using Panthera first.
+{{CustomCollapsible/End}}
+
+While Heat inherit can be strategically used to apply bonuses from one weapon onto other damage sources, the inherit mechanic can also '''hinder''' a player's damage output if not used with discretion. If the initial Heat proc on an enemy has no Heat elemental damage or faction damage bonuses, for example if a Warframe ability like {{A|Fire Blast}} spreads Heat status to a large group of enemies, then weapons equipped with Heat and faction damage mods will have their Heat statuses severely weakened against those affected enemies.
+
+'''Heat Inherit Notes:'''
+*While [[Faction Damage Bonus|Faction Damage]] '''is''' inherited, it is only applied '''once''' to subsequent procs that inherit it (rather than double dipping as usual). 
+**Similarly, when the initial Heat proc on an enemy contains no faction damage, subsequent procs from other damage sources can still make use of their own faction damage bonus if they have one, but the bonus will only be applied once. 
+**If both the initial proc and a subsequent proc have a faction damage bonus, '''each bonus will be applied once''' to the new proc's damage.
+*Base Damage bonuses (e.g. {{M|Serration}}) and [[Status Effect#Status Damage|Status Damage]] bonuses (e.g. {{M|Rifle Elementalist}}) are '''NOT''' inherited. New procs will always use the base damage and status damage bonuses present on whatever damage source inflicted the proc, rather than the bonuses from the initial Heat proc on an enemy.
+*ALL sources of Heat status can benefit from Heat inherit, even sources like Warframe abilities or Companion precepts, which normally have few to no ways to obtain elemental or faction damage bonuses.
+*Sentinel weapons can be great tools for enabling Heat inherit strategies due to being moddable with Heat damage and faction damage mods. {{Weapon|Tazicor}} and {{Weapon|Helstrum}} can inflict high amounts of status in an AoE, making them good for the job.
+**{{M|Manifold Bond}} can be detrimental for builds focused around Heat status damage, as it will cause the player's Companion to spread Heat procs that have no elemental or faction damage bonus. It may be wise to either remove Manifold Bond or avoid using Heat damage on the Companion's weapon, in this case.
 
 ====Crowd Control====
 Enemies affected by a {{D|Heat}} proc are ignited in flames and will panic and flail around for a few seconds, preventing them from taking any other actions. The length of the panic animation depends on enemy type: approximately '''4''' seconds for humanoids, '''3''' for most Infested, and '''2''' for [[MOA]]s and [[Charger]]s. However, [[Osprey]]s, [[Bosses]], [[Tenno]], and enemies with [[Overguard]] are immune to this crowd controlling effect. Repeated application of {{D|Heat}} status will reapply the panic effect, and the effect will also trigger as soon as an enemy's Overguard breaks, even if new Heat procs are not being actively applied.
 
 ====Armor Stripping====
-The {{D|Heat}} status effect's armor strip has a ramp-up time when it first procs, and a ramp-down time when the proc ends. Every 0.5 seconds '''after''' the initial proc, the enemy will have 15%, then 30%, 40%, and finally 50% of its armor stripped. It therefore takes 2 seconds to reach the maximum armor strip.<ref>[https://imgur.com/a/V2Oc6hl]</ref> Proccing more Heat status effects within this time frame will not speed up the armor stripping process.
+The {{D|Heat}} status effect's armor strip has a ramp-up time when it first procs. Every '''0.5''' seconds '''after''' the initial proc, the enemy will have its '''current''' armor value reduced by <math>\sqrt[4]{0.5} </math> (about '''16%'''), multiplying at each interval for a final reduction of exactly '''50%''' after '''2''' seconds. The total armor strip will therefore increase as follows: 0% / 15.9% / 29.3% / 40.5% / 50.0%. Proccing more Heat status effects within this time frame will not speed up the armor stripping process.
 
-After the proc ends, the target will regain armor every 1.5 seconds for 6 seconds. The enemy's armor strip will decrease as follows: 50%, 40%, 30%, 15%, 0%.<ref>[https://imgur.com/a/Zfkv66b]</ref>
+'''The armor reduction is temporary'''. After the proc ends, the target will regain armor every '''1.5''' seconds for '''6''' seconds. The enemy's remaining armor strip will decrease as follows: 50.0% / 40.5% / 29.3% / 15.9% / 0%.
 
-Against an enemy with capped armor, giving 90% [[Armor#Enemy Damage Reduction Formula|damage reduction]] (such as level 57 [[Heavy Gunner]]), each tick of armor strip gives an effective damage increase of approximately '''x1.7''', '''x2.5''', '''x3''', '''x3.6''' respectively.<ref>https://www.desmos.com/calculator/fc3wqdepnc</ref>
+Status Duration mods will '''''slow down''''' the rate of armor strip. For example, having +100% Status Duration will make the amount armor strip ramp up every second, rather than every half second. As a result, the full 50% armor strip will only be achieved after 4 seconds. Similarly, -50% Status Duration modifier from a [[Riven Mod]] will make armor strip occur every 0.25 second, fully stripping an enemy in just 1 second. 
 
-Status Duration mods will '''''slow down''''' the rate of armor strip. For example, having +100% Status Duration will make the amount armor strip ramp up every second, instead of every half second. As a result, the full 50% armor strip will only be achieved after 4 seconds. Similarly, -50% Status Duration modifier from a [[Riven Mod]] will make armor strip occur every 0.25 second, fully stripping an enemy in just 1 second. 
+Heat status affecting the player will strip their Warframe's armor identically to enemies, reducing the Warframe's total armor by 0% / 15.9% / 29.3% / 40.5% / 50.0% over 2 seconds, then reversing the process over 6 seconds once the proc ends. 
 
-{{D|Heat}} status [[armor]] reduction is '''multiplicative''' with other armor reduction sources. This can be expressed as the following:
+Against an enemy with capped armor (granting them '''90%''' [[Armor#Enemy Damage Reduction Formula|damage reduction]]), each tick of armor strip gives an effective damage increase of approximately '''x1.7''', '''x2.5''', '''x3.1''', and '''x3.6''', respectively.
+
+{{D|Heat}} status's [[armor]] reduction is '''multiplicative''' with other armor reduction sources. This can be expressed as the following:
 
 {{MathText|Armor after reduction {{eql}} (1 - {{Tooltip|50%|Heat status max armor reduction of 50% after 2 seconds.}}) {{mul}} [1 - ({{Tooltip|20%|Innate Corrosive status armor reduction.}} + {{Tooltip|6%|Corrosive status armor reduction of 6% per stack.}} {{mul}} Number of Corrosive stacks)] {{mul}} (1 - {{Tooltip|18%|18% armor reduction from one max-rank Corrosive Projection.}} {{mul}} Number Corrosive Projections)}}
 {{CustomCollapsible|View  detailed examples|ARI|&nbsp;}}
@@ -196,6 +218,7 @@ FireballFrenzyMod.png|link=Fireball Frenzy|{{M|Fireball Frenzy}}
 FirewalkerMod.png|link=Firewalker|{{M|Firewalker}}
 NeutronStarMod.png|link=Neutron Star|{{M|Neutron Star}}
 ThermalTransferMod.png|link=Thermal Transfer|{{M|Thermal Transfer}} (Hold cast grants {{D|Heat}} damage)
+ValenceFormationMod.png|link=Valence Fomration|{{M|Valence Formation}}
 </gallery>
 {{!}}-{{!}}Companion =
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
@@ -397,6 +420,7 @@ Heat Status procs now reduce targets' armor to 50% of the original value, with s
 [[de:Schaden/Feuerschaden]]
 [[es:Daño Calor]]
 [[fr:Dégâts/Dégâts Feu]]
+[[ru:Урон/Огонь]]
 {{DISPLAYTITLE:Heat Damage}}
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]

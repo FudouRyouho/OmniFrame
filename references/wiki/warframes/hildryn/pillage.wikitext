@@ -1,3 +1,4 @@
+{{Navigation|Balefire|Pillage|Haven|Aegis Storm}}
 <onlyinclude>{{AbilityU10.3
 | name = Pillage
 | gameimage = Pillage130xWhite.png
@@ -27,6 +28,7 @@
 *Hildryn's shoulder-mounted shield pads briefly become visible when Pillage is cast.
 *Enemies affected by Pillage glow in an upward stream of energy particles. Pillaged shields return to Hildryn as energy missiles once the ability expires or is recast while active.
 *Pulse, energy stream, and energy missiles are affected by Hildryn's chosen Warframe energy color.
+*The total shields restored equal the total amount of armor and shields redued from affected enemies by the pulse and the excess above maximum shields is converted into Overshields.
 | helminth =
 *Subsuming Hildryn to the [[Helminth]] will offer Pillage and its augments to be used by other Warframes.
 **Subsumed Pillage uses {{stat|Ability Efficiency|icon=only}}'''50''' energy instead of shields.

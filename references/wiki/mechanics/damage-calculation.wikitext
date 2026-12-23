@@ -618,22 +618,31 @@ Damage-over-time tick damage is not subject to the 1/32 damage-type [[#Quantizat
 
 For exact calculations, intermediate DoT operations use [[wikipedia:Single-precision floating-point format|binary32]] arithmetic.
 
-For weapon-generated [[Damage/Heat Damage|Heat]], [[Damage/Electricity Damage|Electricity]], [[Damage/Toxin Damage|Toxin]], [[Damage/Gas Damage|Gas]], and [[Damage/Slash Damage|Slash]] status effects, a fixed value of 1 is added to the full-precision damage seed stored for the proc before the status coefficient and the remaining applicable multipliers are applied:
+For weapon-generated {{D|Heat}}, {{D|Electricity}}, {{D|Toxin}}, {{D|Gas}}, and {{D|Slash}} status effects, the temporary damage accumulator for each tick group starts at 1 rather than 0. The full-precision damage seeds are then added to this accumulator before the status coefficient and the remaining applicable multipliers are applied:
 :<math>\text{Unrounded Tick Damage} = \left(\sum_i S_i + 1\right) \times C \times M</math>
-Here, <math>S_i</math> is each stored damage seed, <math>C</math> is 0.5 for Heat, Electricity, Toxin, and Gas or 0.35 for Slash, and <math>M</math> is the product of the remaining applicable modifiers, such as elemental, faction, and status-damage bonuses. If several seeds are consolidated into a single tick, they are summed first and the fixed value of 1 is added only once. It is therefore neither a final flat +1 damage bonus nor a bonus applied once per status stack.
+Here, <math>S_i</math> is each stored damage seed, <math>C</math> is 0.5 for Heat, Electricity, Toxin, and Gas or 0.35 for Slash, and <math>M</math> is the product of the remaining applicable modifiers, such as elemental, faction, and status-damage bonuses. If several seeds are consolidated into a single tick, they are added to the same accumulator, so its initial value of 1 is included only once. It is therefore neither a final flat +1 damage bonus nor a bonus applied once per status stack.
 
 Examples, before target defenses:
-* Heat with a stored seed of 40 and +60% Heat damage: <math>(40 + 1) \times 0.50 \times 1.60 = 32.80</math>; the pop-up displays <math>\lfloor 32.80 + 0.5 \rfloor = 33</math>.
-* Electricity with a stored seed of 40 and +150% Electricity damage: <math>(40 + 1) \times 0.50 \times 2.50 = 51.25</math>; the pop-up displays <math>\lfloor 51.25 + 0.5 \rfloor = 51</math>.
-* Toxin with a stored seed of 62, +225% Toxin damage, and +55% faction damage: <math>(62 + 1) \times 0.50 \times 3.25 \times 1.55 = 158.68</math>; the pop-up displays <math>\lfloor 158.68 + 0.5 \rfloor = 159</math>.
-* Gas with a stored seed of 40 and no applicable bonuses: <math>(40 + 1) \times 0.50 = 20.50</math>; the pop-up displays <math>\lfloor 20.50 + 0.5 \rfloor = 21</math>.
-* Slash with a stored seed of 62 and +55% faction damage: <math>(62 + 1) \times 0.35 \times 1.55 = 34.18</math>; the pop-up displays <math>\lfloor 34.18 + 0.5 \rfloor = 34</math>.
-* If two Electricity seeds of 40 and 60 are consolidated with +150% Electricity damage, the tick uses <math>(40 + 60 + 1) \times 0.50 \times 2.50 = 126.25</math>; the fixed value of 1 is not added to each seed.
+* {{D|Heat}}: {{Weapon|Supra Vandal}} has <math>40</math> base damage. With {{M|Thermite Rounds}} (+60% Heat damage), <math>(40 + 1) \times 0.5 \times 1.6 = 32.8</math>, displayed as <math>33</math>.
+* {{D|Electricity}} with a <math>40</math> seed and +150% Electricity damage: <math>(40 + 1) \times 0.5 \times 2.5 = 51.25</math>, displayed as <math>51</math>.
+* {{D|Toxin}} with a <math>40</math> seed, +225% Toxin damage, and {{M|Primed Bane of Orokin}} (+55% faction damage): <math>(40 \times 1.55 + 1) \times 0.5 \times 3.25 \times 1.55 = 158.68</math>, displayed as <math>159</math>.
+* {{D|Gas}} with a <math>40</math> seed and no applicable bonuses: <math>(40 + 1) \times 0.5 = 20.5</math>, displayed as <math>21</math>.
+* {{D|Slash}} with a <math>40</math> seed and {{M|Primed Bane of Orokin}} (+55% faction damage): <math>(40 \times 1.55 + 1) \times 0.35 \times 1.55 = 34.18</math>, displayed as <math>34</math>.
+
+* {{D|Gas}} with nine consolidated stacks—six critical seeds of <math>80.0195389</math> and three non-critical seeds of <math>40</math>: using binary32 operations, <math>(6 \times 80.0195389 + 3 \times 40 + 1) \times 0.5 = 300.558594</math>, displayed as <math>301</math>. The fixed value of 1 is added once after summing the seeds, not once per stack.
+* {{D|Heat}} accumulates active stacks into one tick. With +60% Heat damage, one <math>40</math> seed and one <math>80.0195389</math> seed produce <math>(40 + 80.0195389 + 1) \times 0.5 \times 1.6 = 96.8156357</math>, displayed as <math>97</math>.
+* {{D|Electricity}} proc instances keep their own durations, but contributions occurring on the same pulse are consolidated into one damage number. With +150% Electricity damage, the same two seeds produce <math>(40 + 80.0195389 + 1) \times 0.5 \times 2.5 = 151.274429</math>, displayed as <math>151</math>.
+* {{D|Slash}} and {{D|Toxin}} stacks tick independently and display separate damage numbers; only up to 10 tick numbers of each status are shown. Consequently, each stack uses its own fixed value of 1. For example, separate {{D|Slash}} stacks with seeds of <math>40</math> and <math>80.0195389</math> deal <math>(40 + 1) \times 0.35 = 14.35</math> and <math>(80.0195389 + 1) \times 0.35 = 28.3568382</math>, displayed separately as <math>14</math> and <math>28</math>.
 
 After all applicable multipliers and target defenses are applied, damage pop-ups present the result as a whole number. For non-negative raw damage values, the displayed number is:
 :<math>\text{Displayed Damage} = \left\lfloor \text{Raw Damage} + 0.5 \right\rfloor</math>
 This is a display-formatting rule only; it does not imply that the underlying raw damage value or the target's health change is rounded to an integer. The fixed value of 1 in the status formula above is part of the raw damage calculation and is unrelated to display rounding.
 
+{{D|Blast}} are not a damage-over-time (DoT) effect but a stack-and-detonate effect, so the per-tick DoT formula above does not apply and there is no DoT "+1" starting value. As with DoT, Blast's intermediate operations use binary32 (f32) arithmetic.
+
+* '''Stacking:''' each Blast proc adds one stack, up to 10 (bosses cap at 4). Each stack lasts 1.5 seconds and records the damage ''H'' of the hit that applied it.
+* '''Stack expiry:''' if a stack expires on its own (1.5 s) instead of being consumed by a detonation, it deals a single instance of max(1, 0.3 × ''H'') Blast damage.
+* '''Detonation:''' once stacks reach the cap (10; bosses 4), or the enemy dies at any stack count, the currently active stacks are not settled individually but are combined into a single 5-meter radial Blast centered on the enemy, dealing 3 × (sum of the active stacks' ''H''). This radial has no distance falloff within 5 m, and the stacks are cleared afterward. Death detonation likewise uses the fixed ×3 and does not scale with the current stack count.
 
 {| class="wikitable"
 |-

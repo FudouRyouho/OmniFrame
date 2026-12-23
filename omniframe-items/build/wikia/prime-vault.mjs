@@ -32,20 +32,3 @@ export function parsePrimeVault(html) {
   }
   return result
 }
-
-const active = new WeakSet()
-
-// El build CLI hace una sola cosecha. Upstream instancia la clase internamente
-// sin aceptar un adaptador; sustituimos sólo ese paso durante la llamada.
-export async function withPrimeVaultScraper(VaultScraper, fetchHtml, run) {
-  if (active.has(VaultScraper)) throw new Error('Prime Vault: ya hay una cosecha activa')
-  const original = VaultScraper.prototype.scrape
-  VaultScraper.prototype.scrape = async () => parsePrimeVault(await fetchHtml())
-  active.add(VaultScraper)
-  try {
-    return await run()
-  } finally {
-    VaultScraper.prototype.scrape = original
-    active.delete(VaultScraper)
-  }
-}

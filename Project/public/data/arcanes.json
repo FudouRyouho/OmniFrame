@@ -2242,34 +2242,34 @@
     "level_stats": [
       {
         "stats": [
-          "On Headshot:\\n+50% Damage for 18s on Secondary Weapon"
+          "On Weak Point Hit:\\n+50% Damage for 18s on Secondary Weapon"
         ]
       },
       {
         "stats": [
-          "On Headshot:\\n+100% Damage for 18s on Secondary Weapon"
+          "On Weak Point Hit:\\n+100% Damage for 18s on Secondary Weapon"
         ]
       },
       {
         "stats": [
-          "On Headshot:\\n+150% Damage for 18s on Secondary Weapon"
+          "On Weak Point Hit:\\n+150% Damage for 18s on Secondary Weapon"
         ]
       },
       {
         "stats": [
-          "On Headshot:\\n+200% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
+          "On Weak Point Hit:\\n+200% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       },
       {
         "stats": [
-          "On Headshot:\\n+250% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
+          "On Weak Point Hit:\\n+250% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       },
       {
         "stats": [
-          "On Headshot:\\n+300% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
+          "On Weak Point Hit:\\n+300% Damage for 18s on Secondary Weapon\\n+1 Arcane Revive",
           "+1 Arcane Revive"
         ]
       }
@@ -3987,32 +3987,32 @@
     "level_stats": [
       {
         "stats": [
-          "On Void Sling:\\n+12% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+12.5% Amp Ammo Efficiency for 8s"
         ]
       },
       {
         "stats": [
-          "On Void Sling:\\n+24% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+25% Amp Ammo Efficiency for 8s"
         ]
       },
       {
         "stats": [
-          "On Void Sling:\\n+36% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+37.5% Amp Ammo Efficiency for 8s"
         ]
       },
       {
         "stats": [
-          "On Void Sling:\\n+48% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+50% Amp Ammo Efficiency for 8s"
         ]
       },
       {
         "stats": [
-          "On Void Sling:\\n+60% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+62.5% Amp Ammo Efficiency for 8s"
         ]
       },
       {
         "stats": [
-          "On Void Sling:\\n+72% Amp Ammo Efficiency for 8s"
+          "On Void Sling:\\n+75% Amp Ammo Efficiency for 8s"
         ]
       }
     ]
@@ -4457,32 +4457,32 @@
     "level_stats": [
       {
         "stats": [
-          "On Headshot: Gain +50% damage on your next shot."
+          "On Weak Point Hit: Gain +50% damage on your next shot."
         ]
       },
       {
         "stats": [
-          "On Headshot: Gain +100% damage on your next shot."
+          "On Weak Point Hit: Gain +100% damage on your next shot."
         ]
       },
       {
         "stats": [
-          "On Headshot: Gain +150% damage on your next shot."
+          "On Weak Point Hit: Gain +150% damage on your next shot."
         ]
       },
       {
         "stats": [
-          "On Headshot: Gain +200% damage on your next shot."
+          "On Weak Point Hit: Gain +200% damage on your next shot."
         ]
       },
       {
         "stats": [
-          "On Headshot: Gain +250% damage on your next shot."
+          "On Weak Point Hit: Gain +250% damage on your next shot."
         ]
       },
       {
         "stats": [
-          "On Headshot: Gain +300% damage on your next shot."
+          "On Weak Point Hit: Gain +300% damage on your next shot."
         ]
       }
     ]

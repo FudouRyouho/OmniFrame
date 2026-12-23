@@ -1,6 +1,6 @@
 # Light Verse — Dante (habilidad 2)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Light_Verse
 > Fuente actualizada: 2026-07-10
 > Raw: light-verse.wikitext

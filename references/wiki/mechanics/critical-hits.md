@@ -4,7 +4,7 @@
 > Rol: sistema de crit — chance, tiers, multiplicador y cuantización del crit damage base
 > Fuente de verdad de: fórmulas de critical chance/damage, resolución de tiers, multiplicador por tier, headcrit, daño promedio, cuantización de 12 bits del base CDM
 > No usar para: catálogo completo de fuentes de bonus (está en el raw) · qué habilidades pueden crit caso por caso
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Critical_Hit
 > Fuente actualizada: 2026-08-09
 > Raw: critical-hits.wikitext
@@ -145,8 +145,13 @@ shotguns, armas con multishot innato y builds que combinan crit alto con multish
 
 ## Quién puede critear
 
-- **La mayoría de las habilidades de warframe no pueden critear.** Excepciones: las armas exaltadas,
-  Ulfrun's Descent (Voruna), las habilidades de Gyre vía su pasiva, y Sporespring (Nokko).
+- **La mayoría de las habilidades de warframe no pueden critear.** Excepciones: las habilidades de
+  armas exaltadas y pseudo-exaltadas, Ulfrun's Descent (Voruna), las habilidades de Gyre vía su pasiva,
+  y Sporespring (Nokko).
+- Algunas habilidades crean **Summons y Specters** que sí critean: los Razorfly de Titania durante
+  Razorwing, el Kavat de Venari (Khora), y los clones con arma de la pasiva de Sirius & Orion y de
+  Celestial Twin (Wukong). La lista de habilidades con crit base está en
+  [`universal-weapon-bonuses.md`](universal-weapon-bonuses.md).
 - Aun cuando una habilidad no puede critear normalmente, **sí puede hacerlo a través de weak points**
   si hay efectos que suben el Critical Tier. Esas habilidades tienen un CDM de **1x**, que se puede
   aumentar con Arcane Crepuscular.

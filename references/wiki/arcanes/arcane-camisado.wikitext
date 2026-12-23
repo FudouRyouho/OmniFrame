@@ -54,7 +54,7 @@
 **{{WF|Oraxia}}'s Scuttlers from {{A|Widow's Brood}}
 **{{WF|Titania}}'s Razorflies from {{A|Razorwing}}
 **{{WF|Uriel}}'s [[Uriel/Abilities|Demons]]
-***The movement speed bonus has minimal to no effect on any of his demons however.
+***The movement speed bonus has minimal effect on any of his demons however.
 **{{WF|Wukong}}'s {{A|Celestial Twin}}
 **{{WF|Yareli}}'s {{M|Loyal Merulina}}
 *The following do '''not''' count as summons:
@@ -66,7 +66,7 @@
 **{{WF|Excalibur Umbra}}'s [[Excalibur/Abilities|Passive]]
 **{{WF|Hydroid}}'s {{A|Tentacle Swarm}}
 **{{WF|Mirage}}'s {{A|Hall of Mirrors}}
-**{{WF|Nokko}}'s {{A|Stinkbrain}} and {{A|Sporespring}}
+**{{WF|Nokko}}'s {{A|Stinkbrain}}, {{A|Sporespring}} and Sprodlings summoned by {{M|Reroot Rampage}}
 **{{WF|Nyx}}'s {{A|Mind Control}}
 **{{WF|Octavia}}'s {{A|Mallet}} and {{A|Resonator}}
 **{{WF|Protea}}'s {{A|Blaze Artillery}}

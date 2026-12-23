@@ -30,6 +30,29 @@ The status effect of {{D|Viral}} damage is '''Virus'''. It amplifies damage to t
 
 For status effects that apply damage over time (e.g. {{D|Slash}}, {{D|Toxin}}, {{D|Heat}}, {{D|Gas}}), the damage dealt by the proc throughout its duration is calculated based on whether or not a {{D|Viral}} proc is active when the DoT tick deals damage. For example, a weapon with 100 damage that applies a {{D|Slash}} proc, if the target has 1 {{D|Viral}} proc, will deal 200 damage, then '''70''' damage per second from {{D|Slash}}'s '''Bleed''' until the {{D|Viral}} effect ends, when it will go down to '''35''' per second. If the target does not have a {{D|Viral}} proc initially, the '''Bleed''' damage will be '''35''' per second until the target takes a {{D|Viral}} proc, which will then multiply the DoT accordingly to '''70''' per second. This means that the multiplier is ''not'' applied twice to DoTs, unlike [[Faction Damage Mods|faction damage multipliers]].
 
+Attacks deal their initial damage ''before'' they apply {{D|Viral}} status effects to the target, and therefore do not increase their own damage. For example, a weapon that procs {{D|Viral}} on its second hit will only deal increased damage from the third hit onwards. 
+* [[Multishot]] hits of the same shot do '''not''' benefit from each other's {{D|Viral}} procs.
+* Individual shots in an Instant Burst (such as the {{Weapon|Quartakk}})  '''do''' benefit from the {{D|Viral}} procs caused by previous shots in the same Instant Burst, despite the lack of delay.
+* {{D|Electricity}} and {{D|Gas}} procs created at the same time as {{D|Viral}} procs '''do''' have the damage of their first tick amplified, despite it occurring immediately.
+<!--> informal explanation for any editors trying to improve wording
+events in the same line occur in the same game tick
+derived from damage numbers in simulacrum
+A) Shot 1: 100 damage -> enemy takes 100 damage
+     Shot 2: 100 damage and viral proc -> enemy takes 100 damage -> enemy gets 1 viral
+     Shot 3: 100 damage -> enemy takes 100*2=200 damage
+B) Shot 1: Multishot of [25 damage, 25 damage and viral proc, 25 damage, 25 damage] -> enemy takes 25 + 25 + 25 + 25 damage -> enemy gets 1 viral
+     Shot 2: Multishot of [25 damage, 25 damage, 25 damage, 25 damage] -> enemy takes 25*2 + 25*2 + 25*2 + 25*2 = 50 + 50 + 50 + 50 damage
+C) Quartakk fires instant Burst: 
+     Shot 1: 25 damage, shot 2: 25 damage and 1 viral, shot 3: 25 damage, shot 4: 25 damage -> enemy takes 25 damage -> enemy takes 25 damage -> enemy gets 1 viral -> enemy takes 25*2=50 damage -> enemy takes 25*2=50 damage
+D) Viral-modded Hysterix Electric Quill: 
+     Shot 1: [100 base +<60 toxin + 60 cold = 120 viral>] damage and electric proc -> enemy takes [100 + 120 = 220] damage -> enemy gets 1 electric proc [100 base / 2 = 50 damage/tick] -> electric tick happens immediately -> enemy takes 50 damage
+             next electric tick happens a second later -> enemy takes 50 damage 
+             etc
+     Shot 2: [100 base + <60 toxin + 60 cold = 120 viral>] damage, electric proc and viral proc -> enemy takes [100 + 120 = 220] damage -> enemy gets 1 viral and 1 electric proc [100 base / 2 = 50 damage/tick] -> electric tick happens immediately -> enemy takes 50*2 = 100 damage
+             next electric tick happens a second later -> enemy takes 50*2 = 100 damage
+             etc
+-->
+
 Enemies afflicted by a {{D|Viral}} proc are coated in a flowing, leaking miasma of the Energy color of the weapon that inflicted it.
 
 *The following enemies are immune to {{D|Viral}} status:
@@ -79,6 +102,7 @@ StockpiledBlightMod.png|link=Stockpiled Blight|{{M|Stockpiled Blight}}|alt=Stock
 ToxicBlightMod.png|link=Toxic Blight|{{M|Toxic Blight}}|alt=Toxic Blight
 ViralQuillsMod.png|link=Viral Quills|{{M|Viral Quills}}|alt=Viral Quills
 BioticRoundsMod.png|link=Biotic Rounds|{{M|Biotic Rounds}} (on Weak Point Kill)|alt=Biotic Rounds (on Weak Point Kill)
+RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />90% Viral as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 
 ===Abilities===
@@ -175,6 +199,7 @@ Screenshot_524.png|Viral visuals on a melee weapon
 
 [[es:Daño Viral]]
 [[fr:Dégâts/Dégâts Viral]]
+[[ru:Урон/Вирус]]
 {{DISPLAYTITLE:Viral Damage}}</div>
 [[Category:Viral Damage]]
 [[Category:Damage 3.0]]

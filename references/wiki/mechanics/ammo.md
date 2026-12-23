@@ -4,7 +4,7 @@
 > Rol: los tres ejes del sistema de munición (cargador, reserva, pickup), ammo efficiency, ammo economy y el caso batería
 > Fuente de verdad de: independencia cargador↔reserva, fórmula de ammo efficiency y su stacking, fórmula de ammo economy, cantidades por pickup y su drop chance por tamaño de escuadra, los **ammo regen rates** de las armas de batería, qué no recibe cada bonus
 > No usar para: el catálogo completo de ammo pickup overrides por arma (~150 entradas en el patch history del raw) · los bonus por mod (viven en la página de cada mod)
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Ammo
 > Fuente actualizada: 2026-07-24
 > Raw: ammo.wikitext
@@ -79,11 +79,22 @@ chance normal.
 ### Scavenger y mutación
 
 Cada tipo de munición tiene su aura **Scavenger** (Rifle / Shotgun / Sniper / Pistol), que aumenta lo
-que se recibe del pickup.
+que se recibe del pickup (*Ammo Recovery*). Si el resultado no es entero, el pickup **redondea al azar
+hacia arriba o hacia abajo**.
 
 Los mods de **mutación** convierten los pickups de *otro* tipo al del arma activa, **siempre que el
 otro pool esté lleno**. Desde la v32 convierten al **50%** del Ammo Pickup (Vigilante Supplies, al
 **30%**).
+
+```text
+Ammo mutado = ROUND([Ammo Pickup − 1] × Ammo Mutation) + 1
+```
+
+- La mutación **no puede superar 100%**, aun combinando fuentes; el mínimo generado es **1** con
+  cualquier fuente de mutación (en armas con Ammo Pickup de 1 no sirve pasar del mínimo).
+- El resultado es siempre lo esperable **o exactamente 1 más**; la mutación se aplica **antes** que
+  Ammo Recovery, que amplifica la ganancia extra. Beneficia más a armas con Ammo Pickup bajo: con Ammo
+  Pickup 4 y 50% de mutación se mutan **3** en vez de 2.
 
 > En esa misma revisión, **Primary y Secondary Merciless perdieron su bonus de +100% de Ammo
 > Maximum**. Ya no son fuente de reserva.
@@ -109,35 +120,73 @@ los recortes que había hecho en la v32:
 
 ## Ammo Efficiency
 
-> *"Ammo Efficiency determines the number of shots that occur before consuming ammo."*
+> *"Ammo Efficiency reduces the amount of ammo consumed per shot fired."*
 
-No es una chance de no consumir: reduce el costo efectivo por disparo.
+No es una chance de no consumir: reduce el **costo por disparo**, que **no tiene por qué ser entero**.
 
 ```text
-Disparos por munición consumida = 1 / (1 − Ammo Efficiency Bonus)
+Costo de munición modificado = Costo base × (1 − Ammo Efficiency Bonus)
+Tamaño de cargador modificado = Cargador / Costo modificado
 ```
 
-75% de efficiency ⇒ se gasta munición **cada cuatro disparos**. Las fuentes que otorgan *"no ammo
-consumption"* mientras dura el buff **son 100% de ammo efficiency**.
+Con +50%, un arma de 1 munición por disparo pasa a **0.5**. El HUD muestra siempre enteros: son el
+**techo** de los valores reales, que el juego lleva con decimales. Si al cargador le queda entre 0 y 1,
+se redondea a 1 y permite otro disparo aunque el costo sea mayor que lo que queda; el conteo real
+queda **negativo** (*ammo debt*) y se **descuenta del cargador nuevo** al recargar. Por eso el número
+de disparos por cargador es el **piso o el techo** del valor modificado, alternando según la deuda
+previa.
 
-> **Stacking: aditivo entre todas las fuentes, excepto Energized Munitions, que stackea
-> multiplicativamente.**
+Ejemplos textuales de la wiki: Vectis (cargador de 1) con +25% → costo 0.75: dispara 1.er tiro (queda
+0.25, se muestra 1), 2.º (queda −0.5, deuda 0.5; tras recargar queda 0.5, se muestra 1), 3.º (deuda
+0.25; queda 0.75) y 4.º (queda 0): el ciclo se repite cada cuatro disparos. Con +65% y cargador de 8:
+`8 / (1 − 0.65) = 22.86` → **22 o 23** disparos.
+
+75% de efficiency ⇒ se gasta munición **cada cuatro disparos**. Las fuentes que otorgan **Infinite
+Ammo** mientras dura el buff equivalen a **+100%** de efficiency.
+
+> **Stacking: aditivo entre todas las fuentes, con un tope duro de +75%.** Las fuentes que dan Infinite
+> Ammo (marcadas con `*` en el raw) quedan fuera del tope. Ni Ammo Efficiency ni Infinite Ammo afectan
+> el consumo de las armas **Incarnon transformadas**. El tope (**Update 44 / hotfix 44.1.3**) aplica a
+> **todo equipo que use munición**, incluidos Necramechs y Amps.
+>
+> La captura anterior decía que Energized Munitions stackea multiplicativamente; esa excepción ya no
+> figura en la página.
 
 ### Fuentes, con su condición
+
+Desde 44.1.3 las fuentes que daban "100% de efficiency" se reescribieron como **Infinite Ammo**
+(sin cambiar la mecánica):
 
 | Fuente | Condición y valor |
 |---|---|
 | Velox / Velox Prime | **20%** pasivo (**40%** con Protea) |
-| AX-52 | **60%** disparando desde la cadera |
-| Athodai | 100% por **8 s** al matar con headshot (Prime: **12 s**) |
-| Knell / Knell Prime | 100% por **2 s** al headshot |
-| Dual Toxocyst | 100% por **3 s** al headshot |
-| Perigale | 100% por **4 s** con 4 headshots consecutivos o kill por headshot |
-| Magnus Prime · Akmagnus Prime | **4%** de chance al impactar → 100% por **4 s** |
+| AX-52 | **75%** disparando desde la cadera (antes 60%) |
+| Athodai | **Infinite Ammo** por **8 s** al matar con headshot (Prime: **12 s**) |
+| Knell / Knell Prime | **Infinite Ammo** por **2 s** al headshot |
+| Dual Toxocyst | **Infinite Ammo** por **3 s** al headshot |
+| Perigale (y Prime) | **Infinite Ammo** por **4 s** con 4 headshots consecutivos o kill por headshot |
+| Magnus Prime · Akmagnus Prime | **4%** de chance al impactar → **Infinite Ammo** por **4 s** |
+| Vasto Incarnon (*Reaper's Plenty*) | **Infinite Ammo** por **2 s** al headshot |
+| Riven Splicer | **45%** de Ammo Efficiency pasivo como rasgo spliced posible (valor base) |
 
-Además: mods Brain Storm, Skull Shots, Zazvat-Kar, Vikla-Safor · arcanos Akimbo Slip Shot, Primary
-Compression, Primary Crux, Arcane Pistoleer, Eternal Logistics, Zid-An Haras · el buff de Reactant de
-Void Fissure · el nodo Focus Void Fuel · la habilidad Energized Munitions.
+Cambios del hotfix **44.1.3** a otras fuentes:
+
+| Fuente | Antes | Ahora |
+|---|---|---|
+| Eternal Logistics (Void Sling) | +72% de efficiency de Amp, 8 s | **+75%** |
+| Arcane Pistoleer (weak point kill, pistola) | 60% de chance de +102% (+17% sin rango), 12 s | 60% (10% sin rango) de chance de **Infinite Ammo**, 12 s |
+| Brain Storm (Grakata, headshot) | +100% (25% sin rango) por 0.5 s | 40% (10%) de chance de **Infinite Ammo** por 2 s (0.5 s) |
+| Skull Shots (Viper, headshot) | 100% (25% sin rango) por 2.0 s | 40% (10%) de chance de **Infinite Ammo** por 2.0 s (0.5 s) |
+| Incarnon *Enough for Everyone* (Bronco) | +80% con 6 enemigos a 6 m | **+75%** |
+| Incarnon *Crimson Overture* (Dera, Boltor) | +20% por kill, 5 s, hasta 4× | **+25%** por kill, 5 s, hasta **3×** |
+| Lyon *Flowing Slayer* (Descendia) | +90% deslizando/agachado, −30% si no | **+75%** / **−25%** |
+
+Además: mods Zazvat-Kar, Vikla-Safor · arcanos Akimbo Slip Shot, Primary Compression, Primary Crux,
+Zid-An Haras · el nodo Focus Void Fuel · la habilidad Energized Munitions · Incarnon Genesis con efecto
+propio (Braton *Daring Reverie* +50% con habilidad canalizada, Lex *Trusty Sidearm* +60%, Lato
+*Marksman's Gain* 20% de chance de +50% por 6 s, Felarx *Ruptured Plentitude* +70% por 20 s al atravesar
+3 enemigos, y otros). Buffs de misión: **Lohk Surge** (Infinite Ammo y +50% de fire rate) y el buff de
+Reactant de Void Fissure (Infinite Ammo y +25% de daño).
 
 ## Ammo Economy
 

@@ -11,7 +11,7 @@
 
 '''STATUS EFFECT'''<br/>
 {{D|Electricity}} chains between nearby enemies, temporarily applying a stun effect and dealing damage over time.|In-game Description}}
-'''{{D|Electricity}} Damage''' is one of the four primary elemental damage types. Deals increased damage to {{D|Corpus Amalgam}}, {{D|The Murmur}}, and {{D|Anarchs}}. Its [[Status Effect]] creates an electric chain that stuns and [[Damage over Time]].
+'''{{D|Electricity}} Damage''' is one of the four primary elemental damage types. Deals increased damage to {{D|Corpus Amalgam}}, {{D|The Murmur}}, and {{D|Anarchs}}. Its [[Status Effect]] creates an electric chain that stuns and deals [[Damage over Time]].
 
 ==[[Status Effect]]s==
 ===General===
@@ -150,6 +150,7 @@ ShellShockMod.png|link=Shell Shock|{{M|Shell Shock}}
 ConvulsionMod.png|link=Convulsion|{{M|Convulsion}}
 PrimedConvulsionMod.png|link=Primed Convulsion|{{M|Primed Convulsion}}
 JoltMod.png|link=Jolt|{{M|Jolt}}
+PrototypeShockCoilsMod.png|link=Prototype Shock Coils|{{M|Prototype Shock Coils}}
 </gallery>
 {{!}}-{{!}}Melee =
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" position="center" bordersize="none" bordercolor="#FFFFFF">
@@ -313,6 +314,7 @@ Screenshot_493 .png|An enemy affected by an Electric proc
 {{DISPLAYTITLE:Electricity Damage}}
 [[es:Daño Eléctrico]]
 [[fr:Dégâts/Dégâts Électrique]]
+[[ru:Урон/Электро]]
 [[Category:Mechanics]]
 [[Category:Damage 3.0]]
 [[Category:Damage]]

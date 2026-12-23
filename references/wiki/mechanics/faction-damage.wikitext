@@ -3,9 +3,9 @@
 ==Mechanics==
 Faction Damage Bonuses increase the weapon's raw damage, and is applied a second time to [[Damage over Time]] (DoT) from status effects created by it, known as "double dipping". For complete mechanics see [[Damage over Time#DoT Damage Scaling]].
 
-[[Faction Damage Mods]] exist for {{Faction|Grineer}}, {{Faction|Corpus}}, {{Faction|Infested}}, {{Faction|Orokin}}, and {{Faction|The Murmur}} for each of the 4 main weapon types (Rifle, Shotgun, Pistol and Melee) as well as [[Railjack]] for those applicable, and all factions have a Primed variant. Damage is increased by x1.05 per rank, up to x1.30 for regular mods and x1.55 for Primed ones, with a base mod equip cost of 4 and they all have a {{Pol|Madurai}} polarity. Faction mods against {{Faction|Sentient}} only exist for melee weapons, which have the {{Pol|Umbra}} polarity and a lower damage bonus but enjoys a [[Set Mods|set effect]] when both {{M|Sacrificial Pressure}} and {{M|Sacrificial Steel}} are equipped together. Currently, {{Faction|Anarchs}},{{Faction|Narmer}}, {{Faction|Scaldra}}, {{Faction|Techrot}}, {{Faction|Stalker}}, and {{Faction|Wild}} lack any faction mods.
+[[Faction Damage Mods]] exist for {{Faction|Grineer}}, {{Faction|Corpus}}, {{Faction|Infested}}, {{Faction|Orokin}}, and {{Faction|The Murmur}} for each of the 4 main weapon types (Rifle, Shotgun, Pistol and Melee) as well as [[Railjack]] for those applicable, and all factions have a Primed variant. Damage is increased by x1.05 per rank, up to x1.30 for regular mods and x1.55 for Primed ones, with a base mod equip cost of 4 and they all have a {{Pol|Madurai}} polarity. Faction mods against {{Faction|Sentient}} only exist for melee weapons, which have the {{Pol|Umbra}} polarity and a lower damage bonus but enjoys a [[Set Mods|set effect]] when both {{M|Sacrificial Pressure}} and {{M|Sacrificial Steel}} are equipped together. Currently, {{Faction|Anarchs}}, {{Faction|Narmer}}, {{Faction|Scaldra}}, {{Faction|Techrot}}, {{Faction|Stalker}}, and {{Faction|Wild}} lack any faction mods.
 
-{{Faction|Grineer}}, {{Faction|Corpus}}, and {{Faction|Infested}} Faction Mods have no effect on their {{Faction|Corrupted}} or {{Faction|Narmer}} counterparts. For example, {{M|Bane of Grineer}} will work on {{E|Lancer}} but not on {{E|Corrupted Lancer}} or {{E|Narmer Lancer}}. Likewise, {{Faction|Infested}} Faction Mods have no effect on {{Faction|Techrot}}.
+{{Faction|Grineer}}, {{Faction|Corpus}}, and {{Faction|Infested}} Faction Mods have no effect on their {{Faction|Corrupted}} or {{Faction|Narmer}} counterparts. For example, {{M|Bane of Grineer}} will work on {{E|Lancer}} but not on {{E|Corrupted Lancer}} or {{E|Narmer Lancer}}. Likewise, {{Faction|Infested}} Faction Mods have no effect on {{Faction|Techrot}}. {{Faction|Grineer}}, {{Faction|Corpus}}, and {{Faction|Infested}} Faction Mods ''do'' apply to [[Kuva Grineer]], [[Corpus Amalgam]], and [[Infested Deimos]] enemies, respectively.
 
 ==List of Faction Mods==
 <div style="overflow-x:auto;">
@@ -142,8 +142,11 @@ Faction Damage Bonuses increase the weapon's raw damage, and is applied a second
 ==List of Faction Damage Bonus Abilities==
 {{Transclude|Roar}}
 
-==Notes==
-*{{Weapon|Paracesis}} has an innate passive (unlocked at each rank above 30) that will increase its damage against {{Faction|Sentient|Sentients}}.
+==Other Sources==
+*{{Weapon|Paracesis}} has an innate passive (unlocked at each rank above 30) granting up to 60% faction damage bonus against {{Faction|Sentient|Sentients}}.
+*[[Damage Blessing]] from the True Master's Font grants 25% universal faction damage bonus for 3 hours to all affected players.
+*[[Riven Mods]] can potentially have faction damage increases or decreases as traits, including {{Faction|Grineer}}, {{Faction|Corpus}}, and {{Faction|Infested}} as normal traits, and {{Faction|Orokin}}, {{Faction|Scaldra}}, and {{Faction|Techrot}} as [[Riven Splicer|Spliced]] traits.
+**Faction damage modifiers from Rivens have a base value of 45%, which is then modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]]
 
 ==Trivia==
 *Faction damage mods for Infested, Corpus, and Grineer were added in {{ver|9}}, while Faction damage mods for Corrupted were added in {{ver|21}}.

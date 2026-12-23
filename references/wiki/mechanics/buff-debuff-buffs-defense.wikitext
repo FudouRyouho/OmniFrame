@@ -5,7 +5,7 @@ Buffs that boost defensive capabilities by reducing incoming damage, negating da
 !width="15%" | Name
 !width="15%" | Target
 ! Description
-|-
+|- id="Armor_Bonus"
 | Armor Bonus || User/Ally ||align="left"|
 User and/or ally get a bonus in [[Armor]].<br />
 '''Multiplicative of the base''':
@@ -38,7 +38,7 @@ In other words, the following gives a flat armor bonus after mods are applied.
 <hr />
 '''Multiplicative of the result''' ''multiplies the above'':
 *{{WF|Rhino}}'s {{M|Ironclad Charge}}
-|-
+|- id="Damage_Reduction"
 | [[Damage Reduction]] || Player ||align="left"|
 Players will take reduced [[Health]], [[Shield]], and Overshield damage from enemies (stacks '''multiplicatively''' with [[Armor]] if damage is dealt to health and stacks '''multiplicatively''' with other sources of damage reduction).
 *{{WF|Baruuk}}'s passive, {{A|Desolate Hands}}, and {{A|Serene Storm}}
@@ -58,12 +58,12 @@ Players will take reduced [[Health]], [[Shield]], and Overshield damage from ene
 *{{WF|Trinity}}'s {{A|Link}} and {{A|Blessing}}
 *{{WF|Xaku}}'s passive and {{A|The Vast Untime}} (AoE damage only)
 *{{WF|Yareli}}'s {{A|Merulina}}
-*[[Set Mods#Proton Mod Set|Proton Mod Set]] bonus
+*[[Proton Set|Proton Mod Set]] bonus
 *{{M|Electromagnetic Shielding}}
 *{{Arcane|Magus Firewall}} (Operator only)
 *[[Ancient Healer]] [[Specter]]
 *[[Maneuvers#Rolling|Rolling]]
-|-
+|- id="Damage_Type_Modifier"
 | Damage Type Modifier || Player ||align="left"|
 Players will take reduced [[Health]], [[Shield]], and Overshield damage from enemies (stacks '''multiplicatively''' with other sources of damage reduction, but stacks '''additively''' with sources of damage type modifiers).
 *{{WF|Gauss}}' {{A|Kinetic Plating}} (only {{D|Impact}}, {{D|Puncture}}, {{D|Slash}}, {{D|Cold}}, {{D|Heat}}, and {{D|Blast}} damage)
@@ -82,18 +82,19 @@ Players will take reduced [[Health]], [[Shield]], and Overshield damage from ene
 *{{M|Umbral Intensify}} (only for {{D|Tau}} damage)
 *{{M|Umbral Vitality}} (only for {{D|Tau}} damage)
 *[[Shield]]s (innate -25% damage type modifiers to all damage)
-|-
+|- id="Dodge"
 | Dodge || User ||align="left"|
 Players will have a chance for projectiles and melee attacks to harmlessly pass through their body.
 *{{WF|Baruuk}}'s {{A|Elude}}
-*{{WF|Xaku}}'s passive and {{A|The Vast Untime}}
+*{{WF|Dagath}}'s {{A|Grave Spirit}}
 *{{WF|Koumei}}'s {{A|Omamori}}
-|-
+*{{WF|Xaku}}'s passive and {{A|The Vast Untime}}
+|- id="Energy_as_Health"
 | Energy as Health || Player ||align="left"|
 When taking lethal damage, that damage will be dealt to [[Energy]] pool instead of [[Health]].
 *{{M|Gladiator Finesse}}
 *{{M|Quick Thinking}}
-|-
+|- id="Evasion"
 | Evasion || Player ||align="left"|
 Enemies shooting at the player with a positive evasion stat will have their attacks suffer from heavy inaccuracy, often missing the player.
 *{{WF|Titania}}'s {{A|Razorwing}}
@@ -102,7 +103,7 @@ Enemies shooting at the player with a positive evasion stat will have their atta
 *{{M|Sly Devolution}}
 *{{M|Elusive Posture}}
 *While midair, [[Aim Glide|aim gliding]] or [[Wall Latch|wall latching]]
-|-
+|- id="Invincibility"
 | Invincibility || Player ||align="left"|
 The player is invulnerable to any damage, or at the very least unable to die, when casting these abilities or under these effects.
 *[[Amesha]]'s {{A|Watchful Swarm}}
@@ -138,7 +139,7 @@ The player is invulnerable to any damage, or at the very least unable to die, wh
 *{{M|Rolling Guard}}
 *{{M|Tek Assault}} (Kavats only)
 *Vazarin's {{Focus|Protective Sling}}
-|-
+|- id="Status_Immunity"
 | Status Immunity || Player ||align="left"|
 The player is cleansed of (or is unaffected by) any current status effects and is immune to future status procs. This includes physical effects such as staggers, stuns, and knockdowns.
 ;True Immunity
@@ -161,8 +162,8 @@ The player is cleansed of (or is unaffected by) any current status effects and i
 *{{WF|Trinity}}'s {{A|Link}}
 *Any ability that makes the player invincible
 *[[Amesha]]'s {{A|Warding Grace}}
-*[[Set Mods#Carnis Mod Set|Carnis Mod Set]] bonus
-*[[Set Mods#Motus Mod Set|Motus Mod Set]] bonus (Knockdowns only while airborne)
+*[[Carnis Set|Carnis Mod Set]] bonus
+*[[Motus Set|Motus Mod Set]] bonus (Knockdowns only while airborne)
 *{{M|Fortitude}} (Knockdowns only)
 *{{M|Perfect Balance}} (Falling off of [[K-Drive]]s only)
 *{{M|Power Drift}} (Knockdowns only)

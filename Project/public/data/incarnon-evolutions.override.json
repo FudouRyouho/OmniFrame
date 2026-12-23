@@ -1013,14 +1013,14 @@
               "upgrade_type": "WEAPON_BASE_DAMAGE"
             },
             {
-              "label": "On Kill: Increase Base Damage by +|val1| and +20% Ammo Efficiency for 5s. Stacks up to Yx",
+              "label": "On Kill: Increase Base Damage by +|val1| and +25% Ammo Efficiency for 5s. Stacks up to 3x",
               "base_value": 2,
               "condition": "on_kill"
             }
           ],
           "notes": [
-            "engine:note — Stat 2: multi-efecto (daño + ammo efficiency) + stacking (Y variant-specific: Boltor=4, Telos/Prime=3) + duration 5s. Sin upgrade_type — engine:class:c2/stack candidato. Ammo Efficiency sin token en modifier.ts, hasta definir familia stacking on-kill.",
-            "engine:note — Stat 2: split pendiente cuando se defina token WEAPON_ADD_AMMO_EFFICIENCY y semántica de stacking. 1 label = 1 stat (regla schema)."
+            "engine:note — Stat 2: multi-efecto (daño base_value 2 + Ammo Efficiency 25%) + stacking máx 3x + duration 5s (Hotfix 44.1.3, update-44.wikitext:323-326; el daño no cambió). Sin upgrade_type — engine:class:c2/stack candidato.",
+            "engine:note — El token WEAPON_ADD_AMMO_EFFICIENCY existe (docs/semantic/upgrade-tokens.md); la deuda real es el stacking on-kill (semántica de stacks) y el split del multi-efecto. 1 label = 1 stat (regla schema)."
           ]
         }
       },
@@ -1474,11 +1474,11 @@
           "stats": [
             {
               "label": "+|val1|% Ammo Efficiency when 6 enemies are within 6m.",
-              "base_value": 80
+              "base_value": 75
             }
           ],
           "notes": [
-            "engine:note — Sin upgrade_type — Ammo Efficiency sin token en modifier.ts (ver deuda status.md). Sin condition — token de proximidad/conteo 'with_6_enemies_within_6m' no definido, requiere debate L3, hasta resolver ambas deudas."
+            "engine:note — Sin upgrade_type aún (el token WEAPON_ADD_AMMO_EFFICIENCY existe; no se asigna aquí). Sin condition — token de proximidad/conteo 'with_6_enemies_within_6m' no definido, requiere debate L3; deuda de condición abierta."
           ]
         },
         "commodores_fortune": {
@@ -2018,13 +2018,13 @@
               "upgrade_type": "WEAPON_BASE_DAMAGE"
             },
             {
-              "label": "On Kill: +|val1|% Ammo Efficiency for 5s. Stacks up to 4x.",
-              "base_value": 20,
+              "label": "On Kill: +|val1|% Ammo Efficiency for 5s. Stacks up to 3x.",
+              "base_value": 25,
               "condition": "on_kill"
             }
           ],
           "notes": [
-            "engine:note — Stat 2: Ammo Efficiency sin token en modifier.ts — deuda activa. engine:class:c2/stack (4x) + duration (5s)."
+            "engine:note — Stat 2: 25% Ammo Efficiency, máx 3x, 5s (Hotfix 44.1.3, update-44.wikitext:323-326). El token WEAPON_ADD_AMMO_EFFICIENCY existe (docs/semantic/upgrade-tokens.md); la deuda real es el stacking on-kill. engine:class:c2/stack + duration."
           ]
         },
         "paragon_essence": {

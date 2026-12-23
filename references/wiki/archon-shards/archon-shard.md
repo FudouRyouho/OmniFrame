@@ -4,7 +4,7 @@
 > Rol: los 6 tipos de Archon Shard, sus buffs por slot y cómo se derivan unos de otros
 > Fuente de verdad de: los 27 buffs con su valor normal y Tauforged, sus notas de stacking, y las reglas de fusión (Coalescent / Ascent)
 > No usar para: adquisición y drops (está en el raw) · el modelado de estos buffs hacia el motor
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Archon_Shard
 > Fuente actualizada: 2026-08-13
 > Raw: archon-shard.wikitext
@@ -31,6 +31,9 @@ Funciona con los seis colores, no sólo con los primarios. Cuesta 100 Stela.
 
 Ambas fusiones son **permanentes e irreversibles**; el juego pide escribir `CONFIRM`.
 
+Un Violet, Topaz o Emerald Archon Shard obtenido por otra vía **no se puede equipar** a un warframe
+sin tener instalado el Helminth Coalescent Segment.
+
 ---
 
 ## Crimson
@@ -48,8 +51,8 @@ Ambas fusiones son **permanentes e irreversibles**; el juego pide escribir `CONF
 | Buff | Notas |
 |---|---|
 | +30% (+45%) de la **Energy máxima** se llena al aparecer | Aditivo con buffs similares como Preparation. |
-| +100% (+150%) de efectividad en **Health Orbs** | Impacta la salud ganada de Universal Orbs. Aditivo con Mending Shot y Restorative Bond. **No** afecta la conversión de Equilibrium. **No** interactúa con los buffs de Violet. |
-| +50% (+75%) de efectividad en **Energy Orbs** | Impacta la energía ganada de Universal Orbs. Aditivo con Energizing Shot. **No** interactúa con los buffs de Violet. |
+| +100% (+150%) de efectividad en **Health Orbs** | Impacta la salud ganada de Universal Orbs. Aditivo con Mending Shot y Restorative Bond. **No** afecta la conversión de Equilibrium ni la de Violet Shard; sí afecta la de Equilibrium en Health Orbs de dispensadores en modos Arena. |
+| +50% (+75%) de efectividad en **Energy Orbs** | Impacta la energía ganada de Universal Orbs. Aditivo con Energizing Shot. **No** afecta la conversión de Equilibrium ni la de Violet Shard; sí afecta la de Equilibrium en Energy Orbs de dispensadores en modos Arena. |
 | +25% (+37.5%) **Casting Speed** | Aditivo con buffs similares como Natural Talent. |
 | +15% (+22.5%) **Parkour Velocity** | Aditivo con buffs similares como Mobilize. |
 
@@ -70,7 +73,7 @@ Los cinco son **valores planos aplicados después de todos los bonus**.
 | Buff | Notas |
 |---|---|
 | Los status de **Toxin** hacen +30% (+45%) más daño | Afecta procs de Toxin de armas **y** de habilidades. Aditivo con otras fuentes de Status Damage. |
-| Recupera +2 (+3) **Health** cada vez que un enemigo recibe daño de un status de Toxin | — |
+| Recupera +2 (+3) **Health** cada vez que un enemigo recibe daño de un status de Toxin | Tope de 10 stacks de Toxin por enemigo: +20 (+30) Health de recuperación por shard. El Toxin aplicado por compañeros también recupera. |
 | +10% (+15%) **Ability Damage** contra enemigos afectados por **Corrosion** | Ability Damage es un modificador **único**: **multiplicativo** con Ability Strength. Entre shards distintos, aditivo. |
 | +2 (+3) al máximo de stacks de **Corrosion** | Sólo la Corrosion aplicada por habilidades de warframe o armas puede pasar de 10 stacks. |
 

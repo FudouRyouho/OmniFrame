@@ -8,6 +8,7 @@ const modificados = new Map<string, string>([
   ['build/parser.ts', 'recorte de components, ducats y drops'],
   ['build/scraper.ts', 'sin solicitudes de ducats ni drops'],
   ['build/hashManager.ts', 'sin hash ni solicitud de drops'],
+  ['build/wikia/scrapers/VaultScraper.ts', 'Reescrito: parsea con build/wikia/prime-vault.mjs porque el selector de upstream ya no encuentra las tablas'],
 ])
 
 const listar = async (dir: URL, base = ''): Promise<string[]> => {

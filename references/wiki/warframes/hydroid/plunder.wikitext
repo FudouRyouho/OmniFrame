@@ -1,3 +1,4 @@
+{{Navigation|Tempest Barrage|Tidal Surge|Plunder|Tentacle Swarm}}
 {{Successor
 |precededby=Undertow
 |precededbysince={{ver|34}} 
@@ -22,10 +23,10 @@
 **While the bonus is active, a stylized armor and damage bonus counter appears above the ability icons.
 **If Plunder affects enemies on recast, the bonus values are replaced by the new values. If no enemies are affected, the bonus values will not change but the duration will not be refreshed.
 **Damage increase does not apply to [[Helminth#Ability Replacement|Helminth infused abilities]].
-*'''Ability Synergy:'''
-**[[Hydroid/Abilities#Passive|Passive]] allows 10 {{D|Corrosive}} stacks to fully and permanently remove all enemy armor.
-**{{A|Tempest Barrage}}, {{A|Tidal Surge}}, and {{A|Tentacle Swarm}} all inflict {{D|Corrosive}} status for Plunder to apply its effects.
-**{{A|Plunder}}'s {{D|Corrosive}} damage buff increases the damage of Hydroid's other abilities.
+| interactions = 
+* [[Hydroid/Abilities#Passive|Passive]] allows 10 {{D|Corrosive}} stacks to fully and permanently remove all enemy armor.
+* {{A|Tempest Barrage}}, {{A|Tidal Surge}}, and {{A|Tentacle Swarm}} all inflict {{D|Corrosive}} status for Plunder to apply its effects.
+* {{A|Plunder}}'s {{D|Corrosive}} damage buff increases the damage of Hydroid's other abilities.
 | augment = 
 | bugs = 
 | tips = |Plunder

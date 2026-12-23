@@ -1,6 +1,6 @@
 # Grendel — Pasiva
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Grendel/Abilities/Passive
 > Fuente actualizada: 2025-11-03
 > Raw: passive.wikitext

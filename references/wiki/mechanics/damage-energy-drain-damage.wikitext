@@ -11,8 +11,12 @@
 '''Energy Drain Damage''' is a hidden, unique damage type which has neutral damage modifiers against all health types.
 
 ==Mechanics==
+Sourced from Magnetic damage dealt to Tenno.
+
+Magnetic procs deal 30 energy drain damage per tick for 4 ticks in 3 seconds, (resulting in 120 energy loss total.)
 
 ==Status Effects==
+Energy Drain damage is a status effect.
 
 ==Type Effectiveness==
 {{DamageModifierTable|Energy Drain}}

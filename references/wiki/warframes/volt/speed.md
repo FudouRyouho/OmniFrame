@@ -1,6 +1,6 @@
 # Speed — Volt (habilidad 2)
 
-> Última actualización: 2026-07-24
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Speed
 > Fuente actualizada: 2026-04-06
 > Raw: speed.wikitext

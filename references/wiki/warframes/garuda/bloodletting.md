@@ -4,7 +4,7 @@
 > Rol: la mecánica de Bloodletting — cuánta energía devuelve, qué la limita y qué no la dispara
 > Fuente de verdad de: la fórmula de ganancia con su clamp por vida disponible · que la eficiencia entra **dividiendo** · la exclusión de los mods de daño→energía
 > No usar para: el modelado hacia el motor
-> Última actualización: 2026-07-30
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Bloodletting
 > Fuente actualizada: 2024-05-19
 > Raw: bloodletting.wikitext

@@ -4,7 +4,7 @@
 > Rol: arcano melee — añade stacks a los status ya presentes en enemigos derribados o lanzados por ataques melee
 > Fuente de verdad de: stacks por rank, cálculo del daño de Affliction, tabla de estados que permiten el trigger, exclusiones por tipo elemental
 > No usar para: catálogo de stances que fuerzan Ragdoll
-> Última actualización: 2026-07-29
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Melee_Afflictions
 > Fuente actualizada: 2026-06-21
 > Raw: melee-afflictions.wikitext
@@ -15,7 +15,7 @@
 ## Qué es
 
 Cuando un enemigo que ya tiene **Status Effects** es **derribado o lanzado por un ataque melee**,
-gana **stacks adicionales** de esos mismos status.
+gana **stacks adicionales de cada uno** de esos status.
 
 | Rank | Stacks adicionales |
 |---|---|
@@ -83,7 +83,7 @@ Affliction Damage Tick = Affliction Damage
   haya sido la fuente del primer proc de Heat en ese enemigo (*Heat Inherit*).
 - **Blast: sí usa** el Affliction Damage para calcular el daño de los procs nuevos que agrega.
   > ⚠️ Punto frágil. La oración del raw está gramaticalmente rota (*"does use Affliction Damage to
-  > calculated the damage of new status procs are added by"*), y el historial de parches registra en
+  > calculate the damage of new status procs are added by"*), y el historial de parches registra en
   > la versión 43 que *"las instancias de Blast agregadas por Melee Afflictions, cuando no hay otras
   > instancias de status dañino presentes, ahora hacen el daño previsto"* — con la propia wiki
   > anotando que **no está confirmado** que ese sea el parche donde se arregló. Es decir: el
@@ -134,6 +134,8 @@ esté el enemigo. Tabla vigente según la wiki **a la versión 39**, con datos t
 - Las **stances que fuerzan Ragdoll** son las más eficientes: el Ragdoll ignora la mayoría de los
   estados que bloquean el trigger.
 - **Slams y heavy slams** son excelentes para forzar Lifted o Knockdown.
+- El ataque pesado de **Exalted Blade** produce cuatro ondas que pueden disparar cuatro instancias
+  del arcano, para un total de 28 procs de status.
 - **Gas** escala muy bien: está capado a **10 stacks** y los procs nuevos reemplazan a los viejos,
   así que siempre quedan los 10 más fuertes.
 - **Blast** conviene para instancias grandes de daño una vez que los DoT acumularon.

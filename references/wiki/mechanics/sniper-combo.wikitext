@@ -59,6 +59,8 @@ Vulkar.png|{{Weapon|Vulkar}}|alt=Vulkar
 VulkarWraith.png|{{Weapon|Vulkar Wraith}}|alt=Vulkar Wraith
 </gallery>
 
+{{SkinGallery|name=Sniper Rifle}}
+
 {{GunCategory|Primary|Sniper Rifle}}
 
 ==Zoom and Minimum Combo Stats==

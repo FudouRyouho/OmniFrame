@@ -12,11 +12,27 @@ Estrategia:
   - Reemplaza valores escalables con placeholders |val1|, |val2| en label
   - upgrade_type: mapeado por keywords; null donde hay ambigüedad
 
-Dry-run por defecto. --write para escribir arcane-stats.override.json.
-Uso: python3 Project/scripts/generate-arcane-override.py [--write]
+Dry-run por defecto: imprime el reporte y no escribe nada (exit 0).
+
+--write NO sobrescribe un override existente: lo fusiona de forma estricta.
+  - Si arcane-stats.override.json no existe, se crea con lo generado.
+  - Si existe, se compara contra lo generado y TODO lo que no sea idéntico es conflicto:
+    altas y bajas de entradas, altas y bajas de stats, entradas o labels duplicados, nombre,
+    `values` o `condition` distintos, JSON inválido o claves JSON duplicadas. Nunca se elige un
+    lado automáticamente.
+  - Los stats se emparejan sólo por label exacto y único (sin posición, sin normalización
+    difusa ni similitud); el orden de los stats no importa. Una etiqueta sin pareja es conflicto.
+  - Los campos manuales (notes, max_stacks, cualquier otro) se conservan intactos: sin
+    conflictos el archivo existente ya es el resultado y NO se reescribe ("Sin cambios").
+  - Con cualquier conflicto no se escribe nada: se listan todos en stderr y el exit es 1.
+  - Escritura atómica: archivo temporal en el mismo directorio y os.replace; ante un fallo el
+    archivo original queda intacto y el temporal se descarta.
+
+Uso: python3 Project/scripts/generate-arcane-override.py [--write | --help]
+  (exit 0: ok o dry-run; exit 1: conflictos o error al escribir)
 """
 
-import json, re, sys
+import json, os, re, sys, tempfile
 from pathlib import Path
 
 ARCANES_PATH = Path("Project/public/data/arcanes.json")
@@ -267,13 +283,141 @@ def process_arcane(item: dict) -> dict | None:
 
     return {'name': item['name'], 'stats': stats_out}
 
+# ─── Merge estricto contra el override existente ─────────────────────────────
+
+_MISSING = object()
+
+def _j(v) -> str:
+    return json.dumps(v, ensure_ascii=False)
+
+def load_existing(path: Path):
+    """Lee el override existente. Retorna (data | None, conflictos). Detecta claves duplicadas."""
+    dups: list[str] = []
+
+    def hook(pairs):
+        seen = set()
+        for k, _ in pairs:
+            if k in seen:
+                dups.append(k)
+            seen.add(k)
+        return dict(pairs)
+
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=hook)
+    except (ValueError, OSError) as e:
+        return None, [f'override: JSON inválido ({type(e).__name__}: {e})']
+    conflicts = [f'override: clave JSON duplicada {_j(k)}' for k in dups]
+    if not isinstance(data, dict):
+        conflicts.append('override: la raíz no es un objeto')
+        return None, conflicts
+    return data, conflicts
+
+def _labels(stats, where: str, uid: str, conflicts: list[str]) -> dict | None:
+    """label -> stat; registra duplicados y estructuras inválidas como conflicto."""
+    out: dict = {}
+    ok = True
+    if not isinstance(stats, list) or not all(isinstance(x, dict) and 'label' in x for x in stats):
+        conflicts.append(f'{uid}: stats inválidos en {where}')
+        return None
+    for st in stats:
+        if st['label'] in out:
+            if out[st['label']] is not None:
+                conflicts.append(f'{uid}: stat duplicado en {where}: label={_j(st["label"])}')
+            out[st['label']] = None
+            ok = False
+        else:
+            out[st['label']] = st
+    return out
+
+def find_conflicts(existing: dict, generated: dict, dup_uids: list[str]) -> list[str]:
+    """Conflictos entre override existente y generado, en orden determinista."""
+    conflicts = [f'{uid}: entrada duplicada en arcanes.json' for uid in dup_uids]
+    for uid in sorted(set(existing) | set(generated)):
+        if uid not in generated:
+            conflicts.append(f'{uid}: baja: la entrada del override ya no se genera')
+            continue
+        if uid not in existing:
+            conflicts.append(f'{uid}: alta: la entrada generada no existe en el override')
+            continue
+        ex, gen = existing[uid], generated[uid]
+        if not isinstance(ex, dict):
+            conflicts.append(f'{uid}: entrada inválida en override')
+            continue
+        if ex.get('name', _MISSING) != gen['name']:
+            old = ex.get('name', _MISSING)
+            conflicts.append(
+                f'{uid}: nombre difiere: override={_j(None if old is _MISSING else old)} '
+                f'generado={_j(gen["name"])}')
+        ex_by = _labels(ex.get('stats'), 'override', uid, conflicts)
+        gen_by = _labels(gen['stats'], 'generado', uid, conflicts)
+        if ex_by is None or gen_by is None:
+            continue
+        for label in gen_by:
+            if label not in ex_by:
+                conflicts.append(f'{uid}: stat alta: label={_j(label)} sólo en generado')
+        for label in ex_by:
+            if label not in gen_by:
+                conflicts.append(f'{uid}: stat baja: label={_j(label)} sólo en override')
+        for label, g in gen_by.items():
+            e = ex_by.get(label)
+            if e is None or g is None:
+                continue  # sin pareja o duplicado: ya informado
+            tag = f'{uid}: label={_j(label)}'
+            if not _same_values(e.get('values', _MISSING), g['values']):
+                conflicts.append(
+                    f'{tag}: values difiere: override={_j(e.get("values"))} generado={_j(g["values"])}')
+            if e.get('condition', _MISSING) != g['condition']:
+                conflicts.append(
+                    f'{tag}: condition difiere: override={_j(e.get("condition"))} '
+                    f'generado={_j(g["condition"])}')
+    return conflicts
+
+def _same_values(ex, gen) -> bool:
+    """values iguales: mismas entradas, mismos campos generados; campos extra manuales se ignoran."""
+    if not isinstance(ex, list) or len(ex) != len(gen):
+        return False
+    for e, g in zip(ex, gen):
+        if not isinstance(e, dict):
+            return False
+        for k, v in g.items():
+            if k not in e or e[k] != v or type(e[k]) is not type(v) and not _both_numbers(e[k], v):
+                return False
+    return True
+
+def _both_numbers(a, b) -> bool:
+    num = (int, float)
+    return isinstance(a, num) and isinstance(b, num) and not isinstance(a, bool) and not isinstance(b, bool)
+
+def atomic_write_json(path: Path, data) -> None:
+    """Temporal en el mismo directorio + os.replace; ante fallo el original queda intacto."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + '.', suffix='.tmp')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write('\n')
+            f.flush()
+            os.fsync(f.fileno())
+        if path.exists():
+            os.chmod(tmp, path.stat().st_mode & 0o777)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
+    if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+        print(__doc__.strip())
+        return 0
     dry_run = '--write' not in sys.argv
 
     arcanes = json.load(ARCANES_PATH.open())
     output  = {}
+    dup_uids: list[str] = []
     ok = skipped = partial = 0
 
     for item in arcanes:
@@ -304,6 +448,8 @@ def main():
         else:
             ok += 1
 
+        if uid in output:
+            dup_uids.append(uid)
         output[uid] = result
 
     # ── Reporte ───────────────────────────────────────────────────────────────
@@ -326,15 +472,40 @@ def main():
 
     if dry_run:
         print('\n[DRY RUN] Pasa --write para escribir arcane-stats.override.json.')
-        return
+        return 0
 
-    with open(OUTPUT_PATH, 'w') as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-        f.write('\n')
+    if OUTPUT_PATH.exists():
+        existing, conflicts = load_existing(OUTPUT_PATH)
+        if existing is not None:
+            conflicts += find_conflicts(existing, output, dup_uids)
+        if conflicts:
+            sys.stdout.flush()
+            sys.stderr.write(f'Conflictos: {len(conflicts)} — no se escribió nada.\n')
+            for c in conflicts:
+                sys.stderr.write(f'  - {c}\n')
+            return 1
+        print(f'\nSin cambios: archivo no reescrito ({OUTPUT_PATH})')
+        return 0
+
+    conflicts = [f'{uid}: entrada duplicada en arcanes.json' for uid in dup_uids]
+    for uid in sorted(output):
+        _labels(output[uid]['stats'], 'generado', uid, conflicts)
+    if conflicts:
+        sys.stderr.write(f'Conflictos: {len(conflicts)} — no se escribió nada.\n')
+        for c in conflicts:
+            sys.stderr.write(f'  - {c}\n')
+        return 1
+
+    try:
+        atomic_write_json(OUTPUT_PATH, output)
+    except OSError as e:
+        sys.stderr.write(f'Error al escribir {OUTPUT_PATH}: {e}\n')
+        return 1
 
     print(f'\nEscrito: {OUTPUT_PATH}')
     print(f'Entradas: {len(output)}')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

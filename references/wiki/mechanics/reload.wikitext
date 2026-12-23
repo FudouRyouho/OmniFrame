@@ -3,11 +3,22 @@
 ==Manual Reload==
 {{Combo|{{Keybind|R}}|ps4={{Keybind/PS4|square}}}}
 
-When firing a weapon until it is empty, the game does not actually immediately initiate a reload. There is a short delay equal to the reciprocal of the weapon's fire rate. This delay can be averted by pressing the reload key as soon as the weapon's magazine is about to run out, assuming the firing trigger is being held down or rapidly pressed in the case of semi-auto weapons. This penalty cannot be avoided on [[:Category:Battery Weapons|Battery Weapons]].
+When firing a weapon until it is empty, the game does not immediately initiate a reload. There is a short Reload Delay equal to the reciprocal of the weapon's [[Fire Rate]]. This delay can be averted by pressing the reload key as soon as the weapon's magazine is about to run out, assuming the firing trigger is being held down or rapidly pressed in the case of semi-auto weapons. This penalty cannot be avoided on [[Battery Weapon]]s.
 
 If the "Context Action Includes Reload" [[Settings|setting]] is enabled, reloading will occur when attempting to fire a gun with no ammunition.
 
 While the reloading animation occurs, the player cannot attempt to fire the weapon. The animation can be cancelled by certain actions such as [[Maneuvers#Rolling|rolling]].
+
+===Weapons With No Reload Delay===
+Weapons that have a Magazine Size of 1 will not have Reload Delay.
+
+<gallery>
+Paris.png|link=Bow|Any [[Bow]]
+Exergis.png|link=Exergis|{{Weapon|Exergis}}
+Epitaph.png|link=Epitaph|{{Weapon|Epitaph}}
+EpitaphPrime.png|link=Epitaph Prime|{{Weapon|Epitaph Prime}}
+Vectis.png|link=Vectis|{{Weapon|Vectis}}
+</gallery>
 
 {{clr}}
 
@@ -32,14 +43,15 @@ With -30% reload speed from a rank 9 {{M|Tainted Mag}}:
 Note that reduced reload speed has a more substantial effect than increased reload speed (-0.54s from +30% Reload Speed versus +0.85 from -30% Reload Speed).
 
 ===Weapons that reload per shell===
-There are some weapons that reload one shell/bullet/projectile at a time, thus increasing [[Magazine Capacity]] will also increase total reload time. However, players can interrupt the full reloading process by clicking on the reload button again or firing the partially reloaded weapon. These include the {{Weapon|Corinth}}, {{Weapon|Felarx}}, {{Weapon|Mk1-Strun}}, {{Weapon|Strun}}, {{Weapon|Strun Wraith}}, and {{Weapon|Zarr}}.
+There are some weapons that reload one shell/bullet/projectile at a time, thus increasing [[Magazine Capacity]] will also increase total reload time. However, players can interrupt the full reloading process by clicking on the reload button again or firing the partially reloaded weapon. These include the {{Weapon|Corinth}}, {{Weapon|Felarx}}, {{Weapon|Strun}} and it's variants, and ({{Weapon|Kuva Zarr|Kuva}}) {{Weapon|Zarr}}.
 
 :<math>
 \text{Total Reload Time} = \frac{\text{Reload Start and End Delay} }{1 + \text{Reload Speed Bonus} } + ( \frac{\text{Weapon Reload Time Per Shell} }{1 + \text{Reload Speed Bonus} } \times \text{Magazine Capacity} )
 </math>
 
 ===Rechargeable weapons===
-[[:Category:Battery Weapons|Battery Weapons]] are those that do not have a reload animation and instead has their magazine replenish over time after an initial delay between firing and reloading, thus increasing [[Magazine Capacity]] also increases total reload time. Reload speed bonuses only affect the '''recharge delay''' while the '''recharge rate''' cannot be changed. Players can interrupt the full reloading process by firing the partially reloaded weapon. Examples include {{Weapon|Flux Rifle}} and {{Weapon|Plinx}}.
+[[Battery Weapon]]s are those that do not have a reload animation and instead has their magazine replenish over time after an initial delay between firing and reloading, thus increasing [[Magazine Capacity]] also increases total reload time. Reload speed bonuses only affect the '''Recharge Delay''' while the '''Recharge Rate''' cannot be changed. Players can interrupt the full reloading process by firing the partially reloaded weapon. Examples include {{Weapon|Flux Rifle}} and {{Weapon|Plinx}}.
+*Recharge Delay for battery weapons cannot go below 0.5s.
 
 :<math>
 \text{Total Reload Time} = \frac{\text{Recharge Delay} }{1 + \text{Reload Speed Bonus} } + \frac{\text{Magazine Capacity} }\text{Recharge Rate}
@@ -134,7 +146,7 @@ FullCapacityMod.png|link=Full Capacity|{{M|Full Capacity}}
 ==Reloading While Holstered==
 Certain weapons and mods when [[holster]]ed refill a portion of their magazine every second. The holster reload rate cannot be changed by reload bonus mods.
 
-<gallery widths="200" hideaddbutton="true" captionalign="center" spacing="small" bordersize="none" bordercolor="transparent" position="center" navigation="true">
+<gallery>
 TacticalReloadMod.png|link=Tactical Reload|{{M|Tactical Reload}} - Reloads 20% of a rifle's magazine per second.
 LockandLoadMod.png|link=Lock and Load|{{M|Lock and Load}} - Reloads 20% of a shotgun's magazine per second.
 EjectMagazineMod.png|link=Eject Magazine|{{M|Eject Magazine}} - Reloads 20% of a pistol's magazine per second.
@@ -151,6 +163,7 @@ TenetEnvoy.png|link=Tenet Envoy|{{Weapon|Tenet Envoy}} - Transforms into an atta
 TenetDiplos.png|link=Tenet Diplos|{{Weapon|Tenet Diplos}} - Transforms into an attaché case that reloads 8 rounds per second.
 Felarx.png|link=Felarx|{{Weapon|Felarx}} - Evolved Autoreloader: Reloads 50% of its magazine per second.
 Laetum.png|link=Laetum|{{Weapon|Laetum}} - Awakened Readiness: Reloads 30% of its magazine per second.
+RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />Reload 90% of magazine per second as a possible spliced trait (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
 </gallery>
 
 ==Instant Reload==
@@ -166,9 +179,8 @@ CharmMod.png|link=Charm|{{M|Charm}} (Instant Reload buff)
 '''One-Handed Actions''' are actions that can be done while reloading or charging. They are called such because the animations to cast these abilities generally use up to one hand each, leaving the other hand free to reload weapons. This does not imply that all ability animations which show only one hand doing things are one-handed abilities; it only refers to the fact that a hand is still able to be reloading a weapon while the ability is being cast. One can take advantage of this mechanic to further increase their efficiency and flow of actions.
 
 == Sustained Damage Per Second ==
+{{Main|Sustained DPS}}
 Players looking to achieve as high as single-target damage as possible might wish to consider the effects of reload speed modifiers on their weapons. Burst damage considers damage as an instantaneous sample of averages, relying purely on the damage dealt by each attack and how many attacks can be dealt per second. Sustained damage, on the other hand, relates to encounters that last beyond a single Magazine and therefore must include reload time into its average.
-
-Currently, modding for reload speed is a poor choice on almost every weapon in this regard, due to the opportunity cost of using the same mod slot for elemental damage or the like. There are some conditions where reload speed can be considered valuable, however.
 
 ===Reload Speed vs Fire Rate===
 Sustained DPS works as a function of total damage dealt over the combined period of firing the weapon and finishing the reload. If the combined period is split into two parts, then an increase in either can be easily compared the other. For example:
@@ -178,7 +190,9 @@ Sustained DPS works as a function of total damage dealt over the combined period
 * Rank 3 Gunslinger increases the Viper's fire rate from 14.4 to 21.31, reducing time spent firing from 0.97 seconds to .66 seconds. Combined with the reload time, the viper deals 224 damage over 1.76 seconds, assuming no [[Critical Hit|crits]] or [[Damage|damage modifiers]], for a sustained DPS of 127.27.
 * Rank 5 Quickdraw decreases the Viper's reload time from 1.1 to 0.74 seconds. Combined with the firing time, the viper deals 224 damage over 1.71 seconds, for a sustained DPS of 131.99.
 
-The Viper is a rare instance of a weapon with nearly-equal firing and reload times. The vast majority of weapons have a greater percentage of time spent firing compared to reloading. Furthermore, as players progress in the game, their limiting factor becomes mod slots, not mod capacity, and so a more apt version of the above comparison would be a rank 5 Gunslinger (at 9 capacity) where its 72% increase in fire rate far outperforms the 48% increase in reload speed. Only weapons where the reload time significantly dominates the firing time (the Tigris, for example, spends 1 second shooting and 1.8 seconds reloading) should one even consider choosing Reload Speed mods in opposition to Fire Rate mods.
+The Viper is a rare instance of a weapon with nearly-equal firing and reload times. The vast majority of weapons have a greater percentage of time spent firing compared to reloading. Furthermore, as players progress in the game, their limiting factor becomes mod slots, not mod capacity, and so a more apt version of the above comparison would be a rank 5 Gunslinger (at 9 capacity) where its 72% increase in fire rate far outperforms the 48% increase in reload speed.
+
+On weapons like {{Weapon|Tigris}} or {{Weapon|Tonkor}} where the reload time significantly dominates time spent firing, reload speed proves most useful. For the majority of weapons however, reload speed is rarely considered worth its opportunity cost, so it's often best acquired as a side bonus from sources such as {{M|Radiated Reload}}, {{Arcane|Primary Merciless}} or a [[Riven Mod]].
 
 ===Reload Speed vs Magazine Capacity===
 [[Ammo#Magazine Capacity|Magazine capacity]] increases the amount of ammo in a single Magazine while keeping [[Fire Rate|fire rate]] constant. Therefore, if any weapon of any fire rate has its magazine of any capacity increased by 60%, it will take 60% more time to finish off its Magazine, except for rounding discrepancies, or weapons with spool-up. Because sustained DPS considers both the time spent firing and the time spent reloading, magazine size also acts nearly identical to reload speed, by reducing the percentage of total time spent reloading as opposed to firing. For example:

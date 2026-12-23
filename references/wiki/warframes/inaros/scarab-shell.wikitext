@@ -1,3 +1,4 @@
+{{Navigation|Desiccation|Sandstorm|Scarab Shell|Scarab Swarm}}
 <onlyinclude>{{AbilityU10.3
 | cardonly = {{{1|}}}
 | name = Scarab Shell
@@ -31,9 +32,6 @@
 {{#lst:Negation Armor|intro}}
 {{#lsth:Negation Armor|Stats}}
 {{clr}}
-<noinclude>
-|max = {{WFmax|main|inaros3}}
-</noinclude>
 }}</onlyinclude>
 
 ==See Also==

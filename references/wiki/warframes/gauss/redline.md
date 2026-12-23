@@ -4,7 +4,7 @@
 > Rol: habilidad 4 de Gauss — libera el techo de la batería y convierte su nivel en cuatro buffs de velocidad, más un contador propio y proyectiles
 > Fuente de verdad de: los cuatro buffs de velocidad como **rangos** por rank y que escalan con Ability **Duration** · el contador de Redline, su condición de crecimiento y su fórmula inversa a Duration · la liberación del techo de batería (+20%) · los proyectiles y su reparto de daño · las tres sinergias con las otras habilidades
 > No usar para: los stats base de Gauss · cómo carga y drena la batería (ver [`passive.md`](passive.md)) · los valores propios de Mach Rush, Kinetic Plating y Thermal Sunder
-> Última actualización: 2026-08-01
+> Última actualización: 2026-11-27
 > Fuente: https://wiki.warframe.com/w/Redline
 > Fuente actualizada: 2026-02-08
 > Raw: redline.wikitext
@@ -59,8 +59,8 @@ Redline agrega un **segundo indicador** sobre el medidor de batería, con valor 
 Mientras la batería esté **por encima del límite de Redline**, salen periódicamente de Gauss descargas
 eléctricas que **persiguen** enemigos cercanos con **50% de precisión**:
 
-- **100 / 200 / 300 / 400** de daño (× Ability Strength), repartido **81.25% Impact / 18.75% Puncture**.
-- ~25% de status chance y **Stagger garantizado**.
+- **100 / 200 / 300 / 400** de daño (× Ability Strength), repartido **80% Impact / 20% Puncture**.
+- 25% de status chance y **Stagger garantizado**.
 - Les afectan los Universal Weapon Bonuses.
 - **Cuántos salen** depende de cuánta batería haya por encima del límite (>80%); cuanto más alta, más
   frecuentes y más precisos.
@@ -74,7 +74,6 @@ Mientras el nivel de batería esté **por encima del límite de Redline**:
 - **Kinetic Plating**: otorga además **+100% de daño melee** (*aditivo* con mods de daño como
   *Pressure Point*), fija el **Follow Through en 100%** y da **100% de probabilidad de Stagger** al
   golpear.
-- **Thermal Sunder**: el proc de **Cold** congela sólido de inmediato · el de **Heat** aplica de una
-  vez todo el daño que el DoT habría hecho en su duración completa · el de **Blast** **quita armadura
+- **Thermal Sunder**: la versión **Cold** aplica 10 estados de Cold por lanzamiento · la versión **Heat** duplica su daño · el de **Blast** **quita armadura
   de forma permanente** según el nivel de batería, hasta **100% de armor strip** con la batería llena,
   y lo hace *antes* de infligir su daño.

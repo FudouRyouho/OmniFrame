@@ -50,16 +50,14 @@ El atributo `WEAPON_ADD_STATUS_CHANCE` en el grafo de atributos representa la pr
 
 ### Bonuses de evolución Incarnon (mecánica especial)
 
-Los bonuses de evolución que afectan Status Chance se comportan diferente a los mods:
+**Felarx — Racking Wrath (+20% Status Chance):** la wiki indica que el bonus se añade como flat
+tras los mods y se divide por el multishot base de 4, dando +5% por pellet. La fuente capturada no
+establece si ese divisor cambia en la forma Incarnon, cuyo multishot base es 1.
 
-- Se aplican como **flat post-escala** (bucket `total_flat`, operación `ADD_FLAT`)
-- El valor declarado en DE es el **total del arma**, no per-pellet
-- Para convertir a per-pellet: `bonus_per_pellet = bonus_total / base_multishot`
-
-**Ejemplo — Felarx, Racking Wrath (+20% Status Chance):**
-- Normal Attack (base_multishot = 4): `20 / 4 = 5%` per pellet, ADD_FLAT
-- Incarnon Form (base_multishot = 1): `20 / 1 = 20%` per pellet, ADD_FLAT
-- Fuente: [wiki Felarx](https://wiki.warframe.com/w/Felarx) — "Status Chance bonus is divided by the base multishot of 4"
+- Fuente: [`references/wiki/incarnon/felarx.md`](../../../references/wiki/incarnon/felarx.md) §Racking Wrath.
+- Forma normal: `20 / 4 = 5%` por pellet, modelado como `ADD_FLAT`.
+- Forma Incarnon: el engine aplica +5% por proyectil; el test espera +20%, pero esa expectativa no
+  está validada in-game. La verificación de la mecánica queda pendiente en #117.
 
 **Fórmula resultante con mods:**
 ```
@@ -71,11 +69,14 @@ Esto mapea exactamente al Stat Accumulator:
 V = ((Base + 0) × (1 + ModsAddPct/100) + TotalFlat) × 1
 ```
 
-Donde `TotalFlat = evolution_bonus / base_multishot`.
+En el caso normal documentado de Racking Wrath, `TotalFlat = 20 / 4`. No se generaliza el divisor a
+otros perfiles sin evidencia.
 
 ### Deuda activa
 
-El perfil activo (Normal vs Incarnon) determina cuál `base_multishot` usar para calcular `evolution_flat_per_pellet`. Hoy el `IncarnonRepository` aplica un valor único sin distinción de perfil. Requiere OQ-ENGINE-2 (profile switching en runtime) para modelarse correctamente.
+El divisor del bonus en la forma Incarnon requiere evidencia específica (#117). El cálculo actual usa
+un valor único para ambos perfiles; la expectativa de recalcularlo por perfil no está validada. Esta
+incertidumbre no demuestra que haga falta switching dinámico en runtime (`OQ-ENGINE-2`).
 
 ---
 
