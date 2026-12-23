@@ -10,7 +10,11 @@ import { matchesRouteIdentifier } from "@lib/route-id";
 
 type DatasetKey = 'warframes' | 'weapons' | 'mods' | 'arcanes' | 'companions' | 'archwing-weapons' | 'vehicles';
 
-class DataRegistry {
+/** El override cuelga las habilidades de warframe de una ruta común; DE, de cada warframe. */
+const toOverrideAbilityId = (uniqueName: string) =>
+  `/Lotus/Powersuits/PowersuitAbilities/${uniqueName.split('/').pop()}`;
+
+export class DataRegistry {
   // Puerto "0" inyectado: la carga+cache cruda vive en el DataSource (compartido con
   // el engine vía browserSource). DataRegistry proyecta la vía display sobre él.
   private source: DataSource;
@@ -82,7 +86,7 @@ class DataRegistry {
   }
 
   private hydrateAbility(ability: Ability): Ability {
-    const dbEntry = this.abilityStatsDb?.[ability.unique_name];
+    const dbEntry = this.abilityStatsDb?.[ability.unique_name] ?? this.abilityStatsDb?.[toOverrideAbilityId(ability.unique_name)];
     if (!dbEntry) return ability;
 
     const isNewStructure = !Array.isArray(dbEntry);

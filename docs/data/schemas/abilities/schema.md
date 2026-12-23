@@ -4,7 +4,7 @@ Rol: "Documentar el esquema operativo de ability-stats.override.json"
 Impacto_ID: "data-abilities-schema"
 Fidelidad_Fisica: "Project/public/data/ability-stats.override.json"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Ability Stats Override Schema
@@ -18,7 +18,7 @@ Fecha_de_actualizacion: "2026-07-24"
 | `Project/public/data/ability-stats.override.json` | Runtime SSoT — nunca editar `groups`/`stats` a mano |
 | `Project/src/shared/types/ability.ts` | Contrato TypeScript |
 
-`name`, `description`, `image_name` provienen de `@wfcd/items` y son preservados por `apply-ability-md.ts` al hacer merge — `generate-data.ts` ya no lee ni escribe este archivo.
+`name`, `description`, `image_name` viven en este archivo y `apply-ability-md.ts` los preserva al hacer merge — `generate-data.ts` ya no lo lee ni lo escribe. `image_name` es el nombre local del icono: `get:img` descarga la imagen de DE (ver [`architecture.md`](../../pipeline/architecture.md)).
 
 ---
 

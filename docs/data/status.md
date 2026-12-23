@@ -4,7 +4,7 @@ Rol: "Entry point operativo del dominio data/ — estado de overrides, pipeline 
 Impacto_ID: "D-Data-Status"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-22"
-Fecha_de_actualizacion: "2026-11-27"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Data Domain — Estado Operativo
@@ -103,7 +103,7 @@ ability-stats.override.json        ← groups/stats actualizados; name/desc/imag
 ```
 
 El override **no se edita a mano** para groups/stats. Fuente de verdad: el `.md`.
-`name`, `description`, `image_name` siguen viniendo de `@wfcd/items` vía `generate-data.ts`.
+`name`, `description`, `image_name` viven en el override; el script los preserva.
 
 **Shorthands activos:** `$STRENGTH` · `$RANGE` · `$DURATION` · `$EFFICIENCY` · `$DRAIN` (mapeados en el parser a tokens completos).
 **`//!`** en `.md` → `console.warn` en output del script. Registra edge-cases sin bloquear el pipeline.

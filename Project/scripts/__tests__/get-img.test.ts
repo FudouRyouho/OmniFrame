@@ -115,6 +115,30 @@ describe('get-img', { timeout: 60_000 }, () => {
     expect(existsSync(image('B.png'))).toBe(true)
   })
 
+  it('trae los iconos de habilidades aunque el override las nombre con otra ruta que DE', async () => {
+    write('ability-stats.override.json', {
+      $schema: './ability-stats.schema.json',
+      '/Lotus/Powersuits/PowersuitAbilities/HookAbility': { image_name: 'Hook.png' },
+      '/Lotus/Powersuits/Archwing/ArchwingAbilities/HookAbility': { image_name: 'ArchwingHook.png' },
+      '/Lotus/Powersuits/PowersuitAbilities/TwinAbility': { image_name: 'Twin.png' },
+      '/Lotus/Powersuits/PowersuitAbilities/ModAbility': { image_name: 'Mod.png' },
+    })
+    setManifest({
+      '/A': '/a.png!v1', '/B': '/b.png!v1',
+      '/Lotus/Powersuits/Berserker/Abilities/HookAbility': '/a.png!v1',
+      '/Lotus/Powersuits/Archwing/ArchwingAbilities/HookAbility': '/b.png!v1',
+      '/Lotus/Powersuits/One/Abilities/TwinAbility': '/a.png!v1',
+      '/Lotus/Powersuits/Two/Abilities/TwinAbility': '/b.png!v1',
+      '/Lotus/Upgrades/Mods/ModAbility': '/a.png!v1',
+    })
+    const { code, output } = await getImages()
+    expect(code).toBe(0)
+    expect(readFileSync(image('Hook.png')).equals(readFileSync(image('A.png')))).toBe(true)
+    expect(readFileSync(image('ArchwingHook.png')).equals(readFileSync(image('B.png')))).toBe(true)
+    // Dos habilidades posibles, o algo que no es una habilidad: no se adivina.
+    expect(output).toContain('referencias sin imagen: 2 — Twin.png, Mod.png')
+  })
+
   it('informa las referencias sin imagen, y --strict las vuelve error', async () => {
     write('ability-stats.override.json', { '/X': { image_name: 'Icono.png' } })
     const lenient = await getImages()

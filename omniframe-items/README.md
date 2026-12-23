@@ -99,7 +99,7 @@ pnpm run images:pilot -- --help
   (p. ej. caracteres de control sueltos) se rechaza; nunca se limpia para forzar el parseo. Entradas inválidas (sin
   `uniqueName`/`textureLocation` string, `uniqueName` repetido con `textureLocation` distinto) o descarga fallida → exit 1 y el
   archivo previo queda intacto. Es un registro del manifest, no una afirmación sobre las imágenes.
-- **Alcance:** no cubre los iconos de habilidades (#101).
+- **Alcance:** cubre ítems y habilidades. Los perks Incarnon no están en DE (#142).
 
 ### Excepciones locales
 
