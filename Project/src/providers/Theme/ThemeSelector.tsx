@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SearchField from "@shared/components/controls/SearchField";
 import { THEMES } from "./theme-base";
 import { useTheme } from "./theme-context";
 
@@ -11,14 +12,7 @@ const ThemeSelector = () => {
 
   return (
     <section aria-label="Theme" className="space-y-3">
-      <input
-        type="search"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="SEARCH..."
-        aria-label="Search themes"
-        className="w-60 border-b border-ui-primary/40 bg-ui-shade/40 px-3 py-1.5 text-sm text-ui-primary outline-none placeholder:text-ui-primary/50 focus:border-ui-accent"
-      />
+      <SearchField label="Search themes" value={query} onChange={setQuery} />
       <div className="grid grid-cols-3 gap-2.5">
         {matches.map(({ id, label }) => {
           const isActive = id === theme;

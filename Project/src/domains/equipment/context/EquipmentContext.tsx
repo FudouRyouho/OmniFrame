@@ -4,7 +4,6 @@ import type { FilterState, OrderDirection } from "@shared/components/filters/typ
 const EquipmentContext = createContext<FilterState | null>(null);
 
 export const EquipmentProvider = ({ children }: { children: ReactNode }) => {
-  const [hovered, setHovered] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [order, setOrder] = useState<OrderDirection>("A-Z");
   const [category, setCategory] = useState<string>("all");
@@ -15,13 +14,11 @@ export const EquipmentProvider = ({ children }: { children: ReactNode }) => {
     setOrder("A-Z");
     setCategory("all");
     setFamily("all");
-    setHovered(null);
   };
 
   return (
     <EquipmentContext.Provider
       value={{ 
-        hovered, setHovered, 
         search, setSearch, 
         order, setOrder,
         category, setCategory,

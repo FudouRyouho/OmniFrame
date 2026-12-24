@@ -9,13 +9,9 @@ import { itemFit } from "@shared/compat/item-compat";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import type { BaseItem, ItemSource } from "@shared/types";
 import type { LoadoutSlot } from "@shared/types/scene-compose";
-import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
-
-// Toolbars específicas (reutilizadas)
-import WarframesToolbar from "@shared/components/filters/toolbars/WarframesToolbar";
-import WeaponsToolbar from "@shared/components/filters/toolbars/WeaponsToolbar";
-import ModsToolbar from "@shared/components/filters/toolbars/ModsToolbar";
-// ... otras que se necesiten en el futuro
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
+import { COMPANION_FILTERS, WARFRAME_FILTERS, WEAPON_FILTERS } from "@shared/components/filters/filter-categories";
+import type { FilterCategory } from "@shared/components/filters/types";
 
 /** Qué se carga en cada canal. Las piezas de zaw están catalogadas como secundarias. */
 const CATEGORIES: Record<LoadoutSlot, ItemSource[]> = {
@@ -25,6 +21,17 @@ const CATEGORIES: Record<LoadoutSlot, ItemSource[]> = {
   melee: ["melee", "secondary"],
   companion: ["companion"],
   companion_weapon: ["primary", "secondary", "melee"],
+};
+
+const weaponFilters = (kind: string) => WEAPON_FILTERS.find(({ key }) => key === kind)?.subcategories;
+
+/** El canal ya fija la clase de arma, así que sólo se filtra por tipo. */
+const FILTERS: Partial<Record<LoadoutSlot, FilterCategory[]>> = {
+  warframe: WARFRAME_FILTERS,
+  primary: weaponFilters("primary"),
+  secondary: weaponFilters("secondary"),
+  melee: weaponFilters("melee"),
+  companion: COMPANION_FILTERS,
 };
 
 const partHint = (channel: LoadoutSlot) => (item: BaseItem) =>
@@ -44,20 +51,10 @@ const ArsenalSwapContent = () => {
     [channel],
   );
 
-  const BASE = "/arsenal/swap";
-
-  const toolbarMap: Record<string, React.ReactNode> = {
-    [`${BASE}/warframe`]: <WarframesToolbar />,
-    [`${BASE}/primary`]: <WeaponsToolbar />,
-    [`${BASE}/secondary`]: <WeaponsToolbar />,
-    [`${BASE}/melee`]: <WeaponsToolbar />,
-    [`${BASE}/mods`]: <ModsToolbar />,
-  };
-
   return (
     <FilterProvider value={swapState}>
-      <div className="h-full w-full flex flex-col px-4 py-3 gap-4 overflow-hidden">
-        <OmniToolbar showTabs={false} toolbarMap={toolbarMap} />
+      <div className="h-full w-full flex flex-col px-[55px] pt-3 overflow-hidden">
+        <OmniToolbar filters={channel && FILTERS[channel]} />
 
         <div className="flex-1 overflow-hidden">
           <OmniView

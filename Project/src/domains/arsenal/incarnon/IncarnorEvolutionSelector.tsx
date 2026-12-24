@@ -9,7 +9,7 @@ import { useIncarnorCatalog, findEntryForWeapon } from './use-incarnon-catalog';
 import { bearerAt } from '@shared/types/scene-compose';
 import { mountSupport } from '@providers/Ensemble/mount-support';
 import UnavailableHint, { NOT_IMPLEMENTED } from '@shared/components/UnavailableHint';
-import { SLOT_TO_ENSEMBLE_CHANNEL } from '../slot-channel';
+import { SLOT_TO_ENSEMBLE_CHANNEL } from '@shared/slot-channel';
 
 export default function IncarnorEvolutionSelector() {
   const { category } = useParams<{ category: string }>();

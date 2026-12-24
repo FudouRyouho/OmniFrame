@@ -1,47 +1,39 @@
 import { Outlet } from "react-router";
 import { EquipmentProvider, useEquipment } from "./context/EquipmentContext";
+import { useShell } from "@providers/Shell/shell-context";
 import OmniToolbar from "@shared/components/filters/OmniToolbar";
 import { FilterProvider } from "@shared/components/filters/context";
 import type { ToolbarTab } from "@shared/components/filters/types";
-
-// Toolbars específicas
-import WarframesToolbar from "@shared/components/filters/toolbars/WarframesToolbar";
-import WeaponsToolbar from "@shared/components/filters/toolbars/WeaponsToolbar";
-import CompanionsToolbar from "@shared/components/filters/toolbars/CompanionsToolbar";
-import ModsToolbar from "@shared/components/filters/toolbars/ModsToolbar";
-import ArcanesToolbar from "@shared/components/filters/toolbars/ArcanesToolbar";
-import VehiclesToolbar from "@shared/components/filters/toolbars/VehiclesToolbar";
-import ArchwingWeaponsToolbar from "@shared/components/filters/toolbars/ArchwingWeaponsToolbar";
+import {
+  ARCANE_FILTERS,
+  ARCHWING_WEAPON_FILTERS,
+  COMPANION_FILTERS,
+  MOD_FILTERS,
+  VEHICLE_FILTERS,
+  WARFRAME_FILTERS,
+  WEAPON_FILTERS,
+} from "@shared/components/filters/filter-categories";
 
 const BASE = "/equipment";
 
 const tabs: ToolbarTab[] = [
-  { path: `${BASE}/warframes`, label: "Warframes", icon: "/assets/ui/Category/Warframe.png" },
-  { path: `${BASE}/weapons`, label: "Weapons", icon: "/assets/ui/Category/Primary.png" },
-  { path: `${BASE}/companions`, label: "Companions", icon: "/assets/ui/Category/Sentinel.png" },
-  { path: `${BASE}/mods`, label: "Mods", icon: "/assets/ui/Category/Mod.png" },
-  { path: `${BASE}/arcanes`, label: "Arcanes", icon: "/assets/ui/Category/Arcane.png" },
-  { path: `${BASE}/vehicles`, label: "Vehicles", icon: "/assets/ui/Category/Archwing.png" },
-  { path: `${BASE}/archwing-weapons`, label: "Archwing Weapons", icon: "/assets/ui/Category/Archgun.png" },
+  { path: `${BASE}/warframes`, label: "Warframes", filters: WARFRAME_FILTERS },
+  { path: `${BASE}/weapons`, label: "Weapons", filters: WEAPON_FILTERS },
+  { path: `${BASE}/companions`, label: "Companions", filters: COMPANION_FILTERS },
+  { path: `${BASE}/mods`, label: "Mods", filters: MOD_FILTERS },
+  { path: `${BASE}/arcanes`, label: "Arcanes", filters: ARCANE_FILTERS },
+  { path: `${BASE}/vehicles`, label: "Vehicles", filters: VEHICLE_FILTERS },
+  { path: `${BASE}/archwing-weapons`, label: "Archwing Weapons", filters: ARCHWING_WEAPON_FILTERS },
 ];
-
-const toolbarMap: Record<string, React.ReactNode> = {
-  [`${BASE}/warframes`]: <WarframesToolbar />,
-  [`${BASE}/weapons`]: <WeaponsToolbar />,
-  [`${BASE}/companions`]: <CompanionsToolbar />,
-  [`${BASE}/mods`]: <ModsToolbar />,
-  [`${BASE}/arcanes`]: <ArcanesToolbar />,
-  [`${BASE}/vehicles`]: <VehiclesToolbar />,
-  [`${BASE}/archwing-weapons`]: <ArchwingWeaponsToolbar />,
-};
 
 const EquipmentLayoutContent = () => {
   const equipmentState = useEquipment();
+  const { isDetail } = useShell();
 
   return (
     <FilterProvider value={equipmentState}>
-      <div className="h-full flex flex-col overflow-hidden">
-        <OmniToolbar tabs={tabs} toolbarMap={toolbarMap} />
+      <div className="h-full flex flex-col overflow-hidden px-[55px] pt-3">
+        {!isDetail && <OmniToolbar tabs={tabs} />}
         <div className="flex-1 overflow-hidden">
           <Outlet />
         </div>

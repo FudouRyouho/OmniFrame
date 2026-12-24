@@ -20,6 +20,7 @@
 
 @layer components {
   @import "./styles/mods.css";
+  @import "./styles/controls.css";
 }
 @theme {
   --font-roboto: "Roboto", sans-serif;
@@ -86,6 +87,7 @@ html,
 body {
   background-color: var(--ui-bg);
   color: var(--ui-primary);
+  font-family: var(--font-roboto);
   min-height: 100vh;
 }
 

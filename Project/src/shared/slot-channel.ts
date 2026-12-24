@@ -1,5 +1,5 @@
 /**
- * @domain Arsenal / Slot ↔ Channel
+ * @domain Shared / Slot ↔ Channel
  * @status activo
  *
  * SSoT del mapeo entre los IDs de slot de la UI del Arsenal (`primary_weapon`, …) y los canales de la

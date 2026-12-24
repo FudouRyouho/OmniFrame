@@ -1,0 +1,374 @@
+/*
+  El marco de la app y los controles que comparten las pantallas. Medidas del juego a 1920x1080.
+*/
+
+:root {
+  --band: color-mix(in srgb, var(--ui-primary) 13%, transparent);
+  --line: color-mix(in srgb, var(--ui-primary) 34%, transparent);
+  --glow: color-mix(in srgb, var(--ui-accent) 42%, transparent);
+}
+
+/* Las imágenes de los iconos son blancas: como máscara toman el color del texto. */
+.wf-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.wf-header,
+.wf-footer,
+.wf-tabs,
+.wf-toolbar {
+  color: var(--ui-primary);
+}
+
+/* --- Encabezado --- */
+.wf-header {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 68px;
+  padding: 0 37px;
+}
+
+.wf-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(920px, 50%);
+  height: 2px;
+  background: linear-gradient(90deg, var(--ui-primary) 70%, transparent);
+}
+
+/* El Arsenal no lleva título a la vista. */
+.wf-header[data-plain]::after {
+  display: none;
+}
+
+.wf-avatar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--ui-primary);
+  background: url("/assets/Glyph/ExcaliburUmbraGlyph-Dark.png") center / cover;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  /* Va sobre la imagen, no sobre el tema. */
+  color: #ffffff;
+  text-shadow: 0 0 3px #000000, 0 0 3px #000000;
+}
+
+.wf-avatar:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--ui-accent);
+}
+
+.wf-title {
+  overflow: hidden;
+  width: 100%;
+  font-size: 46px;
+  font-weight: 300;
+  font-stretch: 75%;
+  line-height: 1.15;
+  letter-spacing: 0.2em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: scaleX(0.76);
+  transform-origin: 0 50%;
+}
+
+/* Con el menú abierto, su lugar lo ocupa el panel del loadout. */
+.wf-avatar[aria-expanded="true"] + .wf-title {
+  visibility: hidden;
+}
+
+.wf-title b {
+  font-weight: 300;
+  color: var(--ui-accent);
+}
+
+.wf-loadout {
+  position: absolute;
+  left: 37px;
+  top: 13px;
+  width: 260px;
+  border: 1px solid var(--line);
+  background: var(--ui-bg);
+  color: var(--ui-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wf-loadout > p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 46px;
+  padding-left: 50px;
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.wf-loadout small {
+  font-size: 16px;
+  color: var(--ui-accent);
+}
+
+.wf-loadout ul {
+  padding: 6px 8px 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+/* --- Pie y botones --- */
+.wf-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 68px;
+  padding: 0 55px 0 37px;
+}
+
+.wf-button {
+  padding: 3px 15px 5px;
+  border-bottom: 2px solid var(--line);
+  background: color-mix(in srgb, var(--ui-bg) 72%, var(--ui-primary) 12%);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wf-button:not(:disabled):hover {
+  border-color: var(--ui-accent);
+  background: linear-gradient(0deg, var(--glow), transparent);
+  color: var(--ui-accent);
+}
+
+.wf-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1) brightness(1.35);
+  opacity: 0.62;
+}
+
+.wf-hint {
+  width: max-content;
+  max-width: 330px;
+  padding: 6px 14px;
+  border: 1px solid var(--ui-primary);
+  background: var(--ui-bg);
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--ui-secondary);
+}
+
+/* --- Barra de una colección --- */
+.wf-tabs {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 24px;
+  height: 38px;
+  padding: 0 20px;
+  background: var(--band);
+}
+
+.wf-tabs a {
+  padding: 0 11px;
+  border-bottom: 3px solid transparent;
+  font-size: 24px;
+  line-height: 35px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wf-tabs a:hover {
+  color: var(--ui-secondary);
+}
+
+.wf-tabs [aria-current] {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-bg) 60%, transparent);
+  color: var(--ui-accent);
+}
+
+@media (width < 1300px) {
+  .wf-tabs {
+    gap: 8px;
+  }
+
+  .wf-tabs a {
+    font-size: 19px;
+  }
+}
+
+.wf-toolbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 8px 0 14px;
+}
+
+.wf-toolbar__filters {
+  display: flex;
+  gap: 26px;
+  margin-right: auto;
+}
+
+.wf-filters {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding-top: 28px;
+}
+
+/* El nombre del filtro va arriba, como en el juego. */
+.wf-filters > p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wf-filter {
+  display: grid;
+  place-content: center;
+  width: 36px;
+  height: 35px;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 26%, transparent);
+  border-bottom: 2px solid var(--ui-primary);
+  background: color-mix(in srgb, var(--ui-bg) 78%, transparent);
+  font-size: 25px;
+}
+
+.wf-filter:hover {
+  border-color: var(--ui-secondary);
+  color: var(--ui-secondary);
+}
+
+.wf-filter[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+}
+
+.wf-search {
+  display: flex;
+  align-items: center;
+  width: var(--search, 240px);
+  height: 34px;
+  border-bottom: 2px solid var(--line);
+  background: color-mix(in srgb, var(--ui-bg) 70%, transparent);
+}
+
+.wf-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  outline: 0;
+  font-size: 22px;
+  text-overflow: ellipsis;
+  color: var(--ui-secondary);
+}
+
+.wf-search input::placeholder {
+  text-transform: uppercase;
+  color: var(--ui-primary);
+  opacity: 1;
+}
+
+.wf-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.wf-search svg {
+  width: 24px;
+  margin-right: 7px;
+  fill: none;
+  stroke: var(--ui-primary);
+  stroke-width: 3;
+}
+
+.wf-search:focus-within {
+  border-color: var(--ui-accent);
+  background: radial-gradient(ellipse 70% 130% at 50% 110%, var(--glow), transparent);
+}
+
+.wf-search:has(:disabled) {
+  opacity: 0.4;
+}
+
+.wf-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 230px;
+  height: 34px;
+  padding: 0 10px 0 8px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid var(--line);
+  background: color-mix(in srgb, var(--ui-bg) 70%, transparent);
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.wf-select::after {
+  content: "";
+  border: 8px solid transparent;
+  border-top: 12px solid;
+  border-bottom: 0;
+}
+
+.wf-select[aria-expanded="true"] {
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+}
+
+.wf-select__list {
+  z-index: 50;
+  width: var(--button-width);
+  border: 1px solid var(--line);
+  border-top: 0;
+  outline: 0;
+  background: var(--ui-bg);
+  font-size: 22px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ui-primary);
+}
+
+.wf-select__list [role="option"] {
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.wf-select__list [data-focus] {
+  background: linear-gradient(90deg, var(--glow), transparent);
+}
+
+.wf-select__list :is([data-focus], [aria-selected="true"]) {
+  color: var(--ui-accent);
+}

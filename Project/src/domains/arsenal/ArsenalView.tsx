@@ -18,7 +18,7 @@ import { useCatalog } from "@shared/hooks/data/use-catalog";
 import type { BaseItem, ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { SLOT_TO_ENSEMBLE_CHANNEL } from "./slot-channel";
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 
 // --- Tipos Locales ---
 

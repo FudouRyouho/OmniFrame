@@ -1,27 +1,9 @@
+import { useState } from "react";
 import { useMenu } from "@providers/Menu/menu-context";
-import { useDataState } from "@providers/DataState/data-state-context";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { useShell, type TitlePart } from "@providers/Shell/shell-context";
 import { countActiveChannels } from "@shared/view-model";
-import { useShell } from "@providers/Shell/shell-context";
-import { useState } from "react";
-
-/**
- * HudHeader — HUD permanente de la aplicación.
- *
- * Montado en App.tsx fuera de <Routes>, siempre visible.
- * Replica la experiencia del orbitador de Warframe:
- *
- *   - Icono del jugador (cliqueable → abre DialogMenu / ESC)
- *   - Hint visual "ESC"
- *   - Caja de layout activo: muestra en columna el Warframe, arma primaria,
- *     secundaria, melee y compañero del layout que se está buildeando.
- *     Se expande/destaca visualmente cuando el menú ESC está abierto.
- *
- * Consume: Capa D (ítems equipados), ShellProvider (título/zona), MenuProvider (estado ESC)
- *
- * @todo Implementación pendiente — diseño visual a cargo del usuario
- */
 
 const CHANNELS = [
   { key: "warframe", label: "Warframe" },
@@ -30,72 +12,54 @@ const CHANNELS = [
   { key: "melee", label: "Melee" },
 ] as const;
 
-
+/**
+ * HudHeader — el encabezado de todas las pantallas: avatar que abre el menú (Esc) y título.
+ * El panel del loadout sale con el mouse encima del avatar y queda abierto con el menú.
+ */
 const HudHeader = () => {
   const { toggle, isOpen } = useMenu();
-  const { pageTitle } = useShell();
+  const { zone, view, title } = useShell();
   const { entities } = useViewModel();
-  const equippedItems = useEquippedItems();
+  const equipped = useEquippedItems();
   const [isOver, setIsOver] = useState(false);
-  const ref = useDataState({ hover: isOver, active: isOpen ?? false });
 
-  const active_channel_count = countActiveChannels(entities);
-
-  const showUserOverlay = isOpen || isOver;
+  const text = (part?: TitlePart) => (typeof part === "object" ? equipped[part.channel]?.name : part);
+  const [section, item] = [text(title.section), text(title.item)].filter(Boolean);
+  const active = countActiveChannels(entities);
+  const isPlain = zone === "arsenal" && !view;
 
   return (
-    <header className="z-60 relative mt-1 mx-2 h-12 flex items-center gap-3">
-      {/* Contenedor base fijo: el panel contextual sale en absolute sin empujar layout */}
-      <div className="relative h-12 w-60 shrink-0">
-        <div
-          ref={ref}
-          className="flex flex-col justify-center w-12 h-12 border-square relative"
-          onMouseEnter={() => setIsOver(true)}
-          onMouseLeave={() => setIsOver(false)}
-        >
-          <button
-            onClick={toggle}
-            className="relative w-full h-full flex items-center justify-center outline-none"
-          >
-            <img
-              src="/assets/Glyph/ExcaliburUmbraGlyph-Dark.png"
-              className="absolute inset-0 w-full h-full object-cover opacity-80"
-            />
-            <span className="relative z-10 text-[9px] font-bold tracking-widest [text-shadow:0_0_3px_var(--ui-shade),0_0_3px_var(--ui-shade)] group-data-hover:text-ui-accent group-data-active:text-ui-accent">
-              ESC
-            </span>
-          </button>
-        </div>
-
-        {showUserOverlay && (
-          <div className="absolute left-0 top-0 min-w-60 bg-ui-shade/70 border border-ui-primary/25 shadow-[0_8px_24px_rgba(0,0,0,0.45)] pointer-events-none">
-            <div className="h-12 grid grid-cols-[48px_1fr_auto] items-center border-b border-ui-primary/20">
-              <div className="h-12 w-12" />
-
-              <div className="pl-2 leading-tight">
-                <span className="block text-[11px] text-ui-primary/95 truncate">User</span>
-                <span className="block text-[11px] text-ui-accent/90 truncate">
-							{active_channel_count > 0 ? `Loadout activo (${active_channel_count}/4)` : "Sin loadout activo"}
-						</span>
-              </div>
-            </div>
-
-            {isOpen && (
-              <div className="px-2 py-1 text-[13px] leading-tight text-ui-primary/95 flex flex-col gap-0.5">
-						{CHANNELS.map((channel) => (
-							<span key={channel.key} className="truncate">
-								{channel.label}: {equippedItems[channel.key]?.name || "Vacío"}
-							</span>
-						))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className="flex-1 min-w-0 text-[18px] uppercase tracking-widest text-ui-primary/90 truncate">
-        {pageTitle}
-      </div>
+    <header className="wf-header" data-plain={isPlain || undefined}>
+      {(isOpen || isOver) && (
+        <section className="wf-loadout" aria-label="Loadout activo">
+          <p>
+            User
+            <small>{active > 0 ? `${active} de ${CHANNELS.length} canales` : "Sin loadout activo"}</small>
+          </p>
+          {isOpen && (
+            <ul>
+              {CHANNELS.map(({ key, label }) => (
+                <li key={key} className="truncate">{equipped[key]?.name ?? `${label}: vacío`}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+      <button
+        type="button"
+        className="wf-avatar"
+        aria-label="Abrir menú (Esc)"
+        aria-expanded={isOpen}
+        onClick={toggle}
+        onMouseEnter={() => setIsOver(true)}
+        onMouseLeave={() => setIsOver(false)}
+      >
+        Esc
+      </button>
+      <h1 className={isPlain ? "sr-only" : "wf-title"}>
+        {section}
+        {item && <>/<b>{item}</b></>}
+      </h1>
     </header>
   );
 };
