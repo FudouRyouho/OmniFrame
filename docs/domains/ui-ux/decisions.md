@@ -4,7 +4,7 @@ Rol: "Ledger de decisiones de arquitectura de UI (serie U-N) — espejo de data/
 Impacto_ID: "UI-UX-Decisions"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-14"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-24"
 Dependencias:
   - "./workflow.md"
   - "docs/governance/open-questions.md"
@@ -75,9 +75,14 @@ en `ArsenalView`) es un **vestigio de V1 que funde 3 ejes ortogonales**, a separ
   el piso **"0"** y el formateo `lib/format`; lo consume **D1** directo. No hay capa intermedia — la
   Capa E está descartada (`DC-OQ-ENGINE-10`).
 
-El `domain` (vocabulario de "0") **NO** vive en `SLOT_DEFINITIONS` — está en `slot-channel.ts`
-(binding `canal↔slot`); su filtración a tablas divergentes (`CHANNELS` en `HudHeader`,
-`index>=200` en `ModSlot`) es síntoma del eje *estructura* sin un hogar único.
+El `domain` (vocabulario de "0") **NO** vive en la tabla de slots — está en `shared/slot-channel.ts`
+(binding `canal↔slot`); la lista propia de canales de `HudHeader` (`CHANNELS`) es síntoma del eje
+*estructura* sin un hogar único.
+
+**Estado:** `SLOT_DEFINITIONS` ya no existe. Su lugar lo ocupa `ARSENAL_SURFACES`
+(`domains/arsenal/arsenal-slots.ts`), que declara qué slots hay por pestaña, su nombre e ícono de
+slot vacío y qué acciones muestra cada uno. El nombre, la imagen y la descripción del ítem salen de "0"
+(`useEquippedItems`). Las acciones siguen en la tabla: falta separar ese eje.
 
 **Por qué:** la fusión V1 es causa-raíz de varios hallazgos de la auditoría (M3 hidratación a mano,
 los channel-maps divergentes, el chrome hardcodeado de `ArsenalView`); separarla por eje da a cada
