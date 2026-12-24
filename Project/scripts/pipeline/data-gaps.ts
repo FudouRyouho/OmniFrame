@@ -7,8 +7,9 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
+import type { RuntimeDataArtifacts } from 'omniframe-items/generate'
+
 import { toOverrideAbilityId } from '../../src/shared/data/ability-id.ts'
-import type { RuntimeDataArtifacts } from './runtime-data-artifacts.ts'
 
 export interface DataGap {
   kind: 'override-without-item' | 'override-without-attack' | 'ability-without-entry' | 'ability-without-stats'

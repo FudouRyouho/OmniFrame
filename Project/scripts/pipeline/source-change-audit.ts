@@ -1,13 +1,9 @@
 import fs from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
-import type { DataGap } from './data-gaps.ts'
+import type { SourcePatchlogLike } from 'omniframe-items/generate'
 
-export interface SourcePatchlogLike {
-  name?: string | null
-  date?: string | null
-  url?: string | null
-}
+import type { DataGap } from './data-gaps.ts'
 
 export interface SourceItemForAudit {
   uniqueName?: string | null

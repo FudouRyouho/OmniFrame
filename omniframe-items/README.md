@@ -1,9 +1,10 @@
 # omniframe-items
 
-Capa de cosecha de OmniFrame sobre `warframe-items` (ver OQ-DATA-16).
+Cosecha los datos del juego y genera los datasets de OmniFrame (ver OQ-DATA-16).
 
 `types/dataset.ts` (`omniframe-items/dataset`) declara la forma de los datasets generados: son sólo tipos, y sólo los que la
-generación usa.
+generación usa. `generate/` (`omniframe-items/generate`) normaliza el raw y escribe los datasets en el directorio que recibe;
+la app lo llama con `pnpm run generate:data:json`. No importa nada de `Project/`.
 
 ## Imágenes de ítems desde DE (#100)
 

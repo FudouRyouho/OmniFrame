@@ -41,7 +41,7 @@ TypeScript removió. Por eso el swap a pristino fue un breaking change, no un re
 para enriquecerlo al cargar. El fósil de enemigos sale de un snapshot local:
 
 ```text
-Public Export → omniframe-items/harvest → raw → loader → generate-data.ts → Project/public/data
+Public Export → omniframe-items/harvest → raw → loader → generate → Project/public/data
 snapshots/Enemy.json (fósil) ─────────────────→ raw
 Wiki → cosecha complementaria ─────────────────→ loader
 ```

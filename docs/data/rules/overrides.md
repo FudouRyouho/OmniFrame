@@ -4,7 +4,7 @@ Rol: "Definir la gobernanza de los datos mantenidos manualmente"
 Impacto_ID: "D-Overrides"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-04-17"
-Fecha_de_actualizacion: "2026-06-07"
+Fecha_de_actualizacion: "2026-12-23"
 Dependencias:
   - "docs/data/rules/ssot.md"
 ---
@@ -15,7 +15,7 @@ Dependencias:
 
 Los datos de OmniFrame tienen dos orígenes:
 
-- **base-generated** — producidos por `generate-data.ts` desde `omniframe-items` (`warframes.json`, `weapons.json`, `mods.json`, etc.). Datos masivos; baja fidelidad semántica.
+- **base-generated** — producidos por `omniframe-items/generate` desde el raw (`warframes.json`, `weapons.json`, `mods.json`, etc.). Datos masivos; baja fidelidad semántica.
 - **manual-intel** (overrides) — este documento. Inteligencia auditada que corrige y amplía la base generada con semántica que las fuentes externas no proveen.
 
 En runtime el override tiene prioridad. El pipeline no toca los overrides.
@@ -29,7 +29,7 @@ Project/public/data/ (Editable Manual SSoT)
   -> Commit Git
   -> Runtime (DataLoader singleton — carga y merge en memoria)
 
-generate-data.ts produce SOLO datos de fuente externa (vía omniframe-items).
+omniframe-items/generate produce SOLO datos de fuente externa.
 Los overrides los gestiona el usuario, agentes o scripts dedicados (apply-ability-md.ts, etc.).
 El pipeline no toca los overrides.
 ```

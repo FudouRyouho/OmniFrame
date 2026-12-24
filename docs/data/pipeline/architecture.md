@@ -14,7 +14,7 @@ Fecha_de_actualizacion: "2026-12-23"
 ```text
 Public Export + wiki + snapshot local de Enemy.json
   → omniframe-items (raw en disco + enriquecimiento al cargar)
-  → Project/scripts/generate-data.ts (normalización)
+  → omniframe-items/generate (normalización y armado)
   → overrides (manual SSoT en public/data/*.override.json)
   → JSON estático (Project/public/data/*.json; contrato en omniframe-items/types/dataset.ts)
   → carga + hidratación (puerto "0" → DataRegistry)
@@ -25,7 +25,7 @@ Trail concreto en código:
 
 ```
 omniframe-items (cosecha previa; enriquecimiento con datos locales al cargar)
-  → generate-data.ts (orquesta normalization/* + pipeline/runtime-data-artifacts.ts)
+  → generate-data.ts (elige el destino) → omniframe-items/generate (normalization/* + runtime-data-artifacts.ts)
   → JSON (public/data/*.json) + overrides (public/data/*.override.json)
   → puerto "0" DataSource (BrowserAdapter fetch / NodeAdapter fs; instancia compartida browserSource)
       ├→ DataRegistry (cache + hidratación display + merge de overrides)
@@ -97,7 +97,7 @@ La instalación y la generación de JSON no requieren el clon. El script opciona
 
 ## 3. Modelo de 4 Pilares
 
-Implementado y verificado en `Project/scripts/normalization/entities.ts`. Cada item del dataset es taxonomizado por 4 ejes determinísticos:
+Implementado y verificado en `omniframe-items/generate/normalization/entities.ts`. Cada item del dataset es taxonomizado por 4 ejes determinísticos:
 
 | Pilar | Significado | Materialización |
 |---|---|---|
@@ -113,16 +113,21 @@ Implementado y verificado en `Project/scripts/normalization/entities.ts`. Cada i
 **Deuda activa:**
 - Refactor del Hydrator del Engine para consumir el bloque `stats` directamente — pendiente.
 
-## 4. Build pipeline (`generate-data.ts`)
+## 4. Build pipeline (`omniframe-items/generate`)
 
-El motor de generación (`Project/scripts/generate-data.ts`) transforma el raw de `omniframe-items` en datasets consumibles por el Resolver. El build raw usa código local derivado de upstream y copia el fósil de enemigos desde `omniframe-items/snapshots/Enemy.json`; su procedencia y SHA-256 constan en `omniframe-items/THIRD_PARTY_NOTICES.md` y su reemplazo queda en #99. Los tipos de compatibilidad también son locales: `@wfcd/items` no es dependencia instalada del workspace.
+| Dónde | Qué hace |
+|---|---|
+| `omniframe-items/generate/` | Normaliza el raw, arma los datasets y los escribe donde le indiquen. No importa nada de `Project/` ni conoce los overrides |
+| `Project/scripts/generate-data.ts` | Elige el destino (`public/data`) y suma lo que depende de la app: datos faltantes contra los overrides, informe de cambios y cobertura de imágenes |
+
+`generateDatasets(outDir)` transforma el raw en datasets consumibles por el Resolver. El build raw usa código local derivado de upstream y copia el fósil de enemigos desde `omniframe-items/snapshots/Enemy.json`; su procedencia y SHA-256 constan en `omniframe-items/THIRD_PARTY_NOTICES.md` y su reemplazo queda en #99. Los tipos de compatibilidad también son locales: `@wfcd/items` no es dependencia instalada del workspace.
 
 ### Responsabilidades
 
 1. **Mapeo fiel**: respeta la estructura canónica del dataset base
 2. **Normalización determinista**: convierte formatos crudos (porcentajes, snake_case) a contratos del Engine
-3. **Modularización**: delega limpieza de taxonomías específicas a módulos en `Project/scripts/normalization/` (polaridad, armas, arcanos, etc.)
-4. **Generación de artefactos**: produce JSON en `Project/public/data/`
+3. **Modularización**: delega limpieza de taxonomías específicas a módulos en `omniframe-items/generate/normalization/` (polaridad, armas, arcanos, etc.)
+4. **Generación de artefactos**: produce los JSON, que la app recibe en `Project/public/data/`
 
 ### Reglas de operación
 
