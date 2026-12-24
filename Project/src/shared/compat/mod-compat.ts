@@ -60,6 +60,15 @@ export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean
   return modClasses(slot, item).includes(compat) || namesItem(compat, item);
 }
 
+const BEAST_NAMES = /\b(beast|claws|kubrow|kavat|predasite|vulpaphyla|helminth)\b/i;
+
+/** De qué compañeros es un mod: nombra el grupo, la especie o uno en particular. `COMPANION` es de todos. */
+export function companionGroupsOf(mod: Mod): ('robotic' | 'beast')[] {
+  if (mod.type !== 'Companion Mod' || !mod.compat_name) return [];
+  if (mod.compat_name === 'COMPANION') return ['robotic', 'beast'];
+  return [BEAST_NAMES.test(mod.compat_name) ? 'beast' : 'robotic'];
+}
+
 export function fitsModSlot(slotKind: ModSlotKind, mod: Mod): boolean {
   const isAura = mod.compat_name === 'AURA';
   if (slotKind === 'aura') return isAura;

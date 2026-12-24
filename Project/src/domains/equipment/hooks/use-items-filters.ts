@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import type { BaseItem, ItemKind, ItemFamily } from "@shared/types";
+import { isMod, type BaseItem, type ItemKind, type ItemFamily } from "@shared/types";
+import { companionGroupsOf } from "@shared/compat/mod-compat";
 import { compareItems, type ItemOrder } from "@lib/item-orders";
 
 type CategoryFilter = ItemKind | string;
@@ -58,6 +59,7 @@ export const useItemsFilters = ({
         if (filterStr === "melee" && compat === "zaw") return true;
         if (filterStr === "operator" && compat === "amp") return true;
       }
+      if (isMod(item) && companionGroupsOf(item).some((group) => group === filterStr)) return true;
       if (item.mod_class && item.mod_class.toLowerCase() === filterStr) return true;
 
       // 4. Match con Tags

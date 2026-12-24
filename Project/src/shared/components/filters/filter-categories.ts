@@ -82,8 +82,8 @@ export const MOD_FILTERS: FilterCategory[] = [
   { key: "vehicle", label: "Vehicles", icon: "/assets/ui/Category/Archwing.png" },
   { key: "archgun", label: "Archgun", icon: "/assets/ui/Category/Archgun.png" },
   { key: "archmelee", label: "Archmelee", icon: "/assets/ui/Category/Archmelee.png" },
-  { key: "companion", label: "Robotic", icon: "/assets/ui/Category/Sentinel.png" },
-  { key: "companion", label: "Beast", icon: "/assets/ui/Category/Companion/Beast.png" },
+  { key: "robotic", label: "Robotic", icon: "/assets/ui/Category/Sentinel.png" },
+  { key: "beast", label: "Beast", icon: "/assets/ui/Category/Companion/Beast.png" },
 ];
 
 export const ARCANE_FILTERS: FilterCategory[] = [

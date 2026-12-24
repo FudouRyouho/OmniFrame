@@ -4,7 +4,7 @@ import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import type { Arcane, BaseItem, Mod } from '@shared/types';
 import type { LoadoutSlot } from '@shared/types/scene-compose';
 import { itemFit } from './item-compat';
-import { acceptsArcane, acceptsMod, fitsModSlot, onePerName } from './mod-compat';
+import { acceptsArcane, acceptsMod, companionGroupsOf, fitsModSlot, onePerName } from './mod-compat';
 
 const source = new NodeAdapter();
 const [warframes, weapons, companions, mods, arcanes] = (await Promise.all(
@@ -33,6 +33,26 @@ describe('itemFit', () => {
     expect(itemFit('secondary', itemNamed('Balla'))).toBe('no');
     expect(itemFit('companion', itemNamed('Adlet Core'))).toBe('part');
     expect(itemFit('companion', itemNamed('Carrier'))).toBe('fits');
+  });
+});
+
+describe('companionGroupsOf', () => {
+  const groupNames = (group: 'robotic' | 'beast') =>
+    new Set(mods.filter((mod) => companionGroupsOf(mod).includes(group)).map((mod) => mod.name));
+
+  it('cada grupo tiene lo que aceptan sus compañeros, y los generales están en los dos', () => {
+    const accepted = (names: string[]) => names.flatMap((name) => [...modNames('companion', name)]);
+    expect([...groupNames('robotic')]).toEqual(expect.arrayContaining(accepted(['Carrier', 'Diriga', 'Bhaira Hound'])));
+    expect([...groupNames('beast')]).toEqual(expect.arrayContaining(accepted(['Adarza Kavat', 'Sahasa Kubrow', 'Sly Vulpaphyla'])));
+  });
+
+  it('un mod propio está sólo en su grupo, y uno que no es de compañero, en ninguno', () => {
+    expect(groupNames('beast')).not.toContain('Ammo Case');
+    expect(groupNames('robotic')).toContain('Ammo Case');
+    for (const mod of mods.filter(({ compat_name }) => /Claws|Kavat$/.test(compat_name ?? ''))) {
+      expect(companionGroupsOf(mod), mod.name).toEqual(mod.type === 'Companion Mod' ? ['beast'] : []);
+    }
+    expect(groupNames('robotic')).not.toContain('Serration');
   });
 });
 
