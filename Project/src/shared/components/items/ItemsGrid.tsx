@@ -121,6 +121,10 @@ const ItemsGrid = <TItem extends BaseItem = BaseItem>({
     );
   }
 
+  if (items.length === 0) {
+    return <p className="wf-none" role="status">No items match the filter and the search.</p>;
+  }
+
   // 2. Render: Modo Virtualizado (Solo activado en > 200 items)
   if (isVirtualized) {
     return (

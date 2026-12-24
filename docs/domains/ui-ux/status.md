@@ -27,24 +27,25 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ## 1. Status por dominio
 
 ### 1.1 Arsenal — **STUB** · `OQ-UI-2`
-- **C0:** STUB, salvo `UpgradeView`, que copia el reparto de la pantalla del juego (`references/visual/screenshots/upgrade.*.png`). Sin construir: capacidad, polaridad de los slots, configs A/B/C, stance y arrastrar mods.
-- **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
-- **Eje-2 (presentación):** `SLOT_DEFINITIONS` = chrome **3-ejes-fusionado de V1** (→ **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
+- **C0:** `ArsenalView`, `UpgradeView` y `ArsenalSwapView` copian el reparto de la pantalla del juego; Archon Shards e Incarnon siguen STUB. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C y stance.
+- **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot elegido y el de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
+- **Eje-2 (presentación):** los slots salen de `ARSENAL_SURFACES` (`arsenal-slots.ts`, → **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; stats por el proyector único y `StatTable`. Render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
+- **Sin dato para mostrar:** los números de las habilidades con la build (el motor no los emite) y las pasivas con valores sin resolver; el tooltip muestra la descripción o "No implementado".
 
 ### 1.2 Equipment — **ESTABLE** (delegado a `@shared`)
-- Controlador de composición que delega a `@shared` (`OmniToolbar` + `FilterProvider` + `Outlet`). Chrome **data-driven** (recibe `tabs`/`toolbarMap` por props) — asimetría **positiva** vs el chrome inline de arsenal.
-- **Deudas (capturadas, no ejecutadas — `U-2`):** `EquipmentContext` ≡ `ArsenalSwapContext` byte-a-byte → dedup a `useFilterState()` en `@shared` (**E1**); `equipment/hooks/{use-items-filters,use-item-details}` consumidos por `@shared` = **inversión Restricción 1** → mover a `@shared` (**E4**).
+- Controlador de composición que delega a `@shared` (`OmniToolbar` + `FilterProvider` + `Outlet`). Chrome **data-driven**: recibe `tabs` por props, cada una con sus filtros como datos (`filter-categories.ts`). Swap usa la misma barra.
+- **Deudas (capturadas, no ejecutadas — `U-2`):** `EquipmentContext` y `ArsenalSwapContext` guardan el mismo `FilterState` → dedup a `useFilterState()` en `@shared` (**E1**); `equipment/hooks/{use-items-filters,use-item-details}` consumidos por `@shared` = **inversión Restricción 1** → mover a `@shared` (**E4**).
 - **Filtros** = concern-bucket cross-cutting (consumido por equipment Y arsenal-swap), ya carve-out a `@shared`.
 
 ### 1.3 HUD / Footer — **STUB** · `OQ-UI-3`
-- `HudHeader` y `ArsenalFooter` leen el loadout activo por la Capa D (`useViewModel`).
-- `HudHeader` STUB; footers (`Hub`/`Arsenal`/`ItemsDetails`) = delegación shell-driven por `footerKind` (discriminador limpio).
+- `HudHeader`: menú (ESC), título `sección/ítem` y panel del loadout activo, con los ítems de `useEquippedItems`.
+- Un solo pie, `HubFooter`: las acciones de la vista según `footerKind` (hoy sólo `ItemsDetailsFooter`) y Back.
 - `ItemsDetailsFooter`: `Build`, `Similar` y `Wiki` están deshabilitados con el tooltip "No implementado".
 - `OQ-UI-3` gated por **sistema de guardado de builds** (inexistente).
 
 ### 1.4 Menu / Shell — **más ESTABLE que STUB** · `OQ-UI-6`
 - Réplica del **orbitador clásico 1:1**: `DialogMenu` (nav ESC fullscreen), `MenuProvider` (`dialogCount` + `window keydown` = corazón de la **jerarquía de inputs** de `OQ-UI-6`), `ShellProvider`.
-- **`ShellProvider` = SSoT de la taxonomía de rutas** (`zone`/`view`/`isDetail`/`footerKind`/`pageTitle`): función **pura** `resolveShell(pathname)`, testeable en aislamiento — buena arquitectura (**HD7/MS6**).
+- **`ShellProvider` = SSoT de la taxonomía de rutas** (`zone`/`view`/`isDetail`/`footerKind`/`title`): función **pura** `resolveShell(pathname)`, testeable en aislamiento — buena arquitectura (**HD7/MS6**).
 - **Purgado (MS1/2/3):** `MenuBar` (0 consumidores), abstracción muerta `routes`/`AppRoute` + submenú "Dev" fantasma, ciclo `@shared→App`. Nav viva = `mainLinks` inline en `DialogMenu`.
 
 ### 1.5 Profile — **STUB** · `OQ-UI-4`
@@ -53,8 +54,9 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 
 ### 1.6 Shared / Presentación — eje-2 transversal (no es un 6º dominio, es el destino)
 - ~33 componentes **paralelos por kind** (cards/views/detail-views/popovers, 7-8 c/u). **Corpus propio:** [`./presentation-layer.md`](./presentation-layer.md) + `OQ-DATA-10/-13`.
-- **Sumidero sano:** `StatPanel` + el proyector único (`toStatEntries`/`getModStats`/`getAttackStats` → `StatEntry[]`). **Adopción inconsistente:** las route-detail-views son mayormente **stubs** que bypassean el proyector (hand-roll + formateo inline); los popovers repiten el shell ×7 + 5/7 hand-rollean stats.
-- **Carta de mod:** un solo componente (`ModCard`), contraída o expandida; sus reglas de dato viven en `lib/mod-card.ts` y sus medidas en `styles/mods.css`. El slot vacío es `ModSlot`. Los arcanos usan `BaseItemCard` hasta tener diseño propio. Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
+- **Sumidero sano:** `StatPanel` + el proyector único (`toStatEntries`/`getModStats`/`getAttackStats` → `StatEntry[]`). **Adopción inconsistente:** las route-detail-views son mayormente **stubs** que bypassean el proyector (hand-roll + formateo inline). El tooltip de warframes, armas, compañeros y vehículos es uno solo (`ItemTip`), con las stats base de `lib/format/base-stats.ts`.
+- **Carta del inventario:** `ItemCard`, para warframes, armas, compañeros y vehículos, en Swap y en Equipment. Los órdenes de todas las listas salen de `lib/item-orders.ts`.
+- **Carta de mod:** un solo componente (`ModCard`), contraída o expandida; sus reglas de dato viven en `lib/mod-card.ts` y sus medidas en `styles/mods.css`. El slot vacío es `ModSlot`. Los arcanos tienen la suya: `ArcaneCard` en las listas y `ArcaneSlot` en Upgrade, las dos sobre `ArcaneMount`. Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
 - **`ability-popover` huérfano** (0 imports) pero **con uso planeado** (hover sobre el icono de habilidad en `/equipment/warframes/*`, `/arsenal/*`) → **KEEP + WIRE** (no purgar).
 - **Primitivos sanos** (referencias "cómo debería verse"): `ItemsGrid` (grid + virtualización), `CustomPopover` (wrapper Tippy lazy), `Stage` (Transition wrapper).
 
@@ -75,7 +77,7 @@ A ─[cruce/deref: M3]→ entidad ─[proyección→StatEntry[]]→ [render: Sta
 Es un **monolito de refactor** con sub-estructura por gate:
 - **(a) dedup chrome/render — UNGATED:** caso "value vacío → fila label-only" de `StatPanel` + un `DetailPopoverShell` skeleton (composable por interacción).
 - **(b) adopta-el-sumidero — NO "builder-gated":** los stubs proyectan→`StatPanel` al construirse = **display doable con primitivas que ya existen, diferido por prioridad** + deuda de **stub-deshonesto (U-4)**; sólo la **interacción** (Tab→habilidades, preceptos) es modelado diferido.
-- **Orden candidato:** des-fusionar `SLOT_DEFINITIONS` (U-3) → estructura (`slot-channel.ts` como fuente única del binding `canal↔slot`) → cruce (hook de hidratación compartido) → presentación.
+- **Orden candidato:** separar los ejes de los slots (U-3) → estructura (`shared/slot-channel.ts` como fuente única del binding `canal↔slot`) → cruce (hook de hidratación compartido) → presentación.
 
 **Track 2 — filtros/`@shared`** (independiente): E1 (dedup de los contexts → `useFilterState()`) + E4 (mover los 2 hooks a `@shared`). Arista `use-item-details` ↔ Track 1 (es la interacción Tab→ataques del weapon-popover).
 
@@ -84,7 +86,7 @@ Es un **monolito de refactor** con sub-estructura por gate:
 ### 2.2 Inventario de deshonestidad + higiene (§E)
 
 La deuda **presente** real de la UI no es dead-code para purgar — es **deshonestidad** (lo que `U-4` nombra):
-- **Comentarios stale (M6)** que mienten ubicación/wiring (`ProfileView`, `BaseItemCard` "domains/equipment"→`@shared`, `vehicle-popover` "se integrará ability-popover") → barrer (Pasada D).
+- **Comentarios stale (M6)** que mienten ubicación/wiring (`ProfileView`) → barrer (Pasada D).
 
 ### 2.3 Referencias positivas ("cómo debería verse")
 `OmniToolbar` (chrome data-driven), footer config-by-discriminator (HD6), `ShellProvider` resolver puro (HD7), `ItemsGrid`/`CustomPopover`/`Stage` (primitivos compartidos sanos).
@@ -100,7 +102,7 @@ La deuda **presente** real de la UI no es dead-code para purgar — es **deshone
 ---
 
 ## Vínculos
-- [`./decisions.md`](./decisions.md) — serie U-N (**U-1** espina · **U-2** trío/mandato · **U-3** 3-ejes `SLOT_DEFINITIONS` · **U-4** honestidad UI).
+- [`./decisions.md`](./decisions.md) — serie U-N (**U-1** espina · **U-2** trío/mandato · **U-3** los 3 ejes de los slots · **U-4** honestidad UI).
 - [`./workflow.md`](./workflow.md) — el flujo de la campaña (Recon→Triage→Document).
 - Cluster **OQ-UI** (`OQ-UI-2`…`OQ-UI-6`) — el corte por dominio; cada sección §1 enlaza el suyo.
 - `OQ-ENGINE-11` (exaltadas / eje estructura de U-3), `OQ-DATA-10/-13` (presentación / borde de salida).

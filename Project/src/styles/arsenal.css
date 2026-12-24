@@ -1,0 +1,539 @@
+/*
+  El Arsenal y las piezas que lo rodean: slots, stats, shards, evoluciones y tooltips.
+  Medidas del juego a 1920x1080.
+*/
+
+.wf-arsenal {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 417px minmax(0, 1fr) 366px;
+  height: 100%;
+  padding: 0 37px;
+  color: var(--ui-primary);
+}
+
+/* --- Slots --- */
+.wf-arsenal__side {
+  position: relative;
+  z-index: 2;
+  padding-top: 15px;
+}
+
+.wf-loadname {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--panel) 70%, var(--band));
+  font-size: 25px;
+  text-align: left;
+  color: var(--ui-secondary);
+}
+
+.wf-loadname:disabled {
+  cursor: not-allowed;
+}
+
+.wf-surfaces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 9px 0 8px;
+}
+
+.wf-surfaces button {
+  display: grid;
+  place-content: center;
+  height: 52px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 42px;
+}
+
+.wf-surfaces button:hover {
+  color: var(--ui-secondary);
+}
+
+.wf-surfaces [aria-pressed="true"] {
+  border: 2px solid var(--ui-accent);
+  border-bottom-width: 3px;
+  background: linear-gradient(0deg, var(--glow), transparent 60%), var(--panel);
+  color: var(--ui-accent);
+}
+
+.wf-arsenal__list,
+.wf-arsenal__list section {
+  display: grid;
+  gap: 8px;
+}
+
+.wf-rule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  padding: 0 14px;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.wf-rule::before,
+.wf-rule::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ui-primary));
+}
+
+.wf-rule::after {
+  rotate: 180deg;
+}
+
+.wf-equip {
+  position: relative;
+}
+
+.wf-equip > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 15px 2px 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-align: left;
+}
+
+.wf-equip > button:hover {
+  border-color: var(--ui-secondary);
+}
+
+.wf-equip span {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.wf-equip b {
+  display: block;
+  overflow: hidden;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wf-equip small {
+  display: block;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ui-secondary);
+}
+
+.wf-equip > button > .wf-icon {
+  margin-left: auto;
+  font-size: 44px;
+}
+
+.wf-equip > button > img {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 150px;
+  height: calc(100% - 8px);
+  object-fit: contain;
+  object-position: 100% 50%;
+}
+
+.wf-equip > [aria-pressed="true"] {
+  height: 113px;
+  border-color: var(--ui-accent);
+  background: linear-gradient(0deg, var(--glow), transparent 45%), var(--panel);
+}
+
+.wf-equip > [aria-pressed="true"] b {
+  color: var(--ui-accent);
+}
+
+.wf-actions {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.wf-actions .wf-button {
+  display: block;
+  width: 147px;
+  height: 34px;
+  padding: 0 13px;
+  font-size: 20px;
+  text-align: left;
+}
+
+/* --- El ítem elegido --- */
+.wf-model {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wf-model::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4%;
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--ui-secondary) 22%, transparent), transparent 68%);
+}
+
+.wf-model img {
+  position: relative;
+  width: min(800px, 100%);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* La imagen de un warframe termina en un corte recto. */
+.wf-model[data-body] img {
+  mask: linear-gradient(#000000 82%, transparent 99%);
+}
+
+.wf-model .wf-icon {
+  position: relative;
+  font-size: 230px;
+  opacity: 0.28;
+}
+
+/* --- Sus datos --- */
+.wf-arsenal__panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 9px;
+}
+
+.wf-arsenal__panel h2 {
+  flex: none;
+  overflow: hidden;
+  height: 49px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 26px;
+  line-height: 47px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ui-accent);
+}
+
+.wf-about {
+  flex: none;
+  overflow: auto;
+  max-height: 40%;
+  margin-top: 7px;
+  padding: 6px 10px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--ui-secondary);
+  scrollbar-width: thin;
+}
+
+.wf-about b {
+  display: block;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.wf-arsenal__low {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding-top: 14px;
+}
+
+.wf-stats {
+  overflow: auto;
+  min-height: 0;
+  padding: 6px 0;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 22%, transparent);
+  background: var(--panel);
+  font-size: 19px;
+  line-height: 23px;
+  scrollbar-color: var(--ui-primary) transparent;
+  scrollbar-width: thin;
+}
+
+.wf-stats > div + div {
+  margin-top: 22px;
+}
+
+.wf-stats h3 {
+  padding: 0 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.wf-stats dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px 0 8px;
+}
+
+.wf-stats dl > div:nth-child(even) {
+  background: color-mix(in srgb, var(--ui-secondary) 9%, transparent);
+}
+
+.wf-stats dt {
+  text-transform: capitalize;
+}
+
+.wf-stats dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-accent);
+}
+
+.wf-stats__next {
+  color: var(--ui-secondary);
+}
+
+.wf-stats__next::before {
+  content: "\25B8";
+  margin: 0 5px;
+  color: var(--ui-primary);
+}
+
+.wf-abilities {
+  display: flex;
+  flex: none;
+  height: 58px;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--ui-secondary) 26%, transparent), transparent 85%);
+}
+
+.wf-abilities li {
+  flex: 1;
+  min-width: 0;
+}
+
+.wf-abilities span {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  font-size: 50px;
+  line-height: 0;
+}
+
+.wf-abilities span:hover {
+  color: var(--ui-accent);
+}
+
+.wf-abilities small {
+  padding: 0 3px;
+  font-size: 15px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.wf-shards {
+  position: relative;
+  flex: none;
+  width: 336px;
+  height: 128px;
+  margin: 0 auto 8px;
+}
+
+.wf-shards button {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  width: 64px;
+  height: 70px;
+}
+
+.wf-shards button:nth-child(2) {
+  left: 68px;
+  top: 29px;
+}
+
+.wf-shards button:nth-child(3) {
+  left: 136px;
+  top: 58px;
+}
+
+.wf-shards button:nth-child(4) {
+  left: 204px;
+  top: 29px;
+}
+
+.wf-shards button:nth-child(5) {
+  left: 272px;
+}
+
+.wf-shards svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: color-mix(in srgb, var(--ui-bg) 40%, transparent);
+  stroke: color-mix(in srgb, var(--ui-primary) 55%, transparent);
+  stroke-width: 2;
+}
+
+.wf-shards button:not(:disabled):hover svg {
+  stroke: var(--ui-accent);
+}
+
+.wf-shards img {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+/* --- Evoluciones Incarnon: su luz y su disco oscuro son los mismos en todos los temas --- */
+.wf-ring {
+  --void: #35dfd6;
+  position: relative;
+  flex: none;
+  width: 252px;
+  height: 252px;
+  margin: 0 auto 6px;
+}
+
+.wf-ring svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--void);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px var(--void));
+  opacity: 0.6;
+}
+
+.wf-evo {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  width: 62px;
+  height: 62px;
+  font-size: 25px;
+  color: #52bfd0;
+  translate: -50% -50%;
+  isolation: isolate;
+}
+
+.wf-evo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--ui-primary);
+  border-radius: 50%;
+  background: #04070d;
+  box-shadow: 0 0 12px 1px var(--void), 0 0 26px color-mix(in srgb, var(--void) 45%, transparent);
+}
+
+.wf-evo[data-first]::before {
+  inset: 7%;
+  border-radius: 0;
+  rotate: 45deg;
+}
+
+.wf-evo[data-empty]::before {
+  box-shadow: none;
+}
+
+.wf-evo:hover::before {
+  border-color: var(--ui-accent);
+}
+
+.wf-evo .wf-icon {
+  font-size: 45px;
+}
+
+.wf-evo small {
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+/* --- Tooltip con nombre y texto --- */
+.wf-tip {
+  width: 416px;
+  max-width: 90vw;
+  border: 1px solid var(--line);
+  background: var(--ui-bg);
+  box-shadow: 0 12px 40px #000000aa;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ui-secondary);
+}
+
+.wf-tip header {
+  padding: 5px 10px 4px;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.wf-tip h3 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.wf-tip__text {
+  padding: 8px 10px 10px;
+  background: color-mix(in srgb, var(--ui-secondary) 10%, transparent);
+}
+
+.wf-tip__text p + p {
+  margin-top: 4px;
+}
+
+/* En pantallas bajas los slots se ajustan para que entren todos. */
+@media (height < 880px) {
+  .wf-equip > button {
+    height: 48px;
+  }
+
+  .wf-equip > [aria-pressed="true"] {
+    height: 113px;
+  }
+
+  .wf-equip b {
+    font-size: 22px;
+  }
+
+  .wf-equip small {
+    font-size: 16px;
+  }
+
+  .wf-surfaces button {
+    height: 40px;
+    font-size: 32px;
+  }
+
+  .wf-arsenal__list,
+  .wf-arsenal__list section {
+    gap: 5px;
+  }
+
+  .wf-ring {
+    zoom: 0.75;
+  }
+}

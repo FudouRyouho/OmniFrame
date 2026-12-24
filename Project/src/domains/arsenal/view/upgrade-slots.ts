@@ -1,6 +1,7 @@
 /** Los slots de cada ítem en la pantalla de Upgrade, y el índice con el que los guarda la build. */
 import type { LoadoutSlot } from "@shared/types/scene-compose";
-import type { ModSlotKind } from "@shared/compat/mod-compat";
+import type { BaseItem, Mod } from "@shared/types";
+import { fitsModSlot, type ModSlotKind } from "@shared/compat/mod-compat";
 
 export type UpgradeSlot = { uid: string; label: string } & (
   | { kind: "mod"; accepts: ModSlotKind; index: number }
@@ -31,3 +32,21 @@ export const UPGRADE_SLOTS: Record<LoadoutSlot, UpgradeSlot[]> = {
   companion: general(10),
   companion_weapon: general(8),
 };
+
+/** Si el slot admite el ítem. Que el portador lo acepte se decide antes, al armar la lista. */
+export const fitsSlot = (slot: UpgradeSlot, item: BaseItem): boolean => {
+  if (slot.kind === "mod") return item.domain === "mod" && fitsModSlot(slot.accepts, item as Mod);
+  return slot.kind === "arcane" && item.domain === "arcane";
+};
+
+/** Dónde se monta un ítem elegido de la lista: el slot señalado o el primero libre, y antes el propio de su tipo. */
+export function slotFor(
+  slots: UpgradeSlot[],
+  item: BaseItem,
+  selected: UpgradeSlot | undefined,
+  isFree: (slot: UpgradeSlot) => boolean,
+): UpgradeSlot | undefined {
+  if (selected && fitsSlot(selected, item)) return selected;
+  const free = slots.filter((slot) => isFree(slot) && fitsSlot(slot, item));
+  return free.find((slot) => slot.kind === "mod" && slot.accepts !== "general") ?? free[0];
+}

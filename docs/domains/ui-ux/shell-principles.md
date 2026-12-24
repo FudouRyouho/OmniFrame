@@ -4,7 +4,7 @@ Rol: "Definir el rol de la UI shell y sus responsabilidades"
 Impacto_ID: "UI-UX-Shell"
 Fidelidad_Fisica: "Project/src/providers/Shell/"
 Fecha_de_creacion: "2026-04-01"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-24"
 ---
 
 # Shell And Navigation
@@ -23,24 +23,23 @@ Fecha_de_actualizacion: "2026-07-24"
 - HUD basico
 - menu/dialogo principal
 - `EquipmentLayout` con rutas anidadas bajo `/equipment/*` (7 sub-rutas)
-- `OmniToolbar` con tres filas: hover label / tabs de navegacion + orden + busqueda / filtros dinamicos por vista
-- `EquipmentContext` con `hovered`, `search`, `order`
-- toolbars dedicadas por vista con `FilterIcon`, `useDataState` y estado visual local via `use-view-filter`
+- `OmniToolbar`: la barra comun de una coleccion (pestañas, filtros, orden y busqueda); la usan Equipment y Swap
+- `FilterState` (`search`, `order`, `category`, `family`): lo guardan `EquipmentContext` y `ArsenalSwapContext`, y la barra lo lee por `FilterContext`
+- los filtros de cada coleccion son datos (`filter-categories.ts`) que dibuja un solo componente (`CategoryFilters`); el nombre del filtro señalado va arriba de su fila
+- un solo pie (`HubFooter`): las acciones de la vista segun `footerKind`, y Back
 - 7 vistas de equipment operativas con datos reales bajo `domains/equipment/view/`
 - `EquipmentView` — reemplazada por arquitectura de vistas en `view/*` (Completado)
 - `domains/arcanes/` — eliminada
 
 ## Pendientes estructurales
 
-- conectar `search` y `order` del contexto a los hooks de filtrado (Generalización de Toolbars — D-4 Completado)
-- mantener la estructura genérica de toolbars como estándar de integración
-- no confundir estado visual local de toolbar con filtrado real de dataset: hoy `use-view-filter`, `use-items-filters` y `EquipmentContext` siguen separados
+- mantener una sola barra: una coleccion nueva suma sus filtros como datos, no una toolbar propia
 - caja de layout activo en HUD
-- rutas y componentes para Options, Profile, Arsenal (lectura vigente en `./shell-status.md`)
+- estado de cada pantalla: `./status.md` §1
 - wiring definitivo hacia el builder
 
 ## Dependencias
 
 - `../integration/README.md`
-- `./shell-status.md`
+- `./status.md`
 - `../engine/status.md`

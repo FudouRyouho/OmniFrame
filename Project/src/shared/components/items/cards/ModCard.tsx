@@ -3,17 +3,20 @@ import type { Mod } from "@shared/types";
 import CustomPopover from "@shared/components/CustomPopover";
 import { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { FormattedText } from "@lib/presentation/FormattedText";
-import { modDrain, modEmblem, modFrame, modSet, polarityGlyph, setEmblemPath, statLines } from "@lib/mod-card";
+import { modDrain, modEmblem, modFrame, modSet, polarityFit, polarityGlyph, setEmblemPath, statLines } from "@lib/mod-card";
 
 type ModCardFaceProps = {
   mod: Mod;
   isExpanded?: boolean;
   /** El motor no lo modela: pierde el color y lleva el sello. */
   isNotImplemented?: boolean;
+  /** Montada en un slot: lleva el sello de abajo y su costo depende de la polaridad del slot. */
+  isMounted?: boolean;
+  slotPolarity?: string | null;
 };
 
 /** La carta tal como la dibuja el juego, contraída o expandida. No maneja eventos. */
-export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false }: ModCardFaceProps) => {
+export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false, isMounted = false, slotPolarity }: ModCardFaceProps) => {
   const set = modSet(mod);
   const emblem = modEmblem(mod);
   const glyph = polarityGlyph(mod.polarity);
@@ -42,14 +45,20 @@ export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false 
       <i className="omni-mod__frame-bottom" />
       {set && <img className="omni-mod__set" src={setEmblemPath(set)} alt="" />}
       {!set && emblem && <i className="omni-mod__emblem" data-emblem={emblem} />}
-      <p className="omni-mod__drain">
+      <p className="omni-mod__drain" data-fit={polarityFit(mod, slotPolarity)}>
         <svg viewBox="0 0 54 24" aria-hidden><path d="M53 1H12L1 12l11 11h41" /></svg>
-        {modDrain(mod)}
+        {modDrain(mod, slotPolarity)}
         {glyph && <i className="omni-mod__polarity">{glyph}</i>}
       </p>
       {isNotImplemented
         ? <p className="omni-mod__seal">{NOT_IMPLEMENTED}</p>
         : <div className="omni-mod__rank">{Array.from({ length: rank }, (_, index) => <i key={index} />)}</div>}
+      {isMounted && (
+        <svg className="omni-mod__stud" viewBox="0 0 26 28" aria-hidden>
+          <path d="M13 1 25 8V20L13 27 1 20V8Z" />
+          <circle cx="13" cy="14" r="5.5" />
+        </svg>
+      )}
     </div>
   );
 };
@@ -60,6 +69,8 @@ type ModCardProps = {
   /** Se ve y se expande, pero no se puede elegir. */
   isDisabled?: boolean;
   isNotImplemented?: boolean;
+  isMounted?: boolean;
+  slotPolarity?: string | null;
   /** Aclaración que acompaña a la carta expandida. */
   hint?: string;
   onClick?: (item: Mod) => void;
@@ -74,7 +85,7 @@ const OVER_CARD = {
 };
 
 /** Carta de mod: contraída ocupa el ancho de su contenedor; al pasar el mouse o enfocarla, se expande. */
-const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, hint, onClick }: ModCardProps) => (
+const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, isMounted, slotPolarity, hint, onClick }: ModCardProps) => (
   <CustomPopover
     placement="top"
     maxWidth="none"
@@ -82,7 +93,7 @@ const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, hint, onClick
     popperOptions={OVER_CARD}
     popover={
       <div className="omni-mod-popover">
-        <ModCardFace mod={item} isExpanded />
+        <ModCardFace mod={item} isExpanded slotPolarity={slotPolarity} />
         {hint && <HintText>{hint}</HintText>}
       </div>
     }
@@ -95,7 +106,7 @@ const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, hint, onClick
       aria-pressed={isSelected}
       onClick={isDisabled ? undefined : () => onClick?.(item)}
     >
-      <ModCardFace mod={item} isNotImplemented={isNotImplemented} />
+      <ModCardFace mod={item} isNotImplemented={isNotImplemented} isMounted={isMounted} slotPolarity={slotPolarity} />
     </button>
   </CustomPopover>
 );

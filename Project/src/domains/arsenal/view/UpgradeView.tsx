@@ -1,256 +1,283 @@
 import { useMemo, useState } from "react";
 import { useParams } from "react-router";
-import { ArsenalProvider, useArsenal } from "../context/ArsenalContext";
-import { StatPanel } from "@shared/components/items/specs/StatPanel";
-import { toStatEntries } from "@lib/format/stat-entry";
-import { useViewModel } from "@providers/Ensemble/use-view-model";
-import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
+import { isWarframe, type Arcane, type BaseItem, type Mod } from "@shared/types";
+import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot } from "@shared/types/scene-compose";
+import { acceptsArcane, acceptsMod, onePerName } from "@shared/compat/mod-compat";
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 import { useItems } from "@shared/hooks/data/use-items";
-import type { BaseItem, Mod, Arcane, Warframe } from "@shared/types";
 import ArcaneCard from "@shared/components/items/cards/ArcaneCard";
 import ModCard from "@shared/components/items/cards/ModCard";
-import ModSlot from "@shared/components/slots/ModSlot";
-import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
-import { acceptsArcane, acceptsMod, fitsModSlot, onePerName } from "@shared/compat/mod-compat";
+import StatTable from "@shared/components/items/specs/StatTable";
 import SearchField from "@shared/components/controls/SearchField";
-import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { mountSupport, type EffectSupport, type Mountable } from "@providers/Ensemble/mount-support";
+import Select from "@shared/components/controls/Select";
+import FilterGroup from "@shared/components/filters/FilterGroup";
+import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
+import { toStatEntries } from "@lib/format/stat-entry";
+import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
-import { UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
-import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
+import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { resolveScene } from "@providers/Ensemble/view-model-source";
+import { mountSupport } from "@providers/Ensemble/mount-support";
+import AbilityBar from "../AbilityBar";
+import SlotPlace from "./SlotPlace";
+import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
+import type { ItemOrder } from "@lib/item-orders";
+import { arrangeOffers, filtersFor, OFFER_ORDERS, type Offer } from "./upgrade-offers";
+import { useCardDrag } from "./use-card-drag";
+import { fitsSlot, slotFor, UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
+
+/** La zona de la lista, donde se suelta un mod para quitarlo. */
+const OFFERS_ZONE = "offers";
+const CONDITIONAL_HINT = "Condicional: su bono no se suma en el arsenal";
+
+type Mount = { uniqueName: string; level: number } | { uniqueName: string; rank: number };
+
+/** Lo que se guarda al montar un ítem de la lista: siempre a rango máximo. */
+const maxed = (item: Mod | Arcane): Mount =>
+  item.domain === "arcane"
+    ? { uniqueName: item.unique_name, rank: (item as Arcane).max_rank ?? 0 }
+    : { uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 };
+
+interface UpgradeBoardProps {
+  channel: LoadoutSlot;
+  bearer: LoadoutBearers[LoadoutSlot];
+}
 
 /**
- * UpgradeView — la pantalla de mods del arsenal, con el reparto de la del juego
- * (`references/visual/screenshots/arsenal-upgrade.png`): stats a la izquierda, slots al centro,
- * arcanos a la derecha y los mods disponibles abajo.
+ * La pantalla de mods, con el reparto de la del juego (`references/visual/screenshots/arsenal-upgrade.png`).
  *
- * Clic en un slot lo selecciona; clic en un mod lo monta ahí.
- *
- * Conexiones: las stats llegan por la Capa D (`useViewModel`); lo montado en cada slot se lee y se
- * escribe en la build (`useEnsemble`), que es lo que esta pantalla edita.
+ * Un clic en la lista monta en el slot elegido o en el primero libre; también se arrastra. Clic derecho o
+ * Suprimir quitan. Las stats son las que resolvió el motor, y al señalar un mod, las que resolvería con él.
  */
-
-const CONDITIONAL_HINT = "Condicional: su bono no se suma en el arsenal";
-const EQUIPPED_HINT = "Ya está equipado";
-
-/** Lo que se monta al elegir `item`, siempre a rango máximo. */
-const toMountable = (slot: LoadoutSlot, item: BaseItem): Extract<Mountable, { kind: "mod" | "arcane" }> =>
-  item.domain === "arcane" && slot !== "companion"
-    ? { kind: "arcane", slot, uniqueName: item.unique_name, rank: (item as Arcane).max_rank ?? 0 }
-    : { kind: "mod", slot, uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 };
-
-const UpgradeContent = () => {
-  const { category } = useParams<{ category: string }>();
-  const { activeSlot, setActiveSlot } = useArsenal();
-  const { setMod, setArcane } = useEnsembleActions();
+const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const scene = useEnsemble();
-
-  // Las stats que resolvió el motor para la build actual.
+  const { setMod, setArcane } = useEnsembleActions();
   const { entities } = useViewModel();
-
-  // Catálogos (isla DataRegistry — mismo origen que los overrides del motor; el unique_name
-  // debe coincidir para que el modifier resuelva). Mods y arcanos son canales distintos.
+  const bearerItem = useEquippedItems()[channel];
   const { data: mods, isLoading: modsLoading } = useItems("mod");
   const { data: arcanes, isLoading: arcanesLoading } = useItems("arcane");
-  const [search, setSearch] = useState("");
 
-  // slot.id de la ruta (`primary_weapon`, …) → canal del ensemble (SSoT compartido).
-  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
+  const [selectedUid, setSelectedUid] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [order, setOrder] = useState<ItemOrder>("Drain");
+  const [pointed, setPointed] = useState<Mod | Arcane | null>(null);
+  const [message, setMessage] = useState("");
 
-  const activeEntity = channel
-    ? entities.find((e) => e.channel === channel) ?? null
-    : null;
-
-  const slotDefs = channel ? UPGRADE_SLOTS[channel] : [];
-  const activeDef = slotDefs.find(({ uid }) => uid === activeSlot);
-  const activeIsArcane = activeDef?.kind === "arcane";
-  const bearerItem = useEquippedItems()[channel ?? "warframe"];
-
-  // StatViewModel[] → StatEntry[] vía el proyector único (lib/format). Mata el mapeo inline.
-  const simStats = activeEntity ? toStatEntries(activeEntity.stats) : [];
+  const slots = UPGRADE_SLOTS[channel];
+  const selected = slots.find(({ uid }) => uid === selectedUid);
+  const showsArcanes = selected?.kind === "arcane";
 
   const itemById = useMemo(
-    () => new Map([...mods, ...arcanes].map((item) => [item.unique_name, item])),
+    () => new Map<string, BaseItem>([...mods, ...arcanes].map((item) => [item.unique_name, item])),
     [mods, arcanes],
   );
 
-  // Lo que acepta el slot activo, con lo que el motor puede computar primero.
-  const offers = useMemo(() => {
-    if (!channel || !bearerItem || !activeDef) return [];
-    const supportOf = (item: BaseItem): EffectSupport => mountSupport(bearerItem.unique_name, toMountable(channel, item));
-    const accepted =
-      activeDef.kind === "arcane"
-        ? (arcanes as Arcane[]).filter((arcane) => acceptsArcane(channel, bearerItem, arcane))
-        : activeDef.kind === "mod"
-          ? (mods as Mod[]).filter((mod) => acceptsMod(channel, bearerItem, mod) && fitsModSlot(activeDef.accepts, mod))
-          : [];
-    return onePerName<BaseItem>(accepted, (item) => supportOf(item) !== "none")
-      .map((item) => ({ item, support: supportOf(item) }))
-      .sort((a, b) =>
-        Number(a.support === "none") - Number(b.support === "none") || a.item.name.localeCompare(b.item.name));
-  }, [channel, bearerItem, activeDef, arcanes, mods]);
+  const mountedIn = (slot: UpgradeSlot): Mount | undefined => {
+    if (slot.kind === "mod") return bearer.mods?.[slot.index];
+    if (slot.kind === "arcane") return bearer.arcanes?.[slot.index];
+  };
+  const itemIn = (slot: UpgradeSlot) => itemById.get(mountedIn(slot)?.uniqueName ?? "");
 
-  const query = search.trim().toLowerCase();
-  const filtered = offers.filter(({ item }) => item.name.toLowerCase().includes(query));
-
-  if (!channel) {
-    return (
-      <div className="h-full w-full flex items-center justify-center text-ui-primary/50 uppercase tracking-[0.2em] text-sm">
-        Slot no reconocido: {category}
-      </div>
-    );
-  }
-
-  const bearer = bearerAt(scene, channel);
-  if (!bearer) {
-    return (
-      <div className="h-full w-full flex items-center justify-center text-ui-primary/50 uppercase tracking-[0.2em] text-sm">
-        No hay ningún ítem equipado en este slot
-      </div>
-    );
-  }
-
-  const isLoading = activeIsArcane ? arcanesLoading : modsLoading;
-
-  const equip = (item: BaseItem) => {
-    if (!activeDef) return;
-    const mountable = toMountable(channel, item);
-    if (mountable.kind === "arcane" && activeDef.kind === "arcane") {
-      setArcane(mountable.slot, activeDef.index, { uniqueName: item.unique_name, rank: mountable.rank });
-    } else if (mountable.kind === "mod" && activeDef.kind === "mod") {
-      setMod(channel, activeDef.index, { uniqueName: item.unique_name, level: mountable.level });
+  const write = (slot: UpgradeSlot, mount: Mount | null) => {
+    if (slot.kind === "mod") setMod(channel, slot.index, mount as { uniqueName: string; level: number } | null);
+    if (slot.kind === "arcane" && channel !== "companion") {
+      setArcane(channel, slot.index, mount as { uniqueName: string; rank: number } | null);
     }
+  };
+
+  // Todo lo que acepta el ítem, con lo que el motor puede computar de cada uno.
+  const catalog = useMemo((): Offer[] => {
+    if (!bearerItem) return [];
+    const offersOf = (items: (Mod | Arcane)[], supportOf: (item: Mod | Arcane) => Offer["support"]) =>
+      onePerName(items, (item) => supportOf(item) !== "none").map((item) => ({ item, support: supportOf(item) }));
+
+    if (showsArcanes) {
+      if (channel === "companion") return [];
+      return offersOf(
+        (arcanes as Arcane[]).filter((arcane) => acceptsArcane(channel, bearerItem, arcane)),
+        (item) => mountSupport(bearerItem.unique_name, { kind: "arcane", slot: channel, uniqueName: item.unique_name, rank: (item as Arcane).max_rank ?? 0 }),
+      );
+    }
+    return offersOf(
+      (mods as Mod[]).filter((mod) => acceptsMod(channel, bearerItem, mod)),
+      (item) => mountSupport(bearerItem.unique_name, { kind: "mod", slot: channel, uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 }),
+    );
+  }, [channel, bearerItem, showsArcanes, arcanes, mods]);
+
+  const mounted = new Set(slots.map((slot) => mountedIn(slot)?.uniqueName));
+  const offers = catalog.filter(({ item }) =>
+    !mounted.has(item.unique_name) && (selected ? fitsSlot(selected, item) : slots.some((slot) => fitsSlot(slot, item))));
+  const filters = filtersFor(offers);
+  // Al cambiar de slot, el filtro elegido puede no aplicar: ahí se ve todo.
+  const activeFilter = filters.some(({ key }) => key === filter) ? filter : "all";
+  const shown = arrangeOffers(offers, { query, filter: activeFilter, order });
+
+  const targetFor = (item: BaseItem) => slotFor(slots, item, selected, (slot) => !mountedIn(slot));
+
+  const statsOf = (source: typeof entities) =>
+    toStatEntries(source.find((entity) => entity.channel === channel)?.stats ?? []);
+  const preview = useMemo(() => {
+    const target = pointed && slotFor(slots, pointed, selected, (slot) => slot.kind === "mod"
+      ? !bearer.mods?.[slot.index]
+      : slot.kind === "arcane" && !bearer.arcanes?.[slot.index]);
+    if (!pointed || !target || target.kind === "unavailable") return undefined;
+    const key = target.kind === "mod" ? "mods" : "arcanes";
+    const next = { ...bearer, [key]: { ...bearer[key], [target.index]: maxed(pointed) } };
+    return resolveScene(writeLoadoutBearer(scene, channel, next)).entities;
+  }, [pointed, selected, slots, bearer, scene, channel]);
+
+  const mount = (item: Mod | Arcane, slot = targetFor(item)) => {
+    if (!slot) return setMessage("No hay un slot libre. Elegí uno para reemplazarlo.");
+    write(slot, maxed(item));
+    setPointed(null);
+    setMessage(`${item.name} equipado`);
   };
 
   const clear = (slot: UpgradeSlot) => {
-    if (slot.kind === "mod") setMod(channel, slot.index, null);
-    if (slot.kind === "arcane" && channel !== "companion") setArcane(channel, slot.index, null);
+    setMessage(`${itemIn(slot)?.name ?? slot.label} quitado`);
+    write(slot, null);
   };
 
-  const equippedIn = (slot: UpgradeSlot): string | undefined => {
-    if (slot.kind === "mod") return bearer.mods?.[slot.index]?.uniqueName;
-    if (slot.kind === "arcane") return bearer.arcanes?.[slot.index]?.uniqueName;
+  /** Si el otro slot está ocupado se intercambian, siempre que el de origen acepte lo que recibe. */
+  const move = (from: UpgradeSlot, to: UpgradeSlot) => {
+    const moving = mountedIn(from);
+    const replaced = itemIn(to);
+    if (from === to || !moving) return;
+    const swapped = replaced && fitsSlot(from, replaced) ? mountedIn(to) : undefined;
+    write(from, swapped ?? null);
+    write(to, moving);
   };
 
-  const equippedElsewhere = new Set(
-    slotDefs.filter((slot) => slot.kind === activeDef?.kind && slot !== activeDef).map(equippedIn),
-  );
+  const { dragged, zone, start: startDrag } = useCardDrag<{ item: BaseItem; from?: UpgradeSlot }>(({ item, from }, target) => {
+    const slot = slots.find(({ uid }) => uid === target);
+    if (!slot) {
+      if (from) clear(from);
+    } else if (!fitsSlot(slot, item)) {
+      setMessage(`${item.name} no entra en ese slot`);
+    } else if (from) {
+      move(from, slot);
+    } else {
+      mount(item as Mod | Arcane, slot);
+    }
+  });
+  const dropStateOf = (slot: UpgradeSlot) => {
+    if (!dragged) return undefined;
+    if (!fitsSlot(slot, dragged.item)) return "no";
+    return zone === slot.uid ? "over" : "yes";
+  };
 
   const renderSlot = (slot: UpgradeSlot) => {
-    const { uid, label } = slot;
-    if (slot.kind === "unavailable") {
-      return (
-        <div key={uid} className="omni-upgrade__slot opacity-40">
-          <UnavailableHint hint={NOT_IMPLEMENTED}><ModSlot label={label} /></UnavailableHint>
-        </div>
-      );
-    }
-
-    const equipped = equippedIn(slot);
-    const item = equipped ? itemById.get(equipped) : undefined;
-    const isActive = activeSlot === uid;
-    const select = () => setActiveSlot(uid);
-    const emblem = slot.kind === "mod" && slot.accepts !== "general" ? slot.accepts : undefined;
-    const polarity = emblem === "aura" ? (bearerItem as Warframe | undefined)?.aura : undefined;
-
+    const item = itemIn(slot);
+    const isAura = slot.kind === "mod" && slot.accepts === "aura";
     return (
-      <div key={uid} className="omni-upgrade__slot">
-        {item?.domain === "mod" ? (
-          <ModCard item={item as Mod} isSelected={isActive} onClick={select} />
-        ) : item ? (
-          <ArcaneCard item={item as Arcane} isSelected={isActive} onClick={select} />
-        ) : (
-          <button type="button" className="block w-full" aria-label={label} aria-pressed={isActive} onClick={select}>
-            {slot.kind === "arcane" ? (
-              <span className={`grid aspect-square place-content-center border text-xs ${isActive ? "border-ui-accent text-ui-accent" : "border-ui-primary/40 text-ui-primary/60"}`}>
-                {label}
-              </span>
-            ) : (
-              <ModSlot emblem={emblem} polarity={polarity} isSelected={isActive} />
-            )}
-          </button>
-        )}
-        {equipped && (
-          <button
-            type="button"
-            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-ui-shade/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
-            aria-label={`Quitar ${item?.name ?? label}`}
-            onClick={() => clear(slot)}
-          >
-            ×
-          </button>
-        )}
-      </div>
+      <SlotPlace
+        key={slot.uid}
+        slot={slot}
+        item={item}
+        polarity={isAura && bearerItem && isWarframe(bearerItem) ? bearerItem.aura : undefined}
+        isSelected={slot === selected}
+        drop={dropStateOf(slot)}
+        onSelect={() => setSelectedUid(slot === selected ? null : slot.uid)}
+        onClear={() => clear(slot)}
+        onPointerDown={(event) => item && startDrag(event, { item, from: slot })}
+      />
     );
   };
 
-  const renderOffer = ({ item, support }: (typeof offers)[number]) => {
-    const isRepeated = equippedElsewhere.has(item.unique_name);
-    const hint =
-      support === "none" ? NOT_IMPLEMENTED
-        : isRepeated ? EQUIPPED_HINT
-          : support === "conditional" ? CONDITIONAL_HINT
-            : undefined;
-    const common = { isDisabled: support === "none" || isRepeated, hint, onClick: equip };
-    return item.domain === "arcane" ? (
-      <ArcaneCard key={item.unique_name} item={item as Arcane} {...common} />
-    ) : (
-      <ModCard key={item.unique_name} item={item as Mod} isNotImplemented={support === "none"} {...common} />
+  const renderOffer = ({ item, support }: Offer) => {
+    const isUnsupported = support === "none";
+    const common = {
+      isDisabled: isUnsupported,
+      hint: isUnsupported ? NOT_IMPLEMENTED : support === "conditional" ? CONDITIONAL_HINT : undefined,
+      onClick: () => mount(item),
+    };
+    const point = isUnsupported ? undefined : () => setPointed(item);
+    const unpoint = () => setPointed(null);
+    return (
+      <div
+        key={item.unique_name}
+        onMouseEnter={point}
+        onMouseLeave={unpoint}
+        onFocus={point}
+        onBlur={unpoint}
+        onPointerDown={isUnsupported ? undefined : (event) => startDrag(event, { item })}
+      >
+        {item.domain === "arcane"
+          ? <ArcaneCard item={item as Arcane} {...common} />
+          : <ModCard item={item as Mod} isNotImplemented={isUnsupported} {...common} />}
+      </div>
     );
   };
 
   const isGeneral = (slot: UpgradeSlot) => slot.kind === "mod" && slot.accepts === "general";
-  const generalSlots = slotDefs.filter(isGeneral);
-  const specialSlots = slotDefs.filter((slot) => slot.kind !== "arcane" && !isGeneral(slot));
-  const arcaneSlots = slotDefs.filter((slot) => slot.kind === "arcane");
+  const generalSlots = slots.filter(isGeneral);
+  const specialSlots = slots.filter((slot) => slot.kind !== "arcane" && !isGeneral(slot));
+  const arcaneSlots = slots.filter((slot) => slot.kind === "arcane");
   // Un Exilus solo acompaña al arcano; con Aura o Stance forma la fila de arriba.
-  const sideSlots = specialSlots.length === 1 ? specialSlots : [];
-  const topSlots = specialSlots.length > 1 ? specialSlots : [];
+  const [topSlots, sideSlots] = specialSlots.length > 1 ? [specialSlots, []] : [[], specialSlots];
 
   return (
-    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-ui-shade/40 p-4">
-      <main className="flex min-h-0 flex-1 gap-6">
-        <aside className="w-[280px] shrink-0 overflow-y-auto pr-3 custom-scrollbar">
-          <StatPanel stats={simStats} title="Attributes" />
+    <div className="wf-upgrade">
+      <div className="wf-upgrade__board">
+        <aside className="wf-upgrade__side">
+          <Capacity />
+          <StatTable stats={statsOf(entities)} preview={preview && statsOf(preview)} />
+          <RankBonuses />
+          {bearerItem && isWarframe(bearerItem) && <AbilityBar warframe={bearerItem} />}
         </aside>
-
-        <section aria-label="Slots" className="flex min-w-0 flex-1 flex-col items-center gap-[1.4vh] overflow-auto p-3 custom-scrollbar">
-          {topSlots.length > 0 && <div className="omni-upgrade__row">{topSlots.map(renderSlot)}</div>}
-          <div className="omni-upgrade__row" data-count={generalSlots.length}>{generalSlots.map(renderSlot)}</div>
-        </section>
-
-        {arcaneSlots.length > 0 && (
-          <section aria-label="Arcanes" className="flex shrink-0 flex-col items-center gap-4 p-3">
-            {arcaneSlots.map((slot) => <div key={slot.uid} className="[--card:7rem]">{renderSlot(slot)}</div>)}
-            {sideSlots.map(renderSlot)}
-          </section>
-        )}
-      </main>
-
-      <section aria-label="Disponibles" className="shrink-0 [--search:423px]">
-        <SearchField
-          label="Buscar"
-          value={search}
-          onChange={setSearch}
-          placeholder={!activeDef ? "Seleccioná un slot primero" : activeIsArcane ? "Buscar arcano…" : "Buscar mod…"}
-          disabled={!activeDef}
-        />
-        <div
-          className="omni-upgrade__mods h-[31vh] custom-scrollbar"
-          data-arcanes={activeIsArcane || undefined}
-          onWheel={(e) => { e.currentTarget.scrollLeft += e.deltaY; }}
-        >
-          {isLoading ? <p className="text-sm text-ui-primary/40">Cargando…</p> : filtered.map(renderOffer)}
+        <div className="wf-upgrade__center">
+          <ConfigTabs />
+          <div className="wf-upgrade__slots">
+            <section aria-label="Slots">
+              {topSlots.length > 0 && <div className="wf-slots">{topSlots.map(renderSlot)}</div>}
+              <div className="wf-slots" data-count={generalSlots.length}>{generalSlots.map(renderSlot)}</div>
+            </section>
+            {arcaneSlots.length > 0 && (
+              <section aria-label="Arcanes">{[...arcaneSlots, ...sideSlots].map(renderSlot)}</section>
+            )}
+          </div>
+          <p className="wf-upgrade__message" role="status">{message}</p>
         </div>
+      </div>
+
+      <div className="wf-upgrade__bar">
+        <SearchField label="Buscar" value={query} onChange={setQuery} />
+        {filters.length > 1
+          ? <FilterGroup label="Filtros" categories={filters} selected={activeFilter} onSelect={setFilter} />
+          : <span />}
+        <Select label="Orden" value={order} options={OFFER_ORDERS} onChange={setOrder} />
+      </div>
+      <section
+        className="wf-offers"
+        aria-label="Disponibles"
+        data-arcanes={showsArcanes || undefined}
+        onWheel={(event) => { event.currentTarget.scrollLeft += event.deltaY; }}
+        data-zone={OFFERS_ZONE}
+        data-drop={dragged?.from && zone === OFFERS_ZONE ? "over" : undefined}
+      >
+        {(showsArcanes ? arcanesLoading : modsLoading) ? <p>Cargando…</p>
+          : shown.length > 0 ? shown.map(renderOffer)
+            : <p>Nada coincide con este slot, filtro y búsqueda.</p>}
       </section>
     </div>
   );
 };
 
-export default function UpgradeView() {
-  return (
-    <ArsenalProvider>
-      <UpgradeContent />
-    </ArsenalProvider>
-  );
-}
+const UpgradeView = () => {
+  const { category } = useParams<{ category: string }>();
+  const scene = useEnsemble();
+  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
+  const bearer = channel && bearerAt(scene, channel);
+
+  if (!channel || !bearer) {
+    return (
+      <p className="grid h-full place-content-center text-xl">
+        {channel ? "No hay ningún ítem equipado en este slot" : `Slot no reconocido: ${category}`}
+      </p>
+    );
+  }
+  return <UpgradeBoard key={channel} channel={channel} bearer={bearer} />;
+};
+
+export default UpgradeView;

@@ -1,17 +1,18 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { FilterState, OrderDirection } from "@shared/components/filters/types";
+import type { FilterState } from "@shared/components/filters/types";
+import type { ItemOrder } from "@lib/item-orders";
 
 const ArsenalSwapContext = createContext<FilterState | null>(null);
 
 export const ArsenalSwapProvider = ({ children }: { children: ReactNode }) => {
   const [search, setSearch] = useState("");
-  const [order, setOrder] = useState<OrderDirection>("A-Z");
+  const [order, setOrder] = useState<ItemOrder>("Name");
   const [category, setCategory] = useState<string>("all");
   const [family, setFamily] = useState<string>("all");
 
   const resetFilters = () => {
     setSearch("");
-    setOrder("A-Z");
+    setOrder("Name");
     setCategory("all");
     setFamily("all");
   };

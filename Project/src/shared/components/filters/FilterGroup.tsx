@@ -1,4 +1,5 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
+import TintedIcon from "@shared/components/TintedIcon";
 import type { FilterCategory } from "./types";
 
 interface FilterGroupProps {
@@ -26,7 +27,7 @@ const FilterGroup = ({ label, categories, selected, onSelect }: FilterGroupProps
           onMouseEnter={() => setHovered(category.label)}
           onMouseLeave={() => setHovered(null)}
         >
-          <i className="wf-icon" style={{ "--icon": `url("${category.icon}")` } as CSSProperties} />
+          {category.icon ? <TintedIcon src={category.icon} /> : <i className="wf-glyph">{category.glyph}</i>}
         </button>
       ))}
     </div>

@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FilterProvider } from './context';
 import { COMPANION_FILTERS, WARFRAME_FILTERS, WEAPON_FILTERS } from './filter-categories';
 import OmniToolbar from './OmniToolbar';
-import type { OrderDirection } from './types';
+import type { ItemOrder } from '@lib/item-orders';
 
 const TABS = [
   { path: '/equipment/warframes', label: 'Warframes', filters: WARFRAME_FILTERS },
@@ -17,7 +17,7 @@ const TABS = [
 
 const Harness = () => {
   const [search, setSearch] = useState('');
-  const [order, setOrder] = useState<OrderDirection>('A-Z');
+  const [order, setOrder] = useState<ItemOrder>('Name');
   const [category, setCategory] = useState('all');
   const [family, setFamily] = useState('all');
   return (
@@ -49,12 +49,12 @@ describe('OmniToolbar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Beast' }));
     const sub = within(screen.getByRole('group', { name: 'Beast' }));
     await userEvent.click(sub.getByRole('button', { name: 'Kavat' }));
-    expect(state()).toBe('|A-Z|beast|kavat');
+    expect(state()).toBe('|Name|beast|kavat');
     await userEvent.click(sub.getByRole('button', { name: 'All' }));
-    expect(state()).toBe('|A-Z|beast|all');
+    expect(state()).toBe('|Name|beast|all');
     await userEvent.click(sub.getByRole('button', { name: 'Kavat' }));
     await userEvent.click(screen.getByRole('button', { name: 'Robotic' }));
-    expect(state()).toBe('|A-Z|robotic|all');
+    expect(state()).toBe('|Name|robotic|all');
   });
 
   it('arriba dice el filtro bajo el mouse y vuelve al elegido', async () => {
@@ -70,9 +70,9 @@ describe('OmniToolbar', () => {
   it('busca y ordena', async () => {
     renderAt('/equipment/warframes');
     await userEvent.type(screen.getByRole('searchbox', { name: 'Buscar' }), 'ash');
-    await userEvent.click(screen.getByRole('button', { name: 'Orden: A-Z' }));
-    await userEvent.click(await screen.findByRole('option', { name: 'Z-A' }));
-    expect(state()).toBe('ash|Z-A|all|all');
+    await userEvent.click(screen.getByRole('button', { name: 'Orden: Name' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Mastery rank' }));
+    expect(state()).toBe('ash|Mastery rank|all|all');
   });
 });
 

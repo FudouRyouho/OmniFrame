@@ -20,7 +20,7 @@ export type ShellZone =
   | "dev"
   | "home";
 
-export type FooterKind = "none" | "item-details";
+export type FooterKind = "none" | "item-details" | "upgrade";
 
 /** Texto fijo, o el nombre del ítem equipado en un canal: el resolver no conoce la build. */
 export type TitlePart = string | { channel: LoadoutSlot };
@@ -115,6 +115,7 @@ export function resolveShell(pathname: string): ShellContextValue {
     zone = "arsenal";
     view = second ?? null;
     entityId = third ? decodeURIComponent(third) : null;
+    footerKind = view === "upgrade" ? "upgrade" : "none";
   } else if (first === "profile") {
     zone = "profile";
   } else if (first === "options") {

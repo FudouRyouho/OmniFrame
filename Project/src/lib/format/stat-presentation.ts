@@ -32,7 +32,7 @@ const FALLBACK: PresentationMeta = { category: 'utility', unit: '' };
 
 export const STAT_PRESENTATION: Partial<Record<Upgrade, PresentationMeta>> = {
   // ── WEAPON — primary (la hoja del arsenal) ──────────────────────────────────
-  WEAPON_ADD_DAMAGE:        { label: 'DAMAGE',          category: 'primary', unit: '%' },
+  WEAPON_ADD_DAMAGE:        { label: 'DAMAGE',          category: 'primary', unit: '' },
   WEAPON_ADD_CRIT_CHANCE:   { label: 'CRIT CHANCE',     category: 'primary', unit: '%' },
   WEAPON_ADD_CRIT_MULT:     { label: 'CRIT MULTIPLIER', category: 'primary', unit: 'x' },
   WEAPON_ADD_STATUS_CHANCE: { label: 'STATUS CHANCE',   category: 'primary', unit: '%' },

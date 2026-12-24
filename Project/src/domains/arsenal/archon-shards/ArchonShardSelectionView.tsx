@@ -16,13 +16,8 @@ import type { ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
 import { archonShardImageUrl } from "@lib/image-url";
 import { mountSupport } from "@providers/Ensemble/mount-support";
+import { resolveStatLabel } from "./stat-label";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-function resolveStatLabel(label: string, value: [number, number], tauforged: boolean): string {
-  return label.replace("|val1|", String(tauforged ? value[1] : value[0]));
-}
 
 // ── Vista principal ───────────────────────────────────────────────────────────
 

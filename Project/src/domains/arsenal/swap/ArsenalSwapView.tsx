@@ -4,11 +4,11 @@ import { ArsenalSwapProvider, useArsenalSwap } from "./ArsenalSwapContext";
 import { FilterProvider } from "@shared/components/filters/context";
 import OmniToolbar from "@shared/components/filters/OmniToolbar";
 import OmniView from "@shared/components/items/views/OmniView";
-import { useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
+import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { itemFit } from "@shared/compat/item-compat";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import type { BaseItem, ItemSource } from "@shared/types";
-import type { LoadoutSlot } from "@shared/types/scene-compose";
+import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 import { COMPANION_FILTERS, WARFRAME_FILTERS, WEAPON_FILTERS } from "@shared/components/filters/filter-categories";
 import type { FilterCategory } from "@shared/components/filters/types";
@@ -44,12 +44,14 @@ const ArsenalSwapContent = () => {
   const { category } = useParams<{ category: string }>();
   const swapState = useArsenalSwap();
   const { setItem } = useEnsembleActions();
+  const scene = useEnsemble();
 
   const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
   const source = useMemo(
     () => channel && { categories: CATEGORIES[channel], accepts: (item: BaseItem) => itemFit(channel, item) !== "no" },
     [channel],
   );
+  const unavailableHint = useMemo(() => channel && partHint(channel), [channel]);
 
   return (
     <FilterProvider value={swapState}>
@@ -60,8 +62,9 @@ const ArsenalSwapContent = () => {
           <OmniView
             basePath="/arsenal/swap"
             source={source}
-            unavailableHint={channel && partHint(channel)}
-            onClick={(item: any) => {
+            unavailableHint={unavailableHint}
+            equipped={channel && bearerAt(scene, channel)?.uniqueName}
+            onClick={(item: BaseItem) => {
               if (channel) {
                 // Registrar la elección en la build (Capa A)
                 setItem(channel, item.unique_name);

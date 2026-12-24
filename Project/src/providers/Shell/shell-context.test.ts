@@ -17,7 +17,8 @@ describe('resolveShell — título y pie', () => {
     expect(resolveShell(path).title).toEqual(title);
   });
 
-  it('sólo el detalle de un ítem suma acciones al pie', () => {
+  it('el detalle de un ítem y Upgrade suman acciones al pie', () => {
+    expect(resolveShell('/arsenal/upgrade/warframe').footerKind).toBe('upgrade');
     expect(resolveShell('/equipment/weapons/boltor-prime').footerKind).toBe('item-details');
     expect(resolveShell('/equipment/weapons').footerKind).toBe('none');
     expect(resolveShell('/arsenal').footerKind).toBe('none');

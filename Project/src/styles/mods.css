@@ -198,6 +198,40 @@
   stroke-width: 1.6;
 }
 
+/* La polaridad del slot, con colores fijos: un tema de acento rojo no debe parecer incompatibilidad. */
+.omni-mod__drain[data-fit="match"] {
+  color: #9be22f;
+}
+
+.omni-mod__drain[data-fit="clash"] {
+  color: #ff6a58;
+}
+
+.omni-mod__drain[data-fit="clash"] path {
+  stroke: currentColor;
+}
+
+.omni-mod__stud {
+  position: absolute;
+  z-index: 6;
+  left: calc(157*var(--u));
+  bottom: calc(23*var(--u));
+  width: calc(19*var(--u));
+  filter: drop-shadow(0 0 calc(5*var(--u)) #ffd9a0);
+}
+
+.omni-mod__stud path {
+  fill: #4a3c22;
+  stroke: #e9cf98;
+  stroke-width: 1.5;
+}
+
+.omni-mod__stud circle {
+  fill: #8d8371;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
 .omni-mod__polarity,
 .omni-slot__polarity {
   font: normal calc(15*var(--u)) / 1 WarframeIcons;
@@ -479,42 +513,4 @@
   place-content: center;
   font-family: var(--font-roboto);
   font-size: calc(22*var(--u));
-}
-
-/* ─── Upgrade ─── */
-.omni-upgrade {
-  --card: min(220px, 21vh);
-}
-
-.omni-upgrade__row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.4vh 14px;
-  width: calc(4 * var(--card) + 3 * 14px);
-}
-
-/* Los compañeros llevan dos filas de cinco. */
-.omni-upgrade__row[data-count="10"] {
-  width: calc(5 * var(--card) + 4 * 14px);
-}
-
-.omni-upgrade__slot {
-  position: relative;
-  width: var(--card);
-}
-
-.omni-upgrade__mods {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-columns: var(--card);
-  align-content: start;
-  gap: 1.6vh 14px;
-  padding: 2vh 10px 1.5vh;
-  overflow: auto hidden;
-}
-
-.omni-upgrade__mods[data-arcanes] {
-  --card: min(122px, 12vh);
 }

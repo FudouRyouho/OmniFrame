@@ -1,0 +1,147 @@
+/* Las colecciones: la carta del inventario y su tooltip de stats. Medidas de la captura del juego. */
+.wf-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 18%, transparent);
+  background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--ui-primary) 9%, transparent));
+  color: var(--ui-primary);
+  cursor: pointer;
+  container-type: inline-size;
+}
+
+.wf-tile > * {
+  --u: calc(100cqw / 190);
+  position: absolute;
+}
+
+.wf-tile > img {
+  left: calc(5 * var(--u));
+  top: calc(5 * var(--u));
+  width: calc(180 * var(--u));
+  height: calc(161 * var(--u));
+  object-fit: contain;
+}
+
+.wf-tile > span {
+  inset: auto calc(4 * var(--u)) calc(4 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 4px var(--ui-bg), 0 0 4px var(--ui-bg);
+}
+
+.wf-tile > strong {
+  inset: auto 0 calc(52 * var(--u));
+  padding: 2px 0;
+  border: solid var(--line);
+  border-width: 1px 0;
+  background: color-mix(in srgb, var(--ui-bg) 72%, transparent);
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ui-secondary);
+}
+
+.wf-tile:is(:hover, :focus-visible) {
+  border-color: var(--line);
+  border-bottom-color: var(--ui-accent);
+  background: radial-gradient(ellipse 75% 75% at 50% 100%, var(--glow), transparent);
+}
+
+.wf-tile[aria-current] {
+  border-color: var(--ui-accent);
+  box-shadow: inset 0 -3px var(--ui-accent);
+}
+
+.wf-tile:is(:hover, :focus-visible, [aria-current]) > span {
+  color: var(--ui-accent);
+}
+
+.wf-tile[aria-disabled] {
+  cursor: not-allowed;
+  filter: grayscale(1) brightness(1.35);
+  opacity: 0.62;
+}
+
+.wf-none {
+  padding: 40px 10px;
+  font-size: 22px;
+  color: var(--ui-secondary);
+}
+
+.wf-tip:has(.wf-stats) header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wf-tip__attacks {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+}
+
+.wf-tip__attacks i {
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  border: 1.5px solid currentColor;
+}
+
+.wf-tip__attacks i[data-on] {
+  background: currentColor;
+}
+
+.wf-tip__attacks kbd {
+  padding: 0 9px;
+  border: 2px solid;
+  border-radius: 3px;
+  font: 700 19px/23px var(--font-roboto);
+}
+
+.wf-tip .wf-stats {
+  border: 0;
+  padding: 10px 0 12px;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.wf-tip .wf-stats h3 {
+  padding: 0 10px;
+  font-size: inherit;
+}
+
+.wf-tip .wf-stats > div + div {
+  margin-top: 18px;
+}
+
+.wf-tip .wf-stats dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wf-tip .wf-stats dt img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+@media (height < 880px) {
+  .wf-tip .wf-stats {
+    padding: 6px 0 8px;
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .wf-tip .wf-stats > div + div {
+    margin-top: 8px;
+  }
+}
