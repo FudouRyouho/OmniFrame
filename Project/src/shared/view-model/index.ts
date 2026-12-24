@@ -58,6 +58,14 @@ export interface ViewModelContract {
   entities: EntityViewModel[];
 }
 
+/** Los canales que la UI cuenta como loadout activo. */
+const MAIN_CHANNELS = ['warframe', 'primary', 'secondary', 'melee'];
+
+/** Cuántos de los cuatro canales principales tienen un ítem. */
+export function countActiveChannels(entities: EntityViewModel[]): number {
+  return entities.filter(({ channel }) => channel !== undefined && MAIN_CHANNELS.includes(channel)).length;
+}
+
 /**
  * Proyecta la salida nativa de C (`snapshot(): SimulationEntity[]`) al contrato
  * de display. Pura y total: tira los 4 buckets internos del nodo y queda el

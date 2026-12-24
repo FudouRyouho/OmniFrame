@@ -7,6 +7,7 @@ import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useItems } from "@shared/hooks/data/use-items";
 import type { BaseItem, Mod, Arcane } from "@shared/types";
+import { bearerAt } from "@shared/types/scene-compose";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
 
 /**
@@ -18,8 +19,8 @@ import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
  * equip → engine → stat sin pelear con el visual frágil. El 1:1 vive en OQ-DATA-10
  * (UI/UX), diferido. No anclar contratos a esta UI (ver feedback-ui-no-es-biblia-derivar-de-d2).
  *
- * Conexiones (foco "0", consumo desde un solo lugar): mods → store.setMod (→ intention.mods),
- * arcanos → store.setArcane (→ intention.arcanes). El engine lee ambos del store vía el bridge.
+ * Conexiones: las stats llegan por la Capa D (`useViewModel`); lo montado en cada slot se lee y se
+ * escribe en la build (`useEnsemble`), que es lo que esta pantalla edita.
  */
 
 // Slots del canal, en orden.
@@ -46,9 +47,9 @@ const UpgradeContent = () => {
   const { category } = useParams<{ category: string }>();
   const { activeSlot, setActiveSlot } = useArsenal();
   const { setMod, setArcane } = useEnsembleActions();
-  const intention = useEnsemble();
+  const scene = useEnsemble();
 
-  // ViewModelContract reactivo desde el EnsembleStore (cut C→D vía @shared).
+  // Las stats que resolvió el motor para la build actual.
   const { entities } = useViewModel();
 
   // Catálogos (isla DataRegistry — mismo origen que los overrides del motor; el unique_name
@@ -58,7 +59,7 @@ const UpgradeContent = () => {
   const [search, setSearch] = useState("");
 
   // slot.id de la ruta (`primary_weapon`, …) → canal del ensemble (SSoT compartido).
-  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category]?.channel : undefined;
+  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
 
   const activeEntity = channel
     ? entities.find((e) => e.channel === channel) ?? null
@@ -112,34 +113,46 @@ const UpgradeContent = () => {
     );
   }
 
+  const bearer = bearerAt(scene, channel);
+  if (!bearer) {
+    return (
+      <div className="h-full w-full flex items-center justify-center text-ui-primary/50 uppercase tracking-[0.2em] text-sm">
+        No hay ningún ítem equipado en este slot
+      </div>
+    );
+  }
+
+  // Un compañero no tiene slots de arcano en el juego.
+  const slotDefs = channel === "companion" ? SLOT_DEFS.filter(({ uid }) => !isArcaneSlot(uid)) : SLOT_DEFS;
+
   const isLoading = activeIsArcane ? arcanesLoading : modsLoading;
 
   // Equipar el ítem del catálogo en el slot activo, ruteando al canal correcto del store.
   const equip = (item: BaseItem) => {
     if (!activeSlot) return;
     if (isArcaneSlot(activeSlot)) {
+      if (channel === "companion") return;
       const maxRank = (item as Arcane).max_rank ?? 0;
-      setArcane(channel, arcaneSlotIndex(activeSlot), { itemId: item.unique_name, rank: maxRank });
+      setArcane(channel, arcaneSlotIndex(activeSlot), { uniqueName: item.unique_name, rank: maxRank });
     } else {
       const maxRank = (item as Mod).stats?.rank ?? 0; // el motor lee 'level'; equipamos a rank máximo
       setMod(channel, getModSlotIndex(activeSlot), {
-        itemId: item.unique_name,
+        uniqueName: item.unique_name,
         level: maxRank,
-        rank: maxRank,
       });
     }
   };
 
   const clear = (uid: string) => {
-    if (isArcaneSlot(uid)) setArcane(channel, arcaneSlotIndex(uid), null);
-    else setMod(channel, getModSlotIndex(uid), null);
+    if (isArcaneSlot(uid)) {
+      if (channel !== "companion") setArcane(channel, arcaneSlotIndex(uid), null);
+    } else setMod(channel, getModSlotIndex(uid), null);
   };
 
   const equippedIdFor = (uid: string): string | null =>
     (isArcaneSlot(uid)
-      ? intention.arcanes?.[channel]?.[arcaneSlotIndex(uid)]?.itemId
-      : intention.mods[channel]?.[getModSlotIndex(uid)]?.itemId) ?? null;
-
+      ? bearer.arcanes?.[arcaneSlotIndex(uid)]?.uniqueName
+      : bearer.mods?.[getModSlotIndex(uid)]?.uniqueName) ?? null;
 
   return (
     <div className="h-full w-full flex flex-col p-6 gap-4 overflow-hidden bg-black/40">
@@ -162,7 +175,7 @@ const UpgradeContent = () => {
         <section className="w-[280px] shrink-0 overflow-y-auto custom-scrollbar">
           <h2 className="text-[11px] uppercase tracking-[0.2em] text-ui-primary/60 mb-2">Slots</h2>
           <div className="flex flex-col gap-1">
-            {SLOT_DEFS.map(({ uid, label }) => {
+            {slotDefs.map(({ uid, label }) => {
               const equipped = equippedIdFor(uid);
               const isActive = activeSlot === uid;
               return (

@@ -1,71 +1,46 @@
+/**
+ * Adaptador de React sobre el store de la Capa A (canal 1, `DC-OQ-ENGINE-10-C`): refleja la build y
+ * la modifica. Las stats y qué ítem participa en cada canal no salen de acá: ver `use-view-model.ts`.
+ */
 import { useSyncExternalStore, createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
-import type { EnsembleIntention, EquipmentChannel, ArchonShardIntent } from '@shared/types/ensemble';
+import type { Scene } from '@shared/types/scene';
 import { ensembleStore } from '@core/intention/ensemble-store';
 
-/**
- * Hook de Consumo: useEnsemble
- * Permite a cualquier componente React suscribirse a la "Intención" actual.
- * Solo causará re-render si la estructura del estado cambia.
- */
-export function useEnsemble(): EnsembleIntention {
-  return useSyncExternalStore(
-    (l) => ensembleStore.subscribe(l),
-    () => ensembleStore.getState()
-  );
+const subscribe = (listener: () => void) => ensembleStore.subscribe(listener);
+const getScene = () => ensembleStore.getState();
+
+/** La build tal como el usuario la declaró. Para las pantallas que editan slots. */
+export function useEnsemble(): Scene {
+  return useSyncExternalStore(subscribe, getScene);
 }
 
-/**
- * Hook de Acciones: useEnsembleActions
- * Expone los métodos para modificar la intención. 
- * Las funciones son estables y no cambian entre renders.
- */
+type StoreAction = 'setItem' | 'setMod' | 'setArcane' | 'setShard' | 'setEvolutionPerk' | 'setActiveProfile' | 'clear';
+
+const actions: Pick<typeof ensembleStore, StoreAction> = {
+  setItem: (...args) => ensembleStore.setItem(...args),
+  setMod: (...args) => ensembleStore.setMod(...args),
+  setArcane: (...args) => ensembleStore.setArcane(...args),
+  setShard: (...args) => ensembleStore.setShard(...args),
+  setEvolutionPerk: (...args) => ensembleStore.setEvolutionPerk(...args),
+  setActiveProfile: (...args) => ensembleStore.setActiveProfile(...args),
+  clear: () => ensembleStore.clear(),
+};
+
+/** Las acciones que modifican la build. Son estables entre renders. */
 export function useEnsembleActions() {
-  return {
-    setItem: (channel: Parameters<typeof ensembleStore.setItem>[0], itemId: string | null) =>
-      ensembleStore.setItem(channel, itemId),
-
-    setItemRank: (channel: Parameters<typeof ensembleStore.setItemRank>[0], rank: number) =>
-      ensembleStore.setItemRank(channel, rank),
-
-    setMod: (channel: string, slotIndex: number, mod: Parameters<typeof ensembleStore.setMod>[2]) =>
-      ensembleStore.setMod(channel, slotIndex, mod),
-
-    setArcane: (channel: string, slotIndex: number, intent: Parameters<typeof ensembleStore.setArcane>[2]) =>
-      ensembleStore.setArcane(channel, slotIndex, intent),
-
-    setShard: (slotIndex: number, intent: ArchonShardIntent | null) =>
-      ensembleStore.setShard(slotIndex, intent),
-
-    setEvolutionPerk: (channel: EquipmentChannel, tier: number, perkId: string | null) =>
-      ensembleStore.setEvolutionPerk(channel, tier, perkId),
-
-    setActiveProfile: (channel: EquipmentChannel, profileId: string) =>
-      ensembleStore.setActiveProfile(channel, profileId),
-
-    clear: () => ensembleStore.clear()
-  };
+  return actions;
 }
-
-// --- Provider (Opcional pero recomendado para consistencia de arquitectura) ---
 
 const EnsembleContext = createContext<typeof ensembleStore | null>(null);
 
 export function EnsembleProvider({ children }: { children: ReactNode }) {
-  return (
-    <EnsembleContext.Provider value={ensembleStore}>
-      {children}
-    </EnsembleContext.Provider>
-  );
+  return <EnsembleContext.Provider value={ensembleStore}>{children}</EnsembleContext.Provider>;
 }
 
-/**
- * Acceso directo al store (para casos avanzados o fuera de hooks)
- */
+/** Acceso directo al store, para usos fuera de los hooks de arriba. */
 export function useEnsembleStore() {
   const context = useContext(EnsembleContext);
-  if (!context) {
-    throw new Error('useEnsembleStore debe usarse dentro de un EnsembleProvider');
-  }
+  if (!context) throw new Error('useEnsembleStore debe usarse dentro de un EnsembleProvider');
   return context;
 }

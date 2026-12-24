@@ -13,11 +13,8 @@ import { useArsenalUiSession } from "@domains/arsenal/state/use-arsenal-ui-sessi
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import type { ArchonShardCatalog } from "@shared/types";
-
-// Las imágenes de shards viven en /assets/archon-shard/ (PascalCase), no en /images/
-// (donde el resolver general busca los ítems). La variante tauforjada antepone "Tauforged".
-const shardImageUrl = (imageName: string, tauforged: boolean): string =>
-  `/assets/archon-shard/${tauforged ? "Tauforged" : ""}${imageName}`;
+import { bearerAt } from "@shared/types/scene-compose";
+import { archonShardImageUrl } from "@lib/image-url";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -29,28 +26,26 @@ function resolveStatLabel(label: string, value: [number, number], tauforged: boo
 
 export default function ArchonShardSelectionView() {
   const { arsenalUi } = useArsenalUiSession();
-  const intention = useEnsemble();
+  const warframe = bearerAt(useEnsemble(), "warframe");
   const { setShard } = useEnsembleActions();
   const navigate = useNavigate();
   const catalog = useCatalog<ArchonShardCatalog>("archon-shards");
 
   const slotIndex = arsenalUi.selectedArchonShardSlotIndex ?? 0;
-  const currentShard = intention.items.warframe.shards?.[slotIndex] ?? {
-    shardType: null,
-    effectId: null,
-    isTauforged: false,
-  };
+  const currentShard = warframe?.shards?.[slotIndex];
 
-  const [selectedType, setSelectedType] = useState<string | null>(currentShard.shardType);
-  const [isTauforged, setIsTauforged] = useState(currentShard.isTauforged);
+  const [selectedType, setSelectedType] = useState<string | null>(currentShard?.uniqueName ?? null);
+  const [isTauforged, setIsTauforged] = useState(currentShard?.isTauforged ?? false);
+
+  if (!warframe) {
+    return <div className="p-8 text-ui-primary/30 text-sm">No hay ningún warframe equipado</div>;
+  }
 
   if (!catalog) {
     return <div className="p-8 text-ui-primary/30 text-sm">Cargando...</div>;
   }
 
-  // type = la CLAVE del catálogo (/Lotus/.../ArchonCrystal*), que es lo que el engine espera
-  // (ShardRepository.resolve hace catalog[shardType]). Antes se pasaba el color
-  // (name.split(' ')[0]) → catalog[color] = undefined → ningún shard aplicaba.
+  // type = la clave del catálogo (/Lotus/.../ArchonCrystal*), que es el `uniqueName` que espera el motor.
   const shardEntries = Object.entries(catalog).map(([key, entry]) => ({
     type: key,
     entry,
@@ -62,7 +57,7 @@ export default function ArchonShardSelectionView() {
 
   function handleSelectStat(effectId: string) {
     if (!selectedType) return;
-    setShard(slotIndex, { shardType: selectedType, effectId, isTauforged });
+    setShard(slotIndex, { uniqueName: selectedType, effectId, isTauforged });
     void navigate("/arsenal");
   }
 
@@ -83,12 +78,12 @@ export default function ArchonShardSelectionView() {
           <div className="text-sm font-semibold text-ui-primary/90">Archon Shard</div>
           <div className="text-[10px] text-ui-primary/30 font-mono">
             Slot {slotIndex + 1} / 5
-            {currentShard.effectId && (
+            {currentShard && (
               <span className="ml-2 text-ui-accent/60">equipado</span>
             )}
           </div>
         </div>
-        {currentShard.effectId && (
+        {currentShard && (
           <Button
             onClick={handleClear}
             className="text-xs text-ui-primary/30 hover:text-red-400/70 transition-colors px-2 py-1 rounded hover:bg-red-400/5"
@@ -111,7 +106,7 @@ export default function ArchonShardSelectionView() {
               className="relative flex h-10 w-10 items-center justify-center rounded border border-ui-primary/10 bg-ui-primary/3 transition-all hover:border-ui-primary/30 data-[active]:border-ui-accent/50 data-[active]:bg-ui-accent/5"
             >
               <img
-                src={shardImageUrl(entry.image_name, isTauforged)}
+                src={archonShardImageUrl(entry.image_name, isTauforged)}
                 alt={entry.name}
                 className="h-6 w-6 object-contain"
                 onError={(e) => {
@@ -149,8 +144,8 @@ export default function ArchonShardSelectionView() {
           <div className="flex flex-col gap-1">
             {activeEntry.stats.map((stat) => {
               const isSelected =
-                currentShard.effectId === stat.id &&
-                currentShard.shardType === selectedType;
+                currentShard?.effectId === stat.id &&
+                currentShard.uniqueName === selectedType;
               return (
                 <Button
                   key={stat.id}

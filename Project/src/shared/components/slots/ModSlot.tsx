@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
-import type { EquipmentChannel } from "@shared/types/ensemble";
+import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { Registry } from "@shared/data/DataRegistry";
 import BaseItemCard from "../items/cards/BaseItemCard";
 
 interface ModSlotProps {
-  channel: EquipmentChannel;
+  channel: LoadoutSlot;
   index: number;
   className?: string;
   isAura?: boolean;
@@ -27,16 +27,16 @@ const ModSlot: React.FC<ModSlotProps> = ({
   isActive,
   onClick,
 }) => {
-  const intention = useEnsemble();
-  const mod = intention.mods[channel]?.[index];
+  const bearer = bearerAt(useEnsemble(), channel);
+  const isArcane = index >= 200;
+  const mod = isArcane ? bearer?.arcanes?.[index - 200] : bearer?.mods?.[index];
 
   const [hydratedMod, setHydratedMod] = useState<any>(null);
 
   useEffect(() => {
     let mounted = true;
-    if (mod?.itemId) {
-      const domain = index >= 200 ? "arcane" : "mod";
-      Registry.getItemById(domain, mod.itemId).then((item) => {
+    if (mod) {
+      Registry.getItemById(isArcane ? "arcane" : "mod", mod.uniqueName).then((item) => {
         if (mounted && item) setHydratedMod(item);
       });
     } else {
@@ -45,7 +45,7 @@ const ModSlot: React.FC<ModSlotProps> = ({
     return () => {
       mounted = false;
     };
-  }, [mod?.itemId, index]);
+  }, [mod, isArcane]);
 
   // Colores de borde basados en si tiene mod o no
   const strokeColor = isActive

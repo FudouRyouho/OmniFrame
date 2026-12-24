@@ -7,6 +7,13 @@ export const resolveLocalImageUrl = (imageName?: string | null): string | undefi
   return `/images/${imageName}`;
 };
 
+/**
+ * Las imágenes de shards viven en `/assets/archon-shard/`, no en `/images/`. La variante tauforjada
+ * antepone "Tauforged".
+ */
+export const archonShardImageUrl = (imageName: string, isTauforged: boolean): string =>
+  `/assets/archon-shard/${isTauforged ? "Tauforged" : ""}${imageName}`;
+
 type WithImageFields = {
   image_name?: string | null;
   image?: string | null;

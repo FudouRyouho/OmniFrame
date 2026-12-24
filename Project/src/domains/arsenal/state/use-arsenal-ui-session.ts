@@ -6,7 +6,7 @@
  * Store module-level porque el dato tiene vida cross-route: lo escribe ArsenalView
  * y lo lee ArchonShardSelectionView tras navegar.
  * Hoy: slot de archon shard seleccionado. Los shards en sí viven en EnsembleStore
- * (EnsembleIntention.items.warframe.shards).
+ * (en el warframe de la `Scene`).
  */
 
 import { useMemo, useSyncExternalStore } from "react";

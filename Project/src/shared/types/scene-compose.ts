@@ -116,3 +116,52 @@ export function withAbilities(p: PlayerIntent, abilities: AbilityIntent[]): Play
 export function withShards(p: PlayerIntent, shards: ShardIntent[]): PlayerIntent {
   return mapBearer(p, 'warframe' as BearerSlot<typeof p>, b => ({ ...b, shards } as WarframeIntent));
 }
+
+// ─── El loadout a pie, por canal ────────────────────────────────────────────────────────
+
+type OnFootIntent = Extract<PlayerIntent, { kind: 'onfoot' }>;
+
+/** Qué portador vive en cada canal que el jugador a pie equipa. */
+export interface LoadoutBearers {
+  warframe: WarframeIntent;
+  companion: CompanionIntent;
+  primary: WeaponIntent;
+  secondary: WeaponIntent;
+  melee: WeaponIntent;
+  /** Se nombra como canal y se guarda adentro del compañero: sin él no existe. */
+  companion_weapon: WeaponIntent;
+}
+
+export type LoadoutSlot = keyof LoadoutBearers;
+export type LoadoutWeaponSlot = Exclude<LoadoutSlot, 'warframe' | 'companion'>;
+
+/** El portador de un canal del jugador, o `undefined` si está vacío. */
+export function bearerAt<S extends LoadoutSlot>(s: Scene, slot: S): LoadoutBearers[S] | undefined {
+  const p = player(s);
+  if (p.kind !== 'onfoot') return undefined;
+  const bearer = slot === 'companion_weapon' ? p.companion?.weapon : readBearer(p, slot as BearerSlot<OnFootIntent>);
+  return bearer as LoadoutBearers[S] | undefined;
+}
+
+/** Escribe el portador de un canal del jugador, o lo quita con `null`. No muta la escena. */
+export function writeLoadoutBearer<S extends LoadoutSlot>(s: Scene, slot: S, bearer: LoadoutBearers[S] | null): Scene {
+  return onPlayer(s, (p) => {
+    if (p.kind !== 'onfoot') throw new Error(`[escena] el loadout a pie no aplica a "${p.kind}".`);
+    if (slot === 'companion_weapon') {
+      if (!p.companion) throw new Error('[escena] un arma de compañero necesita un compañero equipado.');
+      const companion: CompanionIntent = { ...p.companion };
+      if (bearer) companion.weapon = bearer;
+      else delete companion.weapon;
+      return { ...p, companion };
+    }
+    if (bearer) return writeBearer(p, slot as BearerSlot<OnFootIntent>, bearer);
+    if (isWeaponSlot(slot)) {
+      const weapons = { ...p.weapons };
+      delete weapons[slot];
+      return { ...p, weapons };
+    }
+    const next = { ...p };
+    delete next[slot as 'warframe' | 'companion'];
+    return next;
+  });
+}

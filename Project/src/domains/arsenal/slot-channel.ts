@@ -2,27 +2,19 @@
  * @domain Arsenal / Slot ↔ Channel
  * @status activo
  *
- * SSoT del mapeo entre los IDs de slot de la UI del Arsenal (`primary_weapon`, …)
- * y los canales del EnsembleStore (`primary`, …). Consumido por ArsenalView
- * (hidratación + equip) y UpgradeView (lookup de la entidad activa). No duplicar:
- * un consumidor que se arme su propio mapa diverge (drift) — fue el bug del
- * channel routing de UpgradeView, cerrado al centralizar acá.
+ * SSoT del mapeo entre los IDs de slot de la UI del Arsenal (`primary_weapon`, …) y los canales de la
+ * build (`primary`, …). No duplicar: un consumidor que se arme su propio mapa diverge.
+ *
+ * Un slot ausente no se puede equipar todavía. Archwing, archgun y necramech faltan porque el motor
+ * no carga sus datasets.
  */
-import type { EquipmentChannel } from "@shared/types/ensemble";
+import type { LoadoutSlot } from "@shared/types/scene-compose";
 
-export interface SlotChannelConfig {
-  channel: EquipmentChannel;
-  domain: string;
-}
-
-export const SLOT_TO_ENSEMBLE_CHANNEL: Record<string, SlotChannelConfig> = {
-  warframe: { channel: "warframe", domain: "warframe" },
-  primary_weapon: { channel: "primary", domain: "weapon" },
-  secondary_weapon: { channel: "secondary", domain: "weapon" },
-  melee_weapon: { channel: "melee", domain: "weapon" },
-  companion: { channel: "companion", domain: "companion" },
-  companionWeapon: { channel: "companion_weapon", domain: "weapon" }, // o companion-weapon según el data registry
-  archwing: { channel: "archwing", domain: "vehicle" },
-  archgun: { channel: "archgun", domain: "archwing-weapon" },
-  necramech: { channel: "necramech", domain: "vehicle" },
+export const SLOT_TO_ENSEMBLE_CHANNEL: Partial<Record<string, LoadoutSlot>> = {
+  warframe: "warframe",
+  primary_weapon: "primary",
+  secondary_weapon: "secondary",
+  melee_weapon: "melee",
+  companion: "companion",
+  companionWeapon: "companion_weapon",
 };

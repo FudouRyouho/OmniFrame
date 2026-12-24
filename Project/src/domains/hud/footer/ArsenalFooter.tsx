@@ -1,5 +1,8 @@
+import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { countActiveChannels } from "@shared/view-model";
+
 const ArsenalFooter = () => {
-	const active_channel_count = 0; // Stub
+	const active_channel_count = countActiveChannels(useViewModel().entities);
 	const label = `Arsenal / ${active_channel_count} canales activos`;
 
 	return (
