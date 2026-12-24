@@ -15,9 +15,7 @@ import ArchonShardSelectionView from "@domains/arsenal/archon-shards/ArchonShard
 import IncarnonView from "@domains/arsenal/incarnon/IncarnonView";
 import UpgradeView from "@domains/arsenal/view/UpgradeView";
 import ProfileView from "@domains/profile/ProfileView";
-import WarframeDetailView from "@shared/components/items/specs/WarframeDetailView";
-import WeaponDetailView from "@shared/components/items/specs/WeaponDetailView";
-import CompanionDetailView from "@shared/components/items/specs/CompanionDetailView";
+import ItemDetailView from "@domains/equipment/detail/ItemDetailView";
 import ArchwingWeaponDetailView from "@shared/components/items/specs/ArchwingWeaponDetailView";
 import ModDetailView from "@shared/components/items/specs/ModDetailView";
 import ArcaneDetailView from "@shared/components/items/specs/ArcaneDetailView";
@@ -74,12 +72,12 @@ export default function App() {
           {/* Rutas de detalle */}
           <Route
             path="warframes/:uniqueName"
-            element={<WarframeDetailView />}
+            element={<ItemDetailView domain="warframe" />}
           />
-          <Route path="weapons/:uniqueName" element={<WeaponDetailView />} />
+          <Route path="weapons/:uniqueName" element={<ItemDetailView domain="weapon" />} />
           <Route
             path="companions/:uniqueName"
-            element={<CompanionDetailView />}
+            element={<ItemDetailView domain="companion" />}
           />
           <Route path="vehicles/:uniqueName" element={<VehicleDetailView />} />
           <Route

@@ -1,6 +1,7 @@
 import React from "react";
 import { IconDamageType } from "@lib/presentation/icons/IconDamageType";
-import { resolveDamageTypeTag } from "@shared/types";
+import { resolveDamageTypeTag, type DamageType } from "@shared/types";
+import { getDamageLabels } from "@lib/i18n/damage-labels";
 
 /**
  * FormattedText — parsea texto con tags DT_* y los reemplaza por IconDamageType.
@@ -17,6 +18,12 @@ interface FormattedTextProps {
   className?: string;
   showLabel?: boolean;
 }
+
+/** Casi todo el texto del juego ya escribe el nombre después del tag; los overrides propios, no. */
+const isNamedNext = (type: DamageType, next: string) => {
+  const label = getDamageLabels()[type as keyof ReturnType<typeof getDamageLabels>];
+  return !!label && next.trimStart().toLowerCase().startsWith(label.toLowerCase());
+};
 
 export const FormattedText: React.FC<FormattedTextProps> = ({
   text,
@@ -47,7 +54,7 @@ export const FormattedText: React.FC<FormattedTextProps> = ({
           key={match.index}
           value={iconKey}
           variant={variant}
-          showLabel={showLabel}
+          showLabel={showLabel && !isNamedNext(iconKey, text.slice(regex.lastIndex))}
         />,
       );
     } else {

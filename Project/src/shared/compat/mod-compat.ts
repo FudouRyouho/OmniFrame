@@ -51,7 +51,7 @@ function modClasses(slot: LoadoutSlot, item: BaseItem): string[] {
 }
 
 /** `Latron` vale para `Latron Prime`; `Bronco` no vale para `Akbronco`. */
-const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
+export const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
 
 export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean {
   const compat = mod.compat_name;

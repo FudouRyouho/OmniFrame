@@ -16,7 +16,7 @@ import CustomPopover from "@shared/components/CustomPopover";
 import UnavailableHint, { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { toStatEntries } from "@lib/format/stat-entry";
 import { archonShardImageUrl } from "@lib/image-url";
-import AbilityBar from "../AbilityBar";
+import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import SocketFrame from "./SocketFrame";
 import { resolveStatLabel } from "./stat-label";
 

@@ -6,7 +6,7 @@ import { getDamageLabels } from "@lib/i18n/damage-labels";
 export interface BaseStat {
   label: string;
   value: string;
-  damageType?: DamageType;
+  damageTypes?: DamageType[];
 }
 
 export interface BaseStatGroup {
@@ -69,7 +69,7 @@ function attackGroups(item: Armed, index: number): BaseStatGroup[] {
         { label: `Status${each}`, value: pct(attack.status_chance ?? 0) },
         ...damage.map(({ type, value }) => {
           const damageType = getDamageTypeDefinition(type)?.key;
-          return { label: (damageType && labels[damageType as keyof typeof labels]) ?? type, value: num(value, 1), damageType };
+          return { label: (damageType && labels[damageType as keyof typeof labels]) ?? type, value: num(value, 1), damageTypes: damageType && [damageType] };
         }),
         { label: "Total", value: num(total, 1) },
       ],

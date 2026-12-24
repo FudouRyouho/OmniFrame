@@ -122,13 +122,13 @@
   margin-top: 18px;
 }
 
-.wf-tip .wf-stats dt {
+:is(.wf-tip, .wf-detail) .wf-stats dt {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.wf-tip .wf-stats dt img {
+:is(.wf-tip, .wf-detail) .wf-stats dt img {
   width: 20px;
   height: 20px;
   object-fit: contain;
