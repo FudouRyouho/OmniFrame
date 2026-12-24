@@ -161,10 +161,13 @@
   right: calc(-10 * var(--s));
   font-size: max(13px, 20 * var(--s));
   line-height: 1.1;
+  width: fit-content;
+  margin-inline: auto;
+  padding: calc(3 * var(--s)) calc(8 * var(--s));
   text-align: center;
   text-wrap: balance;
   color: var(--ui-accent);
-  text-shadow: 0 0 5px var(--ui-bg), 0 0 5px var(--ui-bg), 0 0 5px var(--ui-bg);
+  background: color-mix(in srgb, var(--ui-bg) 82%, transparent);
 }
 
 .wf-socket[data-empty] > span {
