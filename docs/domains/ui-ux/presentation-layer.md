@@ -4,7 +4,7 @@ Rol: "Mapa del borde de salida (información/datos → píxeles) y diagnóstico 
 Impacto_ID: "UI-UX-Presentation"
 Fidelidad_Fisica: "Project/src/lib/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-07-29"
+Fecha_de_actualizacion: "2026-12-24"
 Dependencias:
   - "docs/semantic/upgrade-tokens.md"
   - "docs/governance/open-questions.md"
@@ -12,107 +12,71 @@ Dependencias:
 
 # Presentation Layer (borde de salida)
 
-> **Estado real:** hay **dos rutas** distintas al sumidero, y el
-> plano de formateo (`lib/*`) **no consume el SSoT semántico**. Lo abierto vive en las OQ; este
-> doc solo mapea lo que **es**.
->
-> La **ruta información** ya está saneada en su lado de
-> vocabulario. El leak β murió (el motor ya no importa `lib/presentation`; el nodo es puro;
-> `project()` adjunta `unit`+`category` por lookup keyed en el token D-6). `attribute-registry` es
-> `Partial<Record<Upgrade, PresentationMeta>>` keyed por token, sin `label` (la label es i18n).
-> Los síntomas 1/2/5 abajo están **RESUELTOS**; el trazo se conserva como historia. Sigue abierto el
-> plano numérico (síntoma 4) y la convergencia con la **ruta catálogo** (`stat-labels`).
+> **Estado real:** las pantallas muestran stats por **dos rutas**: la del motor y la del catálogo. Cada una
+> tiene su proyector y su tabla. Si deben converger es `OQ-DATA-10`; este doc sólo mapea lo que **es**.
 
-## Topología: dos rutas, un sumidero
-
-La UI recibe el mismo concepto (ej. `crit chance`) por **dos caminos distintos**, que hoy no
-comparten formateo. El sumidero de render es único (`StatPanel` → `StatRow`); el fork está
-**aguas arriba**, en cómo se proyecta a `StatEntry`.
+## Topología: tres fuentes, un borde
 
 ```
 RUTA INFORMACIÓN (atraviesa el motor):
-  0 → A → B → C → D (project, contrato neutro) → [formateo inline ad-hoc] → StatPanel
+  0 → A → B → C → D (project, contrato neutro) → toStatEntries → StatTable
 
-RUTA CHROME (no toca el motor):
-  0 (DataRegistry) ──────────────────────────────► UI  (nombre/imagen/desc/íconos)
+RUTA CATÁLOGO (valores base, sin build):
+  0 (DataRegistry) → baseStatGroups / abilityEntries → BaseStatTable
+
+RUTA CHROME (nombre, imagen, descripción, íconos):
+  0 (DataRegistry) ──────────────────────────────► UI
 ```
 
-Es el par espejo de "0" (borde de entrada, `OQ-DATA-9`): así como 0 es un puerto con dos
-proyecciones, la salida es un sumidero con dos fuentes (info reactiva de C/D + chrome estático de
-0). Esa confluencia se propuso como una **Capa E** intermedia y se **descartó** (`DC-OQ-ENGINE-10`):
-la resuelve la UI leyendo D (info) + 0 (chrome) directo, sin capa entre medio — es el estado de hoy,
-no un pendiente.
+Es el par espejo de "0" (borde de entrada, `OQ-DATA-9`). La confluencia de información y chrome la resuelve
+la UI leyendo D y 0 directo: una capa intermedia (**Capa E**) está descartada (`DC-OQ-ENGINE-10`).
 
-## Trazo real verificado — `crit chance` de un arma (ruta información)
+## Trazo — `crit chance` de un arma (ruta información)
 
 | Estrato | Archivo / función | Qué hace |
 | :--- | :--- | :--- |
-| **0** | `core/engine/resolve/hydration/ItemRepository.ts:68` `getDNA()` | escribe el token canónico `WEAPON_ADD_CRIT_CHANCE = crit_chance × 100` |
-| **C1** | `core/engine/resolve/hydration/StaticHydrator.ts` `createBaseEntity` | crea el `AttributeNode` **puro** — sin metadata de presentación (leak β muerto) |
+| **0** | `core/engine/resolve/hydration/ItemRepository.ts` `getDNA()` | escribe el token canónico `WEAPON_ADD_CRIT_CHANCE = crit_chance × 100` |
+| **C1** | `core/engine/resolve/hydration/StaticHydrator.ts` `createBaseEntity` | crea el `AttributeNode` **puro**, sin metadata de presentación |
 | **C** | `core/engine/formulas/weapon/weapon-crit.ts` | resuelve `node.final` |
-| **D** | `core/engine/output/consume.ts` `snapshot()` → `shared/view-model/index.ts:51` `project()` | tira los 4 buckets; adjunta `unit`+`category` por lookup → `{ id, value: final, unit, category }` (`StatViewModel` = contrato **neutro**) |
-| **D1** | `providers/Ensemble/use-view-model.ts:23` `useViewModel` | binding reactivo |
-| **(E)** | **no existe** — inline en `domains/arsenal/view/UpgradeView.tsx:69-74` | `label = id.replace(/_/g," ").toUpperCase()`; `value = final.toFixed(1)+unit` |
-| **UI** | `shared/components/items/specs/StatPanel.tsx` | render |
+| **D** | `shared/view-model/index.ts` `project()` | tira los 4 buckets; adjunta `unit`+`category` por lookup → `{ id, value, unit, category }` (`StatViewModel` = contrato **neutro**, sin label) |
+| **D1** | `providers/Ensemble/use-view-model.ts` `useViewModel` | binding reactivo |
+| **Borde** | `lib/format/stat-entry.ts` `toStatEntries` | adjunta la label y formatea el valor según su unidad |
+| **UI** | `shared/components/items/specs/StatTable.tsx` | render |
 
-Mismo `crit chance` por la **ruta catálogo** (sin motor): `lib/item-details.ts:50` (`getAttackStats`)
-lee `attack.crit_chance` crudo, formatea con `Intl('es-ES')` + `pct(v×100)`, label desde
-`lib/i18n/stat-labels.ts:46`.
+El mismo dato por la **ruta catálogo** (sin motor): `lib/format/base-stats.ts` `baseStatGroups` lee
+`attack.crit_chance`, lo redondea y escribe la label; lo dibuja `BaseStatTable`.
 
-## Diagnóstico central: el formateo no consume el SSoT semántico
+## Dónde está cada vocabulario
 
-El proyecto **sí tiene** un SSoT de vocabulario — [upgrade-tokens.md](../../semantic/upgrade-tokens.md)
-(taxonomía D-6, `WEAPON_ADD_CRIT_CHANCE`, etc.), fidelidad → `shared/types/modifier.ts`. **El motor
-(C\*) lo consume directo.** El plano de formateo (`lib/*`) **no** — nació antes del SSoT y mantiene
-vocabularios humanos divergentes. Resultado: tres tablas para el mismo stat, **ninguna es fuente**:
-
-| Fuente | Keyed por | Label de crit chance | Unit |
+| Fuente | Keyed por | Label de crit chance | Quién la usa |
 | :--- | :--- | :--- | :--- |
-| `lib/presentation/attribute-registry.ts` | **tokens D-6** | (label fuera del dict) | `%` |
-| `lib/i18n/stat-labels.ts` | claves de catálogo (`crit_chance`) | `"CRIT CHANCE"` | (implícito en formateador) |
-| inline en `UpgradeView.tsx` | id de engine, des-slugificado | `"WEAPON ADD CRIT CHANCE"` | el `unit` del nodo |
+| `lib/format/stat-presentation.ts` | **tokens D-6** ([upgrade-tokens.md](../../semantic/upgrade-tokens.md)) | `CRIT CHANCE` | la ruta información |
+| `lib/format/base-stats.ts` | campos del catálogo | `Critical Chance` | la ruta catálogo: `ItemTip` y el detalle |
+| `lib/i18n/stat-labels.ts` | claves de catálogo (`crit_chance`) | `CRIT CHANCE` | `lib/item-details.ts`, que no alcanza ninguna pantalla |
 
-### Síntomas que esto produce
-
-1. **Dos convenciones numéricas** para la misma cifra: catálogo `Intl('es-ES')` → `"25%"`;
-   engine `toFixed(1)` → `"25.0"`. Labels en inglés + números en locale `es-ES`. **(ABIERTO — OQ-DATA-10.)**
-2. **`project()` no reenvía la label — y es correcto.** La label NO es del contrato neutro: es i18n
-   (`stat-labels`) y se compone en el borde; `project()` adjunta `unit`+`category` (meta estructural).
-   Lo que falta es que `UpgradeView` deje su label inline y consuma i18n por el token.
-
-Tres síntomas de esta misma familia **ya no ocurren**, porque el registry está keyed por token D-6 y
-el motor no lo consume: el leak β roto (`StaticHydrator` pedía metadata contra claves que no existían
-y caía al fallback en silencio), la unidad perdida en el número (`25.0` sin `%`, categoría `utility`)
-y la dependencia invertida motor→`lib/presentation`.
-
-### La excepción que confirma la regla
-
-`FormattedText` (tags `DT_*` → ícono) **sí** está anclado al SSoT semántico (`damage-types.md` vía
-los tags `<DT_SLASH>`…) y por eso es la única pieza de `lib/*` genuinamente compartida y sana. El
-resto del plano de formateo está desconectado del vocabulario canónico.
+`FormattedText` (tags `DT_*` → ícono) está anclado a `damage-types.md` y lo comparten las tres rutas. Escribe
+el nombre del daño sólo si el texto no lo trae después del tag.
 
 ## Forma del plano (lo que es hoy)
 
 Todo `lib/*` es el **plano de formateo** (utilidad ortogonal, espejo de "0" en la entrada —
 `DC-OQ-ENGINE-10-A`), no un eslabón de la cadena. Piezas:
 
-- `lib/i18n/` — tablas de labels/nombres fijos (`stat-labels`, `damage-labels`). Vocabulario catálogo.
-- `lib/presentation/attribute-registry.ts` — `category`+`unit` keyed por token D-6 (`Partial<Record<Upgrade>>`, sin label). Consumido por `project()` en el borde, no por el motor.
-- `lib/presentation/FormattedText.tsx` + `icons/` — tags semánticos → íconos (anclado a semantic, sano).
-- `lib/item-details.ts` — proyector → `StatEntry[]` de la ruta catálogo (~13 consumidores, vivo).
+- `lib/format/stat-presentation.ts` — label, `category` y `unit` keyed por token D-6. Lo consumen `project()` y `toStatEntries`, no el motor.
+- `lib/format/stat-entry.ts` · `stat-groups.ts` — del contrato neutro a filas y grupos de `StatTable`.
+- `lib/format/base-stats.ts` — stats base de un ítem del catálogo, por ataque.
+- `lib/ability-entries.ts` — pasiva y habilidades de un warframe: nombre, texto, ícono y números base.
+- `lib/presentation/FormattedText.tsx` + `icons/` — tags semánticos → íconos.
+- `lib/i18n/` — tablas de labels e íconos fijos (`damage-labels`, `faction-icons`, `stat-labels`, `category-icons`).
+- `lib/item-details.ts` — proyector anterior de la ruta catálogo. Sólo lo usan `item-details-panel`, `item-details-popover` y `mod-details-popover`, que no monta ninguna pantalla.
 - `lib/image-url.ts` — straddlea dos bordes (chrome de entrada + URL display de salida); ver `OQ-DATA-10`.
 
 ## Lo abierto (no se decide acá)
 
-- **`OQ-DATA-10`** — la suite de presentación como SSoT del borde de salida (las 3 tablas → una;
-  las 2/4 convenciones numéricas → una). **DIFERIDO** por function-first.
-- **Capa E — DESCARTADA** (`DC-OQ-ENGINE-10`): la confluencia info+chrome no es una capa; la resuelve
-  la UI leyendo D + 0 directo. El estrato `lib/format` que E iba a consumir sigue vivo como utilidad
-  (`DC-OQ-ENGINE-10-A`), con `attribute-registry` keyed por tokens D-6 y desenchufado del motor. El
-  payload de métricas de salida ya cristalizó (`CombatMetrics`, `DC-OQ-ENGINE-8`); el rename
-  residual de `ViewModelContract` (cut C→D display) queda diferido, bajo valor.
-- **`OQ-DATA-13`** — render de íconos de habilidad/shard duplicado (ruta chrome sin SSoT).
+- **`OQ-DATA-10`** — si las dos rutas de stats convergen a un proyector único.
+- **`OQ-DATA-13`** — el ícono de una categoría no tiene fuente única.
 
-**Estado UI-local** (slot seleccionado, hover, nav): **no participa del flujo del dato** — es
-selector de *qué entidad/lista proyectar* (`UpgradeView.tsx:60-64`), ortogonal. No es entrada de E
-ni de D. Ver `OQ-UI-2`.
+El rename de `ViewModelContract` (cut C→D display) queda diferido, bajo valor.
+
+**Estado UI-local** (slot seleccionado, hover, nav): **no participa del flujo del dato** — es selector de
+*qué entidad/lista proyectar*, ortogonal. No es entrada de D. Ver `OQ-UI-2`.
