@@ -4,7 +4,7 @@ Rol: "Status operativo del dominio ui-ux — pulso por code-domain + mapas cross
 Impacto_ID: "UI-UX-Status"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-16"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-24"
 Dependencias:
   - "./workflow.md"
   - "./decisions.md"
@@ -27,7 +27,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ## 1. Status por dominio
 
 ### 1.1 Arsenal — **STUB** · `OQ-UI-2`
-- **C0:** STUB (`@status stub`); `UpgradeView` sin diseño definido. Mirror function-first, no spec.
+- **C0:** STUB, salvo `UpgradeView`, que copia el reparto de la pantalla del juego (`references/visual/screenshots/upgrade.*.png`). Sin construir: capacidad, polaridad de los slots, configs A/B/C, stance y arrastrar mods.
 - **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
 - **Eje-2 (presentación):** `SLOT_DEFINITIONS` = chrome **3-ejes-fusionado de V1** (→ **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
 
@@ -54,7 +54,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ### 1.6 Shared / Presentación — eje-2 transversal (no es un 6º dominio, es el destino)
 - ~33 componentes **paralelos por kind** (cards/views/detail-views/popovers, 7-8 c/u). **Corpus propio:** [`./presentation-layer.md`](./presentation-layer.md) + `OQ-DATA-10/-13`.
 - **Sumidero sano:** `StatPanel` + el proyector único (`toStatEntries`/`getModStats`/`getAttackStats` → `StatEntry[]`). **Adopción inconsistente:** las route-detail-views son mayormente **stubs** que bypassean el proyector (hand-roll + formateo inline); los popovers repiten el shell ×7 + 5/7 hand-rollean stats.
-- **`mod-visual` forkeado** (`ModCard` vs `ModFrameVisual`, 2 medio-implementaciones) → subsistema de diseño **diferido**, dirección = colapsar a UN genérico + composición-por-interacción (precedente `BaseItemCard`). Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
+- **Carta de mod:** un solo componente (`ModCard`), contraída o expandida; sus reglas de dato viven en `lib/mod-card.ts` y sus medidas en `styles/mods.css`. El slot vacío es `ModSlot`. Los arcanos usan `BaseItemCard` hasta tener diseño propio. Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
 - **`ability-popover` huérfano** (0 imports) pero **con uso planeado** (hover sobre el icono de habilidad en `/equipment/warframes/*`, `/arsenal/*`) → **KEEP + WIRE** (no purgar).
 - **Primitivos sanos** (referencias "cómo debería verse"): `ItemsGrid` (grid + virtualización), `CustomPopover` (wrapper Tippy lazy), `Stage` (Transition wrapper).
 
@@ -84,10 +84,7 @@ Es un **monolito de refactor** con sub-estructura por gate:
 ### 2.2 Inventario de deshonestidad + higiene (§E)
 
 La deuda **presente** real de la UI no es dead-code para purgar — es **deshonestidad** (lo que `U-4` nombra):
-- **False-affordances** → volver honesto al tocar: `ModCard` (`disabled // for test card`, `pointer-events-none`).
-- **Dead-code / rama muerta en `mod-visual`** (`ModFrameVisual` fusion-stars `i<10?cyan:gray`, hardcodes `"Rifle"`/`"Warframe"`) → mueren con el rewrite del genérico (no fix separado).
 - **Comentarios stale (M6)** que mienten ubicación/wiring (`ProfileView`, `BaseItemCard` "domains/equipment"→`@shared`, `vehicle-popover` "se integrará ability-popover") → barrer (Pasada D).
-- **`ModSlot` `index>=200?"arcane":"mod"`** (número mágico) → familia **id-mismatch UI↔engine**.
 
 ### 2.3 Referencias positivas ("cómo debería verse")
 `OmniToolbar` (chrome data-driven), footer config-by-discriminator (HD6), `ShellProvider` resolver puro (HD7), `ItemsGrid`/`CustomPopover`/`Stage` (primitivos compartidos sanos).

@@ -19,8 +19,8 @@ const ModsView = ({ items, isLoading, onClick, ...props }: ModsViewProps) => {
         items={items}
         isLoading={isLoading}
         onClick={(item) => onClick(item as Mod)}
-        rowAspectRatio={0.5}
-        virtualized={false}
+        rowAspectRatio={146 / 262}
+        layout={{ minColumnWidth: 220, gap: 20, containerClassName: "p-4 overflow-x-hidden" }}
         renderItem={(item) => (
           <ModCard
             key={item.id}

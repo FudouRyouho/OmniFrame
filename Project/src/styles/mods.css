@@ -1,402 +1,515 @@
-/* En index.css o mods.css */
-.wfic {
-  font-family: var(--font-wf-icons) !important;
-  font-style: normal;
-  speak: none;
+/*
+ * Carta y slot de mod. Las medidas son las del lienzo de `references/visual/canvas.md` (333×439):
+ * `--u` es una unidad de ese lienzo, así que cambiarla escala la pieza entera.
+ */
+
+/* ─── Contenedor de la carta contraída ─── */
+.omni-mod-cell,
+.omni-slot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 262 / 146;
+  container-type: inline-size;
 }
 
-.omni-mod-container {
-  width: var(--mod-w);
-  height: var(--mod-h);
-  position: relative; /* Lienzo base */
-  /* ELIMINAR: padding, display: flex, box-sizing */
+.omni-mod-cell {
+  outline: none;
 }
 
-.omni-mod {
-  position: absolute; /* Para poder usar coordenadas exactas */
-  top: 21px; /* Y: 21 */
-  left: 20px; /* X: 20 */
-  right: 20px;
-  bottom: 20px;
-  z-index: 10;
+.omni-mod-cell > .omni-mod {
+  --u: calc(100cqw / 262);
+  position: absolute;
+  left: calc(-36*var(--u));
+  top: calc(-38*var(--u));
+  pointer-events: none;
+}
+
+.omni-mod-cell.is-disabled {
+  cursor: not-allowed;
+}
+
+.omni-mod-cell:is([aria-pressed="true"], :focus-visible) .omni-mod__body {
+  box-shadow: 0 0 0 2px var(--color-ui-accent);
+}
+
+.omni-mod-popover {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* Para tu lógica Bottom-Up */
+  align-items: center;
 }
 
-/* --- Mod Card Pseudo-elements (Frames, Borders, Effects) --- */
-/* Cada elemento es una capa exacta sobre el lienzo de 333x439 */
-.omni-mod-container:after,
-.omni-mod-container:before {
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  width: auto;
-  z-index: 12;
-}
-.omni-mod-container:before {
-  top: 0;
-  aspect-ratio: 333 / 175;
-  background-position: center top;
-}
-.omni-mod-container:after {
-  bottom: 0;
-  aspect-ratio: 333 / 159;
-  background-position: center bottom;
+/* ─── Carta ─── */
+.omni-mod {
+  --u: 1px;
+  --star: #8fdcff;
+  position: relative;
+  width: calc(333*var(--u));
+  height: calc(200*var(--u));
+  color: var(--ink);
+  font-family: var(--font-roboto);
+  font-stretch: 88%;
+  text-align: center;
 }
 
-/* Mod Side Borders (Glows) */
-.omni-mod__border:after,
-.omni-mod__border:before {
-  background-size: 100% 100%;
-  content: "";
-  height: 100%;
+.omni-mod[data-expanded] {
+  height: calc(439*var(--u));
+}
+
+.omni-mod__body {
   position: absolute;
-  top: 0;
-  transform: scaleY(0);
-  visibility: hidden;
-  transition: visibility 0s linear 0.06s;
+  inset: calc(50*var(--u)) calc(44*var(--u)) calc(51*var(--u));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--background) center / calc(333*var(--u)) calc(439*var(--u)) #0b0d0e;
+}
+
+.omni-mod__art {
+  position: absolute;
+  inset: 0;
+  filter: grayscale(0.9) brightness(0.38);
+}
+
+.omni-mod__art img {
+  position: absolute;
   width: 100%;
-  z-index: 13;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
-.omni-mod__border:before {
-  transform: scale(-1, 0);
-  /* X:44px (44/333 = 13.2%) */
-  left: 13.2%;
-}
-.omni-mod__border:after {
-  /* X:290px (o simétrico a 44px del borde derecho) */
-  right: 13.2%;
+.omni-mod:not([data-expanded]) .omni-mod__body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 70% at 50% 55%, transparent 20%, var(--tint));
+  mix-blend-mode: screen;
+  opacity: 0.5;
 }
 
-/* Hover: reveal side borders */
-[data-hover] .omni-mod__border:before {
-  visibility: visible;
+.omni-mod__text {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: calc(26*var(--u)) calc(10*var(--u)) 0;
+  font-size: calc(18*var(--u));
+  line-height: 1.12;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+
+.omni-mod__name {
+  font-size: calc(24*var(--u));
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.omni-mod[data-expanded] .omni-mod__art {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-height: calc(64*var(--u));
+  filter: none;
+  mask: linear-gradient(#000 calc(100% - calc(16*var(--u))), transparent);
+}
+
+.omni-mod[data-expanded] .omni-mod__text {
+  position: relative;
+  inset: auto;
+  display: block;
+  padding: calc(2*var(--u)) calc(12*var(--u)) calc(42*var(--u));
+}
+
+.omni-mod[data-expanded] .omni-mod__name {
+  margin-bottom: calc(2*var(--u));
+}
+
+.omni-mod__text hr {
+  margin: calc(9*var(--u)) calc(10*var(--u));
+  border: 0;
+  border-top: calc(2*var(--u)) solid currentColor;
+}
+
+.omni-mod__frame-top,
+.omni-mod__frame-bottom {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  width: calc(333*var(--u));
+  background: center / 100% 100% no-repeat;
+}
+
+.omni-mod__frame-top {
+  top: 0;
+  height: calc(175*var(--u));
+  background-image: var(--frame-top);
+}
+
+.omni-mod__frame-bottom {
+  bottom: 0;
+  height: calc(159*var(--u));
+  background-image: var(--frame-bottom);
+}
+
+.omni-mod__light {
+  position: absolute;
+  z-index: 4;
+  top: calc(52*var(--u));
+  bottom: calc(60*var(--u));
+  right: calc(34*var(--u));
+  width: calc(16*var(--u));
+  background: var(--light) center / 100% 100% no-repeat;
+}
+
+.omni-mod__light + .omni-mod__light {
+  right: auto;
+  left: calc(34*var(--u));
   transform: scaleX(-1);
 }
-[data-hover] .omni-mod__border:after {
-  visibility: visible;
-  transform: scale(1);
-}
 
-/* Mod Image Overlay/Glow */
-.omni-mod__image:after {
-  content: "";
-  bottom: 0;
-  left: 0;
-  top: 0;
-  right: 0;
+.omni-mod__drain {
   position: absolute;
-  opacity: 1;
-  transition-duration: 0.12s;
-  transition-timing-function: ease;
-  transition-property: opacity;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.omni-mod-container[data-hover] .omni-mod .omni-mod__image:after {
-  opacity: 0.4;
-  transition: box-shadow 0.12s ease;
-}
-
-/* Mod Drain & Polarity background */
-.omni-mod__drain:after,
-.omni-mod__drain:before {
-  content: "";
-  background: rgba(0, 0, 0, 0.6);
-  border-top: 1px solid;
-  z-index: -2;
-  position: absolute;
-}
-.omni-mod__drain:before {
-  border-left: 1px solid;
-  height: 1.1rem;
-  left: -0.6rem;
-  right: -1rem;
-  top: 0.2rem;
-  transform: rotate(-45deg);
-  width: 1.1rem;
-}
-.omni-mod__drain:after {
-  border-bottom: 1px solid;
-  height: 1.5rem;
-  right: 0;
-  top: 0;
-  width: 100%;
-}
-
-/* Compatibility Tab (Lower) */
-.compatibility:after {
-  content: "";
-  position: absolute;
-  /* Llenamos todo el ancho que nos da el wrapper (de slider a slider) */
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  background-size: 100% 100%;
-  z-index: -1; /* Para que el texto ("RIFLE", etc.) quede por encima */
-}
-
-/* Fusion Stars Glow/Line (Max Rank) */
-.omni-mod__fusion--max:after {
-  content: "";
-  background: #a6e6ff;
-  filter: drop-shadow(0 0 0.2rem #a6e6ff);
-  height: 1px;
-  left: 0;
-  opacity: 0.8;
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-}
-
-/* --- Rarity Specific Pseudo-elements --- */
-
-/* common */
-.omni-mod-container[data-hover][data-common] .omni-mod__image:after {
-  box-shadow: inset 1px 1px 100px var(--color-mod-common);
-}
-[data-common].omni-mod-container:before {
-  background-image: url(/mod-frames/test/BronzeFrameTop.png);
-}
-[data-common].omni-mod-container:after {
-  background-image: url(/mod-frames/test/BronzeFrameBottom.png);
-}
-[data-common] .omni-mod__drain:after,
-[data-common] .omni-mod__drain:before {
-  border-color: var(--color-mod-common);
-}
-[data-common] .omni-mod__image:after {
-  background: radial-gradient(
-    transparent 0,
-    rgba(139, 59, 42, 0.1) 64%,
-    rgba(255, 40, 5, 0.09) 100%
-  );
-}
-[data-common] .omni-mod__border:after,
-[data-common] .omni-mod__border:before {
-  background-image: url(/mod-frames/test/BronzeSideLight.png);
-}
-[data-common] .compatibility:after {
-  background-image: url(/mod-frames/test/BronzeLowerTab.png);
-}
-
-/* uncommon */
-.omni-mod-container[data-hover][data-uncommon] .omni-mod__image:after {
-  box-shadow: inset 1px 1px 100px #466afd;
-}
-[data-uncommon].omni-mod-container:before {
-  background-image: url(/mod-frames/test/SilverFrameTop.png);
-}
-[data-uncommon].omni-mod-container:after {
-  background-image: url(/mod-frames/test/SilverFrameBottom.png);
-}
-[data-uncommon] .omni-mod__drain:after,
-[data-uncommon] .omni-mod__drain:before {
-  border-color: var(--color-mod-uncommon);
-}
-[data-uncommon] .omni-mod__image:after {
-  background: radial-gradient(
-    transparent 0,
-    rgba(39, 88, 177, 0.22) 64%,
-    rgba(5, 70, 255, 0.17) 100%
-  );
-}
-[data-uncommon] .omni-mod__border:after,
-[data-uncommon] .omni-mod__border:before {
-  background-image: url(/mod-frames/test/SilverSideLight.png);
-}
-[data-uncommon] .compatibility:after {
-  background-image: url(/mod-frames/test/SilverLowerTab.png);
-}
-
-/* rare */
-.omni-mod-container[data-hover][data-rare] .omni-mod__image:after {
-  box-shadow: inset 1px 1px 100px #ffca3e;
-}
-[data-rare].omni-mod-container:before {
-  background-image: url(/mod-frames/test/GoldFrameTop.png);
-}
-[data-rare].omni-mod-container:after {
-  background-image: url(/mod-frames/test/GoldFrameBottom.png);
-}
-[data-rare] .omni-mod__drain:after,
-[data-rare] .omni-mod__drain:before {
-  border-color: var(--color-mod-rare);
-}
-[data-rare] .omni-mod__image:after {
-  background: radial-gradient(
-    transparent 0,
-    rgba(177, 141, 39, 0.18) 64%,
-    rgba(255, 213, 5, 0.09) 100%
-  );
-}
-[data-rare] .omni-mod__border:after,
-[data-rare] .omni-mod__border:before {
-  background-image: url(/mod-frames/test/GoldSideLight.png);
-}
-[data-rare] .compatibility:after {
-  background-image: url(/mod-frames/test/GoldLowerTab.png);
-}
-
-/* legendary */
-.omni-mod-container[data-hover][data-legendary] .omni-mod__image:after {
-  box-shadow: inset 1px 1px 100px #5bf4ff;
-}
-[data-legendary].omni-mod-container:before {
-  background-image: url(/mod-frames/test/LegendaryFrameTop.png);
-}
-[data-legendary].omni-mod-container:after {
-  background-image: url(/mod-frames/test/LegendaryFrameBottom.png);
-}
-[data-legendary] .omni-mod__drain:after,
-[data-legendary] .omni-mod__drain:before {
-  border-color: var(--color-mod-legendary);
-}
-[data-legendary] .omni-mod__image:after {
-  background: radial-gradient(
-    transparent 0,
-    rgba(143, 193, 255, 0.32) 64%,
-    rgba(95, 122, 199, 0.27) 100%
-  );
-}
-[data-legendary] .omni-mod__border:after,
-[data-legendary] .omni-mod__border:before {
-  background-image: url(/mod-frames/test/LegendarySideLight.png);
-}
-[data-legendary] .compatibility:after {
-  background-image: url(/mod-frames/test/LegendaryLowerTab.png);
-}
-
-/* amalgam */
-/* special types */
-[data-amalgam].omni-mod-container:before {
-  background-image: url(/mod-frames/test/AmalgamFrameTop.png);
-}
-[data-amalgam].omni-mod-container:after {
-  background-image: url(/mod-frames/test/AmalgamFrameBottom.png);
-}
-
-[data-galvanized].omni-mod-container:before {
-  background-image: url(/mod-frames/test/GalvanizedFrameTop.png);
-}
-[data-galvanized].omni-mod-container:after {
-  background-image: url(/mod-frames/test/GalvanizedFrameBottom.png);
-}
-
-[data-riven].omni-mod-container:before {
-  background-image: url(/mod-frames/test/RivenFrameTop.png);
-}
-[data-riven].omni-mod-container:after {
-  background-image: url(/mod-frames/test/RivenFrameBottom.png);
-}
-
-[data-archon].omni-mod-container:before {
-  background-image: url(/mod-frames/test/ArchonFrameTop.png);
-}
-[data-archon].omni-mod-container:after {
-  background-image: url(/mod-frames/test/ArchonFrameBottom.png);
-}
-
-/* Mod content container (Visual layers) */
-.omni-mod__content {
-  z-index: 10;
-  /* El hitbox ahora vive en un elemento superpuesto independiente, esto es puramente visual */
-  pointer-events: none;
-  background-size: 100% auto;
-  background-position: center top;
-  background-repeat: no-repeat;
-}
-
-[data-common] .omni-mod__content {
-  background-image: url(/mod-frames/test/BronzeBackground.png);
-  color: var(--color-mod-common);
-}
-
-[data-uncommon] .omni-mod__content {
-  background-image: url(/mod-frames/test/SilverBackground.png);
-  color: var(--color-mod-uncommon);
-}
-
-[data-rare] .omni-mod__content {
-  background-image: url(/mod-frames/test/GoldBackground.png);
-  color: var(--color-mod-rare);
-}
-
-[data-legendary] .omni-mod__content {
-  background-image: url(/mod-frames/test/LegendaryBackground.png);
-  color: var(--color-mod-legendary);
-}
-
-/* ... specific tweaks ... */
-[data-amalgam] .omni-mod__content {
-  background-image: url(/mod-frames/test/AmalgamBackground.png);
-  color: var(--color-mod-amalgam);
-}
-[data-galvanized] .omni-mod__content {
-  background-image: url(/mod-frames/test/LegendaryBackground.png);
-  color: var(--color-mod-galvanized);
-}
-
-/* --- Polarity & Match State --- */
-
-.omni-mod__drain--match {
-  color: #68ce5f;
-}
-.omni-mod__drain--mismatch {
-  color: #f73533;
-}
-.omni-mod__polarity-icon {
-  align-items: center;
+  z-index: 4;
+  top: calc(62*var(--u));
+  right: calc(44*var(--u));
   display: flex;
-  font-weight: 400;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(3*var(--u));
+  width: calc(54*var(--u));
+  height: calc(24*var(--u));
+  padding-right: calc(4*var(--u));
+  font-size: calc(18*var(--u));
+  font-weight: 600;
+  line-height: 1;
+}
+
+.omni-mod__drain svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.omni-mod__drain path {
+  fill: #07090ce0;
+  stroke: var(--line);
+  stroke-width: 1.6;
+}
+
+.omni-mod__polarity,
+.omni-slot__polarity {
+  font: normal calc(15*var(--u)) / 1 WarframeIcons;
+}
+
+.omni-mod__set {
+  position: absolute;
+  z-index: 5;
+  top: calc(30*var(--u));
+  left: calc(110.5*var(--u));
+  width: calc(112*var(--u));
+  max-width: none;
+}
+
+.omni-mod[data-frame="common"] .omni-mod__set {
+  filter: sepia(1) saturate(1.5) hue-rotate(-28deg) brightness(0.72);
+}
+
+.omni-mod[data-frame="rare"] .omni-mod__set {
+  filter: sepia(0.8) saturate(1.5) brightness(0.95);
+}
+
+.omni-mod__emblem,
+.omni-slot__emblem {
+  position: absolute;
+  z-index: 5;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.omni-mod__emblem {
+  top: calc(54*var(--u));
+  left: calc(156.5*var(--u));
+  width: calc(20*var(--u));
+  height: calc(20*var(--u));
+}
+
+[data-emblem="aura"] {
+  mask-image: url("/assets/ui/Category/Aura.png");
+}
+
+[data-emblem="exilus"] {
+  mask-image: url("/assets/ui/Category/Exilus.png");
+}
+
+.omni-mod__tab {
+  position: absolute;
+  z-index: 2;
+  inset: auto calc(44*var(--u)) calc(55*var(--u));
+  display: grid;
+  place-content: center;
+  height: calc(27*var(--u));
+  background: var(--tab) center / auto 100% no-repeat;
+  font-size: calc(16*var(--u));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.omni-mod__rank {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 calc(27*var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(2.5*var(--u));
+  height: calc(9*var(--u));
+}
+
+.omni-mod__rank::before {
+  content: "";
+  position: absolute;
+  inset: calc(4*var(--u)) calc(96*var(--u)) auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--star) 25% 75%, transparent);
+  opacity: 0.7;
+}
+
+.omni-mod__rank i {
+  width: calc(9*var(--u));
+  height: calc(9*var(--u));
+  background: var(--star);
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+}
+
+/* ─── No implementado ─── */
+.omni-mod[data-not-implemented][data-frame] {
+  --ink: #c4c9d2;
+}
+
+.omni-mod[data-not-implemented] :is(.omni-mod__frame-top, .omni-mod__frame-bottom, .omni-mod__drain, .omni-mod__set) {
+  filter: grayscale(1) brightness(0.62);
+}
+
+.omni-mod[data-not-implemented] .omni-mod__art {
+  filter: grayscale(1) brightness(0.3);
+}
+
+.omni-mod[data-not-implemented] .omni-mod__body::after {
+  display: none;
+}
+
+.omni-mod__seal {
+  position: absolute;
+  z-index: 5;
+  inset: auto calc(44*var(--u)) calc(19*var(--u));
+  display: grid;
+  place-content: center;
+  height: calc(23*var(--u));
+  background: linear-gradient(90deg, transparent, #5b1f1ae6 18% 82%, transparent);
+  color: #ffd9d2;
+  font-size: calc(14*var(--u));
+  font-weight: 600;
+}
+
+/* ─── Marcos: archivos, tinta del texto, línea del costo y tinte del arte ─── */
+.omni-mod[data-frame="common"] {
+  --frame-top: url("/assets/mod-frames/BronzeFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/BronzeFrameBottom.png");
+  --light: url("/assets/mod-frames/BronzeSideLight.png");
+  --tab: url("/assets/mod-frames/BronzeLowerTab.png");
+  --background: url("/assets/mod-frames/BronzeBackground.png");
+  --ink: #e0a48c;
+  --line: #a9694f;
+  --tint: #7a3a20;
+}
+
+.omni-mod[data-frame="uncommon"] {
+  --frame-top: url("/assets/mod-frames/SilverFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/SilverFrameBottom.png");
+  --light: url("/assets/mod-frames/SilverSideLight.png");
+  --tab: url("/assets/mod-frames/SilverLowerTab.png");
+  --background: url("/assets/mod-frames/SilverBackground.png");
+  --ink: #e4e6ea;
+  --line: #aeb4bd;
+  --tint: #27407c;
+}
+
+.omni-mod[data-frame="rare"] {
+  --frame-top: url("/assets/mod-frames/GoldFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/GoldFrameBottom.png");
+  --light: url("/assets/mod-frames/GoldSideLight.png");
+  --tab: url("/assets/mod-frames/GoldLowerTab.png");
+  --background: url("/assets/mod-frames/GoldBackground.png");
+  --ink: #fbecc4;
+  --line: #b99a55;
+  --tint: #7a5a14;
+}
+
+.omni-mod[data-frame="legendary"] {
+  --frame-top: url("/assets/mod-frames/LegendaryFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/LegendaryFrameBottom.png");
+  --light: url("/assets/mod-frames/LegendarySideLight.png");
+  --tab: url("/assets/mod-frames/LegendaryLowerTab.png");
+  --background: url("/assets/mod-frames/LegendaryBackground.png");
+  --ink: #fff;
+  --line: #d9e2e6;
+  --tint: #2d6470;
+}
+
+.omni-mod[data-frame="galvanized"] {
+  --frame-top: url("/assets/mod-frames/GalvanizedFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/GalvanizedFrameBottom.png");
+  --light: url("/assets/mod-frames/GalvanizedSideLight.png");
+  --tab: url("/assets/mod-frames/LegendaryLowerTab.png");
+  --background: url("/assets/mod-frames/GalvanizedBackground.png");
+  --ink: #fff;
+  --line: #8d97b0;
+  --tint: #28405c;
+}
+
+.omni-mod[data-frame="amalgam"] {
+  --frame-top: url("/assets/mod-frames/AmalgamFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/AmalgamFrameBottom.png");
+  --light: none;
+  --tab: url("/assets/mod-frames/SilverLowerTab.png");
+  --background: url("/assets/mod-frames/AmalgamBackground.png");
+  --ink: #fff;
+  --line: #b9b3a8;
+  --tint: #6a2420;
+}
+
+.omni-mod[data-frame="archon"] {
+  --frame-top: url("/assets/mod-frames/ArchonFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/ArchonFrameBottom.png");
+  --light: url("/assets/mod-frames/ArchonSideLight.png");
+  --tab: url("/assets/mod-frames/GoldLowerTab.png");
+  --background: linear-gradient(#2a2a27,#1b1b1a);
+  --ink: #cfb777;
+  --line: #8f7b45;
+  --tint: #4a4438;
+  --star: #ffb14a;
+}
+
+.omni-mod[data-frame="riven"] {
+  --frame-top: url("/assets/mod-frames/RivenFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/RivenFrameBottom.png");
+  --light: url("/assets/mod-frames/RivenSideLight.png");
+  --tab: url("/assets/mod-frames/RivenLowerTab.png");
+  --background: repeating-linear-gradient(45deg,#15131d 0 2px,#0c0b12 2px 4px);
+  --ink: #b48ae6;
+  --line: #8b67b8;
+  --tint: #42306b;
+}
+
+/* Provisorio: recortado de una captura. Ningún dato lo pide todavía; el catálogo sólo trae los Riven genéricos. */
+.omni-mod[data-frame="riven-splicer"] {
+  --frame-top: url("/assets/mod-frames/RivenSplicerFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/RivenSplicerFrameBottom.png");
+  --light: url("/assets/mod-frames/RivenSideLight.png");
+  --tab: url("/assets/mod-frames/RivenLowerTab.png");
+  --background: repeating-linear-gradient(45deg,#15131d 0 2px,#0c0b12 2px 4px);
+  --ink: #b48ae6;
+  --line: #8b67b8;
+  --tint: #42306b;
+}
+
+/* ─── Slot vacío ─── */
+.omni-slot {
+  color: #cfd3da;
+}
+
+.omni-slot > * {
+  --u: calc(100cqw / 262);
+}
+
+.omni-slot svg {
+  width: 100%;
   height: 100%;
-  padding: 0 0.2rem;
 }
 
-/* --- Fusion Stars & Ranking --- */
-.omni-mod__fusion[data-rank="1"] i:first-of-type,
-.omni-mod__fusion[data-rank="10"] i:nth-of-type(-n + 10),
-.omni-mod__fusion[data-rank="2"] i:nth-of-type(-n + 2),
-.omni-mod__fusion[data-rank="3"] i:nth-of-type(-n + 3),
-.omni-mod__fusion[data-rank="4"] i:nth-of-type(-n + 4),
-.omni-mod__fusion[data-rank="5"] i:nth-of-type(-n + 5),
-.omni-mod__fusion[data-rank="6"] i:nth-of-type(-n + 6),
-.omni-mod__fusion[data-rank="7"] i:nth-of-type(-n + 7),
-.omni-mod__fusion[data-rank="8"] i:nth-of-type(-n + 8),
-.omni-mod__fusion[data-rank="9"] i:nth-of-type(-n + 9) {
-  color: #a6e6ff;
-  filter: drop-shadow(0 0 0.1rem #a6e6ff);
+.omni-slot__glass {
+  stroke: #c6cbd1bf;
+  stroke-width: 4;
 }
 
-/* Focus Schools / Tektolyst Artifacts */
-[data-focus] .omni-mod__content {
-  background-image: url(/mod-frames/test/BronzeBackground.png);
+.omni-slot[data-selected] .omni-slot__glass {
+  stroke: var(--color-ui-accent);
+  stroke-width: 7;
 }
 
-[data-focus].omni-mod-container:before {
-  /* Using Archon/Tech frame as it fits the Perita Sequence aesthetic */
-  background-image: url(/mod-frames/test/LegendaryFrameTop.png);
+.omni-slot__tag {
+  fill: #0a0b0fb8;
+  stroke: #9aa0a7;
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
 
-[data-focus].omni-mod-container:after {
-  background-image: url(/mod-frames/test/LegendaryFrameBottom.png);
+.omni-slot__polarity {
+  position: absolute;
+  left: calc(213*var(--u));
+  top: calc(24*var(--u));
+  font-size: calc(17*var(--u));
 }
 
-[data-focus][data-common] .omni-mod__content {
-  color: var(--color-mod-focus-common);
+.omni-slot__emblem[data-emblem="aura"] {
+  left: calc(124*var(--u));
+  top: calc(16*var(--u));
+  width: calc(20*var(--u));
+  height: calc(20*var(--u));
 }
 
-[data-focus][data-uncommon] .omni-mod__content {
-  color: var(--color-mod-focus-uncommon);
+.omni-slot__emblem[data-emblem="exilus"] {
+  left: calc(101*var(--u));
+  top: calc(35*var(--u));
+  width: calc(62*var(--u));
+  height: calc(62*var(--u));
+  opacity: 0.5;
 }
 
-[data-focus][data-rare] .omni-mod__content {
-  color: var(--color-mod-focus-rare);
+.omni-slot__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--font-roboto);
+  font-size: calc(22*var(--u));
+}
+
+/* ─── Upgrade ─── */
+.omni-upgrade {
+  --card: min(220px, 21vh);
+}
+
+.omni-upgrade__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4vh 14px;
+  width: calc(4 * var(--card) + 3 * 14px);
+}
+
+/* Los compañeros llevan dos filas de cinco. */
+.omni-upgrade__row[data-count="10"] {
+  width: calc(5 * var(--card) + 4 * 14px);
+}
+
+.omni-upgrade__slot {
+  position: relative;
+  width: var(--card);
+}
+
+.omni-upgrade__mods {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: var(--card);
+  align-content: start;
+  gap: 1.6vh 14px;
+  padding: 2vh 10px 1.5vh;
+  overflow: auto hidden;
+}
+
+.omni-upgrade__mods[data-arcanes] {
+  --card: min(122px, 12vh);
 }
