@@ -14,7 +14,6 @@ interface UseItemsFiltersProps {
   order?: ItemOrder;
   exclude_kinds?: ItemKind[];
   exclude_families?: ItemFamily[];
-  limit?: number;
 }
 
 
@@ -26,7 +25,6 @@ export const useItemsFilters = ({
   order: externalOrder = "Name",
   exclude_kinds = [],
   exclude_families = [],
-  limit = 400,
 }: UseItemsFiltersProps) => {
   const [selected, setSelected] = useState<BaseItem | null>(null);
 
@@ -98,8 +96,8 @@ export const useItemsFilters = ({
       return matchCategory && matchFamily && matchSearch && matchExcludeKind && matchExcludeFamily;
     });
 
-    return base.sort(compareItems(externalOrder)).slice(0, limit);
-  }, [items, initial_category, initial_family, externalSearch, externalOrder, exclude_kinds, exclude_families, limit]);
+    return base.sort(compareItems(externalOrder));
+  }, [items, initial_category, initial_family, externalSearch, externalOrder, exclude_kinds, exclude_families]);
 
   return {
     category: initial_category,
