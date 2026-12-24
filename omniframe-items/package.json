@@ -1,6 +1,6 @@
 {
   "name": "omniframe-items",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Cosecha los datos del juego y genera los datasets de OmniFrame. Ver OQ-DATA-16.",
   "type": "module",
   "exports": {

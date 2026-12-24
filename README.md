@@ -4,6 +4,13 @@
 
 ---
 
+### v0.4.0 — Réplica visual de mods
+
+- **Mods**: la carta copia la del juego, contraída y expandida, con el marco de su rareza o clase.
+- **Upgrade**: los slots, los arcanos y los mods disponibles se ubican como en el juego.
+
+---
+
 ### v0.3.0 — Builder usable
 
 - **Arsenal**: al equipar ítems y mods se ven las stats que calcula el motor.
