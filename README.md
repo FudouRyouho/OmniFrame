@@ -4,6 +4,15 @@
 
 ---
 
+### v0.5.0 — La UI del juego
+
+- **Pantallas**: Arsenal, Upgrade, Swap, Archon Shards, Incarnon y Equipment tienen el reparto del juego.
+- **Temas**: los del juego reemplazan a los inventados y se eligen por su emblema.
+- **Detalles**: warframes, armas y compañeros se ven como en el juego y se comparan con sus otras versiones.
+- **Equipment**: muestra todos los ítems; antes las listas se cortaban en 400.
+
+---
+
 ### v0.4.0 — Réplica visual de mods
 
 - **Mods**: la carta copia la del juego, contraída y expandida, con el marco de su rareza o clase.
