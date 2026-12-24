@@ -4,6 +4,14 @@
 
 ---
 
+### v0.3.0 — Builder usable
+
+- **Arsenal**: al equipar ítems y mods se ven las stats que calcula el motor.
+- **Mods**: cada ítem ofrece los de su tipo, sin versiones repetidas.
+- **Honestidad**: lo que el motor todavía no calcula aparece deshabilitado, con el aviso "No implementado".
+
+---
+
 ### v0.2.0 — Pipeline propio
 
 - **Pipeline**: `omniframe-items` cosecha y genera todos los datos; la app sólo los consume.
