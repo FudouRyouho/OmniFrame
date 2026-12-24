@@ -1,0 +1,36 @@
+{{Infobox
+| Box title = Rend Damage
+| image     = EssentialRendGlyph.png
+| Row 1 title = Icons
+| Row 1 info  = [[File:IconRend(xWhite).png|class=icon]] [[File:DmgRendSmall64.png|class=icon]]
+}}
+{{Quote|'''STATUS EFFECT'''<br/>
+Created by combining {{D|Tau}} and {{D|Slash}} damage.
+
+{{D|Rend}} grants a 20% chance to drop a Health orb and a 5% chance to drop an Energy orb per stack. Stacks up to 10x.|In-game Description}}
+'''{{D|Rend}} Damage''' is one of the three secondary physical damage types, composed of {{D|Slash}} and {{D|Tau}} damage. Its [[Status Effect]] temporarily increases the chance for an enemy to drop [[Health Orb]]s and [[Energy Orb]]s when slain.
+
+Unlike secondary elemental damage types, {{D|Rend}} can only be acquired by using ''both'' a {{D|Slash}} damage mod and a {{D|Tau}} damage mod; it does not combine with a weapon's base damage types. Due to the nature of how {{D|Slash}} mods interact with the damage formula, the weapon must have {{D|Slash}} in its base damage types to be able to combine into {{D|Rend}}.
+
+==[[Status Effect]]s==
+An enemy killed with {{D|Rend}} status has a '''20%''' chance per stack to drop a [[Health Orb]] and '''5%''' chance per stack to drop an [[Energy Orb]]. Stacks up to '''10''' times, for a total of '''200%''' Health Orb drop chance (guaranteeing 2 health orbs) and '''50%''' Energy Orb drop chance. Each Rend status effect stack lasts for a duration of '''8''' seconds and expires independently. Applying additional stacks does not refresh the duration of existing stacks.
+
+Enemies afflicted with Rend will have miniature Health and Energy Orbs floating besides their upper bodies.
+
+Completing [[The Fornax Ante]] for the [[Lastbloom Lounge]] increases {{D|Rend}}'s energy orb drop chance by '''2x''' (to '''10%''' and '''100%''' at 1 and 10 stacks respectively), in [[Fornax]] only.
+
+==Notes==
+
+==Tips==
+
+==Media==
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45}}
+*Introduced
+}}
+
+{{DamageNav}}
+{{DISPLAYTITLE:Rend Damage}}
+[[Category:Damage]]
