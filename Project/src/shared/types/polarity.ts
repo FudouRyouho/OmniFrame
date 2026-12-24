@@ -1,17 +1,6 @@
-/**
- * Taxonomia canonica de polarity types.
- *
- * Unifica AP_ANY y AP_UNIVERSAL del fork bajo el nombre canonico 'omni'.
- */
-export type PolarityType =
-  | 'madurai'
-  | 'vazarin'
-  | 'naramon'
-  | 'zenurik'
-  | 'unairu'
-  | 'penjaga'
-  | 'umbra'
-  | 'omni'
+import type { PolarityType } from 'omniframe-items/dataset'
+
+export type { PolarityType }
 
 export type PolarityFamily = 'focus' | 'companion' | 'special' | 'universal'
 

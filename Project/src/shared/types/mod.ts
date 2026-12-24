@@ -3,8 +3,11 @@
  * @SSoT docs/data/schemas/mods/mods-schema.md
  */
 
+import type { ModClass } from 'omniframe-items/dataset'
 import type { BaseItem } from './base'
 import type { ModStats } from './stats'
+
+export type { ModClass }
 
 // ─── ModCategory / ModClass / Mod ────────────────────────────────────────────
 
@@ -14,8 +17,6 @@ export type ModCategory =
   | 'focus' | 'railjack' | 'necramech' | 'kdrive' | 'parazon'
   | 'tektolyst' | 'modset' | 'transmutation' | 'peculiar' | 'riven'
   | 'unknown';
-
-export type ModClass = 'Primed' | 'Galvanized' | 'Archon' | 'Amalgam' | 'Riven';
 
 export interface Mod extends BaseItem {
   domain: 'mod';

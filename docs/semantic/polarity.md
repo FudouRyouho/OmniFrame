@@ -4,7 +4,7 @@ Rol: "Contrato semántico de polaridades y su normalización en el pipeline"
 Impacto_ID: "semantic-polarity"
 Fidelidad_Fisica: "Project/src/shared/types/polarity.ts"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-06-01"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Polarity — Semántica Canónica
@@ -33,7 +33,7 @@ El motor de normalización de datos (`scripts/normalization/polarity.ts`) unific
 ## Manifestación en el Sistema
 
 - **Dataset**: `aura`, `stancePolarity`, `polarity` y el array de `polarities[]` usan este vocabulario.
-- **Implementación**: `Project/src/shared/types/polarity.ts` contiene el tipo unificado y los utilitarios de mapeo.
+- **Implementación**: `Project/src/shared/types/polarity.ts` contiene los utilitarios de mapeo y reexporta el tipo unificado, que se declara en `omniframe-items/types/dataset.ts`.
 - **Verificación**: Existe una suite de validación automatizada ejecutable vía `npm run verify:polarity`.
 
 ---

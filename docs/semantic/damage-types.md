@@ -4,7 +4,7 @@ Rol: "Contrato semántico de tipos de daño y sus mapeos"
 Impacto_ID: "semantic-damage"
 Fidelidad_Fisica: "Project/src/shared/types/damage.ts"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-06"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # DamageType — Semántica Canónica
@@ -161,7 +161,7 @@ El proyecto resuelve automáticamente los tags de la fuente (ej: en descripcione
 
 ## Implementación Técnica
 
-- **Lógica**: `Project/src/shared/types/damage.ts` (Tipo, mapeos y resolución).
+- **Lógica**: `Project/src/shared/types/damage.ts` (mapeos y resolución; reexporta el tipo, que se declara en `omniframe-items/types/dataset.ts`).
 - **UI**: `Project/src/lib/presentation/icons/IconDamageType.tsx` provee el renderizado de iconos canónicos.
 - **Dataset**: Los campos `damage: DamageMap` en los JSONs de items ya contienen las keys canónicas normalizadas.
 

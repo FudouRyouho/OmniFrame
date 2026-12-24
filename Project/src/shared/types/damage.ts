@@ -2,11 +2,9 @@
  * @domain Shared / Types / Damage
  * @SSoT docs/semantic/damage-types.md
  */
-export type DamageType =
-  | 'impact' | 'puncture' | 'slash'
-  | 'heat' | 'cold' | 'electricity' | 'toxin'
-  | 'blast' | 'corrosive' | 'gas' | 'magnetic' | 'radiation' | 'viral'
-  | 'void' | 'tau' | 'true' | 'none';
+import type { DamageType } from 'omniframe-items/dataset'
+
+export type { DamageMap, DamageType, WeaponAttack, WeaponShotType } from 'omniframe-items/dataset'
 
 /**
  * Vocabulario canónico de EFECTOS de status (procs). Faceta target-side del tipo de daño:
@@ -226,8 +224,6 @@ const DAMAGE_TYPE_TAG_MAP = DAMAGE_TYPES.reduce((map, type) => {
   return map
 }, {} as Record<string, DamageType>)
 
-export type DamageMap = Partial<Record<DamageType, number>> & { [key: string]: number | undefined }
-
 export function isDamageType(value: string): value is DamageType {
   return DAMAGE_TYPE_SET.has(value as DamageType)
 }
@@ -272,33 +268,4 @@ export function getDamageTypeIconPath(value: string | DamageType, variant: Damag
   }
 
   return `/assets/damage-type/${definition.iconAsset}-${variant}.png`
-}
-
-export type WeaponShotType = 'AoE' | 'Projectile' | 'Hit-Scan' | 'Thrown' | 'DoT' | 'unknown'
-
-export interface WeaponAttack {
-  name: string
-  damage?: DamageMap
-  total_damage?: number
-  crit_chance?: number | null
-  crit_mult?: number | null
-  status_chance?: number | null
-  speed?: number | null
-  shot_type?: WeaponShotType | null
-  flight?: number | null
-  falloff?: { start: number; end: number; reduction: number } | null
-  slide?: string | null
-  charge_time?: number | null
-  punch_through?: number | null
-  /**
-   * Dispersión del cono en grados, sin mods. El par —no el escalar `accuracy` del arma—
-   * es el dato del que sale todo: `accuracy = 100 / ((min + max) / 2)`, una media que
-   * pierde la dispersión (dos armas con el mismo `accuracy` pueden abrir muy distinto).
-   *
-   * Viene de `Module:Weapons/data` vía omniframe-items; el Public Export no lo publica.
-   * `null` = la fuente no lo trae para este ataque, y ausente ≠ 0 (0 sería puntería
-   * perfecta). Los AoE no lo llevan a propósito: no responden a modificadores de precisión.
-   */
-  min_spread?: number | null
-  max_spread?: number | null
 }

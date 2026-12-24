@@ -6,27 +6,9 @@
 import type { Mod } from './mod';
 import type { Warframe } from './warframe';
 import type { Weapon } from './weapon';
-import type { PolarityType } from './polarity';
+import type { ItemDomain, ItemFamily, ItemKind, PolarityType } from 'omniframe-items/dataset';
 
-export type ItemDomain = 'warframe' | 'weapon' | 'companion' | 'mod' | 'arcane' | 'vehicle';
-
-export type ItemKind = 
-  | 'warframe' 
-  | 'primary' | 'secondary' | 'melee' 
-  | 'mod' | 'arcane' 
-  | 'sentinel' | 'pet' | 'hound' | 'moa' 
-  | 'archgun' | 'archmelee' 
-  | 'necramech' | 'archwing';
-
-export type ItemFamily = 
-  | 'warframe' | 'prime' | 'kuva' | 'tenet' | 'prisma' | 'wraith' | 'vandal' 
-  | 'robotic' | 'beast' | 'infested'
-  | 'companion' | 'companion weapon'
-  | 'mod' | 'augment' | 'exilus' | 'stance'
-  | 'arcane' | 'vehicle' | 'unknown'
-  // Weapon Types
-  | 'rifle' | 'shotgun' | 'pistol' | 'dual_pistols' | 'melee' | 'polearm' | 'sword' | 'dagger' | 'hammer' | 'bow' | 'launcher' | 'sniper_rifle' | 'thrown'
-  | string; // Fallback para tipos dinámicos de warframe-items
+export type { ItemDomain, ItemFamily, ItemKind };
 
 export type ItemSource = ItemKind | 'all' | 'companion';
 

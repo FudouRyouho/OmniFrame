@@ -1,4 +1,4 @@
-import type { ItemDomain, ItemKind, ItemFamily } from '../../src/shared/types/base.ts';
+import type { ItemDomain, ItemKind, ItemFamily } from 'omniframe-items/dataset';
 
 export interface EntityTaxonomy {
   domain: ItemDomain;
