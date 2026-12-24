@@ -36,7 +36,7 @@
 ## Damage types — el corte por familia, ya ejecutado
 
 La taxonomía general vive en `damage-types.md` (página `Damage`). El **detalle por tipo** vive en
-cuatro documentos por familia, capturados el 2026-07-30 desde las subpáginas `Damage/<Tipo>_Damage`:
+cinco documentos por familia; los cuatro primeros, capturados el 2026-07-30 desde las subpáginas `Damage/<Tipo>_Damage`:
 
 | Documento | Tipos |
 |---|---|
@@ -44,6 +44,7 @@ cuatro documentos por familia, capturados el 2026-07-30 desde las subpáginas `D
 | `damage-elemental-primary.md` | Heat · Cold · Electricity · Toxin |
 | `damage-elemental-combined.md` | Blast · Corrosive · Gas · Magnetic · Radiation · Viral |
 | `damage-unique.md` | Cinematic · True · Void · Tau · Shield Drain · Energy Drain |
+| `damage-tau-combined.md` | Bind · Marrow · Rend (capturado el 2026-12-24) |
 
 Dos cosas que hay que saber al volver acá:
 

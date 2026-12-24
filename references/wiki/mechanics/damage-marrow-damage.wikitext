@@ -1,0 +1,48 @@
+{{Infobox
+| Box title = Marrow Damage
+| image     = EssentialMarrowGlyph.png
+| Row 1 title = Icons
+| Row 1 info  = [[File:IconMarrow(xWhite).png|class=icon]] [[File:DmgMarrowSmall64.png|class=icon]]
+}}
+{{Quote|'''STATUS EFFECT'''<br/>
+Created by combining {{D|Tau}} and {{D|Puncture}} damage.
+
+{{D|Marrow}} redirects 15% of all damage received to afflicted enemies. Redirected damage increases 5% per stack. Stacks up to 8x to a maximum of 80% redirection across all enemies.|In-game Description}}
+'''{{D|Marrow}} Damage''' is one of the three secondary physical damage types, composed of {{D|Puncture}} and {{D|Tau}} damage. Its [[Status Effect]] causes damage received by the user to [[Damage Redirection|redirect]] onto afflicted enemies.
+
+Unlike secondary elemental damage types, {{D|Marrow}} can only be acquired by using ''both'' a {{D|Puncture}} damage mod and a {{D|Tau}} damage mod; it does not combine with a weapon's base damage types. Due to the nature of how {{D|Puncture}} mods interact with the damage formula, the weapon must have Puncture in its base damage types to be able to combine into {{D|Marrow}}.
+
+==[[Status Effect]]s==
+When the user inflicts {{D|Marrow}} status, they gain '''15%''' [[Damage Redirection]] to afflicted enemies, lasting for '''8''' seconds and can be refreshed. Subsequent procs add '''5%''' Damage Redirection, to a total of '''50%''' at '''8''' stacks from a single enemy. Damage Redirection is capped at '''80%''' across all afflicted enemies, requiring 13 stacks to achieve.
+
+An enemy afflicted by Marrow is surrounded in swirling energy. Any damage the user takes projects energy bolts that fly toward Marrowed enemies.
+
+Completing [[The Fornax Ante]] for [[Manifold 90-BF]] allows each stack of {{D|Marrow}} after 8 stacks to have a '''10%''' chance to spread to enemies within '''7''' meters, in [[Fornax]] only.
+
+==Notes==
+* Damage reflection from {{D|Marrow}} can occur whilst [[Invulnerable]].
+* Damage reflected is affected by abilities such as {{A|Roar}}.
+* Damage reflected is mitigated by [[Armor]].
+* Damage reflected is affected by [[Damage Vulnerability]] from sources such as {{A|Rest & Rage}}.
+* Damage reflected is not affected by Status Damage from sources such as {{M|Pistol Elementalist}}.
+* Damage reflected does not trigger {{A|Jade Stars}}.
+* Damage reflected does not trigger [[Life Steal]].
+* Damage reflected cannot hit weak points created by {{A|Sonar}} and {{M|Detect Vulnerability}}.
+* Damage redirection from {{A|Merulina}} and {{A|Warding Halo}} reduces the damage reflected by {{D|Marrow}}.
+* {{Weapon|Evensong}}'s passive 7 {{D|Puncture}} does not reduce damage reflected by {{D|Marrow}}.
+* {{D|Marrow}} inflicted from secondary weapons can trigger {{Arcane|Secondary Fortifier}}.
+* {{D|Marrow}} can reflect the self-damage from {{A|Recompense}}.
+
+==Tips==
+
+==Media==
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45}}
+*Introduced.
+}}
+
+{{DamageNav}}
+{{DISPLAYTITLE:Marrow Damage}}
+[[Category:Damage]]
