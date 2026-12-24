@@ -7,6 +7,7 @@
  * el bug histórico (crit/status sin `%`) no vuelve. Los tokens de daño derivan su label
  * de DAMAGE_TYPE_DEFINITIONS (su SSoT), no del dict de presentación.
  */
+import { getPresentationMeta } from './stat-presentation';
 import { describe, it, expect } from 'vitest';
 import { loadEngineData } from '@core/engine/bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
@@ -62,6 +63,11 @@ describe('toStatEntries — proyección contra snapshot real (Laetum)', () => {
       expect(crit.label).toBe('CRIT CHANCE');
       expect(String(crit.value).endsWith('%')).toBe(true);
     }
+  });
+
+  it('el daño total es una cantidad, no un porcentaje', () => {
+    const [damage] = toStatEntries([{ id: 'WEAPON_ADD_DAMAGE', value: 46, unit: getPresentationMeta('WEAPON_ADD_DAMAGE').unit }]);
+    expect(damage.value).toBe('46');
   });
 
   it('los tokens de daño derivan label del SSoT (no el token humanizado)', () => {
