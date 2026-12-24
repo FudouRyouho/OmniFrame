@@ -1,8 +1,9 @@
+import { categoryOf } from "@lib/i18n/category-icons";
 import { useFilterContext } from "./context";
 import FilterGroup from "./FilterGroup";
 import type { FilterCategory } from "./types";
 
-const ALL: FilterCategory = { key: "all", label: "All", icon: "/assets/ui/Category/All.png" };
+const ALL = categoryOf("all");
 
 /** Los filtros de una colección; el segundo nivel aparece con su categoría elegida. */
 const CategoryFilters = ({ categories }: { categories: FilterCategory[] }) => {

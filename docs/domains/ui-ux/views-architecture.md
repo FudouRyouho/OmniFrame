@@ -4,61 +4,78 @@ Rol: "Manual técnico de la arquitectura de vistas y centralización de componen
 Impacto_ID: "UI-UX-Views"
 Fidelidad_Fisica: "Project/src/shared/components/items/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-04-19"
+Fecha_de_actualizacion: "2026-12-24"
 ---
 
 # Equipment Views Architecture
 
 ## Estructura de Capas
 
-El proyecto ha migrado a una arquitectura de componentes compartidos (`shared/components`) para asegurar que la lógica de Equipment sea reutilizable por el Arsenal y el Builder.
+Lo que comparten Equipment y Arsenal vive en `shared/components`; lo que usa un solo dominio, en ese dominio.
 
 | Responsabilidad       | Ubicación Física                             |
 | :-------------------- | :------------------------------------------- |
-| **Vistas Compartidas**| `Project/src/shared/components/items/views/` |
-| **Grillas (Layout)**  | `Project/src/shared/components/items/`       |
+| **Vistas de colección** | `Project/src/shared/components/items/views/` |
+| **Grilla (Layout)**   | `Project/src/shared/components/items/ItemsGrid.tsx` |
 | **Hook de Carga**     | `Project/src/shared/hooks/data/use-items.ts` |
 | **Hook de Filtros**   | `Project/src/domains/equipment/hooks/use-items-filters.ts` |
-| **Cards de Ítems**    | `Project/src/shared/components/items/cards/` |
-| **Vistas de Detalle** | `Project/src/shared/components/items/specs/` |
-| **Toolbars/Filtros**  | `Project/src/shared/components/filters/`     |
-| **Popovers/Hover**    | `Project/src/shared/components/popovers/`    |
+| **Cartas y tooltips** | `Project/src/shared/components/items/cards/` |
+| **Detalle de warframe, arma y compañero** | `Project/src/domains/equipment/detail/` |
+| **Detalle de mod, arcano, vehículo y arma de archwing** | `Project/src/shared/components/items/specs/` |
+| **Piezas de stats y habilidades** | `Project/src/shared/components/items/specs/` |
+| **Toolbar y filtros** | `Project/src/shared/components/filters/`     |
 
-## Patrón de Composición
+## Vistas de colección
 
-Las vistas en `domains/equipment/view/` son ahora controladores delegados (wrappers) que consumen el sistema de vistas unificado de `@shared`:
+`OmniView` recibe la fuente (`source`) y elige la vista. La usan las rutas de Equipment y `ArsenalSwapView`.
 
-```tsx
-// Wrapper de dominio: el dominio solo define la acción y el contexto
-import { ArcanesView } from '@/shared/components/items/views';
+| Vista | Qué muestra |
+| :--- | :--- |
+| `ModsView` | mods, con `ModCard` |
+| `ArcanesView` | arcanos, con `ArcaneCard` |
+| `ItemsView` | todo lo demás (warframes, armas, compañeros, vehículos), con `ItemCard` |
 
-<ArcanesView onSelect={(item) => navigate(`/equipment/arcanes/${item.uniqueName}`)} />
-```
+## Cartas (`shared/components/items/cards/`)
 
-Las vistas compartidas existentes son `ArcanesView`, `ArchwingWeaponsView`, `CompanionsView`,
-`ModsView`, `OmniView`, `VehiclesView`, `WarframesView` y `WeaponsView`.
+`ItemCard` es la carta del inventario y abre `ItemTip` con las stats base. `ModCard` y `ArcaneCard` tienen
+su propia forma, la del juego, y no comparten base con `ItemCard`.
 
-## Componentes Compartidos (SSoT UI)
+## Detalle
 
-### Items Cards (`shared/components/items/cards/`)
+`ItemDetailView` (`domains/equipment/detail/`) es una sola vista para warframe, arma y compañero. Muestra
+valores base, sin build:
 
-Contiene la representación visual mínima de cada tipo de ítem (`WeaponCard`, `ModCard`, etc.). Todas heredan o consumen la lógica base de `BaseItemCard.tsx`.
+- **`ItemFacts`**: tipo, maestría, comercio, aura y polaridades.
+- **`BaseStatTable`**: las stats de `lib/format/base-stats.ts`. Al señalar otra versión muestra los dos valores.
+- **`AbilityTabs`**: las habilidades de a una, sólo en warframe.
+- **Versiones y mods propios**: salen de `lib/item-versions.ts`.
 
-### Specs / Detalle (`shared/components/items/specs/`)
+Mod, arcano, vehículo y arma de archwing conservan cada uno su vista en `specs/`.
 
-Aloja las vistas de detalle completas (`WarframeDetailView.tsx`, `WeaponDetailView.tsx`). Estas piezas son consumidas tanto por las rutas de equipo como por los paneles de expansión del Arsenal.
+## Piezas compartidas con Arsenal (`shared/components/items/specs/`)
 
-### Navigation & Filters (`shared/components/filters/`)
+- **`BaseStatTable`**: stats base del catálogo; la usan `ItemTip` y el detalle.
+- **`StatTable`**: stats calculadas por el motor; la usan las pantallas del Arsenal.
+- **`AbilityBar`**: la barra de habilidades con tooltip. Comparte `lib/ability-entries.ts` con `AbilityTabs`.
 
-La `OmniToolbar.tsx` centraliza la lógica visual de filtrado, búsqueda y ordenamiento.
+`item-details-panel.tsx`, `item-details-popover.tsx` y `popovers/popovers/mod-details-popover.tsx` no los usa
+ninguna pantalla.
+
+## Filtros (`shared/components/filters/`)
+
+`OmniToolbar` reúne filtros, orden y búsqueda. Las categorías de cada colección son datos
+(`filter-categories.ts`) y las dibujan `CategoryFilters` y `FilterGroup`.
+
+El nombre y el ícono de cada categoría salen de `lib/i18n/category-icons.ts` (`categoryOf`). Ningún otro
+archivo escribe esa ruta (`DC-OQ-DATA-13`).
 
 ## Hooks de Datos
 
-- **`shared/hooks/data/use-items.ts`**: Carga y cacheo de datasets JSON mediante `DataRegistry`.
-- **`domains/equipment/hooks/use-items-filters.ts`**: Lógica de filtrado y búsqueda por tags — actualmente en el dominio equipment, no en shared.
+- **`shared/hooks/data/use-items.ts`**: carga y cacheo de datasets mediante `DataRegistry`.
+- **`domains/equipment/hooks/use-items-filters.ts`**: filtrado, búsqueda y orden. Vive en el dominio equipment, no en shared.
 
 ---
 
 ### Notas de Integridad
 
-Para mantener esta arquitectura, cualquier nuevo componente que represente un "Ítem" o una "Especificación" debe crearse en la carpeta `shared/components/items/` y no dentro de las carpetas de features específicas.
+Un componente de ítem va en `shared/components/items/` si lo usan dos dominios. Si lo usa uno solo, va en ese dominio.

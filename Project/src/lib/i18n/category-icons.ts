@@ -1,71 +1,73 @@
 /**
- * category-icons.ts
- *
- * Mapa canónico de categoría de item → { icon, label }
- * Patrón idéntico a damage-labels.ts / IconDamageType.tsx.
- *
- * Cubre todas las categorías — incluyendo las que no tienen icono disponible aún ('').
- * El componente consumidor decide si renderiza o no según el valor de icon.
- *
- * Usos: FilterBar, ItemCard, tooltips, breadcrumbs — cualquier cosa que
- * necesite representar una categoría visualmente.
+ * El nombre y el ícono de cada categoría. Es la única fuente: quien muestre una categoría los toma de
+ * acá y no escribe la ruta. Cada clave es la que compara el filtro contra el ítem.
  */
+const icon = (file: string) => `/assets/ui/Category/${file}`;
 
-export type ItemCategory =
-  // Equipment
-  | "warframe"
-  | "primary"
-  | "secondary"
-  | "melee"
-  // Mods — compañeros (primera iteración del builder)
-  | "companion" // universal — todos los compañeros
-  | "robotic" // grupo — Sentinel, Moa, Hound
-  | "beast" // grupo — Kubrow, Kavat, Predasite, Vulpaphyla
-  // Mods — sistemas especiales (excluidos en primera iteración)
-  | "archgun"
-  | "archmelee"
-  | "archwing"
-  | "focus"
-  | "railjack"
-  | "necramech"
-  | "kdrive"
-  | "parazon"
-  | "tektolyst"
-  | "modset"
-  | "transmutation"
-  | "peculiar"
-  | "riven"
-  | "unknown";
+const CATEGORIES = {
+  all: { label: "All", icon: icon("All.png") },
+  loadout: { label: "Loadout", icon: icon("Loadout.svg") },
 
-export const categoryIconMap: Record<
-  ItemCategory,
-  { icon: string; label: string }
-> = {
-  // Equipment
-  warframe: { icon: "/assets/ui/Category/Warframe.png", label: "Warframe" },
-  primary: { icon: "/assets/ui/Category/Primary.png", label: "Primary" },
-  secondary: { icon: "/assets/ui/Category/Secondary.png", label: "Secondary" },
-  melee: { icon: "/assets/ui/Category/Melee.png", label: "Melee" },
-  // Mods — compañeros
-  companion: { icon: "/assets/ui/Category/Sentinel.png", label: "Companion" },
-  robotic: { icon: "/assets/ui/Category/Companion/Robotic.png", label: "Robotic" },
-  beast: { icon: "/assets/ui/Category/Companion/Beast.png", label: "Beast" },
-  // Mods — sistemas especiales
-  archgun: { icon: "/assets/ui/Category/Archgun.png", label: "Arch-Gun" },
-  archmelee: { icon: "/assets/ui/Category/Archmelee.png", label: "Arch-Melee" },
-  archwing: { icon: "/assets/ui/Category/Archwing.png", label: "Archwing" },
-  focus: { icon: "/assets/ui/Category/Focus.png", label: "Focus" },
-  railjack: { icon: "/assets/ui/Category/Railjack.png", label: "Railjack" },
-  necramech: { icon: "/assets/ui/Category/Necramech.png", label: "Necramech" },
-  kdrive: { icon: "", label: "K-Drive" },
-  parazon: { icon: "", label: "Parazon" },
-  tektolyst: { icon: "", label: "Tektolyst" },
-  modset: { icon: "", label: "Mod Set" },
-  transmutation: { icon: "", label: "Transmutation" },
-  peculiar: { icon: "", label: "Peculiar" },
-  riven: { icon: "", label: "Riven" },
-  unknown: { icon: "", label: "Unknown" },
-};
+  warframe: { label: "Warframe", icon: icon("Warframe.png") },
+  damage: { label: "Damage", icon: icon("Warframe/Damage.png") },
+  "crowd control": { label: "Crowd Control", icon: icon("Warframe/CrowdControl.png") },
+  support: { label: "Support", icon: icon("Warframe/Support.png") },
+  survival: { label: "Survival", icon: icon("Warframe/Survival.png") },
+  stealth: { label: "Stealth", icon: icon("Warframe/Stealth.png") },
 
-export const getCategoryIcon = (category: ItemCategory) =>
-  categoryIconMap[category] ?? categoryIconMap["unknown"];
+  primary: { label: "Primary", icon: icon("Primary.png") },
+  rifle: { label: "Rifle", icon: icon("Primary/Rifle.png") },
+  shotgun: { label: "Shotgun", icon: icon("Primary/Shotgun.png") },
+  bow: { label: "Bow", icon: icon("Primary/Bow.png") },
+  launcher: { label: "Launcher", icon: icon("Primary/Launcher.png") },
+  sniper: { label: "Sniper", icon: icon("Primary/Sniper.png") },
+
+  secondary: { label: "Secondary", icon: icon("Secondary.png") },
+  pistol: { label: "Pistol", icon: icon("Secondary/Pistol.png") },
+  "dual pistols": { label: "Dual Pistols", icon: icon("Secondary/SMG.png") },
+  thrown: { label: "Thrown", icon: icon("Secondary/Throwable.png") },
+
+  melee: { label: "Melee", icon: icon("Melee.png") },
+  sword: { label: "Sword", icon: icon("Melee/LightBlade.png") },
+  polearm: { label: "Polearm", icon: icon("Melee/Polearm.png") },
+  hammer: { label: "Hammer", icon: icon("Melee/Hammer.png") },
+  dagger: { label: "Dagger", icon: icon("Melee/LightBlade.png") },
+
+  companion: { label: "Companion", icon: icon("Sentinel.png") },
+  robotic: { label: "Robotic", icon: icon("Companion/Robotic.png") },
+  sentinel: { label: "Sentinel", icon: icon("Sentinel.png") },
+  moa: { label: "MOA", icon: icon("Companion/MOA.png") },
+  // El archivo todavía no existe.
+  hound: { label: "Hound", icon: icon("Companion/Hound.png") },
+  beast: { label: "Beast", icon: icon("Companion/Beast.png") },
+  kubrow: { label: "Kubrow", icon: icon("Companion/Kubrow.png") },
+  predasite: { label: "Predasite", icon: icon("Companion/Predasite.png") },
+  kavat: { label: "Kavat", icon: icon("Companion/Kavat.png") },
+  vulpaphyla: { label: "Vulpaphyla", icon: icon("Companion/Vulpaphyla.png") },
+
+  mod: { label: "Mod", icon: icon("Mod.png") },
+  aura: { label: "Aura", icon: icon("Aura.png") },
+  augment: { label: "Augment", icon: icon("Augment.png") },
+  stance: { label: "Stance", icon: icon("Stance.png") },
+  exilus: { label: "Exilus", icon: icon("Exilus.png") },
+
+  vehicle: { label: "Vehicles", icon: icon("Archwing.png") },
+  archwing: { label: "Archwing", icon: icon("Archwing.png") },
+  archgun: { label: "Arch-Gun", icon: icon("Archgun.png") },
+  archmelee: { label: "Arch-Melee", icon: icon("Archmelee.png") },
+  necramech: { label: "Necramech", icon: icon("Necramech.png") },
+  // K-Drive y Parazon no tienen ícono propio: usan el del enlace.
+  kdrive: { label: "K-Drive", icon: icon("IconLink256.png") },
+  parazon: { label: "Parazon", icon: icon("IconLink256.png") },
+  railjack: { label: "Railjack", icon: icon("Railjack.png") },
+
+  operator: { label: "Operator", icon: icon("Operator.png") },
+  amp: { label: "Amp", icon: icon("Amp.png") },
+  focus: { label: "Focus", icon: icon("Focus.png") },
+} satisfies Record<string, { label: string; icon: string }>;
+
+export type ItemCategory = keyof typeof CATEGORIES;
+
+export const ITEM_CATEGORIES = Object.keys(CATEGORIES) as ItemCategory[];
+
+export const categoryOf = (key: ItemCategory): { key: ItemCategory; label: string; icon: string } => ({ key, ...CATEGORIES[key] });

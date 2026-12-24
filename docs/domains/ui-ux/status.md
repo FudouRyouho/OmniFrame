@@ -27,9 +27,9 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ## 1. Status por dominio
 
 ### 1.1 Arsenal — **STUB** · `OQ-UI-2`
-- **C0:** `ArsenalView`, `UpgradeView`, `ArsenalSwapView`, `ArchonShardSelectionView` e `IncarnonView` copian el reparto de la pantalla del juego. Helminth y Remove Incarnon se ven deshabilitados. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C y stance.
+- **C0:** `ArsenalView`, `UpgradeView`, `ArsenalSwapView`, `ArchonShardSelectionView` e `IncarnonView` copian el reparto de la pantalla del juego. Helminth y Remove Incarnon se ven deshabilitados. `ItemDetailView` hace lo mismo con el detalle de warframe, arma y compañero: valores base, sin build, con Build, Similar y Wiki deshabilitados. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C y stance.
 - **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot elegido y el de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
-- **Eje-2 (presentación):** los slots salen de `ARSENAL_SURFACES` (`arsenal-slots.ts`, → **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; stats por el proyector único y `StatTable`. Render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
+- **Eje-2 (presentación):** los slots salen de `ARSENAL_SURFACES` (`arsenal-slots.ts`, → **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; stats por el proyector único y `StatTable`. Íconos de categoría por `categoryOf()` (`DC-OQ-DATA-13`).
 - **Sin dato para mostrar:** los números de las habilidades con la build (el motor no los emite) y las pasivas con valores sin resolver; el tooltip muestra la descripción o "No implementado".
 
 ### 1.2 Equipment — **ESTABLE** (delegado a `@shared`)

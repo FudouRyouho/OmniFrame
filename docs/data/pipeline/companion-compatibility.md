@@ -4,7 +4,7 @@ Rol: "Documentar la semántica de compatName y la jerarquía de pertenencia para
 Impacto_ID: "D-Pipeline-Companion"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-03-21"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-24"
 ---
 
 # Companion Compatibility
@@ -29,9 +29,9 @@ Necesita una jerarquia de pertenencia.
 
 El dato está preservado (`compat_name` en `mods.json`). El arsenal resuelve la jerarquía en
 `shared/compat/mod-compat.ts`: un Sentinel acepta los mods universales, los `ROBOTIC`, los de
-`Sentinel` y los de su nombre. `use-items-filters.ts` (catálogo) sigue comparando por igualdad
-plana, con tres agrupaciones hardcodeadas.
+`Sentinel` y los de su nombre.
 
-Los grupos existen declarados en `lib/i18n/category-icons.ts` (`robotic`, `beast`), pero sólo para
-elegir el ícono — nadie los usa como relación de pertenencia.
-
+El catálogo sólo distingue el grupo. `companionGroupsOf`, en el mismo archivo, dice si un mod es de
+los robóticos, de las bestias o de ambos (los universales), y `use-items-filters.ts` lo usa para los
+filtros Robotic y Beast. El grupo sale del texto de `compat_name`: lo que nombra una especie de bestia
+es de las bestias y cualquier otro mod de compañero cuenta como robótico.

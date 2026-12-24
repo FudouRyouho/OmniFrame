@@ -51,13 +51,22 @@ function modClasses(slot: LoadoutSlot, item: BaseItem): string[] {
 }
 
 /** `Latron` vale para `Latron Prime`; `Bronco` no vale para `Akbronco`. */
-const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
+export const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
 
 export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean {
   const compat = mod.compat_name;
   if (!compat || mod.type === 'Stance Mod') return false;
   if (slot === 'companion_weapon' && mod.incompatibility_tags?.includes('SENTINEL_WEAPON')) return false;
   return modClasses(slot, item).includes(compat) || namesItem(compat, item);
+}
+
+const BEAST_NAMES = /\b(beast|claws|kubrow|kavat|predasite|vulpaphyla|helminth)\b/i;
+
+/** De qué compañeros es un mod: nombra el grupo, la especie o uno en particular. `COMPANION` es de todos. */
+export function companionGroupsOf(mod: Mod): ('robotic' | 'beast')[] {
+  if (mod.type !== 'Companion Mod' || !mod.compat_name) return [];
+  if (mod.compat_name === 'COMPANION') return ['robotic', 'beast'];
+  return [BEAST_NAMES.test(mod.compat_name) ? 'beast' : 'robotic'];
 }
 
 export function fitsModSlot(slotKind: ModSlotKind, mod: Mod): boolean {

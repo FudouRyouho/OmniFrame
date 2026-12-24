@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { BaseItem } from "@shared/types";
-import { getDamageTypeIconPath } from "@shared/types";
 import { attacksOf, baseStatGroups } from "@lib/format/base-stats";
+import BaseStatTable from "@shared/components/items/specs/BaseStatTable";
 
 /** El tooltip de un ítem: sus stats base. Tab pasa al ataque siguiente, como en el juego. */
 export const ItemTip = ({ item }: { item: BaseItem }) => {
@@ -36,22 +36,7 @@ export const ItemTip = ({ item }: { item: BaseItem }) => {
       </header>
       {groups.length === 0 && <p className="wf-tip__text">No stats available.</p>}
       <div className="wf-stats">
-        {groups.map(({ title, rows }, index) => (
-          <div key={index}>
-            {title && <h3>{title}</h3>}
-            <dl>
-              {rows.map(({ label, value, damageType }) => {
-                const icon = damageType && getDamageTypeIconPath(damageType, "colored");
-                return (
-                  <div key={label}>
-                    <dt>{icon && <img src={icon} alt="" />}{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </div>
-        ))}
+        <BaseStatTable groups={groups} />
       </div>
     </div>
   );

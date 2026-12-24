@@ -7,7 +7,7 @@ import { toStatEntries } from "@lib/format/stat-entry";
 import { FormattedText } from "@lib/presentation/FormattedText";
 import StatTable from "@shared/components/items/specs/StatTable";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import AbilityBar from "./AbilityBar";
+import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import ShardPreview from "./archon-shards/ShardPreview";
 import EvolutionRing from "./incarnon/EvolutionRing";
 import type { ArsenalSlot } from "./arsenal-slots";

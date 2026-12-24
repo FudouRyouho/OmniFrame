@@ -18,7 +18,7 @@ import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
 import { mountSupport } from "@providers/Ensemble/mount-support";
-import AbilityBar from "../AbilityBar";
+import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import SlotPlace from "./SlotPlace";
 import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
 import type { ItemOrder } from "@lib/item-orders";

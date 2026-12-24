@@ -1,0 +1,240 @@
+/* El detalle de un ítem de la colección. */
+.wf-detail {
+  display: grid;
+  grid-template-columns: min(540px, 40%) minmax(0, 1fr);
+  gap: 0 50px;
+  height: 100%;
+  color: var(--ui-primary);
+}
+
+.wf-detail__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding-bottom: 12px;
+}
+
+.wf-detail__side > h2 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.wf-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 18px;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.wf-facts li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wf-facts li > :first-child {
+  flex: none;
+  width: 28px;
+  font-size: 28px;
+}
+
+.wf-facts svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.wf-facts .wf-glyph {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.wf-detail__text {
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--ui-secondary);
+}
+
+.wf-detail__scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-primary) transparent;
+}
+
+.wf-detail__scroll .wf-stats {
+  overflow: visible;
+  font-size: 22px;
+  line-height: 27px;
+}
+
+.wf-abilitytabs {
+  margin-top: 14px;
+}
+
+.wf-abilitytabs .wf-abilities {
+  height: 72px;
+}
+
+.wf-abilitytabs .wf-abilities button {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  min-width: 0;
+  font-size: 58px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.wf-abilitytabs .wf-abilities button:hover {
+  color: var(--ui-secondary);
+}
+
+.wf-abilitytabs .wf-abilities [aria-selected="true"] {
+  color: var(--ui-accent);
+  background: linear-gradient(0deg, var(--glow), transparent);
+}
+
+.wf-abilitytabs .wf-tip {
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+}
+
+.wf-abilitytabs .wf-stats {
+  border-top: 0;
+}
+
+.wf-detail__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wf-detail__main > img {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.wf-versions h3,
+.wf-shelf h3 {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.wf-versions > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 7px;
+}
+
+/* El warframe usa la columna para sus habilidades: sus versiones van arriba a la derecha. */
+.wf-detail__main .wf-versions {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.wf-detail__main .wf-versions > div {
+  grid-auto-columns: 150px;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+}
+
+.wf-versions button {
+  padding: 6px 6px 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 20px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.wf-versions button:not([aria-current]) {
+  cursor: pointer;
+}
+
+.wf-versions img {
+  width: 100%;
+  height: 74px;
+  object-fit: contain;
+}
+
+.wf-versions button:hover {
+  border-color: var(--ui-secondary);
+  color: var(--ui-secondary);
+}
+
+.wf-versions button[aria-current] {
+  border-color: var(--ui-accent);
+  background: linear-gradient(0deg, var(--glow), transparent 60%), var(--panel);
+  color: var(--ui-accent);
+}
+
+.wf-shelf {
+  padding-bottom: 10px;
+}
+
+.wf-shelf > div {
+  display: grid;
+  grid-auto-columns: 178px;
+  grid-auto-flow: column;
+  gap: 14px;
+  overflow: auto hidden;
+  padding: 8px 0 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-primary) transparent;
+}
+
+@media (height < 880px) {
+  .wf-detail__side {
+    gap: 9px;
+  }
+
+  .wf-detail__side > h2 {
+    font-size: 26px;
+  }
+
+  .wf-facts,
+  .wf-detail__text,
+  .wf-detail__scroll .wf-stats {
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .wf-abilitytabs .wf-abilities {
+    height: 52px;
+  }
+
+  .wf-abilitytabs .wf-tip {
+    font-size: 17px;
+  }
+
+  .wf-abilitytabs .wf-tip h3 {
+    font-size: 20px;
+  }
+
+  .wf-detail__main .wf-versions > div {
+    grid-auto-columns: 118px;
+  }
+
+  .wf-versions button {
+    font-size: 16px;
+  }
+
+  .wf-versions img {
+    height: 52px;
+  }
+}

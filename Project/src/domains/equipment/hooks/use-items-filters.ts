@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import type { BaseItem, ItemKind, ItemFamily } from "@shared/types";
+import { isMod, type BaseItem, type ItemKind, type ItemFamily } from "@shared/types";
+import { companionGroupsOf } from "@shared/compat/mod-compat";
 import { compareItems, type ItemOrder } from "@lib/item-orders";
 
 type CategoryFilter = ItemKind | string;
@@ -13,7 +14,6 @@ interface UseItemsFiltersProps {
   order?: ItemOrder;
   exclude_kinds?: ItemKind[];
   exclude_families?: ItemFamily[];
-  limit?: number;
 }
 
 
@@ -25,7 +25,6 @@ export const useItemsFilters = ({
   order: externalOrder = "Name",
   exclude_kinds = [],
   exclude_families = [],
-  limit = 400,
 }: UseItemsFiltersProps) => {
   const [selected, setSelected] = useState<BaseItem | null>(null);
 
@@ -58,6 +57,7 @@ export const useItemsFilters = ({
         if (filterStr === "melee" && compat === "zaw") return true;
         if (filterStr === "operator" && compat === "amp") return true;
       }
+      if (isMod(item) && companionGroupsOf(item).some((group) => group === filterStr)) return true;
       if (item.mod_class && item.mod_class.toLowerCase() === filterStr) return true;
 
       // 4. Match con Tags
@@ -96,8 +96,8 @@ export const useItemsFilters = ({
       return matchCategory && matchFamily && matchSearch && matchExcludeKind && matchExcludeFamily;
     });
 
-    return base.sort(compareItems(externalOrder)).slice(0, limit);
-  }, [items, initial_category, initial_family, externalSearch, externalOrder, exclude_kinds, exclude_families, limit]);
+    return base.sort(compareItems(externalOrder));
+  }, [items, initial_category, initial_family, externalSearch, externalOrder, exclude_kinds, exclude_families]);
 
   return {
     category: initial_category,

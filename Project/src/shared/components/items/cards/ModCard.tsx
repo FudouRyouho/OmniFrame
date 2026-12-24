@@ -3,6 +3,8 @@ import type { Mod } from "@shared/types";
 import CustomPopover from "@shared/components/CustomPopover";
 import { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { FormattedText } from "@lib/presentation/FormattedText";
+import { categoryOf } from "@lib/i18n/category-icons";
+import { maskIcon } from "@lib/image-url";
 import { modDrain, modEmblem, modFrame, modSet, polarityFit, polarityGlyph, setEmblemPath, statLines } from "@lib/mod-card";
 
 type ModCardFaceProps = {
@@ -44,7 +46,7 @@ export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false,
       <i className="omni-mod__frame-top" />
       <i className="omni-mod__frame-bottom" />
       {set && <img className="omni-mod__set" src={setEmblemPath(set)} alt="" />}
-      {!set && emblem && <i className="omni-mod__emblem" data-emblem={emblem} />}
+      {!set && emblem && <i className="omni-mod__emblem" data-emblem={emblem} style={maskIcon(categoryOf(emblem).icon)} />}
       <p className="omni-mod__drain" data-fit={polarityFit(mod, slotPolarity)}>
         <svg viewBox="0 0 54 24" aria-hidden><path d="M53 1H12L1 12l11 11h41" /></svg>
         {modDrain(mod, slotPolarity)}

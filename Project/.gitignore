@@ -34,3 +34,4 @@ src/styles/*.css
 !src/styles/collection.css
 !src/styles/shards.css
 !src/styles/incarnon.css
+!src/styles/detail.css
