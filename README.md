@@ -4,6 +4,14 @@
 
 ---
 
+### v0.2.0 — Pipeline propio
+
+- **Pipeline**: `omniframe-items` cosecha y genera todos los datos; la app sólo los consume.
+- **Tipos**: la forma de los datos se declara una sola vez, donde se producen.
+- **Datos**: sin cambios respecto de la v0.1.0.
+
+---
+
 ### v0.1.0 — Datos reproducibles
 
 - **Datos**: al día con la Update 45, con Brysko, Narin y sus armas.
