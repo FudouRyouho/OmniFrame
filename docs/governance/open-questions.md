@@ -927,8 +927,6 @@ El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (
 
 Para cortes sin cambio funcional, el árbitro es comparar los artefactos de `Project/public/data`; cualquier diferencia se explica antes de dar el corte por equivalente.
 
-**Dominio de documentación de la normalización:** `docs/domains/source/` preveía partirse cuando `omniframe-items` normalizara. Falta decidir si nace un dominio propio o si alcanza con `data/pipeline/`, que ya documenta la transformación.
-
 **Diferido con gate:** frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`). Las correcciones de `type`/facción en el raw siguen abiertas (`OQ-DATA-15`).
 
 ### Residuales abiertos

@@ -17,17 +17,12 @@ ni cómo el pipeline lo transforma (→ [`../../data/pipeline/`](../../data/pipe
 discriminador es a nivel-oración: si la oración describe la fuente ajena, es de este dominio; si
 describe nuestra salida, no.
 
-## 🚨 Condición de partición del dominio
+## Frontera con la normalización
 
-**El día que `omniframe-items` sea promovido a normalizador, `source/` se parte.** Queda `source/` =
-datos de entrada raw, y nace un dominio hermano (`normalization/`) = el puente entre el tipado de la
-fuente y el que consume `data/*`.
-
-**Drift declarado — la condición se cumple y la partición no está hecha.** Vale: la normalización no se
-documenta dentro de `source/`. Hoy `omniframe-items` cosecha (`harvest/`, `build/`) y también normaliza
-(`generate/`); esa transformación se documenta en [`../../data/pipeline/`](../../data/pipeline/) y no hay
-dominio `normalization/`. Si hace falta crearlo o alcanza con `data/pipeline/` se decide en
-[`../../governance/open-questions.md`](../../governance/open-questions.md) (`OQ-DATA-16`).
+`omniframe-items` cosecha (`harvest/`, `build/`) y también normaliza (`generate/`), pero **este dominio
+sólo cubre la cosecha**. La normalización y el armado de los datasets se documentan en
+[`../../data/pipeline/`](../../data/pipeline/): comparten paquete, no tema. No hace falta un dominio
+propio, porque repetiría lo que `data/pipeline/` ya explica.
 
 ## Las tres fuentes
 
