@@ -7,6 +7,8 @@ import { useNavigate, useParams } from 'react-router';
 import { useEnsemble, useEnsembleActions } from '@providers/Ensemble/EnsembleProvider';
 import { useIncarnorCatalog, findEntryForWeapon } from './use-incarnon-catalog';
 import { bearerAt } from '@shared/types/scene-compose';
+import { mountSupport } from '@providers/Ensemble/mount-support';
+import UnavailableHint, { NOT_IMPLEMENTED } from '@shared/components/UnavailableHint';
 import { SLOT_TO_ENSEMBLE_CHANNEL } from '../slot-channel';
 
 export default function IncarnorEvolutionSelector() {
@@ -95,12 +97,17 @@ export default function IncarnorEvolutionSelector() {
                   .filter(Boolean)
                   .join(' · ');
 
+                // El primer perk desbloquea la forma Incarnon, que se elige arriba: no aporta stats propias.
+                const isUnavailable = perkId !== 'incarnon_form' && !isSelected &&
+                  mountSupport(weapon.uniqueName, { kind: 'perk', slot: channel, tier: tierNum, perkId }) === 'none';
+
                 return (
+                  <UnavailableHint key={perkId} hint={isUnavailable ? NOT_IMPLEMENTED : undefined}>
                   <button
-                    key={perkId}
+                    disabled={isUnavailable}
                     data-active={isSelected ? '' : undefined}
                     onClick={() => setEvolutionPerk(channel, tierNum, isSelected ? null : perkId)}
-                    className="text-left px-3 py-2 border border-transparent hover:border-ui-primary/20 transition-colors data-[active]:border-ui-accent/30 data-[active]:bg-ui-accent/5"
+                    className="w-full text-left px-3 py-2 border border-transparent disabled:opacity-30 disabled:cursor-not-allowed hover:border-ui-primary/20 transition-colors data-[active]:border-ui-accent/30 data-[active]:bg-ui-accent/5"
                   >
                     <div className="text-xs text-ui-primary/80 font-medium">
                       {perkId.replace(/_/g, ' ')}
@@ -109,6 +116,7 @@ export default function IncarnorEvolutionSelector() {
                       {effectSummary}
                     </div>
                   </button>
+                  </UnavailableHint>
                 );
               })}
             </div>

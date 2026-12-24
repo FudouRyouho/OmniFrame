@@ -1,0 +1,86 @@
+/**
+ * Qué mods y arcanos acepta cada ítem.
+ *
+ * `compat_name` nombra una clase (`Rifle`), un grupo (`ROBOTIC`) o un ítem (`Latron`), y la fuente no
+ * dice qué clases acepta cada arma. Esa relación vive acá, en una tabla sobre `type`.
+ */
+import type { Arcane, BaseItem, Mod, Weapon } from '@shared/types';
+import type { LoadoutSlot } from '@shared/types/scene-compose';
+
+export type ModSlotKind = 'aura' | 'exilus' | 'general';
+
+const PRIMARY_CLASSES: Record<string, string[]> = {
+  Rifle: ['Rifle', 'Assault Rifle', 'Rifle (No Aoe)'],
+  Bow: ['Rifle', 'Bow', 'Rifle (No Aoe)'],
+  Sniper: ['Rifle', 'Sniper', 'Rifle (No Aoe)'],
+  Launcher: ['Rifle'],
+  Shotgun: ['Shotgun'],
+};
+
+/** Las armas de compañero comparten `type`: su clase sale de los tags, y sin gatillo es cuerpo a cuerpo. */
+function companionWeaponClasses(item: BaseItem): string[] {
+  const tags = item.tags ?? [];
+  if (tags.includes('glaive')) return ['Melee', 'Thrown Melee'];
+  if (tags.includes('shotgun')) return ['Shotgun'];
+  if (tags.includes('sniper')) return ['Rifle', 'Sniper'];
+  const trigger = (item as Weapon).stats?.trigger;
+  return trigger ? ['Rifle', 'Assault Rifle'] : ['Melee'];
+}
+
+function companionClasses(item: BaseItem): string[] {
+  const words = item.name.split(' ');
+  if (item.kind === 'sentinel') return ['COMPANION', 'ROBOTIC', 'Sentinel'];
+  if (item.kind === 'moa') return ['COMPANION', 'ROBOTIC', 'Moa'];
+  if (item.kind === 'hound' || words.includes('Hound')) return ['COMPANION', 'ROBOTIC', 'Hound'];
+  return ['COMPANION', 'BEAST', ...words.filter((word) => ['Kavat', 'Kubrow', 'Predasite', 'Vulpaphyla'].includes(word))];
+}
+
+function modClasses(slot: LoadoutSlot, item: BaseItem): string[] {
+  switch (slot) {
+    case 'warframe': return ['WARFRAME', 'AURA'];
+    case 'primary': return ['PRIMARY', ...(PRIMARY_CLASSES[item.type ?? ''] ?? [])];
+    case 'secondary': return [
+      'Pistol', 'Pistol (No Aoe)',
+      ...(item.type === 'Throwing' ? ['Thrown'] : []),
+      ...(item.name === 'Grimoire' ? ['Tome'] : []),
+    ];
+    case 'melee': return ['Melee', ...(item.tags?.includes('glaive') ? ['Thrown Melee'] : [])];
+    case 'companion': return companionClasses(item);
+    case 'companion_weapon': return companionWeaponClasses(item);
+  }
+}
+
+/** `Latron` vale para `Latron Prime`; `Bronco` no vale para `Akbronco`. */
+const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
+
+export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean {
+  const compat = mod.compat_name;
+  if (!compat || mod.type === 'Stance Mod') return false;
+  if (slot === 'companion_weapon' && mod.incompatibility_tags?.includes('SENTINEL_WEAPON')) return false;
+  return modClasses(slot, item).includes(compat) || namesItem(compat, item);
+}
+
+export function fitsModSlot(slotKind: ModSlotKind, mod: Mod): boolean {
+  const isAura = mod.compat_name === 'AURA';
+  if (slotKind === 'aura') return isAura;
+  return !isAura && (slotKind === 'general' || mod.is_exilus === true);
+}
+
+export function acceptsArcane(slot: LoadoutSlot, item: BaseItem, arcane: Arcane): boolean {
+  const accepted = [slot, ...(slot === 'primary' && item.type ? [item.type.toLowerCase()] : [])];
+  return accepted.includes(arcane.compat_name ?? '');
+}
+
+/**
+ * Deja una versión por nombre: el catálogo trae las dañadas y las de otros rangos con el nombre de la
+ * normal. Se queda la primera que `isKnown` reconoce; si no hay, la que no está dañada.
+ */
+export function onePerName<T extends BaseItem & { is_flawed?: boolean }>(items: T[], isKnown: (item: T) => boolean): T[] {
+  const rank = (item: T) => (isKnown(item) ? 2 : item.is_flawed ? 0 : 1);
+  const best = new Map<string, T>();
+  for (const item of items) {
+    const current = best.get(item.name);
+    if (!current || rank(item) > rank(current)) best.set(item.name, item);
+  }
+  return [...best.values()];
+}

@@ -28,12 +28,14 @@ import ModFrameVisual from "../visuals/ModFrameVisual";
 export type BaseItemCardProps = {
   item: BaseItem;
   isSelected?: boolean;
+  /** Se ve y muestra su popover, pero no se puede elegir. */
+  isDisabled?: boolean;
   onClick?: () => void;
   children?: ReactNode;
 };
 
 const BaseItemCard = forwardRef<HTMLButtonElement, BaseItemCardProps>(
-  ({ item, isSelected = false, onClick, children }, ref) => {
+  ({ item, isSelected = false, isDisabled = false, onClick, children }, ref) => {
     // Renderizado Transicional: Si es mod/arcano usamos la anatomía rectangular, sino la cuadrada.
     const isMod = item.domain === "mod" || item.domain === "arcane";
 
@@ -41,7 +43,8 @@ const BaseItemCard = forwardRef<HTMLButtonElement, BaseItemCardProps>(
       <button
         ref={ref}
         className={classNames(
-          "group w-full h-full relative cursor-pointer outline-none transition-all duration-200 hover:z-50",
+          "group w-full h-full relative outline-none transition-all duration-200 hover:z-50",
+          isDisabled ? "cursor-not-allowed opacity-30" : "cursor-pointer",
           !isMod && "border p-1 rounded-md",
           isSelected
             ? isMod
@@ -52,7 +55,8 @@ const BaseItemCard = forwardRef<HTMLButtonElement, BaseItemCardProps>(
               : "",
         )}
         type="button"
-        onClick={onClick}
+        aria-disabled={isDisabled || undefined}
+        onClick={isDisabled ? undefined : onClick}
       >
         <div
           className={classNames(

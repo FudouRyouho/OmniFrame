@@ -39,7 +39,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ### 1.3 HUD / Footer — **STUB** · `OQ-UI-3`
 - `HudHeader` y `ArsenalFooter` leen el loadout activo por la Capa D (`useViewModel`).
 - `HudHeader` STUB; footers (`Hub`/`Arsenal`/`ItemsDetails`) = delegación shell-driven por `footerKind` (discriminador limpio).
-- **False-affordance (→ U-4):** `ItemsDetailsFooter` 3 botones `Build`/`Similar`/`Wiki` sin handler (fingen cliqueables, **HD5**).
+- `ItemsDetailsFooter`: `Build`, `Similar` y `Wiki` están deshabilitados con el tooltip "No implementado".
 - `OQ-UI-3` gated por **sistema de guardado de builds** (inexistente).
 
 ### 1.4 Menu / Shell — **más ESTABLE que STUB** · `OQ-UI-6`
@@ -84,7 +84,7 @@ Es un **monolito de refactor** con sub-estructura por gate:
 ### 2.2 Inventario de deshonestidad + higiene (§E)
 
 La deuda **presente** real de la UI no es dead-code para purgar — es **deshonestidad** (lo que `U-4` nombra):
-- **False-affordances** → volver honesto al tocar: HD5 (botones sin handler), `ModCard` (`disabled // for test card`, `pointer-events-none`).
+- **False-affordances** → volver honesto al tocar: `ModCard` (`disabled // for test card`, `pointer-events-none`).
 - **Dead-code / rama muerta en `mod-visual`** (`ModFrameVisual` fusion-stars `i<10?cyan:gray`, hardcodes `"Rifle"`/`"Warframe"`) → mueren con el rewrite del genérico (no fix separado).
 - **Comentarios stale (M6)** que mienten ubicación/wiring (`ProfileView`, `BaseItemCard` "domains/equipment"→`@shared`, `vehicle-popover` "se integrará ability-popover") → barrer (Pasada D).
 - **`ModSlot` `index>=200?"arcane":"mod"`** (número mágico) → familia **id-mismatch UI↔engine**.

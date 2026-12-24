@@ -4,7 +4,7 @@ Rol: "Documentar la semántica de compatName y la jerarquía de pertenencia para
 Impacto_ID: "D-Pipeline-Companion"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-03-21"
-Fecha_de_actualizacion: "2026-05-25"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Companion Compatibility
@@ -27,11 +27,10 @@ Necesita una jerarquia de pertenencia.
 
 ## Estado
 
-El dato está preservado (`compat_name` en `mods.json`) y la explotación jerárquica **sigue
-pendiente**: los dos consumidores en runtime comparan por igualdad plana —
-`use-items-filters.ts` (`compat === filterStr`, con tres agrupaciones hardcodeadas) y
-`UpgradeView.tsx` (`compat_name?.toLowerCase() !== compatToken`). Un mod `ROBOTIC` no matchea
-cuando el usuario tiene un Sentinel seleccionado.
+El dato está preservado (`compat_name` en `mods.json`). El arsenal resuelve la jerarquía en
+`shared/compat/mod-compat.ts`: un Sentinel acepta los mods universales, los `ROBOTIC`, los de
+`Sentinel` y los de su nombre. `use-items-filters.ts` (catálogo) sigue comparando por igualdad
+plana, con tres agrupaciones hardcodeadas.
 
 Los grupos existen declarados en `lib/i18n/category-icons.ts` (`robotic`, `beast`), pero sólo para
 elegir el ícono — nadie los usa como relación de pertenencia.

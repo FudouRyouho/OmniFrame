@@ -100,6 +100,8 @@ exaltada que otorga un warframe) = **`OQ-ENGINE-11`** (derivación de intención
 - **Placeholder inerte honesto** (declara intención futura, no finge funcionar) = **conservar**
   (costo de código ~0), siempre que sea **visiblemente inerte** (`disabled` / coming-soon) o esté
   **documentado como stub**.
+- **Lo conocido y no soportado se muestra deshabilitado, con el tooltip "No implementado"** (`UnavailableHint`):
+  ni un botón que finge funcionar, ni una opción que falta sin explicación.
 - **False-affordance** = UI/lógica que **finge funcionar lo que no puede** (botón sin handler que
   parece cliqueable, contador hardcodeado a `0`, stats hand-rolleadas que aparentan ser reales),
   **sin documentación** = **el problema** → volver honesto (inerte visible) o cablear; nunca dejar
