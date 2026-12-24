@@ -1,18 +1,19 @@
-import { useNavigate } from "react-router";
 import type { WeaponIntent } from "@shared/types/scene";
-import CustomPopover from "@shared/components/CustomPopover";
-import IconOrName from "@shared/components/IconOrName";
-import { InfoTip } from "@shared/components/InfoTip";
-import { perkLines } from "./perk-text";
-import { findEntryForWeapon, useIncarnorCatalog } from "./use-incarnon-catalog";
+import PerkNode from "./PerkNode";
+import { perkLines, tierName } from "./perk-text";
+import { chosenPerkId, findEntryForWeapon, useIncarnorCatalog } from "./use-incarnon-catalog";
 
-const ROMAN = ["", "I", "II", "III", "IV", "V"];
 const SIZE = 252;
 const RADIUS = 95;
 
+interface EvolutionRingProps {
+  weapon: WeaponIntent;
+  selectedTier?: string;
+  onSelect: (tier: string) => void;
+}
+
 /** Las evoluciones del arma, unidas en orden. La primera viene con la forma Incarnon. */
-const EvolutionRing = ({ slotId, weapon }: { slotId: string; weapon: WeaponIntent }) => {
-  const navigate = useNavigate();
+const EvolutionRing = ({ weapon, selectedTier, onSelect }: EvolutionRingProps) => {
   const catalog = useIncarnorCatalog();
   const entry = catalog && findEntryForWeapon(catalog, weapon.uniqueName);
   if (!entry) return null;
@@ -29,38 +30,19 @@ const EvolutionRing = ({ slotId, weapon }: { slotId: string; weapon: WeaponInten
         <polyline points={spots.map(({ x, y }) => `${x},${y}`).join(" ")} />
       </svg>
       {tiers.map(([tier, perks], index) => {
-        const perkId = tier === "1" ? Object.keys(perks)[0] : weapon.evolutionPerks?.[Number(tier)];
-        const perk = perkId ? perks[perkId] : undefined;
-        const title = `Evolution ${ROMAN[Number(tier)]}`;
-        const name = perk?.name ?? perkId ?? "";
+        const perk = perks[chosenPerkId(entry, weapon, tier) ?? ""];
         return (
-          <CustomPopover
+          <PerkNode
             key={tier}
-            placement="left"
-            popover={
-              <InfoTip
-                subtitle={perk && title}
-                title={perk ? name : title}
-                lines={perk ? perkLines(entry, weapon.uniqueName, perk) : ["Empty"]}
-              />
-            }
-          >
-            <button
-              type="button"
-              className="wf-evo"
-              data-first={index === 0 || undefined}
-              data-empty={!perk || undefined}
-              style={{ left: spots[index].x, top: spots[index].y }}
-              aria-label={`${title}: ${perk ? name : "Empty"}`}
-              onClick={() => void navigate(`/arsenal/incarnon/${slotId}`)}
-            >
-              {perk ? (
-                <IconOrName src={perk.image_name && `/assets/incarnon-evolutions/${perk.image_name}`} name={name} />
-              ) : (
-                ROMAN[Number(tier)]
-              )}
-            </button>
-          </CustomPopover>
+            tier={tier}
+            perk={perk}
+            lines={perk ? perkLines(entry, weapon.uniqueName, perk) : []}
+            showsTier
+            style={{ left: `${(spots[index].x / SIZE) * 100}%`, top: `${(spots[index].y / SIZE) * 100}%` }}
+            aria-label={`${tierName(tier)}: ${perk ? perk.name : "Empty"}`}
+            aria-pressed={selectedTier === undefined ? undefined : selectedTier === tier}
+            onClick={() => onSelect(tier)}
+          />
         );
       })}
     </div>

@@ -24,7 +24,7 @@ const AbilityBar = ({ warframe }: { warframe: Warframe }) => {
     <ul className="wf-abilities" aria-label="Abilities">
       {entries.map(({ name, text, icon }) => (
         <li key={name}>
-          <CustomPopover popover={<InfoTip title={name} lines={[text || NOT_IMPLEMENTED]} />} placement="left">
+          <CustomPopover popover={<InfoTip title={name} lines={[text || NOT_IMPLEMENTED]} />} placement="left" maxWidth="none">
             <span tabIndex={0} aria-label={name}><IconOrName src={icon} name={name} /></span>
           </CustomPopover>
         </li>

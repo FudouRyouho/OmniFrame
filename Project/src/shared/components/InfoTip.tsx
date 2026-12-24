@@ -10,17 +10,20 @@ const cleanLines = (text: string): string[] =>
 interface InfoTipProps {
   title: string;
   subtitle?: string;
+  /** Un estado del ítem, antes del texto: «Active», por qué no se puede usar… */
+  note?: string;
   lines: string[];
 }
 
 /** El tooltip del juego: un nombre y su texto. */
-export const InfoTip = ({ title, subtitle, lines }: InfoTipProps) => (
+export const InfoTip = ({ title, subtitle, note, lines }: InfoTipProps) => (
   <div className="wf-tip">
     <header>
       {subtitle && <p>{subtitle}</p>}
       <h3>{title}</h3>
     </header>
     <div className="wf-tip__text">
+      {note && <p className="wf-tip__note">{note}</p>}
       {lines.flatMap(cleanLines).map((line, index) => <p key={index}><FormattedText text={line} /></p>)}
     </div>
   </div>

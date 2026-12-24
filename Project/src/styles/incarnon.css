@@ -1,0 +1,189 @@
+/* Incarnon. Medidas de la captura del juego, en `--s`: un píxel a 1850x1012. */
+.wf-incarnon {
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  color: var(--ui-primary);
+}
+
+.wf-incarnon__stage {
+  --s: min(100cqw / 1850, 100cqh / 876);
+  position: relative;
+  width: calc(1850 * var(--s));
+  height: 100%;
+  margin-left: auto;
+}
+
+.wf-incarnon__flow {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  fill: none;
+  stroke: #35dfd6;
+}
+
+.wf-incarnon__flow .haze {
+  stroke-width: 46;
+  opacity: 0.42;
+  filter: blur(calc(13 * var(--s)));
+}
+
+.wf-incarnon__flow .vein {
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.wf-incarnon__flow circle {
+  fill: #b9fff9;
+  stroke: none;
+  filter: drop-shadow(0 0 14px #35dfd6) drop-shadow(0 0 30px #35dfd6);
+}
+
+.wf-incarnon__weapon {
+  position: absolute;
+  left: calc(315 * var(--s));
+  top: calc(150 * var(--s));
+  width: calc(680 * var(--s));
+  max-width: none;
+  height: calc(460 * var(--s));
+  object-fit: contain;
+}
+
+.wf-evopick {
+  --px: calc(1.44 * var(--s));
+  position: absolute;
+  left: calc(395 * var(--s));
+  top: calc(525 * var(--s));
+  width: calc(520 * var(--s));
+  padding: calc(12 * var(--s)) 0 calc(22 * var(--s));
+  border-bottom: 2px solid var(--line);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-bg) 88%, transparent) 22% 78%, transparent);
+  text-align: center;
+}
+
+.wf-evopick h2 {
+  font-size: calc(26 * var(--s));
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.wf-evopick > p {
+  margin: calc(3 * var(--s)) 0 calc(16 * var(--s));
+  font-size: calc(23 * var(--s));
+  color: var(--ui-secondary);
+}
+
+.wf-evopick > div {
+  display: flex;
+  justify-content: center;
+  gap: calc(30 * var(--s));
+}
+
+.wf-evopick .wf-evo {
+  cursor: pointer;
+}
+
+.wf-evopick .wf-evo[aria-disabled] {
+  cursor: help;
+}
+
+.wf-evopick .wf-evo[aria-pressed="false"] > * {
+  opacity: 0.55;
+}
+
+.wf-evopick .wf-evo[aria-pressed="false"]:not([aria-disabled]):hover > * {
+  opacity: 1;
+}
+
+.wf-evopick .wf-evo[aria-pressed="false"][aria-disabled] {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.wf-evopick .wf-evo[aria-pressed="true"] {
+  color: var(--void);
+}
+
+.wf-evopick .wf-evo[aria-pressed="true"]::before {
+  box-shadow: 0 0 18px 3px var(--void), 0 16px 26px color-mix(in srgb, var(--void) 80%, transparent);
+}
+
+.wf-incarnon__stage > .wf-ring {
+  --px: calc(1.44 * var(--s));
+  position: absolute;
+  right: 37px;
+  top: calc(34 * var(--s));
+  margin: 0;
+}
+
+.wf-ring .wf-evo[aria-pressed="true"]::before {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 14px var(--ui-accent);
+}
+
+.wf-ring .wf-evo[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border: 3px dotted var(--ui-accent);
+  border-radius: 50%;
+}
+
+.wf-incarnon__stats {
+  position: absolute;
+  right: 37px;
+  top: calc(440 * var(--s));
+  bottom: 0;
+  width: max(250px, 392 * var(--s));
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 22%, transparent);
+  background: var(--panel);
+  font-size: max(15px, 23 * var(--s));
+  line-height: 1.2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-primary) transparent;
+}
+
+.wf-incarnon__stats section + section {
+  margin-top: 0.8em;
+}
+
+.wf-incarnon__stats h2,
+.wf-incarnon__stats section > button {
+  display: block;
+  width: 100%;
+  padding: 2px 6px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.wf-incarnon__stats section > button {
+  cursor: pointer;
+}
+
+.wf-incarnon__stats section > button::after {
+  content: "\25C7";
+  float: right;
+}
+
+.wf-incarnon__stats section > button[aria-pressed="true"]::after {
+  content: "\25C6";
+}
+
+.wf-incarnon__stats .wf-stats {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.wf-incarnon__say {
+  position: absolute;
+  left: 37px;
+  bottom: 0;
+  color: var(--ui-secondary);
+}

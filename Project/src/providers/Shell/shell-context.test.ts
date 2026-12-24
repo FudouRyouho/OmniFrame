@@ -19,6 +19,8 @@ describe('resolveShell — título y pie', () => {
 
   it('el detalle de un ítem y Upgrade suman acciones al pie', () => {
     expect(resolveShell('/arsenal/upgrade/warframe').footerKind).toBe('upgrade');
+    expect(resolveShell('/arsenal/archon-shards').footerKind).toBe('archon-shards');
+    expect(resolveShell('/arsenal/incarnon/primary_weapon').footerKind).toBe('incarnon');
     expect(resolveShell('/equipment/weapons/boltor-prime').footerKind).toBe('item-details');
     expect(resolveShell('/equipment/weapons').footerKind).toBe('none');
     expect(resolveShell('/arsenal').footerKind).toBe('none');
