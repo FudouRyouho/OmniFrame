@@ -1,9 +1,5 @@
 @import "tailwindcss";
-@import "../src/styles/palettes/orokin.css";
-@import "../src/styles/palettes/corpus.css";
-@import "../src/styles/palettes/grineer.css";
-@import "../src/styles/palettes/infested.css";
-@import "../src/styles/palettes/narmer.css";
+@import "./styles/themes.css";
 @import "./styles/damage-types.css";
 
 @font-face {
@@ -25,101 +21,6 @@
 @layer components {
   @import "./styles/mods.css";
 }
-/* 
-  Warframe Theme System
-  We define semantic variables that change based on the faction class.
-*/
-
-/**
- * Styles for migrated legacy components and new testing components:
- * - ItemsGrid
- * - items-view
- * - item-details-panel
- * - UIShowcase components
- */
-
-/* Faction Overrides - Replicating Legacy logic with exact colors from theme-colors.ts */
-html.theme-corpus,
-.theme-corpus * {
-  --ui-bg: var(--color-corpus-4);
-  --ui-primary: var(--color-corpus-51);
-  --ui-secondary: var(--color-corpus-50);
-  --ui-accent: var(--color-corpus-77);
-}
-
-html.theme-grineer,
-.theme-grineer * {
-  --ui-bg: var(--color-grineer-39);
-  --ui-primary: var(--color-grineer-8);
-  --ui-secondary: var(--color-grineer-21);
-  --ui-accent: var(--color-grineer-45);
-}
-
-html.theme-infested,
-.theme-infested * {
-  --ui-bg: #1a0b2e;
-  --ui-primary: #9333ea;
-  --ui-secondary: #4c1d95;
-  --ui-accent: #22c55e;
-}
-
-html.theme-narmer,
-.theme-narmer * {
-  --ui-bg: #2e1a05;
-  --ui-primary: #f59e0b;
-  --ui-secondary: #78350f;
-  --ui-accent: #ef4444;
-}
-
-html.theme-scaldra,
-.theme-scaldra * {
-  --ui-bg: #1c1917;
-  --ui-primary: #8b5cf6;
-  --ui-secondary: #44403c;
-  --ui-accent: #a855f7;
-}
-
-html.theme-sentient,
-.theme-sentient * {
-  --ui-bg: #0f172a;
-  --ui-primary: #f8fafc;
-  --ui-secondary: #334155;
-  --ui-accent: #0ea5e9;
-}
-
-html.theme-techrot,
-.theme-techrot * {
-  --ui-bg: #0c0a09;
-  --ui-primary: #15803d;
-  --ui-secondary: #44403c;
-  --ui-accent: #bef264;
-}
-
-html.theme-orokin,
-.theme-orokin * {
-  --ui-bg: var(--color-orokin-1);
-  --ui-primary: var(--color-orokin-36);
-  --ui-secondary: var(--color-orokin-50);
-  --ui-accent: var(--color-orokin-77);
-}
-
-html.theme-fortuna,
-.theme-fortuna * {
-  --ui-bg: #03060f;
-  --ui-primary: #3969c0;
-  --ui-secondary: #66aacc;
-  --ui-accent: #ff73e6;
-}
-
-:root {
-  /* Default Theme (Orokin) */
-  --ui-bg: #0c0d10; /* Fallback si var(--color-orokin-1) falla */
-  --ui-bg: var(--color-orokin-1);
-  --ui-primary: var(--color-orokin-36);
-  --ui-secondary: var(--color-orokin-50);
-  --ui-accent: var(--color-orokin-77);
-}
-
 @theme {
   --font-roboto: "Roboto", sans-serif;
   --font-wf-icons: "WarframeIcons", "Roboto", sans-serif;
@@ -129,6 +30,8 @@ html.theme-fortuna,
   --color-ui-primary: var(--ui-primary);
   --color-ui-secondary: var(--ui-secondary);
   --color-ui-accent: var(--ui-accent);
+  --color-ui-shade: var(--ui-shade);
+  --color-ui-tint: var(--ui-tint);
 
   /* Physical */
   --color-dt-impact: #80c4c4;
@@ -181,7 +84,6 @@ html.theme-fortuna,
 
 html,
 body {
-  color-scheme: dark;
   background-color: var(--ui-bg);
   color: var(--ui-primary);
   min-height: 100vh;
@@ -195,7 +97,7 @@ button {
 }
 /* --- Efectos de Interfaz --- */
 @utility glass-warframe {
-  @apply bg-black/40 backdrop-blur-lg border border-white/10;
+  @apply bg-ui-shade/40 backdrop-blur-lg border border-ui-tint/10;
 }
 
 @utility glow-hover {
@@ -208,7 +110,7 @@ button {
 }
 
 @utility stat-bar-container {
-  @apply h-1 bg-white/5 rounded-[1px] overflow-hidden;
+  @apply h-1 bg-ui-tint/5 rounded-[1px] overflow-hidden;
 }
 
 @utility stat-bar-fill {
@@ -332,7 +234,7 @@ button {
     filter: drop-shadow(var(--drop-shadow-dt-true));
   }
   .dt-none {
-    @apply text-white/40;
+    @apply text-ui-tint/40;
   }
 
   /* Tooltip backgrounds (Glassmorphism + Subtle Glow) */

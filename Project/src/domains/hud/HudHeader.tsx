@@ -61,14 +61,14 @@ const HudHeader = () => {
               src="/assets/Glyph/ExcaliburUmbraGlyph-Dark.png"
               className="absolute inset-0 w-full h-full object-cover opacity-80"
             />
-            <span className="relative z-10 text-[9px] font-bold tracking-widest group-data-hover:text-ui-accent group-data-active:text-ui-accent">
+            <span className="relative z-10 text-[9px] font-bold tracking-widest [text-shadow:0_0_3px_var(--ui-shade),0_0_3px_var(--ui-shade)] group-data-hover:text-ui-accent group-data-active:text-ui-accent">
               ESC
             </span>
           </button>
         </div>
 
         {showUserOverlay && (
-          <div className="absolute left-0 top-0 min-w-60 bg-black/70 border border-ui-primary/25 shadow-[0_8px_24px_rgba(0,0,0,0.45)] pointer-events-none">
+          <div className="absolute left-0 top-0 min-w-60 bg-ui-shade/70 border border-ui-primary/25 shadow-[0_8px_24px_rgba(0,0,0,0.45)] pointer-events-none">
             <div className="h-12 grid grid-cols-[48px_1fr_auto] items-center border-b border-ui-primary/20">
               <div className="h-12 w-12" />
 

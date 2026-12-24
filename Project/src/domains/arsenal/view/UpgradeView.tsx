@@ -172,7 +172,7 @@ const UpgradeContent = () => {
         {equipped && (
           <button
             type="button"
-            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-black/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
+            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-ui-shade/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
             aria-label={`Quitar ${item?.name ?? label}`}
             onClick={() => clear(slot)}
           >
@@ -207,7 +207,7 @@ const UpgradeContent = () => {
   const topSlots = specialSlots.length > 1 ? specialSlots : [];
 
   return (
-    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-black/40 p-4">
+    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-ui-shade/40 p-4">
       <h1 className="text-lg font-bold uppercase tracking-[0.2em] text-ui-primary">
         Upgrades / {bearerItem?.name}
       </h1>
@@ -236,7 +236,7 @@ const UpgradeContent = () => {
           onChange={(e) => setSearch(e.target.value)}
           placeholder={!activeDef ? "Seleccioná un slot primero" : activeIsArcane ? "Buscar arcano…" : "Buscar mod…"}
           disabled={!activeDef}
-          className="w-[280px] border-b border-ui-primary/40 bg-black/40 px-3 py-1.5 text-sm outline-none focus:border-ui-accent disabled:opacity-40"
+          className="w-[280px] border-b border-ui-primary/40 bg-ui-shade/40 px-3 py-1.5 text-sm outline-none focus:border-ui-accent disabled:opacity-40"
         />
         <div
           className="omni-upgrade__mods h-[31vh] custom-scrollbar"

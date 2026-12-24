@@ -55,7 +55,7 @@ const WeaponDetailsPopover = ({ item }: WeaponDetailsPopoverProps) => {
         totalAttacks={totalAttacks}
       />
 
-      <div className="bg-linear-to-r from-black/90 from-5% via-black/40 via-50% to-black/90 to-95% min-h-[250px] flex flex-col">
+      <div className="bg-linear-to-r from-ui-shade/90 from-5% via-ui-shade/40 via-50% to-ui-shade/90 to-95% min-h-[250px] flex flex-col">
         {selectedAttack ? (
           <div className="animate-in fade-in zoom-in-95 duration-300">
             <AttackProfilePanel

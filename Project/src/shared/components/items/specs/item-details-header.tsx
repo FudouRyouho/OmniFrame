@@ -16,7 +16,7 @@ export const ItemDetailsHeader: React.FC<ItemDetailsHeaderProps> = ({
   const showPagination = totalAttacks > 1;
 
   return (
-    <div className="flex items-center justify-between text-ui-accent text-[11px] font-bold bg-black/90 w-full p-2.5 border-b border-ui-primary/20">
+    <div className="flex items-center justify-between text-ui-accent text-[11px] font-bold bg-ui-shade/90 w-full p-2.5 border-b border-ui-primary/20">
       <div className="truncate pr-4 tracking-widest">{name.toUpperCase()}</div>
 
       {showPagination && (
@@ -52,7 +52,7 @@ export const ItemDetailsFooter: React.FC<ItemDetailsFooterProps> = ({
 }) => {
   if (tags.length === 0) return null;
   return (
-    <div className="bg-black/90 w-full p-2 border-t border-white/5">
+    <div className="bg-ui-shade/90 w-full p-2 border-t border-ui-tint/5">
       <div className="flex flex-wrap gap-3">
         {tags.map((tag: string) => (
           <IconTag

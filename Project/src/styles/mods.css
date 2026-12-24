@@ -423,6 +423,11 @@
   --u: calc(100cqw / 262);
 }
 
+/* Van sobre el vidrio, sin placa oscura detrás: en un tema claro no se verían. */
+.omni-slot > :is([data-emblem="exilus"], .omni-slot__label) {
+  filter: var(--ui-icon-filter);
+}
+
 .omni-slot svg {
   width: 100%;
   height: 100%;

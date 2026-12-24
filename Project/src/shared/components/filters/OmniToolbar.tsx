@@ -82,10 +82,10 @@ const OmniToolbar = ({
               {orderList.map((o) => (
                 <div
                   key={o}
-                  className="group border border-transparent hover:border-ui-primary/40 hover:border-b-ui-accent bg-black/80 backdrop-blur-sm"
+                  className="group border border-transparent hover:border-ui-primary/40 hover:border-b-ui-accent bg-ui-shade/80 backdrop-blur-sm"
                 >
                   <ListboxOption
-                    className="px-2 py-1 text-ui-primary hover:text-ui-accent cursor-pointer bg-black/30 hover:bg-linear-to-t hover:from-ui-accent/60 hover:via-ui-accent/20 hover:to-transparent hover:to-70%"
+                    className="px-2 py-1 text-ui-primary hover:text-ui-accent cursor-pointer bg-ui-shade/30 hover:bg-linear-to-t hover:from-ui-accent/60 hover:via-ui-accent/20 hover:to-transparent hover:to-70%"
                     value={o}
                   >
                     <span className="text-xs">{o}</span>

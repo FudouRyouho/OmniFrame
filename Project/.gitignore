@@ -27,4 +27,4 @@ dist-ssr
 src/styles/*.css
 !src/styles/damage-types.css
 !src/styles/mods.css
-!src/styles/palettes/
+!src/styles/themes.css

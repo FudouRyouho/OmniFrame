@@ -28,13 +28,13 @@ export const StatRow: React.FC<StatRowProps> = ({
     <div
       className={classNames(
         "flex justify-between items-center py-1.5 px-2 text-[11px]",
-        striped && isOdd ? "bg-white/3" : "bg-transparent",
+        striped && isOdd ? "bg-ui-tint/3" : "bg-transparent",
         className,
       )}
     >
       <span
         className={classNames(
-          "text-white/40 uppercase tracking-wider",
+          "text-ui-tint/40 uppercase tracking-wider",
           labelClassName,
         )}
       >

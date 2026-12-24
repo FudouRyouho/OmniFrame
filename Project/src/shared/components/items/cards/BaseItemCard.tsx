@@ -54,7 +54,7 @@ const BaseItemCard = forwardRef<HTMLButtonElement, BaseItemCardProps>(
           className="flex flex-col w-full relative aspect-square overflow-hidden"
         >
           {/* Fondo Base (Oscuro) */}
-          <div className="absolute inset-0 z-0 bg-linear-to-b from-black/20 via-black/40 to-black/80" />
+          <div className="absolute inset-0 z-0 bg-linear-to-b from-ui-shade/20 via-ui-shade/40 to-ui-shade/80" />
 
           {/* Glow de Hover (Estilo Warframe) */}
           <div className="bg-glow" />

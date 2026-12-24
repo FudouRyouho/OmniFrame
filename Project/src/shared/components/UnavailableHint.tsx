@@ -5,7 +5,7 @@ export const NOT_IMPLEMENTED = "No implementado";
 
 /** El texto del tooltip, para quien ya compone su propio `CustomPopover`. */
 export const HintText = ({ children }: { children: ReactNode }) => (
-  <div className="border border-ui-primary/40 bg-black/90 px-3 py-1.5 text-xs text-ui-primary">{children}</div>
+  <div className="border border-ui-primary/40 bg-ui-shade/90 px-3 py-1.5 text-xs text-ui-primary">{children}</div>
 );
 
 /**

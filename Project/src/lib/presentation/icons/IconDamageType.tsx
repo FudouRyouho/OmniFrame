@@ -87,17 +87,17 @@ export const IconDamageType = ({
       className={`px-4 py-3 border backdrop-blur-xl min-w-60 shadow-2xl ${bgClass}`}
     >
       <div
-        className={`flex items-center gap-2 font-bold text-sm border-b border-white/10 pb-2 mb-2 ${colorClass}`}
+        className={`flex items-center gap-2 font-bold text-sm border-b border-ui-tint/10 pb-2 mb-2 ${colorClass}`}
       >
         {icon && <img src={icon} width={16} height={16} alt="" />}
         <span className="uppercase tracking-widest">{label}</span>
       </div>
       <div className="space-y-2">
-        <p className="text-[11px] leading-relaxed text-white/70">
+        <p className="text-[11px] leading-relaxed text-ui-tint/70">
           {description}
         </p>
-        <div className="flex items-center justify-between pt-1 opacity-90 border-t border-white/5 mt-1">
-          <span className="text-[9px] uppercase tracking-tighter text-white/40 font-bold">
+        <div className="flex items-center justify-between pt-1 opacity-90 border-t border-ui-tint/5 mt-1">
+          <span className="text-[9px] uppercase tracking-tighter text-ui-tint/40 font-bold">
             Status Effect
           </span>
           <span className={`text-[10px] font-bold ${colorClass}`}>

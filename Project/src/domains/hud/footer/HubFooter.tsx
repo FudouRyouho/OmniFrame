@@ -21,7 +21,7 @@ const HubFooter = () => {
   if (zone === "home") return null;
 
   return (
-    <footer className="z-55 h-11 border-t border-ui-primary/20 bg-black/35 px-3 flex items-center gap-3">
+    <footer className="z-55 h-11 border-t border-ui-primary/20 bg-ui-shade/35 px-3 flex items-center gap-3">
       <div className="flex-1 flex items-center gap-2">
         {footerKind === "item-details" && <ItemsDetailsFooter />}
         {footerKind === "arsenal" && <ArsenalFooter />}

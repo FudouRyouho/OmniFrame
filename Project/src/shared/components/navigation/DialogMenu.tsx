@@ -63,20 +63,20 @@ export default function DialogAppMenu() {
     return (
         <Dialog open={isOpen} onClose={close} className="relative z-50">
             {/* Fondo oscuro general */}
-            <div className="fixed inset-0 bg-black/40 backdrop-blur-md pointer-events-none" aria-hidden="true" />
+            <div className="fixed inset-0 bg-ui-shade/40 backdrop-blur-md pointer-events-none" aria-hidden="true" />
 
             <div className="fixed inset-0 overflow-hidden">
                 <DialogPanel className="relative h-full w-full">
 
                     {/* Capa de borde brillante (Glow) */}
                     <div
-                        className="absolute inset-0 bg-black/20 blur-3xl"
+                        className="absolute inset-0 bg-ui-shade/20 blur-3xl"
                         style={{ clipPath: SHAPEGLOW }}
                     />
 
                     {/* Fondo Principal del Menú */}
                     <div
-                        className="absolute inset-0 bg-black/40 blur-md"
+                        className="absolute inset-0 bg-ui-shade/40 blur-md"
                         style={{ clipPath: SHAPE }}
                     >
                     </div>

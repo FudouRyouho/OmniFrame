@@ -10,7 +10,7 @@ const StatBadge = ({
   label: string;
   value: string | number;
 }) => (
-  <div className="flex flex-col items-center gap-0.5 px-3 py-2 bg-white/5 rounded">
+  <div className="flex flex-col items-center gap-0.5 px-3 py-2 bg-ui-tint/5 rounded">
     <span className="text-xs opacity-40 uppercase tracking-wide">{label}</span>
     <span className="text-sm font-semibold">{value}</span>
   </div>

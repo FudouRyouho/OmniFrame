@@ -1,0 +1,170 @@
+/*
+  Los temas del juego. Es la única fuente de sus colores: el selector los lee de estas clases.
+
+  Medidos en capturas in-game. `primary`, `secondary` y `accent` son exactos; `bg` es aproximado,
+  porque el panel del juego es translúcido.
+*/
+
+:root {
+  color-scheme: dark;
+  /* Sombra de los paneles y realce sutil sobre ellos: se invierten en los temas claros. */
+  --ui-shade: #000000;
+  --ui-tint: #ffffff;
+  /* Los iconos de categoría, de facción y de habilidad son imágenes blancas. */
+  --ui-icon-filter: none;
+}
+
+/* Fortuna es el tema por defecto. */
+:root,
+.theme-fortuna {
+  --ui-bg: #03060f;
+  --ui-primary: #3969c0;
+  --ui-secondary: #66aacc;
+  --ui-accent: #ff73e6;
+}
+
+.theme-baruuk {
+  --ui-bg: #32302b;
+  --ui-primary: #eec169;
+  --ui-secondary: #d4caa9;
+  --ui-accent: #ecd3a2;
+}
+
+.theme-conquera {
+  --ui-bg: #943698;
+  --ui-primary: #ffffff;
+  --ui-secondary: #fddbed;
+  --ui-accent: #f5e3ad;
+}
+
+.theme-corpus {
+  --ui-bg: #0c1724;
+  --ui-primary: #23c9f5;
+  --ui-secondary: #a7d6f8;
+  --ui-accent: #6fe5fd;
+}
+
+.theme-dark-lotus {
+  --ui-bg: #250952;
+  --ui-primary: #8c7793;
+  --ui-secondary: #fff1bf;
+  --ui-accent: #c8a9ed;
+}
+
+.theme-deadlock {
+  --ui-bg: #151f37;
+  --ui-primary: #ffffff;
+  --ui-secondary: #d5cbab;
+  --ui-accent: #e5d46c;
+}
+
+.theme-drippy {
+  --ui-bg: #0f2036;
+  --ui-primary: #e95f5f;
+  --ui-secondary: #d0e7f8;
+  --ui-accent: #f99696;
+}
+
+.theme-equinox {
+  --ui-bg: #100911;
+  --ui-primary: #9e9fa7;
+  --ui-secondary: #ffffff;
+  --ui-accent: #e8e3e3;
+}
+
+.theme-grineer {
+  --ui-bg: #001715;
+  --ui-primary: #ffbd66;
+  --ui-secondary: #ffbd66;
+  --ui-accent: #ffe099;
+}
+
+.theme-high-contrast {
+  --ui-bg: #171f34;
+  --ui-primary: #66b0ff;
+  --ui-secondary: #ff9765;
+  --ui-accent: #ffff00;
+}
+
+.theme-legacy {
+  --ui-bg: #2a3c47;
+  --ui-primary: #ffffff;
+  --ui-secondary: #ffffff;
+  --ui-accent: #e8d55d;
+}
+
+.theme-lotus {
+  --ui-bg: #2d3859;
+  --ui-primary: #24b8f2;
+  --ui-secondary: #fff1bf;
+  --ui-accent: #fff1bf;
+}
+
+.theme-lunar-renewal {
+  --ui-bg: #4f1619;
+  --ui-primary: #ffffff;
+  --ui-secondary: #e8989b;
+  --ui-accent: #cfb052;
+}
+
+.theme-nidus {
+  --ui-bg: #fffddb;
+  --ui-primary: #8c265c;
+  --ui-secondary: #8c265c;
+  --ui-accent: #f5495d;
+}
+
+.theme-orokin {
+  --ui-bg: #c2c9c9;
+  --ui-primary: #14291d;
+  --ui-secondary: #514008;
+  --ui-accent: #b27d05;
+}
+
+.theme-pom-2 {
+  --ui-bg: #011f19;
+  --ui-primary: #82e097;
+  --ui-secondary: #d6f4ef;
+  --ui-accent: #02c82c;
+}
+
+.theme-stalker {
+  --ui-bg: #050505;
+  --ui-primary: #991f23;
+  --ui-secondary: #991f23;
+  --ui-accent: #ff3d33;
+}
+
+.theme-tenno {
+  --ui-bg: #cbe8ea;
+  --ui-primary: #094e6a;
+  --ui-secondary: #0a4759;
+  --ui-accent: #066d4a;
+}
+
+.theme-vitruvian {
+  --ui-bg: #171720;
+  --ui-primary: #bea966;
+  --ui-secondary: #efefef;
+  --ui-accent: #f5e3ad;
+}
+
+.theme-zephyr-harrier {
+  --ui-bg: #121b26;
+  --ui-primary: #fd8402;
+  --ui-secondary: #ffffff;
+  --ui-accent: #ff3500;
+}
+
+.theme-nidus,
+.theme-orokin,
+.theme-tenno {
+  color-scheme: light;
+  --ui-shade: var(--ui-bg);
+  --ui-tint: #000000;
+  --ui-icon-filter: brightness(0) opacity(0.75);
+}
+
+img:is([src^="/assets/ui/"], [src^="/assets/factions/"], .ui-icon) {
+  filter: var(--ui-icon-filter);
+}
