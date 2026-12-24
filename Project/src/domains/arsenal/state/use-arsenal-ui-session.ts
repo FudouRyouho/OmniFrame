@@ -4,8 +4,8 @@
  * @status en-desarrollo
  * Estado de sesión UI-local del Arsenal (NO es la Capa E / presentación).
  * Store module-level porque el dato tiene vida cross-route: lo escribe ArsenalView
- * y lo lee ArchonShardSelectionView tras navegar.
- * Hoy: slot de archon shard seleccionado. Los shards en sí viven en EnsembleStore
+ * y lo lee ArchonShardSelectionView tras navegar; al volver de Swap, el Arsenal conserva el slot.
+ * Hoy: slot elegido y slot de archon shard seleccionado. Los shards en sí viven en EnsembleStore
  * (en el warframe de la `Scene`).
  */
 
@@ -46,6 +46,9 @@ export function useArsenalUiSession() {
   const current = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
   const actions = useMemo(() => ({
+    selectSlot: (selectedSlotId: string) => {
+      updateSnapshot((prev) => ({ ...prev, arsenalUi: { ...prev.arsenalUi, selectedSlotId } }));
+    },
     selectArchonShardSlot: (slotIndex: number | null) => {
       updateSnapshot((prev) => ({
         ...prev,

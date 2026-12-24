@@ -3,6 +3,7 @@
 */
 
 :root {
+  --panel: color-mix(in srgb, var(--ui-bg) 86%, transparent);
   --band: color-mix(in srgb, var(--ui-primary) 13%, transparent);
   --line: color-mix(in srgb, var(--ui-primary) 34%, transparent);
   --glow: color-mix(in srgb, var(--ui-accent) 42%, transparent);
