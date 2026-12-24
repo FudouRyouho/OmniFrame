@@ -27,7 +27,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ## 1. Status por dominio
 
 ### 1.1 Arsenal — **STUB** · `OQ-UI-2`
-- **C0:** `ArsenalView` y `UpgradeView` copian el reparto de la pantalla del juego; Swap, Archon Shards e Incarnon siguen STUB. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C, stance y arrastrar mods.
+- **C0:** `ArsenalView` y `UpgradeView` copian el reparto de la pantalla del juego; Swap, Archon Shards e Incarnon siguen STUB. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C y stance.
 - **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot elegido y el de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
 - **Eje-2 (presentación):** los slots salen de `ARSENAL_SURFACES` (`arsenal-slots.ts`, → **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; stats por el proyector único y `StatTable`. Render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
 - **Sin dato para mostrar:** los números de las habilidades con la build (el motor no los emite) y las pasivas con valores sin resolver; el tooltip muestra la descripción o "No implementado".
@@ -55,7 +55,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ### 1.6 Shared / Presentación — eje-2 transversal (no es un 6º dominio, es el destino)
 - ~33 componentes **paralelos por kind** (cards/views/detail-views/popovers, 7-8 c/u). **Corpus propio:** [`./presentation-layer.md`](./presentation-layer.md) + `OQ-DATA-10/-13`.
 - **Sumidero sano:** `StatPanel` + el proyector único (`toStatEntries`/`getModStats`/`getAttackStats` → `StatEntry[]`). **Adopción inconsistente:** las route-detail-views son mayormente **stubs** que bypassean el proyector (hand-roll + formateo inline); los popovers repiten el shell ×7 + 5/7 hand-rollean stats.
-- **Carta de mod:** un solo componente (`ModCard`), contraída o expandida; sus reglas de dato viven en `lib/mod-card.ts` y sus medidas en `styles/mods.css`. El slot vacío es `ModSlot`. Los arcanos usan `BaseItemCard` hasta tener diseño propio. Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
+- **Carta de mod:** un solo componente (`ModCard`), contraída o expandida; sus reglas de dato viven en `lib/mod-card.ts` y sus medidas en `styles/mods.css`. El slot vacío es `ModSlot`. Los arcanos tienen la suya: `ArcaneCard` en las listas y `ArcaneSlot` en Upgrade, las dos sobre `ArcaneMount`. Anclas read-only: `references/visual/{canvas,mod-cards}.md`.
 - **`ability-popover` huérfano** (0 imports) pero **con uso planeado** (hover sobre el icono de habilidad en `/equipment/warframes/*`, `/arsenal/*`) → **KEEP + WIRE** (no purgar).
 - **Primitivos sanos** (referencias "cómo debería verse"): `ItemsGrid` (grid + virtualización), `CustomPopover` (wrapper Tippy lazy), `Stage` (Transition wrapper).
 

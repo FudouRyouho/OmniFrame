@@ -1,7 +1,9 @@
 export interface FilterCategory {
   key: string;
   label: string;
-  icon: string;
+  icon?: string;
+  /** Carácter de `WarframeIcons`, para lo que no tiene imagen. */
+  glyph?: string;
   subcategories?: FilterCategory[];
 }
 

@@ -13,11 +13,25 @@ export const modFrame = (mod: Mod): ModFrame => {
   return CLASS_FRAMES.find((frame) => frame === modClass) ?? RARITY_FRAMES.find((frame) => frame === rarity) ?? "common";
 };
 
-/** Costo a rango máximo. Un aura o una stance dan capacidad: el juego lo escribe con `^`. */
-export const modDrain = ({ stats }: Mod): string => {
-  const base = stats.base_drain ?? 0;
-  const rank = stats.rank ?? 0;
-  return base < 0 ? `^${rank - base}` : `${base + rank}`;
+/** Costo a rango máximo, o la capacidad que da un aura o una stance. */
+export const drainValue = ({ stats }: Mod): number => Math.abs(stats.base_drain ?? 0) + (stats.rank ?? 0);
+
+export type PolarityFit = "match" | "clash";
+
+/** Cómo le queda el mod a un slot; sin polaridad en uno de los dos no hay diferencia. */
+export const polarityFit = (mod: Mod, slotPolarity?: string | null): PolarityFit | undefined => {
+  if (!slotPolarity || !polarityGlyph(mod.polarity)) return undefined;
+  return slotPolarity === mod.polarity || (slotPolarity === "omni" && mod.polarity !== "umbra") ? "match" : "clash";
+};
+
+/** El costo que escribe la carta. Lo que da capacidad lleva `^`; el slot lo cambia según su polaridad. */
+export const modDrain = (mod: Mod, slotPolarity?: string | null): string => {
+  const value = drainValue(mod);
+  const fit = polarityFit(mod, slotPolarity);
+  if ((mod.stats.base_drain ?? 0) < 0) {
+    return `^${fit === "match" ? value * 2 : fit === "clash" ? Math.round(value * 0.75) : value}`;
+  }
+  return `${fit === "match" ? Math.ceil(value / 2) : fit === "clash" ? value + Math.round(value / 4) : value}`;
 };
 
 /** El set sale de la ruta del mod: el catálogo no lo trae como campo. */

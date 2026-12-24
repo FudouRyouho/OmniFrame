@@ -307,6 +307,16 @@
   color: var(--ui-accent);
 }
 
+.wf-stats__next {
+  color: var(--ui-secondary);
+}
+
+.wf-stats__next::before {
+  content: "\25B8";
+  margin: 0 5px;
+  color: var(--ui-primary);
+}
+
 .wf-abilities {
   display: flex;
   flex: none;

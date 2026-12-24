@@ -189,7 +189,7 @@
   background: var(--band);
 }
 
-.wf-tabs a {
+.wf-tabs :is(a, button) {
   padding: 0 11px;
   border-bottom: 3px solid transparent;
   font-size: 24px;
@@ -198,7 +198,7 @@
   white-space: nowrap;
 }
 
-.wf-tabs a:hover {
+.wf-tabs :is(a, button:not(:disabled)):hover {
   color: var(--ui-secondary);
 }
 
@@ -213,7 +213,7 @@
     gap: 8px;
   }
 
-  .wf-tabs a {
+  .wf-tabs :is(a, button) {
     font-size: 19px;
   }
 }
@@ -263,6 +263,10 @@
   border-bottom: 2px solid var(--ui-primary);
   background: color-mix(in srgb, var(--ui-bg) 78%, transparent);
   font-size: 25px;
+}
+
+.wf-glyph {
+  font: normal 22px / 1 WarframeIcons;
 }
 
 .wf-filter:hover {

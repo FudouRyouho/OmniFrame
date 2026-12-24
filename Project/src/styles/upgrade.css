@@ -1,0 +1,332 @@
+/*
+  Upgrade y los arcanos. Medidas del juego a 1920x1080; las cartas se achican para que entren las filas.
+*/
+
+.wf-upgrade {
+  --card: min(236px, 30vh - 74px, 12.7vw);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ui-primary);
+  user-select: none;
+}
+
+.wf-upgrade__board {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 37px 0;
+}
+
+.wf-upgrade__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(423px, 24vw);
+  min-height: 0;
+}
+
+.wf-upgrade__side .wf-stats {
+  flex: 1;
+  margin-top: 9px;
+}
+
+.wf-upgrade__side .wf-button {
+  width: 100%;
+}
+
+.wf-capacity {
+  background: var(--band);
+  font-size: 23px;
+  line-height: 30px;
+  text-transform: uppercase;
+  color: var(--ui-secondary);
+  opacity: 0.5;
+}
+
+.wf-capacity p {
+  padding: 0 8px;
+}
+
+.wf-capacity div {
+  height: 9px;
+  border: 1px solid var(--ui-primary);
+}
+
+.wf-upgrade__center {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wf-configs {
+  position: relative;
+}
+
+.wf-configs button:disabled {
+  cursor: help;
+  opacity: 0.45;
+}
+
+.wf-configs__tools {
+  position: absolute;
+  right: 14px;
+  display: flex;
+}
+
+.wf-configs__tools button {
+  padding: 5px 6px;
+  border: 0;
+}
+
+.wf-configs__tools svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.wf-upgrade__slots {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 20px;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 0 6px;
+  scrollbar-width: thin;
+}
+
+.wf-upgrade__slots > section {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 4px;
+  margin: auto 0;
+}
+
+.wf-upgrade__message {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  font-size: 18px;
+  color: var(--ui-secondary);
+}
+
+.wf-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 9px;
+  width: calc(4 * var(--card) + 27px);
+}
+
+/* Los compañeros llevan dos filas de cinco. */
+.wf-slots[data-count="10"] {
+  width: calc(5 * var(--card) + 36px);
+}
+
+.wf-place {
+  width: var(--card);
+}
+
+.wf-place[data-kind="arcane"] {
+  width: calc(0.7 * var(--card));
+}
+
+.wf-place[data-unavailable] {
+  opacity: 0.4;
+}
+
+/* --- Arrastrar --- */
+.wf-place[data-drop="no"] {
+  opacity: 0.35;
+}
+
+.wf-place[data-drop="yes"] {
+  filter: drop-shadow(0 0 5px var(--ui-accent));
+}
+
+.wf-place[data-drop="over"] {
+  filter: drop-shadow(0 0 5px var(--ui-accent)) drop-shadow(0 0 14px var(--ui-accent)) brightness(1.35);
+}
+
+.wf-offers[data-drop="over"] {
+  background: linear-gradient(0deg, var(--glow), transparent);
+}
+
+.wf-ghost {
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  rotate: -2deg;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* --- Disponibles --- */
+.wf-upgrade__bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
+  min-height: 63px;
+  padding: 0 37px;
+  background: linear-gradient(0deg, var(--band) 38px, transparent 38px);
+  --search: min(423px, 100%);
+}
+
+.wf-upgrade__bar > .wf-select {
+  justify-self: end;
+  width: min(423px, 100%);
+}
+
+/* Acá los filtros van al centro, y su nombre también. */
+.wf-upgrade__bar .wf-filters > p {
+  right: 0;
+  text-align: center;
+}
+
+.wf-offers {
+  display: grid;
+  flex: none;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: var(--card);
+  align-content: start;
+  gap: 4px 14px;
+  height: calc(1.115 * var(--card) + 38px);
+  padding: 12px 37px 8px;
+  overflow: auto hidden;
+  scrollbar-color: var(--ui-primary) transparent;
+  scrollbar-width: thin;
+}
+
+.wf-offers[data-arcanes] {
+  grid-template-rows: auto;
+  grid-auto-columns: calc(0.7 * var(--card));
+}
+
+.wf-offers > p {
+  width: 600px;
+  font-size: 22px;
+  color: var(--ui-secondary);
+}
+
+/* --- Arcano: medidas sobre un cuadrado de 166 --- */
+.wf-arcane {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 18%, transparent);
+  background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--ui-primary) 9%, transparent));
+  color: var(--ui-primary);
+  container-type: inline-size;
+}
+
+.wf-arcane > * {
+  --u: calc(100cqw / 166);
+  position: absolute;
+}
+
+.wf-arcane__mount {
+  left: calc(24*var(--u));
+  top: calc(18*var(--u));
+  width: calc(118*var(--u));
+}
+
+.wf-arcane__mount[data-metal="common"] {
+  --m1: #f0c3a4;
+  --m2: #a5684a;
+  --m3: #4f2a1c;
+}
+
+.wf-arcane__mount[data-metal="uncommon"] {
+  --m1: #f4f6f8;
+  --m2: #8b9299;
+  --m3: #3c4147;
+}
+
+.wf-arcane__mount[data-metal="rare"] {
+  --m1: #fff0a8;
+  --m2: #b98f43;
+  --m3: #5a3d17;
+}
+
+.wf-arcane__mount[data-metal="legendary"] {
+  --m1: #ffffff;
+  --m2: #c3ccd3;
+  --m3: #6f7a83;
+}
+
+.wf-arcane > img {
+  left: calc(34*var(--u));
+  top: calc(14*var(--u));
+  width: calc(98*var(--u));
+  height: calc(82*var(--u));
+  object-fit: contain;
+}
+
+.wf-arcane > span {
+  inset: auto calc(4*var(--u)) calc(24*var(--u));
+  font-size: calc(18*var(--u));
+  font-weight: 600;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.wf-arcane:is(:hover, [aria-pressed="true"]) > span {
+  color: var(--ui-accent);
+}
+
+.wf-arcane:hover {
+  border-color: var(--line);
+}
+
+.wf-arcane[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+}
+
+.wf-arcane[aria-disabled] {
+  cursor: not-allowed;
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+.wf-place .wf-arcane {
+  border-color: transparent;
+  background: none;
+}
+
+.wf-arcane__glass {
+  stroke: #c6cbd1bf;
+  stroke-width: 7;
+}
+
+.wf-arcane[aria-pressed="true"] .wf-arcane__glass {
+  stroke: var(--ui-accent);
+  stroke-width: 14;
+}
+
+.wf-pips {
+  inset: auto 0 calc(9*var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(8*var(--u));
+}
+
+.wf-pips i {
+  width: calc(10*var(--u));
+  height: calc(10*var(--u));
+  rotate: 45deg;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 3px 3px no-repeat;
+}

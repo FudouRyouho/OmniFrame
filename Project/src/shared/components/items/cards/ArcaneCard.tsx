@@ -1,12 +1,8 @@
 import type { Arcane } from "@shared/types";
 import CustomPopover from "@shared/components/CustomPopover";
+import { InfoTip } from "@shared/components/InfoTip";
 import { HintText } from "@shared/components/UnavailableHint";
-import BaseItemCard from "./BaseItemCard";
-import ArcaneDetailsPopover from "@shared/components/popovers/popovers/arcane-details-popover";
-
-/**
- * ArcaneCard - Card especializada para arcanes.
- */
+import ArcaneMount from "./ArcaneMount";
 
 type ArcaneCardProps = {
   item: Arcane;
@@ -17,20 +13,32 @@ type ArcaneCardProps = {
   onClick?: (item: Arcane) => void;
 };
 
-const ArcaneCard = ({ item, isSelected = false, isDisabled = false, hint, onClick }: ArcaneCardProps) => {
-  return (
-    <CustomPopover
-      popover={<><ArcaneDetailsPopover item={item} />{hint && <HintText>{hint}</HintText>}</>}
-      placement="right-start"
+/** Un arcano en su engarce. Ocupa el ancho de su contenedor; el tooltip trae el efecto a rango máximo. */
+const ArcaneCard = ({ item, isSelected, isDisabled, hint, onClick }: ArcaneCardProps) => (
+  <CustomPopover
+    placement="right-start"
+    maxWidth="none"
+    popover={
+      <>
+        <InfoTip title={item.name} subtitle={`Rank ${item.max_rank}`} lines={item.level_stats?.at(-1)?.stats ?? []} />
+        {hint && <HintText>{hint}</HintText>}
+      </>
+    }
+  >
+    <button
+      type="button"
+      className="wf-arcane"
+      aria-label={hint ? `${item.name}. ${hint}` : item.name}
+      aria-disabled={isDisabled || undefined}
+      aria-pressed={isSelected}
+      onClick={isDisabled ? undefined : () => onClick?.(item)}
     >
-      <BaseItemCard
-        item={item}
-        isSelected={isSelected}
-        isDisabled={isDisabled}
-        onClick={() => onClick?.(item)}
-      />
-    </CustomPopover>
-  );
-};
+      <ArcaneMount rarity={item.rarity} />
+      {item.image && <img src={item.image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />}
+      <span>{item.name}</span>
+      <i className="wf-pips" aria-hidden>{Array.from({ length: item.max_rank }, (_, index) => <i key={index} />)}</i>
+    </button>
+  </CustomPopover>
+);
 
 export default ArcaneCard;

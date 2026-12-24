@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import type { Mod } from '@shared/types';
-import { modDrain, modEmblem, modFrame, modSet, polarityGlyph, statLines } from './mod-card';
+import { modDrain, modEmblem, modFrame, modSet, polarityFit, polarityGlyph, statLines } from './mod-card';
 
 const mods = (await new NodeAdapter().read('mods')) as Mod[];
 const modNamed = (name: string) => mods.find((mod) => mod.name === name)!;
@@ -33,6 +33,18 @@ describe('modDrain', () => {
 
   it('un aura da capacidad en vez de gastarla', () => {
     expect(modDrain(modNamed('Growing Power'))).toBe('^7');
+  });
+
+  it.each([
+    ['Vitality', 'vazarin', '6', 'match'],
+    ['Vitality', 'madurai', '15', 'clash'],
+    ['Growing Power', 'madurai', '^14', 'match'],
+    ['Growing Power', 'naramon', '^5', 'clash'],
+    ['Growing Power', 'omni', '^14', 'match'],
+    ['Growing Power', null, '^7', undefined],
+  ])('%s en un slot %s', (name, polarity, drain, fit) => {
+    expect(modDrain(modNamed(name), polarity)).toBe(drain);
+    expect(polarityFit(modNamed(name), polarity)).toBe(fit);
   });
 });
 

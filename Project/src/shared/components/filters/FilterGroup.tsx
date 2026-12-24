@@ -27,7 +27,7 @@ const FilterGroup = ({ label, categories, selected, onSelect }: FilterGroupProps
           onMouseEnter={() => setHovered(category.label)}
           onMouseLeave={() => setHovered(null)}
         >
-          <TintedIcon src={category.icon} />
+          {category.icon ? <TintedIcon src={category.icon} /> : <i className="wf-glyph">{category.glyph}</i>}
         </button>
       ))}
     </div>
