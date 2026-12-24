@@ -14,21 +14,17 @@ import { normalizeEntityTaxonomy } from '../normalization/entities.ts'
 
 import type {
   ArcaneCompatName,
+  CombatStats,
   DamageMap,
+  ItemDomain,
+  ItemFamily,
+  ItemKind,
+  LivingStats,
   ModClass,
+  ModStats,
   PolarityType,
   WeaponAttack,
-} from '../../src/shared/types/index.ts'
-import type { 
-  ItemDomain, 
-  ItemKind, 
-  ItemFamily 
-} from '../../src/shared/types/base.ts'
-import type { 
-  CombatStats, 
-  LivingStats, 
-  ModStats 
-} from '../../src/shared/types/stats.ts'
+} from 'omniframe-items/dataset'
 
 import type { SourcePatchlogLike } from './source-change-audit.ts'
 

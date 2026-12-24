@@ -37,7 +37,7 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-DATA-13` | Íconos de habilidad/shard: presentación duplicada/divergente | ui-ux / presentation | abierta — no bloquea |
 | `OQ-DATA-14` | Armas modulares: ensamblaje de DNA desde piezas | data / hidratación | abierta — no bloquea |
 | `OQ-DATA-15` | Campo `faction` contaminado del enemigo (scaling + FACTION_BONUS) | data / "0" → engine | abierta — síntoma resuelto en el consumidor (cascada); **causa raíz en el parser de upstream**, alcance fuera del enemigo sin medir |
-| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw propio; tipos y `Enemy.json` locales, el clon sigue aportando imágenes. Normalización en `Project`; no bloquea |
+| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw y contrato de tipos propios; `Enemy.json` es una copia local. Normalización en `Project`, con destino `omniframe-items` (#122); no bloquea |
 | `OQ-DATA-17` | Escuelas de enfoque: cero dato, y antes hay que decidir si el operador es un participante | data / fuente + engine / Capa A | abierta — **gated por cosecha**; hoy el bridge fabrica `zenurik` hardcodeado |
 | `OQ-UI-2` | Dónde vive el estado de sesión/UI | ui-ux / arquitectura de estado | abierta — no bloquea |
 | `OQ-UI-3` | Footer: acciones contextuales + confirmación | ui-ux / interacción | abierta — **bloquea flujo BUILD** |
@@ -881,11 +881,11 @@ vecino). Realización: `enemy-scaling.ts` (fallback + comentarios), `contracts/d
 <a id="oq-data-16"></a>
 <a id="oq-data-16--fuente-de-datos-propia-estructura-a-medida-vs-el-fork-wfcditems--abierta--el-raw-es-propio-y-project-lo-consume-falta-que-las-imágenes-también-lo-sean"></a>
 
-## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — raw propio; desacople y contrato compartido pendientes**
+## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — raw y contrato de tipos propios; normalización y clase de entidad pendientes**
 
 **Dominio:** data / pipeline / fuente
 
-**Contexto:** `omniframe-items` es dueño de la cosecha y `Project` de la normalización final. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado; el clon sigue siendo necesario para imágenes (#93), el script opcional archivado y las verificaciones históricas de paridad.
+**Contexto:** `omniframe-items` es dueño de la cosecha y `Project` de la normalización final. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado; el clon sólo lo usan el script opcional archivado y las verificaciones históricas de paridad.
 
 **Pregunta (a INVESTIGAR, no a resolver):** ¿la "estructura a medida" **elimina** normalización o sólo la **mueve** aguas arriba? (mismo riesgo que `OQ-DATA-9`: mover-no-eliminar). ¿Qué del fork hay que replicar para no perderlo, y qué **no** conviene replicar?
 
@@ -927,24 +927,24 @@ El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (
 
 Para cortes sin cambio funcional, el árbitro es comparar los artefactos de `Project/public/data`; cualquier diferencia se explica antes de dar el corte por equivalente.
 
-**Diferido con gate:** normalización dentro de `omniframe-items` (condicionada a extraer un contrato de tipos reutilizable) y frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`). Las correcciones de `type`/facción en el raw siguen abiertas (`OQ-DATA-15`).
+**Normalización dentro de `omniframe-items`:** decidida y sin ejecutar; hoy vive en `Project/scripts` y la mueve #122. Quedan en la app `public/data`, los overrides y el informe de faltantes.
+
+**Diferido con gate:** frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`). Las correcciones de `type`/facción en el raw siguen abiertas (`OQ-DATA-15`).
 
 ### Residuales abiertos
 
 - **Imágenes de ítems (#93).** `Project/scripts/get-img.mjs` las descarga de DE según el manifest versionado. Los iconos de habilidades también salen de DE, unidos por el último segmento de la ruta. Los de perks Incarnon no están en DE (#142).
-- **Tipos.** `omniframe-items/types/catalogo-compat.d.ts` conserva localmente las declaraciones de upstream; `@wfcd/items` ya no es dependencia instalada del workspace. Extraer un contrato de tipos propio sigue abierto (`OQ-DATA-9`). Los tests de fidelidad/equivalencia de `harvest/`, `build/diff-raw.mjs` y `Project/scripts/archive/generate-mod-overrides.mjs` consultan el clon como verificación u operación aparte.
+- **Tipos.** `omniframe-items/types/catalogo-compat.d.ts` conserva localmente las declaraciones de upstream; `@wfcd/items` ya no es dependencia instalada del workspace. La forma de los datasets generados tiene contrato propio en `omniframe-items/types/dataset.ts`. Los tests de fidelidad/equivalencia de `harvest/`, `build/diff-raw.mjs` y `Project/scripts/archive/generate-mod-overrides.mjs` consultan el clon como verificación u operación aparte.
 - **Enemigos (#99).** El raw lee el snapshot local del fósil (procedencia y SHA-256 en `THIRD_PARTY_NOTICES.md`). Reemplazarlo sigue diferido por dos motivos vigentes: el Public Export no publica stats base de enemigos, y reemplazarlo exige identidad entre variantes que el cruce por nombre no resuelve. El raw no trae ninguna unidad de Narmer, Anarchs, Murmur, Techrot ni Scaldra; emitirlas es el caso sólo-wiki de `OQ-DATA-15`.
 - **Locales.** La cosecha itera los locales configurados (`harvest/config/locales.json`) y el raw no emite `i18n.json`; qué locales consume `Project` no está verificado. El recorte de locales sigue diferido.
 - **`wikia_thumbnail`.** `runtime-data-artifacts.ts` lo copia al JSON y los tipos lo declaran; no hay otro lector en `Project/src`. Es un scrape en vivo, así que puede introducir diferencias entre cosechas.
 - **Normalizaciones `?? []` a auditar.** No son overrides a remover: son defaults defensivos a revisar. Sin listado exhaustivo.
 
-### Dirección candidata para el contrato — NO comprometida
+### El contrato de tipos y lo que no resuelve
 
-Si la fuente debe emitir la clase de entidad, hace falta un **contrato común**: hoy `Project` define los tipos y `omniframe-items` emite a ciegas, así que el mapeo se decidiría dos veces o ninguna. Extraer `@shared/types` como paquete compartido invierte la dirección — la fuente emite contra el contrato del consumidor. **El costo está medido y es menor de lo que parece:** son 18 archivos, ninguno importa React, imports todos relativos internos; lo caro no es la extracción.
+`omniframe-items/types/dataset.ts` declara la forma de los datasets y la app la reexporta desde `@shared/types`; la frontera está en [`type-system-boundaries.md`](type-system-boundaries.md) §*Frontera con `omniframe-items`*. No depende de que la recomposición del engine esté cerrada: el motor no cambia y sus imports tampoco.
 
-**Y el paquete es el vehículo, no la respuesta.** Compartir el `type` no decide si `Claws` es arma de compañero, si `Tome` es de warframe, ni qué son los 223 `null`. Esa decisión hay que tomarla igual — amalgamarlas arriesga construir la infraestructura y dejar la pregunta semántica sin dueño: el patrón **mover-no-eliminar** del que esta misma OQ advierte.
-
-**Gate:** campaña de recomposición del engine cerrada y motor estable. Antes no — reorganizar el borde de tipos mientras el consumidor se reacomoda invierte el orden de construcción.
+**El contrato es el vehículo, no la respuesta.** Compartir el `type` no decide si `Claws` es arma de compañero, si `Tome` es de warframe, ni qué son los 223 `null`. Que la fuente emita la clase de entidad exige tomar esa decisión semántica aparte; mover la normalización tampoco la toma: es el patrón **mover-no-eliminar** del que esta misma OQ advierte.
 
 **No bloquea:** nada.
 **Vínculo:** `OQ-DATA-9` (un ingest propio llevaría el sello de versión nativo, cerrando la mitad-override que falta; y aloja la frontera raw-vs-normalizado diferida) · `OQ-DATA-15` (el `type` contaminado que la fase 3 corrige en el raw) · [`../domains/source/warframe-items.md`](../domains/source/warframe-items.md) (qué aporta upstream y anatomía de su build).

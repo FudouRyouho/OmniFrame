@@ -1,6 +1,6 @@
 import type { HarvestedSpread } from 'omniframe-items'
 
-import type { WeaponShotType } from '../../src/shared/types/index.ts'
+import type { WeaponShotType } from 'omniframe-items/dataset'
 
 export interface WeaponNormalizationState {
   shotTypes: Set<string>

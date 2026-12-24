@@ -16,7 +16,7 @@ Public Export + wiki + snapshot local de Enemy.json
   → omniframe-items (raw en disco + enriquecimiento al cargar)
   → Project/scripts/generate-data.ts (normalización)
   → overrides (manual SSoT en public/data/*.override.json)
-  → JSON estático (Project/public/data/*.json; contrato en shared/types/*)
+  → JSON estático (Project/public/data/*.json; contrato en omniframe-items/types/dataset.ts)
   → carga + hidratación (puerto "0" → DataRegistry)
   → UI (domains/*)
 ```

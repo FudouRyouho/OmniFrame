@@ -2,6 +2,9 @@
 
 Capa de cosecha de OmniFrame sobre `warframe-items` (ver OQ-DATA-16).
 
+`types/dataset.ts` (`omniframe-items/dataset`) declara la forma de los datasets generados: son sólo tipos, y sólo los que la
+generación usa.
+
 ## Imágenes de ítems desde DE (#100)
 
 `Project/scripts/get-img.mjs` (`pnpm run get:img`) usa este productor para llenar `public/images`. Lo que sigue

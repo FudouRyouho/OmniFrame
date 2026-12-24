@@ -1,4 +1,4 @@
-import type { ArcaneCategory, ArcaneCompatName } from '../../src/shared/types/index.ts'
+import type { ArcaneCategory, ArcaneCompatName } from 'omniframe-items/dataset'
 
 type KnownArcaneCompatName = Exclude<ArcaneCompatName, 'unknown'>
 

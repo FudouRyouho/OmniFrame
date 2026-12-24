@@ -2,9 +2,9 @@
 Estado: "activo"
 Rol: "Documentar la semántica de attacks[] en armas"
 Impacto_ID: "data-weapons-attacks"
-Fidelidad_Fisica: "Project/src/shared/types/damage.ts"
+Fidelidad_Fisica: "omniframe-items/types/dataset.ts"
 Fecha_de_creacion: "2026-04-17"
-Fecha_de_actualizacion: "2026-07-31"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Weapon Attack Structure

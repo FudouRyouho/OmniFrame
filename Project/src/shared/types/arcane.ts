@@ -2,10 +2,10 @@
  * @domain Shared / Types / Arcane
  * @SSoT docs/semantic/damage-types.md
  */
+import type { ArcaneCategory, ArcaneCompatName } from 'omniframe-items/dataset';
 import type { BaseItem } from './base';
 
-export type ArcaneCategory = 'warframe' | 'primary' | 'secondary' | 'melee' | 'amp' | 'operator' | 'unknown'
-export type ArcaneCompatName = 'warframe' | 'primary' | 'shotgun' | 'bow' | 'secondary' | 'kitgun' | 'melee' | 'zaw' | 'amp' | 'operator' | 'unknown'
+export type { ArcaneCategory, ArcaneCompatName };
 
 export interface Arcane extends BaseItem {
   kind: 'arcane';

@@ -1,4 +1,4 @@
-import type { PolarityType } from '../../src/shared/types/index.ts'
+import type { PolarityType } from 'omniframe-items/dataset'
 
 // ── Normalization State ──────────────────────────────────────────────────────
 

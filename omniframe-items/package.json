@@ -11,6 +11,9 @@
     "./contract": {
       "types": "./contract.d.ts",
       "import": "./contract.mjs"
+    },
+    "./dataset": {
+      "types": "./types/dataset.ts"
     }
   },
   "main": "index.mjs",

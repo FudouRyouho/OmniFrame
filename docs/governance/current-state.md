@@ -4,7 +4,7 @@ Rol: "Describir el pulso real de la estructura física y funcional del repositor
 Impacto_ID: "SSoT-State"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-24"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # OmniFrame — Estado Actual
@@ -81,7 +81,7 @@ La Capa D (Proyección) se materializa como `ViewModelContract` v0 (display-only
 | Ruta | Estado | Descripción |
 |---|---|---|
 | `shared/data/DataRegistry.ts` | **Activo (UI)** | SSoT de acceso a datos en runtime para la UI. Carga y cachea datasets por tipo con hidratación de imágenes. Comparte el `DataSource` (`BrowserAdapter`, fetch lazy) con el engine; su evolución como *puerto normalizador* ("0") se rastrea en `OQ-DATA-9`. |
-| `shared/types/` | **Activo** | 13 módulos de contrato TypeScript: `ability`, `arcane`, `archwing-weapon`, `base`, `companion`, `damage`, `ensemble` (gemelo-de-entrada / cut A), `mod`, `polarity`, `stats`, `vehicle`, `warframe`, `weapon`. |
+| `shared/types/` | **Activo** | Contratos TypeScript de la app. La forma de los datos generados se declara en `omniframe-items/types/dataset.ts` y se reexporta desde acá. Módulos: `ability`, `arcane`, `archon-shard`, `archwing-weapon`, `base`, `companion`, `condition`, `damage`, `ensemble` (gemelo-de-entrada / cut A), `mod`, `modifier`, `polarity`, `scene`, `scene-compose`, `stats`, `vehicle`, `warframe`, `weapon`. |
 | `shared/components/` | **Activo** | Sistema de vistas unificado: cards, specs/detail views, views por entidad, filters/toolbars, navigation, popovers, slots. |
 | `shared/hooks/` | **Activo** | `use-items.ts` (data), `use-performance-debug.ts` (debug). |
 
