@@ -19,6 +19,7 @@ const [warframes, weapons, companions] = (await Promise.all(
 
 const VOLT = '/Lotus/Powersuits/Volt/Volt';
 const SOMA_PRIME = '/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle';
+const ARGON_SCOPE = { uniqueName: '/Lotus/Upgrades/Mods/Rifle/Event/CritChanceWhileAimingRifleMod', level: 5 };
 const SERRATION = { uniqueName: '/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod', level: 10 };
 
 describe('createViewModelSource', () => {
@@ -36,7 +37,18 @@ describe('createViewModelSource', () => {
     const after = read();
     expect(after.entities.map((entity) => entity.channel)).toEqual(['warframe', 'primary']);
     expect(after.entities[1].stats).not.toEqual(before.entities[1].stats);
-    expect(after).toEqual(project(consume(store.getState()).snapshot()));
+    expect(after).toEqual(project(consume(store.getState(), { flags: {} }).snapshot()));
+  });
+
+  it('un bono condicional no se suma: el arsenal muestra la build en reposo', () => {
+    const store = new EnsembleStore();
+    const read = createViewModelSource(store);
+    store.setItem('primary', SOMA_PRIME);
+    const before = read();
+    store.setMod('primary', 0, ARGON_SCOPE);
+    const allConditions = project(consume(store.getState()).snapshot());
+    expect(allConditions.entities[0].stats).not.toEqual(before.entities[0].stats);
+    expect(read().entities[0].stats).toEqual(before.entities[0].stats);
   });
 
   it('devuelve la misma referencia mientras la build no cambia', () => {
