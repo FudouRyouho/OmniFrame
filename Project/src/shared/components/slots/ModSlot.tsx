@@ -1,4 +1,6 @@
 import { useId } from "react";
+import { categoryOf } from "@lib/i18n/category-icons";
+import { maskIcon } from "@lib/image-url";
 import { polarityGlyph, type ModEmblem } from "@lib/mod-card";
 
 type ModSlotProps = {
@@ -65,7 +67,7 @@ const ModSlot = ({ emblem, polarity, isSelected = false, label }: ModSlotProps) 
         <path fill="none" stroke="#e4e8ea" strokeOpacity=".7" strokeWidth="2.5" d="M368 452 388 434H584L604 452" />
       </svg>
       {glyph && <i className="omni-slot__polarity">{glyph}</i>}
-      {emblem && <i className="omni-slot__emblem" data-emblem={emblem} />}
+      {emblem && <i className="omni-slot__emblem" data-emblem={emblem} style={maskIcon(categoryOf(emblem).icon)} />}
       {label && <span className="omni-slot__label">{label}</span>}
     </div>
   );

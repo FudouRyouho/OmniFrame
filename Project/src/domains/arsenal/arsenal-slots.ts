@@ -2,7 +2,7 @@
  * Los slots del Arsenal, por pestaña y en el orden del juego. Un slot sin canal en
  * `SLOT_TO_ENSEMBLE_CHANNEL` se muestra, pero sus acciones no están implementadas.
  */
-const ICONS = "/assets/ui/Category";
+import { categoryOf, type ItemCategory } from "@lib/i18n/category-icons";
 
 export type ArsenalAction = "Swap" | "Upgrade" | "Abilities";
 
@@ -23,58 +23,58 @@ export interface ArsenalSurface {
 const GEAR = ["Swap", "Upgrade"] as const;
 const FULL = ["Swap", "Upgrade", "Abilities"] as const;
 
-const slot = (id: string, label: string, icon: string, actions: readonly ArsenalAction[]): ArsenalSlot => ({
-  id, label, icon: `${ICONS}/${icon}.png`, actions,
+const slot = (id: string, label: string, category: ItemCategory, actions: readonly ArsenalAction[]): ArsenalSlot => ({
+  id, label, icon: categoryOf(category).icon, actions,
 });
 
 export const ARSENAL_SURFACES: readonly ArsenalSurface[] = [
   {
     id: "loadout",
     label: "Loadout",
-    icon: `${ICONS}/Loadout.svg`,
+    icon: categoryOf("loadout").icon,
     groups: [{
       slots: [
-        slot("warframe", "Warframe", "Warframe", FULL),
-        slot("primary_weapon", "Primary", "Primary", GEAR),
-        slot("secondary_weapon", "Secondary", "Secondary", GEAR),
-        slot("melee_weapon", "Melee", "Melee", GEAR),
-        slot("focus", "Focus", "Focus", ["Swap"]),
-        slot("parazon", "Parazon", "IconLink256", ["Upgrade"]),
+        slot("warframe", "Warframe", "warframe", FULL),
+        slot("primary_weapon", "Primary", "primary", GEAR),
+        slot("secondary_weapon", "Secondary", "secondary", GEAR),
+        slot("melee_weapon", "Melee", "melee", GEAR),
+        slot("focus", "Focus", "focus", ["Swap"]),
+        slot("parazon", "Parazon", "parazon", ["Upgrade"]),
       ],
     }],
   },
   {
     id: "companion",
     label: "Companion",
-    icon: `${ICONS}/Sentinel.png`,
+    icon: categoryOf("companion").icon,
     groups: [{
       slots: [
-        slot("companion", "Companion", "Sentinel", GEAR),
-        slot("companionWeapon", "Companion Weapon", "Primary", GEAR),
+        slot("companion", "Companion", "companion", GEAR),
+        slot("companionWeapon", "Companion Weapon", "primary", GEAR),
       ],
     }],
   },
   {
     id: "vehicles",
     label: "Vehicles",
-    icon: `${ICONS}/Archwing.png`,
+    icon: categoryOf("vehicle").icon,
     groups: [
       {
         title: "Tenno loadout",
         slots: [
-          slot("archwing", "Archwing", "Archwing", FULL),
-          slot("archgun", "Arch-gun", "Archgun", GEAR),
-          slot("archmelee", "Arch-melee", "Archmelee", GEAR),
+          slot("archwing", "Archwing", "archwing", FULL),
+          slot("archgun", "Arch-gun", "archgun", GEAR),
+          slot("archmelee", "Arch-melee", "archmelee", GEAR),
         ],
       },
       {
         title: "Necramech",
         slots: [
-          slot("necramech", "Necramech", "Necramech", FULL),
-          slot("necragun", "Necramech Arch-gun", "Archgun", GEAR),
+          slot("necramech", "Necramech", "necramech", FULL),
+          slot("necragun", "Necramech Arch-gun", "archgun", GEAR),
         ],
       },
-      { title: "K-Drive", slots: [slot("kdrive", "K-Drive", "IconLink256", GEAR)] },
+      { title: "K-Drive", slots: [slot("kdrive", "K-Drive", "kdrive", GEAR)] },
     ],
   },
 ];

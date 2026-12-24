@@ -2,6 +2,7 @@
 import type { Arcane, Mod } from "@shared/types";
 import type { FilterCategory } from "@shared/components/filters/types";
 import type { EffectSupport } from "@providers/Ensemble/mount-support";
+import { categoryOf } from "@lib/i18n/category-icons";
 import { compareItems, POLARITIES, type ItemOrder } from "@lib/item-orders";
 import { modEmblem, polarityGlyph, statLines } from "@lib/mod-card";
 
@@ -15,10 +16,7 @@ export const OFFER_ORDERS: readonly ItemOrder[] = ["Drain", "Name", "Polarity", 
 const ALL = "all";
 
 const OFFER_FILTERS: FilterCategory[] = [
-  { key: ALL, label: "All", icon: "/assets/ui/Category/All.png" },
-  { key: "aura", label: "Aura", icon: "/assets/ui/Category/Aura.png" },
-  { key: "augment", label: "Augment", icon: "/assets/ui/Category/Augment.png" },
-  { key: "exilus", label: "Exilus", icon: "/assets/ui/Category/Exilus.png" },
+  ...([ALL, "aura", "augment", "exilus"] as const).map(categoryOf),
   ...POLARITIES.map((key) => ({ key, label: key, glyph: polarityGlyph(key) ?? undefined })),
 ];
 

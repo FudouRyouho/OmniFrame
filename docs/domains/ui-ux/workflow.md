@@ -4,7 +4,7 @@ Rol: "Flujo de documentación/auditoría del dominio UI — espina, stages, chec
 Impacto_ID: "UI-UX-Workflow"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-14"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-24"
 Dependencias:
   - "docs/governance/open-questions.md"
   - "docs/governance/doc-map.md"
@@ -114,6 +114,6 @@ funciona, no rediseño):
 ## Vínculos
 
 - Cluster **OQ-UI** (OQ-UI-2…6) — el corte por dominio del que deriva el orden de barrido.
-- **OQ-DATA-10 / OQ-DATA-13** — el eje-2 (presentación / borde de salida).
+- **OQ-DATA-10** · `DC-OQ-DATA-13` — el eje-2 (presentación / borde de salida).
 - **`doc-map.md` §6** — registro de progreso de la campaña.
 - **`./decisions.md`** — serie U-N (U-1 = espina, U-2 = mandato del trío).

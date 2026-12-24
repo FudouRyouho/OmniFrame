@@ -34,7 +34,6 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-DATA-9` | Overrides = vista-consumidor (no doble-merge); convergencia por salida diferida | data / integration | re-scopeada — gate: madurez de datos |
 | `OQ-DATA-10` | Convergencia ruta catálogo ↔ proyector del engine | ui-ux / presentation | abierta — re-scopeada 2026-07-17 |
 | `OQ-DATA-11` | Compatibilidad de mods por entidad | data / semantic | abierta — degrada usabilidad |
-| `OQ-DATA-13` | Íconos de categoría sin fuente única | ui-ux / presentation | abierta — no bloquea |
 | `OQ-DATA-14` | Armas modulares: ensamblaje de DNA desde piezas | data / hidratación | abierta — no bloquea |
 | `OQ-DATA-15` | Campo `faction` contaminado del enemigo (scaling + FACTION_BONUS) | data / "0" → engine | abierta — síntoma resuelto en el consumidor (cascada); **causa raíz en el parser de upstream**, alcance fuera del enemigo sin medir |
 | `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw y contrato de tipos propios; `Enemy.json` es una copia local. Cosecha, normalización y armado en `omniframe-items`; no bloquea |
@@ -450,20 +449,6 @@ un valor honesto en C1 y ahí se detiene.
 **Vínculo:** **OQ-DATA-1** (slots = otra cara de "qué equipa una entidad"), **Restricción 3** (`Project/AGENTS.md`), capa "0" (compat = dato canónico que 0 normaliza). Dedup de `mods.json` toca el pipeline (OQ-DATA-9).
 **No bloquea:** todo ítem equipable tiene mods para montar.
 **Fuente:** implementación del filtro de compat 2026-06-12 (`UpgradeView.tsx`), reemplazado por `shared/compat/`.
-
-## OQ-DATA-13 — Íconos de categoría: presentación duplicada sin SSoT — **ABIERTA (2026-06-13)**
-**Dominio:** ui-ux / presentation (hermana de OQ-DATA-10)
-
-**Contexto:** la ruta del ícono de una categoría (`/assets/ui/Category/…`) la escribe cada consumidor: `filters/filter-categories.ts`, `arsenal/view/upgrade-offers.ts`, `equipment/detail/ItemFacts.tsx` y `styles/mods.css`. Primary, Secondary, Melee y Warframe aparecen escritas dos o más veces.
-
-`lib/i18n/category-icons.ts` es un mapa categoría → `{ icon, label }` hecho para eso, y no lo consume ninguna pantalla. Lo usaba `FilterBar`, la barra de filtros previa a `OmniToolbar`. No cubre lo que hoy hace falta: subcategorías, `aura`, `exilus`, `augment`, `stance`, `operator` ni `amp`.
-
-**Resuelto:** las habilidades salen de `lib/ability-entries.ts` (`AbilityBar` y `AbilityTabs`) y los shards de `archonShardImageUrl()`; cada uno tiene una sola vía.
-
-**Pregunta:** ¿`category-icons` pasa a ser la fuente única y los cuatro consumidores lo leen, o se acepta que `filter-categories.ts` sea esa fuente y el mapa se borra?
-
-**No bloquea:** función; es consistencia/DRY de presentación.
-**Vínculo:** **OQ-DATA-10** (borde de salida / convergencia de rutas de presentación).
 
 ## OQ-UI-2 — Estado de sesión/UI del usuario: ¿dónde encaja en A→B→C→D→UI + 0? — **ABIERTA (2026-06-13; re-scopeada 2026-07-17 contra código)**
 **Dominio:** ui-ux / arquitectura de estado (cruza 0, A, B, D)

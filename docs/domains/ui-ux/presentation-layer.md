@@ -74,7 +74,6 @@ Todo `lib/*` es el **plano de formateo** (utilidad ortogonal, espejo de "0" en l
 ## Lo abierto (no se decide acá)
 
 - **`OQ-DATA-10`** — si las dos rutas de stats convergen a un proyector único.
-- **`OQ-DATA-13`** — el ícono de una categoría no tiene fuente única.
 
 El rename de `ViewModelContract` (cut C→D display) queda diferido, bajo valor.
 

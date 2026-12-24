@@ -165,10 +165,6 @@ button {
   @apply border-r border-l border-t border-b-3 data-active:border-ui-accent/40 data-active:border-b-ui-accent/90 hover:border-b-ui-accent/90 border-ui-primary/40 border-b-ui-primary/90;
 }
 
-.button-bordeless {
-  @apply w-7 h-7 flex items-center justify-center text-xs cursor-pointer font-semibold border-square-b;
-}
-
 @layer components {
   /* Physical */
   .dt-impact {

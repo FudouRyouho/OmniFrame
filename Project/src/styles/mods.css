@@ -259,7 +259,7 @@
   position: absolute;
   z-index: 5;
   background-color: currentColor;
-  mask: center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .omni-mod__emblem {
@@ -267,14 +267,6 @@
   left: calc(156.5*var(--u));
   width: calc(20*var(--u));
   height: calc(20*var(--u));
-}
-
-[data-emblem="aura"] {
-  mask-image: url("/assets/ui/Category/Aura.png");
-}
-
-[data-emblem="exilus"] {
-  mask-image: url("/assets/ui/Category/Exilus.png");
 }
 
 .omni-mod__tab {

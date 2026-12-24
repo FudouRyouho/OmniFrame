@@ -66,9 +66,8 @@ ninguna pantalla.
 `OmniToolbar` reúne filtros, orden y búsqueda. Las categorías de cada colección son datos
 (`filter-categories.ts`) y las dibujan `CategoryFilters` y `FilterGroup`.
 
-El ícono de una categoría no tiene fuente única: `filter-categories.ts`, `upgrade-offers.ts`, `ItemFacts.tsx`
-y `mods.css` escriben cada uno la ruta. `lib/i18n/category-icons.ts` es el mapa pensado para eso y no lo
-consume ninguna pantalla (`OQ-DATA-13`).
+El nombre y el ícono de cada categoría salen de `lib/i18n/category-icons.ts` (`categoryOf`). Ningún otro
+archivo escribe esa ruta (`DC-OQ-DATA-13`).
 
 ## Hooks de Datos
 

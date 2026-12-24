@@ -4,7 +4,7 @@ Rol: "Registrar decisiones de arquitectura cerradas que no deben reabrirse sin e
 Impacto_ID: "G-ADL-Closed"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: ""
-Fecha_de_actualizacion: "2026-08-20"
+Fecha_de_actualizacion: "2026-12-24"
 ---
 
 # Decisiones Cerradas de Arquitectura
@@ -23,7 +23,7 @@ Este documento existe para evitar que decisiones ya evaluadas y cerradas sean tr
 `src/lib/i18n/` contiene módulos de lookup de labels y assets en inglés:
 - `stat-labels.ts` — labels de stats de armas y mods
 - `damage-labels.ts` — labels de tipos de daño
-- `category-icons.ts` — iconos por categoría
+- `category-icons.ts` — nombre e ícono de cada categoría (`DC-OQ-DATA-13`)
 - `faction-icons.ts` — iconos y labels de facciones
 
 El directorio se llama `i18n/` por convención de capa de presentación, **no porque implemente internacionalización**. Los propios archivos lo declaran explícitamente en sus comentarios.
@@ -505,3 +505,23 @@ origen de la capa (#38). El decay/timeline real de Disruption (6 s, timer por st
 `curl ?action=raw`), `references/wiki/mechanics/overguard.md:30`,
 `formulas/status/{stack-debuff.ts,behaviors.ts}`, `__tests__/status/{disruption,stack-debuff-law,overguard-e2e}.test.ts`,
 Issues #17 (la verificación) y #37 (la exclusión falsa).
+
+---
+
+## DC-OQ-DATA-13 — Íconos de categoría, habilidad y shard: una fuente por concepto — **CERRADO**
+
+**Decisión:** cada ícono de presentación tiene un solo lugar que sabe su ruta.
+
+| Concepto | Fuente |
+| :--- | :--- |
+| Categoría (nombre e ícono) | `lib/i18n/category-icons.ts` → `categoryOf()` |
+| Habilidad de warframe | `lib/ability-entries.ts` → `abilityEntries()` |
+| Archon Shard | `lib/image-url.ts` → `archonShardImageUrl()` |
+
+Los filtros, los slots del Arsenal, los datos del detalle y el emblema de la carta de mod leen de `categoryOf()`. El CSS no nombra archivos de categoría: recibe el ícono en `--icon`.
+
+**Por qué:** con la ruta repetida en cada consumidor, un archivo renombrado rompe unos sí y otros no, y el mapa que nadie lee acumula rutas inválidas sin que se note.
+
+**Quién lo sostiene:** `category-icons.test.ts` falla si otro archivo de `src/` escribe la ruta de una categoría o si un ícono no existe. La única ausencia aceptada es el de Hound.
+
+**Se reabre si:** una categoría necesita íconos distintos según la pantalla. Hoy hay un caso, declarado en `filter-categories.ts`: entre los mods, el grupo robótico usa el de Sentinel.

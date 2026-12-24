@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /**
  * @domain Shared / Infrastructure / Images
  */
@@ -6,6 +8,9 @@ export const resolveLocalImageUrl = (imageName?: string | null): string | undefi
   if (!imageName) return undefined;
   return `/images/${imageName}`;
 };
+
+/** El estilo de una pieza que usa la imagen como máscara: el CSS la lee en `--icon`. */
+export const maskIcon = (src: string) => ({ "--icon": `url("${encodeURI(src)}")` }) as CSSProperties;
 
 /**
  * Las imágenes de shards viven en `/assets/archon-shard/`, no en `/images/`. La variante tauforjada

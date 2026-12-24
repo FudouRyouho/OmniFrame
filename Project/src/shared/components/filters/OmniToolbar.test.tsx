@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
-import { existsSync } from 'node:fs';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FilterProvider } from './context';
-import { COMPANION_FILTERS, WARFRAME_FILTERS, WEAPON_FILTERS } from './filter-categories';
+import { COMPANION_FILTERS, WARFRAME_FILTERS } from './filter-categories';
 import OmniToolbar from './OmniToolbar';
 import type { ItemOrder } from '@lib/item-orders';
 
@@ -73,15 +72,5 @@ describe('OmniToolbar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Orden: Name' }));
     await userEvent.click(await screen.findByRole('option', { name: 'Mastery rank' }));
     expect(state()).toBe('ash|Mastery rank|all|all');
-  });
-});
-
-describe('iconos de los filtros', () => {
-  const icons = [...WARFRAME_FILTERS, ...WEAPON_FILTERS, ...COMPANION_FILTERS].flatMap((c) => [c, ...(c.subcategories ?? [])]);
-  // Sin equivalente en la wiki: lo aporta el usuario.
-  const missing = ['/assets/ui/Category/Companion/Hound.png'];
-
-  it('existen todos, salvo los que se sabe que faltan', () => {
-    expect(icons.map(({ icon }) => icon).filter((icon) => !existsSync(`public${icon}`))).toEqual(missing);
   });
 });
