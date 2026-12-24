@@ -24,6 +24,7 @@
   @import "./styles/arsenal.css";
   @import "./styles/upgrade.css";
   @import "./styles/collection.css";
+  @import "./styles/shards.css";
 }
 @theme {
   --font-roboto: "Roboto", sans-serif;

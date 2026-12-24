@@ -1,175 +1,155 @@
 /**
  * @domain Features / Arsenal / Archon Shards
  * @SSoT docs/data/schemas/archon-shards/schema.md
- *
- * Vista de selección de Archon Shard para un slot del warframe.
- * El slot activo viene de arsenalUi.selectedArchonShardSlotIndex.
- * Al seleccionar una stat aplica inmediatamente al EnsembleStore y navega de vuelta.
  */
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import { Button } from "@headlessui/react";
+import { useState, type KeyboardEvent, type MouseEvent } from "react";
 import { useArsenalUiSession } from "@domains/arsenal/state/use-arsenal-ui-session";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
-import { useCatalog } from "@shared/hooks/data/use-catalog";
-import type { ArchonShardCatalog } from "@shared/types";
-import { bearerAt } from "@shared/types/scene-compose";
-import { archonShardImageUrl } from "@lib/image-url";
+import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
+import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { mountSupport } from "@providers/Ensemble/mount-support";
+import { useCatalog } from "@shared/hooks/data/use-catalog";
+import { isWarframe, type ArchonShardCatalog } from "@shared/types";
+import { bearerAt } from "@shared/types/scene-compose";
+import StatTable from "@shared/components/items/specs/StatTable";
+import CustomPopover from "@shared/components/CustomPopover";
+import UnavailableHint, { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
+import { toStatEntries } from "@lib/format/stat-entry";
+import { archonShardImageUrl } from "@lib/image-url";
+import AbilityBar from "../AbilityBar";
+import SocketFrame from "./SocketFrame";
 import { resolveStatLabel } from "./stat-label";
-import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 
-// ── Vista principal ───────────────────────────────────────────────────────────
+const SOCKETS = [0, 1, 2, 3, 4];
 
+interface Kind {
+  uniqueName: string;
+  isTauforged: boolean;
+}
+
+/**
+ * La pantalla de Archon Shards, con el reparto de la del juego. Se elige un slot, un tipo y uno de sus
+ * efectos; clic derecho o Suprimir quitan. Los shards ocupan los primeros lugares libres.
+ */
 export default function ArchonShardSelectionView() {
-  const { arsenalUi } = useArsenalUiSession();
+  const { arsenalUi, selectArchonShardSlot } = useArsenalUiSession();
   const warframe = bearerAt(useEnsemble(), "warframe");
   const { setShard } = useEnsembleActions();
-  const navigate = useNavigate();
+  const { entities } = useViewModel();
+  const frame = useEquippedItems().warframe;
   const catalog = useCatalog<ArchonShardCatalog>("archon-shards");
 
-  const slotIndex = arsenalUi.selectedArchonShardSlotIndex ?? 0;
-  const currentShard = warframe?.shards?.[slotIndex];
+  const shards = warframe?.shards ?? [];
+  const selected = arsenalUi.selectedArchonShardSlotIndex ?? 0;
+  const current: (typeof shards)[number] | undefined = shards[selected];
+  const [picked, setPicked] = useState<Kind | null>(null);
+  const [message, setMessage] = useState("");
 
-  const [selectedType, setSelectedType] = useState<string | null>(currentShard?.uniqueName ?? null);
-  const [isTauforged, setIsTauforged] = useState(currentShard?.isTauforged ?? false);
+  if (!warframe) return <p className="wf-none">No hay ningún warframe equipado</p>;
+  if (!catalog) return null;
 
-  if (!warframe) {
-    return <div className="p-8 text-ui-primary/30 text-sm">No hay ningún warframe equipado</div>;
-  }
+  const kind = picked ?? current ?? { uniqueName: Object.keys(catalog)[0], isTauforged: false };
+  const entry = catalog[kind.uniqueName];
+  const entity = entities.find(({ channel }) => channel === "warframe");
 
-  if (!catalog) {
-    return <div className="p-8 text-ui-primary/30 text-sm">Cargando...</div>;
-  }
-
-  // type = la clave del catálogo (/Lotus/.../ArchonCrystal*), que es el `uniqueName` que espera el motor.
-  const shardEntries = Object.entries(catalog).map(([key, entry]) => ({
-    type: key,
-    entry,
-  }));
-
-  const activeEntry = selectedType
-    ? shardEntries.find((s) => s.type === selectedType)?.entry ?? null
-    : null;
-
-  function handleSelectStat(effectId: string) {
-    if (!selectedType) return;
-    setShard(slotIndex, { uniqueName: selectedType, effectId, isTauforged });
-    void navigate("/arsenal");
-  }
-
-  function handleClear() {
-    setShard(slotIndex, null);
-    void navigate("/arsenal");
-  }
-
-  function handleTypeSelect(type: string) {
-    setSelectedType(type);
-  }
+  const select = (index: number) => {
+    selectArchonShardSlot(index);
+    // Un slot ocupado muestra lo suyo; uno vacío conserva el tipo que se estaba mirando.
+    setPicked(shards[index] ? null : kind);
+  };
+  const equip = (effectId: string) => {
+    setShard(selected, { uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId });
+    selectArchonShardSlot(Math.min(selected, shards.length));
+    setPicked(null);
+    setMessage("Shard equipado");
+  };
+  const remove = (index: number) => {
+    if (!shards[index]) return;
+    setPicked(kind);
+    setShard(index, null);
+    setMessage("Shard quitado");
+  };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      {/* Header */}
-      <header className="flex items-center gap-3 border-b border-ui-primary/10 px-4 py-3">
-        <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold text-ui-primary/90">Archon Shard</div>
-          <div className="text-[10px] text-ui-primary/30 font-mono">
-            Slot {slotIndex + 1} / 5
-            {currentShard && (
-              <span className="ml-2 text-ui-accent/60">equipado</span>
-            )}
-          </div>
-        </div>
-        {currentShard && (
-          <Button
-            onClick={handleClear}
-            className="text-xs text-ui-primary/30 hover:text-red-400/70 transition-colors px-2 py-1 rounded hover:bg-red-400/5"
-          >
-            Limpiar slot
-          </Button>
-        )}
-      </header>
+    <div className="wf-shardview">
+      {frame?.image && <img className="wf-shardview__body" src={frame.image} alt="" />}
 
-      {/* Shard type selector */}
-      <div className="flex items-center gap-2 border-b border-ui-primary/10 px-4 py-3">
-        {shardEntries.map(({ type, entry }) => {
-          const isActive = type === selectedType;
+      <div className="wf-hextabs">
+        <UnavailableHint hint={NOT_IMPLEMENTED}><button type="button" disabled><span>Helminth</span></button></UnavailableHint>
+        <button type="button" aria-current="page"><span>Archon Shards</span></button>
+      </div>
+
+      <div className="wf-shardpick" role="group" aria-label="Tipo de shard">
+        {[false, true].flatMap((isTauforged) =>
+          Object.entries(catalog).map(([uniqueName, { name, image_name }]) => {
+            const label = `${isTauforged ? "Tauforged " : ""}${name}`;
+            return (
+              <CustomPopover key={label} popover={<HintText>{label}</HintText>} placement="bottom">
+                <button
+                  type="button"
+                  aria-label={label}
+                  aria-pressed={kind.uniqueName === uniqueName && kind.isTauforged === isTauforged}
+                  onClick={() => setPicked({ uniqueName, isTauforged })}
+                >
+                  <img src={archonShardImageUrl(image_name, isTauforged)} alt="" />
+                </button>
+              </CustomPopover>
+            );
+          }),
+        )}
+      </div>
+
+      <div role="group" aria-label="Slots">
+        {SOCKETS.map((index) => {
+          const shard = shards[index];
+          const shardEntry = shard && catalog[shard.uniqueName];
+          const effect = shardEntry?.stats.find(({ id }) => id === shard.effectId);
+          const label = effect && resolveStatLabel(effect.label, effect.value, shard.isTauforged);
           return (
-            <Button
-              key={type}
-              data-active={isActive ? "" : undefined}
-              onClick={() => handleTypeSelect(type)}
-              title={entry.name}
-              className="relative flex h-10 w-10 items-center justify-center rounded border border-ui-primary/10 bg-ui-primary/3 transition-all hover:border-ui-primary/30 data-[active]:border-ui-accent/50 data-[active]:bg-ui-accent/5"
+            <button
+              key={index}
+              type="button"
+              className="wf-socket"
+              data-empty={!shard || undefined}
+              aria-pressed={index === selected}
+              aria-label={`Slot ${index + 1}: ${label ? `${label}. Clic derecho o Supr: quitar` : "vacío"}`}
+              onClick={() => select(index)}
+              onContextMenu={(event: MouseEvent) => {
+                event.preventDefault();
+                remove(index);
+              }}
+              onKeyDown={(event: KeyboardEvent) => (event.key === "Delete" || event.key === "Backspace") && remove(index)}
             >
-              <img
-                src={archonShardImageUrl(entry.image_name, isTauforged)}
-                alt={entry.name}
-                className="h-6 w-6 object-contain"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = "none";
-                }}
-              />
-            </Button>
+              <SocketFrame />
+              {shardEntry && <img src={archonShardImageUrl(shardEntry.image_name, shard.isTauforged)} alt="" />}
+              <span>{label ?? "Empty"}</span>
+            </button>
           );
         })}
       </div>
 
-      {/* Tauforged toggle */}
-      <div className="flex items-center gap-2 border-b border-ui-primary/10 px-4 py-2">
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={isTauforged}
-            onChange={(e) => setIsTauforged(e.target.checked)}
-            className="accent-ui-accent"
-          />
-          <span className="text-xs text-ui-primary/50">Tauforged</span>
-        </label>
-        {isTauforged && (
-          <span className="text-[10px] font-mono text-ui-accent/60">×1.5</span>
-        )}
-      </div>
+      <section className="wf-effects" aria-label="Efectos">
+        <h2>{kind.isTauforged && "Tauforged "}{entry.name}</h2>
+        {entry.stats.map(({ id, label, value }) => {
+          const support = mountSupport(warframe.uniqueName, {
+            kind: "shard", slot: "warframe", shard: { uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id },
+          });
+          const isOn = current?.effectId === id && current.isTauforged === kind.isTauforged;
+          return (
+            <UnavailableHint key={id} hint={support === "none" ? NOT_IMPLEMENTED : undefined}>
+              <button type="button" disabled={support === "none"} aria-pressed={isOn} onClick={() => equip(id)}>
+                {resolveStatLabel(label, value, kind.isTauforged)}
+              </button>
+            </UnavailableHint>
+          );
+        })}
+      </section>
 
-      {/* Stat list */}
-      <div className="flex-1 overflow-y-auto px-4 py-2">
-        {!activeEntry ? (
-          <p className="py-6 text-center text-xs text-ui-primary/25 italic">
-            Selecciona un tipo de shard
-          </p>
-        ) : (
-          <div className="flex flex-col gap-1">
-            {activeEntry.stats.map((stat) => {
-              const isSelected =
-                currentShard?.effectId === stat.id &&
-                currentShard.uniqueName === selectedType;
-              const isUnavailable =
-                mountSupport(warframe.uniqueName, {
-                  kind: "shard", slot: "warframe", shard: { uniqueName: selectedType!, effectId: stat.id, isTauforged },
-                }) === "none";
-              return (
-                <UnavailableHint key={stat.id} hint={isUnavailable ? NOT_IMPLEMENTED : undefined}>
-                <Button
-                  disabled={isUnavailable}
-                  data-active={isSelected ? "" : undefined}
-                  onClick={() => handleSelectStat(stat.id)}
-                  className="group flex w-full items-center justify-between gap-3 rounded border border-transparent disabled:opacity-30 disabled:cursor-not-allowed px-3 py-2.5 text-left transition-all hover:border-ui-primary/15 hover:bg-ui-primary/4 data-[active]:border-ui-accent/30 data-[active]:bg-ui-accent/5"
-                >
-                  <span className="text-sm text-ui-primary/80 group-data-[active]:text-ui-primary">
-                    {resolveStatLabel(stat.label, stat.value, isTauforged)}
-                  </span>
-                  {isSelected && (
-                    <span className="shrink-0 text-[10px] font-mono text-ui-accent/70">
-                      activo
-                    </span>
-                  )}
-                </Button>
-                </UnavailableHint>
-              );
-            })}
-          </div>
-        )}
+      <div className="wf-shardview__stats">
+        {frame && isWarframe(frame) && <AbilityBar warframe={frame} />}
+        {entity && <StatTable stats={toStatEntries(entity.stats)} />}
       </div>
+      <p className="wf-shardview__say" role="status">{message}</p>
     </div>
   );
 }

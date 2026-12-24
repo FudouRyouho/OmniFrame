@@ -1,0 +1,266 @@
+/* Archon Shards. Medidas de la captura del juego, en `--s`: un píxel a 1850x1012. */
+.wf-shardview {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  color: var(--ui-primary);
+}
+
+.wf-shardview > * {
+  --s: min(100cqw / 1850, 100cqh / 880);
+}
+
+.wf-shardview__body {
+  position: absolute;
+  left: 50%;
+  top: calc(-60 * var(--s));
+  width: calc(1200 * var(--s));
+  max-width: none;
+  height: calc(1200 * var(--s));
+  translate: -50%;
+  object-fit: contain;
+  opacity: 0.75;
+  mask: linear-gradient(#000 52%, transparent 76%);
+}
+
+.wf-hextabs {
+  position: absolute;
+  left: 37px;
+  top: calc(28 * var(--s));
+  display: flex;
+  gap: calc(14 * var(--s));
+}
+
+.wf-hextabs button {
+  position: relative;
+  width: calc(285 * var(--s));
+  height: calc(52 * var(--s));
+  background: var(--ui-primary);
+  clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%);
+  font-size: calc(20 * var(--s));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wf-hextabs button::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ui-primary) 30%, var(--ui-bg)), var(--ui-bg) 30% 70%, color-mix(in srgb, var(--ui-primary) 30%, var(--ui-bg)));
+  clip-path: inherit;
+}
+
+.wf-hextabs button > span {
+  position: relative;
+}
+
+.wf-hextabs button[aria-current] {
+  background: var(--ui-accent);
+  color: var(--ui-accent);
+}
+
+.wf-hextabs button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wf-shardpick {
+  position: absolute;
+  right: 37px;
+  top: calc(18 * var(--s));
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(4 * var(--s)) calc(14 * var(--s));
+  padding: calc(8 * var(--s)) calc(12 * var(--s));
+  background: linear-gradient(90deg, transparent, var(--panel) 12%);
+}
+
+.wf-shardpick button {
+  width: calc(64 * var(--s));
+  height: calc(62 * var(--s));
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.wf-shardpick img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wf-shardpick button:hover {
+  border-color: var(--ui-secondary);
+}
+
+.wf-shardpick button[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: radial-gradient(var(--glow), transparent 75%);
+}
+
+.wf-socket {
+  position: absolute;
+  left: calc(50% + var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(236 * var(--s));
+  height: calc(214 * var(--s));
+  translate: -50% -50%;
+  cursor: pointer;
+}
+
+.wf-socket:nth-child(1) { --x: -626; --y: 310; }
+.wf-socket:nth-child(2) { --x: -318; --y: 489; }
+.wf-socket:nth-child(3) { --x: -10; --y: 667; }
+.wf-socket:nth-child(4) { --x: 300; --y: 489; }
+.wf-socket:nth-child(5) { --x: 608; --y: 310; }
+
+.wf-socket svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: color-mix(in srgb, var(--ui-bg) 68%, transparent);
+  stroke: var(--ui-primary);
+  stroke-width: 4;
+}
+
+.wf-socket .bars {
+  fill: var(--ui-accent);
+  stroke: none;
+}
+
+.wf-socket .rays {
+  fill: var(--ui-accent);
+  stroke: var(--ui-accent);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.wf-socket[data-empty] .bars {
+  fill: color-mix(in srgb, var(--ui-primary) 45%, transparent);
+}
+
+.wf-socket[data-empty] .rays {
+  fill: var(--ui-primary);
+  stroke: var(--ui-primary);
+}
+
+.wf-socket img {
+  position: absolute;
+  inset: calc(28 * var(--s)) calc(40 * var(--s));
+  width: calc(156 * var(--s));
+  height: calc(158 * var(--s));
+  object-fit: contain;
+}
+
+.wf-socket > span {
+  position: absolute;
+  top: calc(100% + 10 * var(--s));
+  left: calc(-10 * var(--s));
+  right: calc(-10 * var(--s));
+  font-size: max(13px, 20 * var(--s));
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ui-accent);
+  text-shadow: 0 0 5px var(--ui-bg), 0 0 5px var(--ui-bg), 0 0 5px var(--ui-bg);
+}
+
+.wf-socket[data-empty] > span {
+  color: var(--ui-primary);
+  text-transform: uppercase;
+}
+
+.wf-socket:hover polygon {
+  stroke: var(--ui-secondary);
+}
+
+.wf-socket[aria-pressed="true"] polygon {
+  stroke: var(--ui-accent);
+}
+
+.wf-socket[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 12px var(--ui-accent));
+}
+
+.wf-effects {
+  position: absolute;
+  left: 37px;
+  bottom: 0;
+  display: grid;
+  gap: calc(6 * var(--s));
+  width: calc(423 * var(--s));
+  padding: calc(10 * var(--s)) calc(12 * var(--s)) calc(12 * var(--s));
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: max(13px, 20 * var(--s));
+}
+
+.wf-effects h2 {
+  font-size: 1.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.wf-effects button {
+  width: 100%;
+  min-height: calc(50 * var(--s));
+  padding: calc(5 * var(--s)) calc(12 * var(--s));
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ui-bg) 76%, transparent);
+  font-weight: 500;
+  line-height: 1.12;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-effects button:hover {
+  border-color: var(--ui-secondary);
+}
+
+.wf-effects button[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: linear-gradient(90deg, var(--glow), transparent 70%);
+  color: var(--ui-accent);
+}
+
+.wf-effects button:disabled {
+  border-color: var(--line);
+  filter: grayscale(1) brightness(1.35);
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.wf-shardview__stats {
+  position: absolute;
+  right: 37px;
+  bottom: 0;
+  width: calc(357 * var(--s));
+}
+
+.wf-shardview__stats .wf-stats {
+  padding: calc(5 * var(--s)) 0;
+  font-size: calc(19 * var(--s));
+  line-height: calc(24 * var(--s));
+}
+
+.wf-shardview__stats .wf-stats > div + div {
+  margin-top: calc(10 * var(--s));
+}
+
+.wf-shardview__stats .wf-abilities small {
+  font-size: calc(15 * var(--s));
+}
+
+.wf-shardview__stats .wf-abilities {
+  height: calc(58 * var(--s));
+}
+
+.wf-shardview__say {
+  position: absolute;
+  left: calc(37px + 440 * var(--s));
+  bottom: 0;
+  color: var(--ui-secondary);
+}
