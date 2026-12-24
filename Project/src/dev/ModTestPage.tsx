@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import ModCard from "@shared/components/items/cards/ModCard";
+import ModCard, { ModCardFace } from "@shared/components/items/cards/ModCard";
 import { useItems } from "@shared/hooks/data/use-items";
 import type { Mod } from "@shared/types";
 
@@ -132,8 +132,8 @@ const ModTestPage: React.FC = () => {
                 {mod.unique_name.split("/").pop()}
               </span>
             </div>
-            <ModCard item={mod} />
-            <ModCard item={mod} isExtended={true} />
+            <div className="w-[262px]"><ModCard item={mod} /></div>
+            <ModCardFace mod={mod} isExpanded />
           </div>
         ))}
       </div>

@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
 @layer components {
   @import "./styles/mods.css";
 }
@@ -110,13 +118,6 @@ html.theme-fortuna,
   --ui-primary: var(--color-orokin-36);
   --ui-secondary: var(--color-orokin-50);
   --ui-accent: var(--color-orokin-77);
-
-  /* Mod Card Master Dimensions (Fluid Proportions - Official Ratios) */
-  --mod-w: 333px;
-  --mod-h: 170px;
-  --mod-h-expanded: 439px;
-  --mod-z-top: 10;
-  --mod-z-bottom: 9;
 }
 
 @theme {
@@ -176,18 +177,6 @@ html.theme-fortuna,
   --drop-shadow-dt-void: 0 0 6px color-mix(in srgb, #15c8ab 50%, transparent);
   --drop-shadow-dt-tau: 0 0 6px color-mix(in srgb, #f06666 50%, transparent);
   --drop-shadow-dt-true: 0 0 6px color-mix(in srgb, #dda700 50%, transparent);
-
-  --color-mod-common: #c79989;
-  --color-mod-uncommon: #bec0c2;
-  --color-mod-rare: #fbecc4;
-  --color-mod-legendary: #dfdfdf;
-  --color-mod-amalgam: #2596be;
-  --color-mod-galvanized: #dfdfdf;
-  --color-mod-riven: #a783c8;
-  --color-mod-archon: #ed644d;
-  --color-mod-focus-common: #f0f0f0;
-  --color-mod-focus-uncommon: #ff4d4d;
-  --color-mod-focus-rare: #4db8ff;
 }
 
 html,

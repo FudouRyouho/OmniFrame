@@ -1,156 +1,72 @@
-import React, { useEffect, useState } from "react";
-import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
-import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
-import { Registry } from "@shared/data/DataRegistry";
-import BaseItemCard from "../items/cards/BaseItemCard";
+import { useId } from "react";
+import { polarityGlyph, type ModEmblem } from "@lib/mod-card";
 
-interface ModSlotProps {
-  channel: LoadoutSlot;
-  index: number;
-  className?: string;
-  isAura?: boolean;
-  isExilus?: boolean;
-  isActive?: boolean;
-  onClick?: () => void;
-}
+type ModSlotProps = {
+  emblem?: ModEmblem;
+  polarity?: string | null;
+  isSelected?: boolean;
+  /** Nombre del slot, para el que no tiene ícono propio. */
+  label?: string;
+};
 
-/**
- * ModSlot — Representación visual de un slot de mod en el Arsenal.
- * Utiliza geometría SVG extraída del legado para mantener la fidelidad visual de Warframe.
- */
-const ModSlot: React.FC<ModSlotProps> = ({
-  channel,
-  index,
-  className,
-  isAura,
-  isExilus,
-  isActive,
-  onClick,
-}) => {
-  const bearer = bearerAt(useEnsemble(), channel);
-  const isArcane = index >= 200;
-  const mod = isArcane ? bearer?.arcanes?.[index - 200] : bearer?.mods?.[index];
+/** Contorno del vidrio, calcado de la captura `arsenal-upgrade.emply.png`. */
+const GLASS = "M92 48H880Q884 48 884 52V252L890 268V345C890 372 850 392 818 404L744 449H664L660 446H312L308 449H228L154 404C122 392 82 372 82 345V268L88 252V52Q88 48 92 48Z";
+/** Refleja una pieza sobre el eje vertical del slot. */
+const MIRROR = "matrix(-1 0 0 1 972 0)";
 
-  const [hydratedMod, setHydratedMod] = useState<any>(null);
-
-  useEffect(() => {
-    let mounted = true;
-    if (mod) {
-      Registry.getItemById(isArcane ? "arcane" : "mod", mod.uniqueName).then((item) => {
-        if (mounted && item) setHydratedMod(item);
-      });
-    } else {
-      setHydratedMod(null);
-    }
-    return () => {
-      mounted = false;
-    };
-  }, [mod, isArcane]);
-
-  // Colores de borde basados en si tiene mod o no
-  const strokeColor = isActive
-    ? "var(--ui-accent)"
-    : mod
-      ? "rgba(var(--ui-accent-rgb), 0.8)"
-      : "rgba(var(--ui-primary-rgb), 0.2)";
-
-  const BORDER_PATH = `M 15 15 L 150 15 L 155 9 L 170 9 L 175 12 L 195 14 L 205 14 L 225 12 L 230 9 L 245 9 L 250 15 L 385 15 L 385 105 L 390 110 L 390 145 L 360 165 L 350 167 L 325 185 L 285 190 L 280 185 L 120 185 L 115 190 L 75 185 L 50 167 L 40 165 L 10 145 L 10 110 L 15 105 Z`;
-  const POLARITY_PATH = `M 383 28 L 333 28 L 316 43 L 316 48 L 333 62 L 383 62 Z`;
+/** Slot de mod vacío. Ocupa el ancho de su contenedor, con las mismas medidas que la carta contraída. */
+const ModSlot = ({ emblem, polarity, isSelected = false, label }: ModSlotProps) => {
+  const id = useId();
+  const glyph = polarityGlyph(polarity);
+  const sidePieces = (
+    <>
+      <path fill="#30343a" d="M72 72 82 66 92 72V88L96 92V152L90 158V176L80 182 72 174Z" />
+      <path fill={`url(#${id}-metal)`} d="M78 78H90L94 94 107 108V134L93 152 89 170H78Z" />
+      <path fill="none" stroke="#dfe3e6" strokeOpacity=".7" strokeWidth="2.5" d="M90 78 94 94 107 108V134L93 152 89 170" />
+      <path fill="#30343a" d="M154 406 176 400 246 452 236 464H188L160 436Z" />
+      <path fill={`url(#${id}-metal)`} d="M158 404H210L250 448H212L186 424Z" />
+      <path fill="#848a90" d="M164 418 178 424 210 454 192 458 168 434Z" />
+      <path fill="none" stroke="#dfe3e6" strokeOpacity=".75" strokeWidth="2.5" d="M158 404H210L250 448" />
+    </>
+  );
 
   return (
-    <div
-      className={`relative group cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] ${className}`}
-      style={{ width: "140px", height: "180px" }}
-      onClick={onClick}
-    >
-      {hydratedMod ? (
-        /* --- RENDERIZADO POLIMORFICO (ESTUCHE LLENO) --- */
-        <div className="w-full h-full absolute inset-0 z-10 pointer-events-auto">
-          <BaseItemCard item={hydratedMod} onClick={onClick} />
-        </div>
-      ) : (
-        /* --- RENDERIZADO SVG (ESTUCHE VACIO) --- */
-        <>
-          <svg
-            viewBox="0 0 400 195"
-            preserveAspectRatio="xMidYMid meet"
-            className="w-full h-full drop-shadow-md"
-          >
-            <defs>
-              <linearGradient
-                id={`grad-${channel}-${index}`}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="currentColor" stopOpacity={0.05} />
-                <stop offset="100%" stopColor="currentColor" stopOpacity={0.15} />
-              </linearGradient>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="2" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-
-            {/* Fondo del Slot */}
-            <path
-              d={BORDER_PATH}
-              fill={`url(#grad-${channel}-${index})`}
-              className="text-ui-bg-elevated"
-            />
-
-            {/* Borde Principal */}
-            <path
-              d={BORDER_PATH}
-              fill="none"
-              stroke={strokeColor}
-              strokeWidth="3"
-              filter="none"
-              className="transition-colors duration-300"
-            />
-
-            {/* Slot de Polaridad */}
-            <path
-              d={POLARITY_PATH}
-              fill="none"
-              stroke={strokeColor}
-              strokeWidth="2"
-              strokeOpacity="0.4"
-            />
-
-            {/* Etiqueta de AURA si corresponde */}
-            {isAura && (
-              <text
-                x="200"
-                y="45"
-                textAnchor="middle"
-                className="fill-ui-accent text-[24px] font-bold uppercase tracking-widest opacity-60"
-              >
-                Aura
-              </text>
-            )}
-            {isExilus && (
-              <text
-                x="200"
-                y="45"
-                textAnchor="middle"
-                className="fill-ui-accent text-[24px] font-bold uppercase tracking-widest opacity-60"
-              >
-                Exilus
-              </text>
-            )}
-          </svg>
-
-          {/* Contenido Vacío (Overlay) */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 pointer-events-none">
-            <div className="opacity-20 flex flex-col items-center">
-              <div className="w-8 h-8 border-2 border-dashed border-ui-primary rounded-full mb-1" />
-              <span className="text-[8px] uppercase tracking-widest">Empty</span>
-            </div>
-          </div>
-        </>
-      )}
+    <div className="omni-slot" data-selected={isSelected || undefined}>
+      <svg viewBox="4 4 943 525" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}-glass`} x2="0" y2="1">
+            <stop stopColor="#cfd4da" stopOpacity=".16" />
+            <stop offset=".16" stopColor="#aeb4bd" stopOpacity=".05" />
+            <stop offset=".6" stopColor="#aeb4bd" stopOpacity=".06" />
+            <stop offset="1" stopColor="#dfe3ea" stopOpacity=".46" />
+          </linearGradient>
+          <linearGradient id={`${id}-metal`} x2="0" y2="1">
+            <stop stopColor="#c3c8cc" />
+            <stop offset="1" stopColor="#7b8187" />
+          </linearGradient>
+        </defs>
+        <path className="omni-slot__glass" fill={`url(#${id}-glass)`} d={GLASS} />
+        {glyph && <path className="omni-slot__tag" d="M884 78H768L731 114V122L768 158H884" />}
+        {emblem === "aura" && <path className="omni-slot__tag" d="M384 52V84L474 158Q485 166 496 158L586 84V52" />}
+        {sidePieces}
+        <g transform={MIRROR}>{sidePieces}</g>
+        <path fill="#30343a" d="M72 72 82 66 92 72V88L96 92V152L90 158V176L80 182 72 174Z" />
+        <path fill={`url(#${id}-metal)`} d="M78 78H90L94 94 107 108V134L93 152 89 170H78Z" />
+        <path fill="none" stroke="#dfe3e6" strokeOpacity=".7" strokeWidth="2.5" d="M90 78 94 94 107 108V134L93 152 89 170" />
+        <path fill="#30343a" d="M154 406 176 400 246 452 236 464H188L160 436Z" />
+        <path fill={`url(#${id}-metal)`} d="M158 404H210L250 448H212L186 424Z" />
+        <path fill="#848a90" d="M164 418 178 424 210 454 192 458 168 434Z" />
+        <path fill="none" stroke="#dfe3e6" strokeOpacity=".75" strokeWidth="2.5" d="M158 404H210L250 448" />
+        <path fill="#30343a" d="M330 46 344 30H378L390 24H582L594 30H628L642 46 610 54H362Z" />
+        <path fill={`url(#${id}-metal)`} d="M372 54 398 48 410 36H562L574 48 600 54 560 62H412Z" />
+        <path fill="none" stroke="#eef1f3" strokeOpacity=".85" strokeWidth="3" d="M352 48H398L410 37H562L574 48H620" />
+        <path fill="#30343a" d="M366 456 380 446H592L606 456 594 468H378Z" />
+        <path fill={`url(#${id}-metal)`} d="M388 434H584L604 452H368Z" />
+        <path fill="none" stroke="#e4e8ea" strokeOpacity=".7" strokeWidth="2.5" d="M368 452 388 434H584L604 452" />
+      </svg>
+      {glyph && <i className="omni-slot__polarity">{glyph}</i>}
+      {emblem && <i className="omni-slot__emblem" data-emblem={emblem} />}
+      {label && <span className="omni-slot__label">{label}</span>}
     </div>
   );
 };

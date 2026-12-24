@@ -24,7 +24,7 @@ interface IProps {
   interactive?: boolean;
   maxWidth?: number | string;
   delay?: number | [number | null, number | null];
-  offset?: [number, number];
+  offset?: TippyProps["offset"];
   arrow?: boolean;
   popperOptions?: Partial<PopperOptions>;
   renderInJsx?: boolean;
