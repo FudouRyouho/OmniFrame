@@ -1,28 +1,21 @@
-const ItemsDetailsFooter = () => {
-  return (
-    <>
-      <button
-        type="button"
-        className="px-3 py-1 text-[10px] uppercase tracking-wide border border-ui-primary/35 hover:border-ui-accent hover:text-ui-accent transition-colors"
-      >
-        Build
-      </button>
+import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 
-      <button
-        type="button"
-        className="px-3 py-1 text-[10px] uppercase tracking-wide border border-ui-primary/35 hover:border-ui-accent hover:text-ui-accent transition-colors"
-      >
-        Similar
-      </button>
+const ACTIONS = ["Build", "Similar", "Wiki"];
 
-      <button
-        type="button"
-        className="px-3 py-1 text-[10px] uppercase tracking-wide border border-ui-primary/35 hover:border-ui-accent hover:text-ui-accent transition-colors"
-      >
-        Wiki
-      </button>
-    </>
-  );
-};
+const ItemsDetailsFooter = () => (
+  <>
+    {ACTIONS.map((action) => (
+      <UnavailableHint key={action} hint={NOT_IMPLEMENTED}>
+        <button
+          type="button"
+          disabled
+          className="px-3 py-1 text-[10px] uppercase tracking-wide border border-ui-primary/35 disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          {action}
+        </button>
+      </UnavailableHint>
+    ))}
+  </>
+);
 
 export default ItemsDetailsFooter;

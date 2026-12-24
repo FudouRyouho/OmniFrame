@@ -15,6 +15,8 @@ import { useCatalog } from "@shared/hooks/data/use-catalog";
 import type { ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
 import { archonShardImageUrl } from "@lib/image-url";
+import { mountSupport } from "@providers/Ensemble/mount-support";
+import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -146,12 +148,17 @@ export default function ArchonShardSelectionView() {
               const isSelected =
                 currentShard?.effectId === stat.id &&
                 currentShard.uniqueName === selectedType;
+              const isUnavailable =
+                mountSupport(warframe.uniqueName, {
+                  kind: "shard", slot: "warframe", shard: { uniqueName: selectedType!, effectId: stat.id, isTauforged },
+                }) === "none";
               return (
+                <UnavailableHint key={stat.id} hint={isUnavailable ? NOT_IMPLEMENTED : undefined}>
                 <Button
-                  key={stat.id}
+                  disabled={isUnavailable}
                   data-active={isSelected ? "" : undefined}
                   onClick={() => handleSelectStat(stat.id)}
-                  className="group flex w-full items-center justify-between gap-3 rounded border border-transparent px-3 py-2.5 text-left transition-all hover:border-ui-primary/15 hover:bg-ui-primary/4 data-[active]:border-ui-accent/30 data-[active]:bg-ui-accent/5"
+                  className="group flex w-full items-center justify-between gap-3 rounded border border-transparent disabled:opacity-30 disabled:cursor-not-allowed px-3 py-2.5 text-left transition-all hover:border-ui-primary/15 hover:bg-ui-primary/4 data-[active]:border-ui-accent/30 data-[active]:bg-ui-accent/5"
                 >
                   <span className="text-sm text-ui-primary/80 group-data-[active]:text-ui-primary">
                     {resolveStatLabel(stat.label, stat.value, isTauforged)}
@@ -162,6 +169,7 @@ export default function ArchonShardSelectionView() {
                     </span>
                   )}
                 </Button>
+                </UnavailableHint>
               );
             })}
           </div>

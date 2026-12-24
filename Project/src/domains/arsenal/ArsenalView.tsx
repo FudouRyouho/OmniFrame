@@ -17,6 +17,7 @@ import { archonShardImageUrl } from "@lib/image-url";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import type { BaseItem, ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
+import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "./slot-channel";
 
 // --- Tipos Locales ---
@@ -265,6 +266,11 @@ function ArsenalSlotCard({
   );
 }
 
+/** Las acciones que hacen algo hoy, y sólo en los slots que la build sabe equipar. */
+const IMPLEMENTED_ACTIONS = ["Swap", "Upgrade", "Incarnon"];
+const isImplemented = (action: string, slot: ArsenalSlotDefinition): boolean =>
+  IMPLEMENTED_ACTIONS.includes(action) && slot.id in SLOT_TO_ENSEMBLE_CHANNEL;
+
 function ArsenalActionRail({
   slot,
   hydratedItem,
@@ -301,15 +307,16 @@ function ArsenalActionRail({
           ((action === "Upgrade" || action === "Abilities" || action === "Incarnon") && !isFilled);
 
         return (
+          <UnavailableHint key={action} hint={isImplemented(action, slot) ? undefined : NOT_IMPLEMENTED}>
           <Button
-            key={action}
-            disabled={isDisabled}
+            disabled={isDisabled || !isImplemented(action, slot)}
             onClick={() => handleAction(action)}
-            className="group relative border-square-b px-3 py-2 text-left transition-colors text-heading disabled:opacity-30 disabled:cursor-not-allowed"
+            className="group relative w-full border-square-b px-3 py-2 text-left transition-colors text-heading disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <div className="bg-glow" />
             {action}
           </Button>
+          </UnavailableHint>
         );
       })}
     </aside>

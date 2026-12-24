@@ -438,12 +438,18 @@ un valor honesto en C1 y ahí se detiene.
 - **Duplicados en `mods.json`** (Serration ×3, Adaptation ×2) — fuente sucia, bug de pipeline.
 - **`useItemsFilters` (`domains/equipment`) no es reutilizable desde `domains/arsenal`** (Restricción 1) → mover a `@shared` si se quiere una lógica única.
 
-**Estado del filtro (stopgap PROVISIONAL, marcado en `UpgradeView.tsx`):** compara campo-a-campo `mod.compat_name ↔ entity.family` (arma) / `entity.domain` (warframe) + dedup. Data-driven (no matriz hardcodeada), pero **incompleto** — oculta augments/universales y el cruce de tipos. Roto donde `family` no coincide literal con la clase de mod: `Afuris.family="dual pistols"` vs `compat_name="Pistol"` → picker vacío; igual `throwing`(Kunai), `sniper`/`bow`→`Rifle`. Melee/rifle/shotgun/pistol andan solo porque `family == compat_name`. Secondary queda **gated por esta OQ** (decisión del usuario: sin stopgap). **Arcanos = caso limpio** (resuelto v1): su `compat_name` ya es a granularidad de **canal** (`warframe`/`primary`/`secondary`/`melee`), match directo sin cruce M2M; solo los sub-tipos (`zaw`→melee, `kitgun`→primary/secondary, `bow`/`shotgun`→primary, ~19 arcanos) quedan ocultos. Confirma que el fix correcto es **por-fuente**.
+**Estado del filtro:** el cruce vive en `shared/compat/mod-compat.ts`, una tabla de `type` del arma → clases de `compat_name` que acepta, con pruebas contra el catálogo real. Es la opción (c), **provisional**: funciona sin tocar el pipeline y se reemplaza el día que los `tags` traigan la compat. `itemFit` (`item-compat.ts`) separa las armas de las piezas que el catálogo guarda con ellas. De las versiones con el mismo nombre queda la que el motor conoce.
+
+**Lo que no resuelve, por falta de dato:**
+- `weapons.json` no trae la clase de melee (`Daggers`, `Whips`, `Polearms`) ni las marcas de incompatibilidad del arma (`AOE`, `POWER_WEAPON`…). Los mods sí declaran `incompatibility_tags`, así que hoy un arma de área acepta mods que el juego le niega. La wiki tiene las dos cosas (`Class` y `CompatibilityTags` en `references/wiki/sources/weapons-data-*.lua`).
+- Las stances necesitan esa misma clase de melee: el slot aparece deshabilitado.
+- El `type` de algunas armas no es su clase: Buzlok figura como `Sniper` y Coda Bubonico como `Rifle`.
+- Los arcanos de zaw y kitgun esperan a las armas modulares.
 
 **Pregunta:** ¿dónde/cómo se materializa la compat mod↔entidad? (espejo de OQ-DATA-1) — (a) enriquecer cada mod con `tags` en pipeline (Restricción 3 limpia); (b) matriz `family → clases aceptadas` como dato; (c) híbrido (`compat_name` base + matriz de cruce).
 **Vínculo:** **OQ-DATA-1** (slots = otra cara de "qué equipa una entidad"), **Restricción 3** (`Project/AGENTS.md`), capa "0" (compat = dato canónico que 0 normaliza). Dedup de `mods.json` toca el pipeline (OQ-DATA-9).
-**No bloquea:** el loop equip→stat funciona; degrada la usabilidad del picker para tipos no-rifle.
-**Fuente:** implementación del filtro de compat 2026-06-12 (`UpgradeView.tsx`).
+**No bloquea:** todo ítem equipable tiene mods para montar.
+**Fuente:** implementación del filtro de compat 2026-06-12 (`UpgradeView.tsx`), reemplazado por `shared/compat/`.
 
 ## OQ-DATA-13 — Render de íconos/nodos de habilidad y shards: presentación duplicada sin SSoT — **ABIERTA (2026-06-13; re-scopeada 2026-07-17 contra código)**
 **Dominio:** ui-ux / presentation (hermana de OQ-DATA-10)

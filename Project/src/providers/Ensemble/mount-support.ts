@@ -1,0 +1,83 @@
+/**
+ * Capa D: qué parte de lo que el arsenal ofrece puede computar el motor. La UI lo usa para
+ * deshabilitar lo que no movería ningún número, en vez de ofrecerlo como si funcionara.
+ */
+import { EnsembleStore } from '@core/intention/ensemble-store';
+import { createEffectProbe, type EffectSupport } from '@core/engine/output/effect-support';
+import type { Scene, ShardIntent } from '@shared/types/scene';
+import type { LoadoutSlot, LoadoutWeaponSlot } from '@shared/types/scene-compose';
+
+export type { EffectSupport };
+
+export type Mountable =
+  | { kind: 'mod'; slot: LoadoutSlot; uniqueName: string; level: number }
+  | { kind: 'arcane'; slot: Exclude<LoadoutSlot, 'companion'>; uniqueName: string; rank: number }
+  | { kind: 'shard'; slot: 'warframe'; shard: ShardIntent }
+  | { kind: 'perk'; slot: LoadoutWeaponSlot; tier: number; perkId: string };
+
+const REFERENCE_ITEMS: Record<LoadoutSlot, string> = {
+  warframe: '/Lotus/Powersuits/Volt/Volt',
+  primary: '/Lotus/Weapons/Tenno/Rifle/Rifle',
+  secondary: '/Lotus/Weapons/Tenno/Pistol/HeavyPistol',
+  melee: '/Lotus/Weapons/Tenno/Melee/LongSword/LongSword',
+  companion: '/Lotus/Types/Sentinels/SentinelPowersuits/CarrierPowerSuit',
+  companion_weapon: '/Lotus/Types/Sentinels/SentinelWeapons/SentShotgun',
+};
+
+/**
+ * Con quién se simula cada portador. Hay efectos que caen en otro ítem que el que los porta —un aura
+ * que sube el daño de la melee—, y sin destino parecerían no implementados.
+ */
+const SIMULATED_WITH: Record<LoadoutSlot, LoadoutSlot[]> = {
+  warframe: ['warframe', 'primary', 'secondary', 'melee', 'companion'],
+  primary: ['warframe', 'primary'],
+  secondary: ['warframe', 'secondary'],
+  melee: ['warframe', 'melee'],
+  companion: ['warframe', 'companion', 'companion_weapon'],
+  companion_weapon: ['warframe', 'companion', 'companion_weapon'],
+};
+
+/** Y un enemigo, para los efectos que caen sobre él. */
+const REFERENCE_ENEMY = { uniqueName: '/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/RocketBombardAvatar', level: 100 };
+
+const sceneOf = (store: EnsembleStore): Scene => ({ ...store.getState(), hostile: [REFERENCE_ENEMY] });
+
+function referenceStore(slot: LoadoutSlot, bearer: string): EnsembleStore {
+  const store = new EnsembleStore();
+  for (const channel of SIMULATED_WITH[slot]) {
+    store.setItem(channel, channel === slot ? bearer : REFERENCE_ITEMS[channel]);
+  }
+  return store;
+}
+
+function mount(store: EnsembleStore, item: Mountable): void {
+  switch (item.kind) {
+    case 'mod': return store.setMod(item.slot, 0, { uniqueName: item.uniqueName, level: item.level });
+    case 'arcane': return store.setArcane(item.slot, 0, { uniqueName: item.uniqueName, rank: item.rank });
+    case 'shard': return store.setShard(0, item.shard);
+    case 'perk': return store.setEvolutionPerk(item.slot, item.tier, item.perkId);
+  }
+}
+
+/** Devuelve la consulta. Recuerda las respuestas: dependen del ítem portador, no del resto de la build. */
+export function createMountSupport(): (bearer: string, item: Mountable) => EffectSupport {
+  const probes = new Map<string, ReturnType<typeof createEffectProbe>>();
+  const answers = new Map<string, EffectSupport>();
+  return (bearer, item) => {
+    const key = `${bearer}|${JSON.stringify(item)}`;
+    const known = answers.get(key);
+    if (known) return known;
+
+    const store = referenceStore(item.slot, bearer);
+    const probeKey = `${item.slot}|${bearer}`;
+    const probe = probes.get(probeKey) ?? createEffectProbe(sceneOf(store));
+    probes.set(probeKey, probe);
+    mount(store, item);
+    const answer = probe(sceneOf(store));
+    answers.set(key, answer);
+    return answer;
+  };
+}
+
+/** La consulta de la app: comparte las respuestas entre pantallas. */
+export const mountSupport = createMountSupport();
