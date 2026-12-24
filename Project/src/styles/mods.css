@@ -314,76 +314,76 @@
 
 /* ─── Marcos: archivos, tinta del texto, línea del costo y tinte del arte ─── */
 .omni-mod[data-frame="common"] {
-  --frame-top: url("/mod-frames/test/BronzeFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/BronzeFrameBottom.png");
-  --light: url("/mod-frames/BronzeSideLight.png");
-  --tab: url("/mod-frames/test/BronzeLowerTab.png");
-  --background: url("/mod-frames/test/BronzeBackground.png");
+  --frame-top: url("/assets/mod-frames/BronzeFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/BronzeFrameBottom.png");
+  --light: url("/assets/mod-frames/BronzeSideLight.png");
+  --tab: url("/assets/mod-frames/BronzeLowerTab.png");
+  --background: url("/assets/mod-frames/BronzeBackground.png");
   --ink: #e0a48c;
   --line: #a9694f;
   --tint: #7a3a20;
 }
 
 .omni-mod[data-frame="uncommon"] {
-  --frame-top: url("/mod-frames/test/SilverFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/SilverFrameBottom.png");
-  --light: url("/mod-frames/SilverSideLight.png");
-  --tab: url("/mod-frames/test/SilverLowerTab.png");
-  --background: url("/mod-frames/test/SilverBackground.png");
+  --frame-top: url("/assets/mod-frames/SilverFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/SilverFrameBottom.png");
+  --light: url("/assets/mod-frames/SilverSideLight.png");
+  --tab: url("/assets/mod-frames/SilverLowerTab.png");
+  --background: url("/assets/mod-frames/SilverBackground.png");
   --ink: #e4e6ea;
   --line: #aeb4bd;
   --tint: #27407c;
 }
 
 .omni-mod[data-frame="rare"] {
-  --frame-top: url("/mod-frames/test/GoldFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/GoldFrameBottom.png");
-  --light: url("/mod-frames/GoldSideLight.png");
-  --tab: url("/mod-frames/test/GoldLowerTab.png");
-  --background: url("/mod-frames/test/GoldBackground.png");
+  --frame-top: url("/assets/mod-frames/GoldFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/GoldFrameBottom.png");
+  --light: url("/assets/mod-frames/GoldSideLight.png");
+  --tab: url("/assets/mod-frames/GoldLowerTab.png");
+  --background: url("/assets/mod-frames/GoldBackground.png");
   --ink: #fbecc4;
   --line: #b99a55;
   --tint: #7a5a14;
 }
 
 .omni-mod[data-frame="legendary"] {
-  --frame-top: url("/mod-frames/test/LegendaryFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/LegendaryFrameBottom.png");
-  --light: url("/mod-frames/LegendarySideLight.png");
-  --tab: url("/mod-frames/test/LegendaryLowerTab.png");
-  --background: url("/mod-frames/test/LegendaryBackground.png");
+  --frame-top: url("/assets/mod-frames/LegendaryFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/LegendaryFrameBottom.png");
+  --light: url("/assets/mod-frames/LegendarySideLight.png");
+  --tab: url("/assets/mod-frames/LegendaryLowerTab.png");
+  --background: url("/assets/mod-frames/LegendaryBackground.png");
   --ink: #fff;
   --line: #d9e2e6;
   --tint: #2d6470;
 }
 
 .omni-mod[data-frame="galvanized"] {
-  --frame-top: url("/mod-frames/test/GalvanizedFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/GalvanizedFrameBottom.png");
-  --light: url("/mod-frames/GalvanizedSideLight.png");
-  --tab: url("/mod-frames/test/LegendaryLowerTab.png");
-  --background: url("/mod-frames/test/GalvanizedBackground.png");
+  --frame-top: url("/assets/mod-frames/GalvanizedFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/GalvanizedFrameBottom.png");
+  --light: url("/assets/mod-frames/GalvanizedSideLight.png");
+  --tab: url("/assets/mod-frames/LegendaryLowerTab.png");
+  --background: url("/assets/mod-frames/GalvanizedBackground.png");
   --ink: #fff;
   --line: #8d97b0;
   --tint: #28405c;
 }
 
 .omni-mod[data-frame="amalgam"] {
-  --frame-top: url("/mod-frames/test/AmalgamFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/AmalgamFrameBottom.png");
+  --frame-top: url("/assets/mod-frames/AmalgamFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/AmalgamFrameBottom.png");
   --light: none;
-  --tab: url("/mod-frames/test/SilverLowerTab.png");
-  --background: url("/mod-frames/test/AmalgamBackground.png");
+  --tab: url("/assets/mod-frames/SilverLowerTab.png");
+  --background: url("/assets/mod-frames/AmalgamBackground.png");
   --ink: #fff;
   --line: #b9b3a8;
   --tint: #6a2420;
 }
 
 .omni-mod[data-frame="archon"] {
-  --frame-top: url("/mod-frames/test/ArchonFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/ArchonFrameBottom.png");
-  --light: url("/mod-frames/ArchonSideLight.png");
-  --tab: url("/mod-frames/test/GoldLowerTab.png");
+  --frame-top: url("/assets/mod-frames/ArchonFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/ArchonFrameBottom.png");
+  --light: url("/assets/mod-frames/ArchonSideLight.png");
+  --tab: url("/assets/mod-frames/GoldLowerTab.png");
   --background: linear-gradient(#2a2a27,#1b1b1a);
   --ink: #cfb777;
   --line: #8f7b45;
@@ -392,10 +392,10 @@
 }
 
 .omni-mod[data-frame="riven"] {
-  --frame-top: url("/mod-frames/test/RivenFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/RivenFrameBottom.png");
-  --light: url("/mod-frames/RivenSideLight.png");
-  --tab: url("/mod-frames/test/RivenLowerTab.png");
+  --frame-top: url("/assets/mod-frames/RivenFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/RivenFrameBottom.png");
+  --light: url("/assets/mod-frames/RivenSideLight.png");
+  --tab: url("/assets/mod-frames/RivenLowerTab.png");
   --background: repeating-linear-gradient(45deg,#15131d 0 2px,#0c0b12 2px 4px);
   --ink: #b48ae6;
   --line: #8b67b8;
@@ -404,10 +404,10 @@
 
 /* Provisorio: recortado de una captura. Ningún dato lo pide todavía; el catálogo sólo trae los Riven genéricos. */
 .omni-mod[data-frame="riven-splicer"] {
-  --frame-top: url("/mod-frames/test/RivenSplicerFrameTop.png");
-  --frame-bottom: url("/mod-frames/test/RivenSplicerFrameBottom.png");
-  --light: url("/mod-frames/RivenSideLight.png");
-  --tab: url("/mod-frames/test/RivenLowerTab.png");
+  --frame-top: url("/assets/mod-frames/RivenSplicerFrameTop.png");
+  --frame-bottom: url("/assets/mod-frames/RivenSplicerFrameBottom.png");
+  --light: url("/assets/mod-frames/RivenSideLight.png");
+  --tab: url("/assets/mod-frames/RivenLowerTab.png");
   --background: repeating-linear-gradient(45deg,#15131d 0 2px,#0c0b12 2px 4px);
   --ink: #b48ae6;
   --line: #8b67b8;
