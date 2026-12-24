@@ -4,7 +4,7 @@ Rol: "El Public Export de DE — cómo se accede, qué expone y qué no"
 Impacto_ID: "D-Source-Public-Export"
 Fidelidad_Fisica: "omniframe-items/build/raw-build.ts"
 Fecha_de_creacion: "2026-07-23"
-Fecha_de_actualizacion: "2026-07-23"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Public Export — la fuente de datos de DE
@@ -71,7 +71,7 @@ como canónica (usa "Corrupted" donde el proyecto usa "Orokin").
 El export en sí es coherente; lo que se tuerce ocurre en el parser de `warframe-items`, y lo que se
 pierde suele perderse **después**, en nuestro propio pipeline. Catálogo completo en
 [`gaps.md`](gaps.md): **G-1** (daño físico invertido — corregido en nuestro raw), **G-3** (campos que
-llegan de upstream y `generate-data.ts` descarta), **G-4/G-5** (falsos positivos ya cerrados).
+llegan de upstream y `omniframe-items/generate` descarta), **G-4/G-5** (falsos positivos ya cerrados).
 
 ## Caveat de la fuente
 

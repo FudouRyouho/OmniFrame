@@ -4,7 +4,7 @@ Rol: "Convención de clasificación para ítems de deuda técnica — etiquetas 
 Impacto_ID: "G-Deuda"
 Fidelidad_Fisica: "docs/"
 Fecha_de_creacion: "2026-05-31"
-Fecha_de_actualizacion: "2026-06-01"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Deuda Taxonomy — Clasificación de Ítems de Deuda
@@ -31,7 +31,7 @@ Indica **dónde vive el fix** y qué se desbloquea al resolverlo.
 |---|---|---|---|
 | `semantic:debt` | Vocabulario faltante — token no existe en `modifier.ts` o `conditions.md` | `docs/semantic/` + `modifier.ts` | DATA mapping, ENGINE use |
 | `data:debt` | Cobertura faltante — vocabulario existe pero la entrada en el override no está mapeada | `Project/public/data/*.override.json` | ENGINE use |
-| `pipeline:debt` | Gap de pipeline — campo perdido o mal generado en `generate-data.ts` / `runtime-data-artifacts.ts` | `Project/scripts/pipeline/` | DATA quality |
+| `pipeline:debt` | Gap de pipeline — campo perdido o mal generado en `runtime-data-artifacts.ts` | `omniframe-items/generate/` | DATA quality |
 | `engine:debt` | Mecánica no implementada en la simulación | `Project/src/core/engine/` | Feature real |
 | `data:debt:schema` | Contrato JSON o tipo TypeScript no definido | `docs/data/schemas/` + `*.schema.json` | DATA + ENGINE |
 

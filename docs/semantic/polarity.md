@@ -26,7 +26,7 @@ El proyecto normaliza el vocabulario inconsistente de la fuente en 8 valores can
 
 ## Normalización en el Pipeline
 
-El motor de normalización de datos (`scripts/normalization/polarity.ts`) unifica los conceptos de `"aura"` y `"universal"` bajo el token canónico **`omni`**.
+El motor de normalización de datos (`omniframe-items/generate/normalization/polarity.ts`) unifica los conceptos de `"aura"` y `"universal"` bajo el token canónico **`omni`**.
 
 - **Regla**: Todo valor no reconocido o ausente se normaliza como `null` (ausencia de polaridad).
 

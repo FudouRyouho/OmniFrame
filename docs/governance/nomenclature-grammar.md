@@ -4,7 +4,7 @@ Rol: "SSoT de la gramática facetada de nomenclaturas internas — define forma,
 Impacto_ID: "G-Nomenclatura"
 Fidelidad_Fisica: "docs/"
 Fecha_de_creacion: "2026-06-01"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Nomenclature Grammar — Gramática de nomenclaturas internas
@@ -43,7 +43,7 @@ Vocabulario cerrado. Para agregar un valor, editar este documento.
 | `engine` | Lógica de simulación y fórmulas | `Project/src/core/engine/` |
 | `data` | Datos de overrides, schemas, contratos JSON/TS | `Project/public/data/`, `docs/data/schemas/` |
 | `semantic` | Vocabulario y taxonomía del juego | `docs/semantic/`, `modifier.ts` |
-| `pipeline` | Generación y transformación de datos | `Project/scripts/pipeline/` |
+| `pipeline` | Generación y transformación de datos | `omniframe-items/generate/`, `Project/scripts/pipeline/` |
 | `ui` | Capa de presentación | `Project/src/` (UI) |
 
 > ⚠️ **Deuda de vocabulario:** `engine` hoy consolida las capas A/B/C/D del sistema, cuando

@@ -4,7 +4,7 @@ Rol: "El mapeo objetivo mod.type → ModCategory, y por qué hoy no lo ejecuta n
 Impacto_ID: "data-mods-taxonomy"
 Fidelidad_Fisica: "Project/src/shared/types/mod.ts"
 Fecha_de_creacion: "2026-03-21"
-Fecha_de_actualizacion: "2026-08-14"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Mod Category Normalization
@@ -12,7 +12,7 @@ Fecha_de_actualizacion: "2026-08-14"
 ## Qué pasa hoy
 
 **Nadie normaliza.** El pipeline guarda el crudo (`category_raw: raw.category ?? null`, en
-`scripts/pipeline/runtime-data-artifacts.ts`) y ahí termina: `category_raw` no se lee en ningún punto
+`omniframe-items/generate/runtime-data-artifacts.ts`) y ahí termina: `category_raw` no se lee en ningún punto
 de `src/` fuera de un mock de dev. La interfaz `Mod` **no tiene** un campo `category` derivado.
 
 El tipo `ModCategory` (`shared/types/mod.ts`) existe, pero su único consumidor es `ModsToolbar.tsx`,

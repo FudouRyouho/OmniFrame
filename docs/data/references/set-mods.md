@@ -4,7 +4,7 @@ Rol: "Set Mods — el bonus de conjunto: dónde está el dato, qué falta modela
 Impacto_ID: "REF-SetMods"
 Fidelidad_Fisica: "Project/public/data/mods.json"
 Fecha_de_creacion: "2026-06-03"
-Fecha_de_actualizacion: "2026-06-03"
+Fecha_de_actualizacion: "2026-12-23"
 Fuente: "https://wiki.warframe.com/w/Set_Mods"
 ---
 
@@ -33,7 +33,7 @@ lo traía.
   stats: ["5% chance to enhance Critical Hits from Primary Weapons.", … 6 escalones …]
 ```
 
-`generate-data.ts` no lee ninguno de esos campos. Por eso los portadores llegan a nuestro dataset con
+`omniframe-items/generate` no lee ninguno de esos campos. Por eso los portadores llegan a nuestro dataset con
 `description: ""` y sin `stats`, y ningún mod lleva su `modSet`. La lectura anterior —"el portador
 existe pero está vacío"— describía **nuestra salida**, no la fuente.
 

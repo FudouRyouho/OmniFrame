@@ -1,16 +1,16 @@
 import { 
   normalizeArcaneSemantics, 
   type ArcaneNormalizationState 
-} from '../normalization/arcanes.ts'
+} from './normalization/arcanes.ts'
 import { 
   normalizeWeaponShotType, 
   type WeaponNormalizationState 
-} from '../normalization/weapons.ts'
+} from './normalization/weapons.ts'
 import { 
   normalizePolarityValue, 
   type PolarityNormalizationState 
-} from '../normalization/polarity.ts'
-import { normalizeEntityTaxonomy } from '../normalization/entities.ts'
+} from './normalization/polarity.ts'
+import { normalizeEntityTaxonomy } from './normalization/entities.ts'
 
 import type {
   ArcaneCompatName,
@@ -26,9 +26,13 @@ import type {
   WeaponAttack,
 } from 'omniframe-items/dataset'
 
-import type { SourcePatchlogLike } from './source-change-audit.ts'
-
 type UnknownRecord = Record<string, unknown>
+
+export interface SourcePatchlogLike {
+  name?: string | null
+  date?: string | null
+  url?: string | null
+}
 
 type SourceIntroduced = string | { name?: string | null } | null | undefined
 type SourceAura = string | string[] | null | undefined

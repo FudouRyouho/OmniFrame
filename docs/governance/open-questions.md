@@ -37,7 +37,7 @@ presupuesto de atención se gasta acá, no leyendo las 35 en fila.
 | `OQ-DATA-13` | Íconos de habilidad/shard: presentación duplicada/divergente | ui-ux / presentation | abierta — no bloquea |
 | `OQ-DATA-14` | Armas modulares: ensamblaje de DNA desde piezas | data / hidratación | abierta — no bloquea |
 | `OQ-DATA-15` | Campo `faction` contaminado del enemigo (scaling + FACTION_BONUS) | data / "0" → engine | abierta — síntoma resuelto en el consumidor (cascada); **causa raíz en el parser de upstream**, alcance fuera del enemigo sin medir |
-| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw y contrato de tipos propios; `Enemy.json` es una copia local. Normalización en `Project`, con destino `omniframe-items` (#122); no bloquea |
+| `OQ-DATA-16` | Fuente de datos propia (estructura a medida) vs el fork `@wfcd/items` | data / pipeline / fuente | abierta — raw y contrato de tipos propios; `Enemy.json` es una copia local. Cosecha, normalización y armado en `omniframe-items`; no bloquea |
 | `OQ-DATA-17` | Escuelas de enfoque: cero dato, y antes hay que decidir si el operador es un participante | data / fuente + engine / Capa A | abierta — **gated por cosecha**; hoy el bridge fabrica `zenurik` hardcodeado |
 | `OQ-UI-2` | Dónde vive el estado de sesión/UI | ui-ux / arquitectura de estado | abierta — no bloquea |
 | `OQ-UI-3` | Footer: acciones contextuales + confirmación | ui-ux / interacción | abierta — **bloquea flujo BUILD** |
@@ -321,7 +321,7 @@ Hoy esta restricción vive únicamente en el campo `label` como texto libre y en
 **Dominio:** data / schema (mods → sets) → engine / UI
 **Contexto:** el bonus de conjunto —el efecto emergente que escala con el nº de piezas equipadas (ej. *"Gladiator Set: +X% melee crit per combo stack"*)— no llega a `public/data/mods.json`, y hace falta para simular un loadout. **Es un gap de pipeline, no de datos** (ver `docs/data/references/set-mods.md` y `docs/domains/source/gaps.md` §G-4):
 
-- **La fuente lo trae completo.** `warframe-items/data/json/Mods.json` expone `modSet` (puntero al portador) en los 72 mods miembro, y los 19 portadores `type: "Mod Set Mod"` con `numUpgradesInSet` + `stats[]`: un escalón de texto por cantidad de piezas. `generate-data.ts` no lee ninguno de esos campos, así que los portadores llegan vacíos a nuestro dataset.
+- **La fuente lo trae completo.** `warframe-items/data/json/Mods.json` expone `modSet` (puntero al portador) en los 72 mods miembro, y los 19 portadores `type: "Mod Set Mod"` con `numUpgradesInSet` + `stats[]`: un escalón de texto por cantidad de piezas. `omniframe-items/generate` no lee ninguno de esos campos, así que los portadores llegan vacíos a nuestro dataset.
 - **Gap A — pertenencia al set:** resuelto en la fuente (`modSet` explícito, no hay que derivar del `unique_name`). Queda `pipeline:debt` trivial: propagar el campo.
 - **Gap B — el modelado, no la captura:** los valores vienen como **texto libre** → hay que tokenizarlos (mismo parseo que `levelStats`). Y el bonus sigue sin caber en `mod-stats.override.json` (shape per-mod): es un efecto del *set*, parametrizado por piece-count + condition propia. Es una **entidad nueva** (`set → {bonus, escala por piezas, miembros, condition}`). Tabla del wiki en `references/set-mods.md`, ahora como contraste del tokenizado.
 
@@ -332,7 +332,7 @@ Hoy esta restricción vive únicamente en el campo `label` como texto libre y en
 - ¿Gap A se resuelve como campo derivado en pipeline o como tag?
 - ¿El tokenizado del `stats[]` del portador reusa el parseo de `levelStats`, o el eje piece-count pide el suyo?
 
-**Procedencia — RESUELTA:** era la duda de si el bonus es gap de datos o de pipeline. Se inspeccionó `Mods.json` de upstream: el dato está entero, `generate-data.ts` lo descarta. Es **gap de pipeline** → la solución es propagarlo, no capturarlo a mano.
+**Procedencia — RESUELTA:** era la duda de si el bonus es gap de datos o de pipeline. Se inspeccionó `Mods.json` de upstream: el dato está entero, `omniframe-items/generate` lo descarta. Es **gap de pipeline** → la solución es propagarlo, no capturarlo a mano.
 
 **Condición para resolver:** cuando exista consumidor real (engine que compute bonus de set, o UI que lo muestre). Hoy es captura/investigación.
 **No bloquea:** captura de datos, engine Fase 0, ni el override actual (los stats propios de los mods miembro ya viven bien en `mod-stats.override.json`).
@@ -881,11 +881,11 @@ vecino). Realización: `enemy-scaling.ts` (fallback + comentarios), `contracts/d
 <a id="oq-data-16"></a>
 <a id="oq-data-16--fuente-de-datos-propia-estructura-a-medida-vs-el-fork-wfcditems--abierta--el-raw-es-propio-y-project-lo-consume-falta-que-las-imágenes-también-lo-sean"></a>
 
-## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — raw y contrato de tipos propios; normalización y clase de entidad pendientes**
+## OQ-DATA-16 — Fuente de datos propia (estructura a medida) vs. el fork `@wfcd/items` — **ABIERTA — raw, contrato de tipos y normalización propios; clase de entidad pendiente**
 
 **Dominio:** data / pipeline / fuente
 
-**Contexto:** `omniframe-items` es dueño de la cosecha y `Project` de la normalización final. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado; el clon sólo lo usan el script opcional archivado y las verificaciones históricas de paridad.
+**Contexto:** `omniframe-items` es dueño de la cosecha, la normalización y el armado de los datasets; `Project` los recibe, los corrige con overrides y los audita. Lo que sigue abierto es **hasta dónde llega la fuente propia**: qué se cosecha, qué se deriva y qué sigue apoyado en upstream. La instalación y la regeneración de JSON no requieren el clon ni `@wfcd/items` instalado; el clon sólo lo usan el script opcional archivado y las verificaciones históricas de paridad.
 
 **Pregunta (a INVESTIGAR, no a resolver):** ¿la "estructura a medida" **elimina** normalización o sólo la **mueve** aguas arriba? (mismo riesgo que `OQ-DATA-9`: mover-no-eliminar). ¿Qué del fork hay que replicar para no perderlo, y qué **no** conviene replicar?
 
@@ -898,15 +898,15 @@ vecino). Realización: `enemy-scaling.ts` (fallback + comentarios), `contracts/d
 
 ### Estado de la cosecha y la generación
 
-`omniframe-items` materializa su propio raw en `data/json/`. `build/raw-build.ts` usa el scraper y el parser de `harvest/` (derivados del clon; procedencia y licencia MIT en [`THIRD_PARTY_NOTICES.md`](../../omniframe-items/THIRD_PARTY_NOTICES.md)); `build/build.mjs` cosecha la wiki complementaria en `data/*.json`. El loader de `omniframe-items` aplica ese enriquecimiento al leer el raw, sin materializarlo. `Project/scripts/generate-data.ts` carga una sola instancia de `Items`, normaliza y emite los JSON consumidos por la app, incluido `enemies.json`, y los incorpora a la auditoría salvo `passives.json`.
+`omniframe-items` materializa su propio raw en `data/json/`. `build/raw-build.ts` usa el scraper y el parser de `harvest/` (derivados del clon; procedencia y licencia MIT en [`THIRD_PARTY_NOTICES.md`](../../omniframe-items/THIRD_PARTY_NOTICES.md)); `build/build.mjs` cosecha la wiki complementaria en `data/*.json`. El loader de `omniframe-items` aplica ese enriquecimiento al leer el raw, sin materializarlo. `omniframe-items/generate` carga una sola instancia de `Items`, normaliza y emite los JSON consumidos por la app, incluido `enemies.json`; `Project/scripts/generate-data.ts` le indica el destino y los incorpora a la auditoría, salvo `passives.json`.
 
 <a id="fase-3--omniframe-items-genera-su-propio-raw-planificada-no-arrancada"></a>
 
 ### Fase-3 — Raw propio en uso; desacople del clon incompleto
 
 ```text
-Public Export + wiki → omniframe-items (raw en disco + enriquecimiento al cargar)
-                     → Project (normalización, JSON finales y auditoría)
+Public Export + wiki → omniframe-items (raw en disco + enriquecimiento al cargar, normalización y armado)
+                     → Project (JSON finales, overrides y auditoría)
 ```
 
 El raw en disco es un artefacto inspeccionable: permite distinguir un cambio de cosecha de uno de normalización. Sólo se emiten las categorías seleccionadas (`EMITTED` en `raw-build.ts`); la cosecha no pide `components`, `ducats` ni `drops`, y `i18n.json` no se emite. `failedImage` sale de `FAILED_IMAGES` (`build/failed-images.ts`).
@@ -926,8 +926,6 @@ El clon `warframe-items` no se versiona (`.gitignore`) y donde todavía se usa (
 **El pin de versión del clon sigue diferido.** Un pin sin política de actualización es deuda que driftea en silencio: el criterio sano es por versión del juego y exige maquinaria que hoy sería sobreingeniería. El sello nativo `.export.json` es su insumo.
 
 Para cortes sin cambio funcional, el árbitro es comparar los artefactos de `Project/public/data`; cualquier diferencia se explica antes de dar el corte por equivalente.
-
-**Normalización dentro de `omniframe-items`:** decidida y sin ejecutar; hoy vive en `Project/scripts` y la mueve #122. Quedan en la app `public/data`, los overrides y el informe de faltantes.
 
 **Diferido con gate:** frontera source/normalizado en dos carpetas con `generate-data` reducido a comprobar/copiar/auditar (`OQ-DATA-9`). Las correcciones de `type`/facción en el raw siguen abiertas (`OQ-DATA-15`).
 

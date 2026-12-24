@@ -4,13 +4,13 @@ Rol: "Contrato de public/data/enemies.json — forma, procedencia por campo y ga
 Impacto_ID: "data-enemy"
 Fidelidad_Fisica: "Project/public/data/enemies.json"
 Fecha_de_creacion: "2026-07-22"
-Fecha_de_actualizacion: "2026-08-20"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Enemy — Schema de `enemies.json`
 
-Generado por `buildEnemiesArtifacts` (`Project/scripts/pipeline/runtime-data-artifacts.ts`) sobre
-`omniframe-items`, emitido por `generate-data.ts`. 638 entradas.
+Generado por `buildEnemiesArtifacts` (`omniframe-items/generate/runtime-data-artifacts.ts`) sobre
+`omniframe-items`, emitido por `pnpm run generate:data:json`. 638 entradas.
 
 Es el único dato del engine cuya fuente es **doble**: el `Enemy.json` de `warframe-items` da los stats
 base; el `Module:Enemies/data/<facción>` del wiki (cosechado por `EnemyScraper`, mergeado en

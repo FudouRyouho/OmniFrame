@@ -98,7 +98,7 @@ del fósil con warrant escrito, y la fuente real de enemigos pasa a ser la cosec
 ## G-3 · Lo que falta no falta en la fuente: lo descarta nuestro pipeline
 
 **Está acá para cortar una búsqueda equivocada.** Varios datos que el proyecto da por ausentes llegan
-enteros a `warframe-items/data/json/*` y se pierden después, en `generate-data.ts`. Censado sobre los
+enteros a `warframe-items/data/json/*` y se pierden después, en `omniframe-items/generate`. Censado sobre los
 archivos de categoría de upstream (`Melee.json`, `Mods.json`, `Node.json`, …), no sobre el agregado:
 
 | Campo | Llega de upstream | Para qué serviría |
@@ -136,7 +136,7 @@ de texto por cantidad de piezas equipadas.
   stats: ["5% chance to enhance Critical Hits from Primary Weapons.", … 6 escalones …]
 ```
 
-**Dónde se pierde: en nuestro pipeline.** `generate-data.ts` no lee ninguno de esos campos, así que
+**Dónde se pierde: en nuestro pipeline.** `omniframe-items/generate` no lee ninguno de esos campos, así que
 los 19 portadores llegan a `public/data/mods.json` con `description: ""` y sin `stats`, y ningún mod
 lleva su `modSet`. La lectura vieja —"el portador existe pero está vacío"— describía **nuestra
 salida**, no la fuente.

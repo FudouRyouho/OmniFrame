@@ -17,17 +17,12 @@ ni cómo el pipeline lo transforma (→ [`../../data/pipeline/`](../../data/pipe
 discriminador es a nivel-oración: si la oración describe la fuente ajena, es de este dominio; si
 describe nuestra salida, no.
 
-## 🚨 Condición de partición del dominio
+## Frontera con la normalización
 
-**El día que `omniframe-items` sea promovido a normalizador, `source/` se parte.** Queda `source/` =
-datos de entrada raw, y nace un dominio hermano (`normalization/`) = el puente entre el tipado de la
-fuente y el que consume `data/*`.
-
-Esto no es una nota de futuro: es **la costura por donde el dominio se va a cortar**, y por eso
-**no se mete normalización dentro de `source/` por comodidad**. Hoy `omniframe-items` sólo cosecha y
-mergea — la normalización vive en `Project/scripts/generate-data.ts`, y esa frontera se sostiene a
-propósito. La promoción requiere además sacar el tipado de `@shared` a un paquete reusable; el gate
-está en [`../../governance/open-questions.md`](../../governance/open-questions.md) (`OQ-DATA-16`).
+`omniframe-items` cosecha (`harvest/`, `build/`) y también normaliza (`generate/`), pero **este dominio
+sólo cubre la cosecha**. La normalización y el armado de los datasets se documentan en
+[`../../data/pipeline/`](../../data/pipeline/): comparten paquete, no tema. No hace falta un dominio
+propio, porque repetiría lo que `data/pipeline/` ya explica.
 
 ## Las tres fuentes
 
@@ -40,8 +35,8 @@ está en [`../../governance/open-questions.md`](../../governance/open-questions.
 La cadena actual parte del Public Export y del código de cosecha y parseo local de
 `omniframe-items/harvest/`. El raw incorpora el `Enemy.json` fósil desde un snapshot local
 (`omniframe-items/snapshots/`); el loader lo enriquece con la cosecha wiki antes de que
-`generate-data.ts` emita `public/data`. El clon aporta las imágenes; su implementación upstream es
-referencia para contrastes.
+`omniframe-items/generate` emita los datasets. La implementación upstream del clon es referencia para
+contrastes.
 
 ## Lo que hay que saber antes de tocar datos
 
@@ -72,7 +67,7 @@ clon, que sólo hace falta para las verificaciones optativas contra upstream. El
 siendo señal ahí es *solo-upstream / solo-nuestro ≠ 0* dentro de una categoría que sí emitimos, o
 cualquier campo que no sea `damage`.
 
-El árbitro del dataset es `git diff Project/public/data` tras correr `generate-data.ts`.
+El árbitro del dataset es `git diff Project/public/data` tras correr `pnpm run generate:data:json`.
 ⚠️ **Tiene un ruido conocido:** `wikia_thumbnail` es scrape del wiki en vivo y aparece/desaparece
 entre corridas (~13 armas). Viaja en el contrato y en `shared/types/*`, pero **ningún componente lo
 consume** — candidato a dejar de emitirse, lo que limpiaría el árbitro. Es contrato de salida, no

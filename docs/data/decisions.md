@@ -4,7 +4,7 @@ Rol: "Registro de decisiones D-series del dominio data/ con estado de evolución
 Impacto_ID: "D-Data-Decisions"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-24"
-Fecha_de_actualizacion: "2026-08-14"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Data Domain — Decisiones (D-series)
@@ -25,7 +25,7 @@ Por defecto todas las D-series son VIGENTES. Solo se declara DEFINITIVA explíci
 
 **Estado:** VIGENTE
 **Fecha:** 2026-04-18
-**Decisión:** Los overrides en `Project/public/data/` son una capa de inteligencia manual, no deuda técnica. `generate-data.ts` produce la base desde `omniframe-items`; los overrides añaden semántica que las fuentes externas no proveen.
+**Decisión:** Los overrides en `Project/public/data/` son una capa de inteligencia manual, no deuda técnica. `omniframe-items/generate` produce la base desde el raw; los overrides añaden semántica que las fuentes externas no proveen.
 **Dirección unificada:** el pipeline produce **sólo** datos de fuente externa — no lee ni escribe overrides. Todos se gestionan manualmente (`apply-ability-md.ts`, manual/agente) y se consumen en runtime vía DataLoader singleton (ver `DC-OQ-DATA-3`). No hay overrides bidireccionales.
 **Ref:** `docs/data/rules/overrides.md`
 

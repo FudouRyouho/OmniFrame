@@ -4,17 +4,17 @@
  * Un spread que no aterriza no rompe nada visible: simplemente no está. Cada spread cosechado tiene
  * que terminar en un ataque o aparecer en el reporte con su motivo (#103).
  */
-// @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import assert from 'node:assert/strict'
+import { afterEach, beforeEach, describe, it, mock, type Mock } from 'node:test'
 
-import { createArcaneNormalizationState } from '../normalization/arcanes.ts'
-import { createPolarityNormalizationState } from '../normalization/polarity.ts'
-import { createWeaponNormalizationState, reportWeaponNormalizationState } from '../normalization/weapons.ts'
+import { createArcaneNormalizationState } from './normalization/arcanes.ts'
+import { createPolarityNormalizationState } from './normalization/polarity.ts'
+import { createWeaponNormalizationState, reportWeaponNormalizationState } from './normalization/weapons.ts'
 import {
   buildRuntimeDataArtifacts,
   createEnemyBuildState,
   type SourceItem,
-} from '../pipeline/runtime-data-artifacts.ts'
+} from './runtime-data-artifacts.ts'
 
 const cone = { min: 1, max: 2 }
 
@@ -32,6 +32,8 @@ const TURRET: SourceItem = {
 }
 const WITHOUT_ITEM = [{ uniqueName: '/ExaltedBow', attack: 'Charged Shot' }]
 
+const printed = (fn: typeof console.log) => (fn as Mock<typeof console.log>).mock.calls.flatMap((call) => call.arguments).map(String)
+
 function report(sourceItems: SourceItem[], harvested: { total: number; withoutItem: typeof WITHOUT_ITEM }) {
   const state = createWeaponNormalizationState()
   buildRuntimeDataArtifacts({
@@ -43,36 +45,36 @@ function report(sourceItems: SourceItem[], harvested: { total: number; withoutIt
   })
   reportWeaponNormalizationState(state, harvested)
   return {
-    log: vi.mocked(console.log).mock.calls.flat().join('\n'),
-    warnings: vi.mocked(console.warn).mock.calls.flat().map(String),
+    log: printed(console.log).join('\n'),
+    warnings: printed(console.warn),
   }
 }
 
 describe('cobertura del spread cosechado', () => {
   beforeEach(() => {
-    vi.spyOn(console, 'log').mockImplementation(() => {})
-    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mock.method(console, 'log', () => {})
+    mock.method(console, 'warn', () => {})
   })
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => mock.restoreAll())
 
   it('informa cada spread sin receptor con su motivo', () => {
     const { log, warnings } = report([RIFLE, PRISM, TURRET], { total: 4, withoutItem: WITHOUT_ITEM })
-    expect(warnings).toEqual([
+    assert.deepEqual(warnings, [
       '[generate-data][weapons] ⚠️ 1 spread sin ataque que lo reciba:\n  · Prism :: Direct Hit',
       '[generate-data][weapons] ⚠️ 1 spread de ítems que no se emiten como arma:\n  · Photor :: Normal Attack',
       '[generate-data][weapons] ⚠️ 1 spread de armas que la fuente no trae:\n  · /ExaltedBow :: Charged Shot',
     ])
-    expect(log).toContain('spread cosechado: 4 · aplicado: 1 · sin receptor: 3')
+    assert.ok(log.includes('spread cosechado: 4 · aplicado: 1 · sin receptor: 3'), log)
   })
 
   it('no avisa nada cuando todo aterriza', () => {
     const { log, warnings } = report([RIFLE], { total: 1, withoutItem: [] })
-    expect(warnings).toEqual([])
-    expect(log).toContain('spread cosechado: 1 · aplicado: 1 · sin receptor: 0')
+    assert.deepEqual(warnings, [])
+    assert.ok(log.includes('spread cosechado: 1 · aplicado: 1 · sin receptor: 0'), log)
   })
 
   it('denuncia la diferencia si aparece otra vía por la que se pierdan', () => {
     const { warnings } = report([RIFLE], { total: 3, withoutItem: [] })
-    expect(warnings).toEqual(['[generate-data][weapons] ⚠️ el spread no cierra: 3 cosechados, 1 con destino conocido'])
+    assert.deepEqual(warnings, ['[generate-data][weapons] ⚠️ el spread no cierra: 3 cosechados, 1 con destino conocido'])
   })
 })

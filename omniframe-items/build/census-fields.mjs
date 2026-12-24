@@ -2,7 +2,7 @@
 //
 // Hermano de `diff-raw.mjs`. Aquél mide la frontera de ENTRADA (nuestro raw vs el de upstream);
 // éste mide la de SALIDA (raw de upstream → dataset que consume el engine), que la cruza
-// `generate-data.ts`. Nació porque cuatro campos disponibles y descartados (modSet, baseDrain,
+// `generate/`. Nació porque cuatro campos disponibles y descartados (modSet, baseDrain,
 // excludeFromCodex, minEnemyLevel) se encontraron por sospecha, uno por uno, sin barrido — ver
 // docs/domains/source/gaps.md §G-3.
 //
