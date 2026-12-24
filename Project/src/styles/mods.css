@@ -402,6 +402,18 @@
   --tint: #42306b;
 }
 
+/* Provisorio: recortado de una captura. Ningún dato lo pide todavía; el catálogo sólo trae los Riven genéricos. */
+.omni-mod[data-frame="riven-splicer"] {
+  --frame-top: url("/mod-frames/test/RivenSplicerFrameTop.png");
+  --frame-bottom: url("/mod-frames/test/RivenSplicerFrameBottom.png");
+  --light: url("/mod-frames/RivenSideLight.png");
+  --tab: url("/mod-frames/test/RivenLowerTab.png");
+  --background: repeating-linear-gradient(45deg,#15131d 0 2px,#0c0b12 2px 4px);
+  --ink: #b48ae6;
+  --line: #8b67b8;
+  --tint: #42306b;
+}
+
 /* ─── Slot vacío ─── */
 .omni-slot {
   color: #cfd3da;
