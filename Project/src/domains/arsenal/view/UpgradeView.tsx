@@ -21,7 +21,8 @@ import { mountSupport } from "@providers/Ensemble/mount-support";
 import AbilityBar from "../AbilityBar";
 import SlotPlace from "./SlotPlace";
 import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
-import { arrangeOffers, filtersFor, OFFER_ORDERS, type Offer, type OfferOrder } from "./upgrade-offers";
+import type { ItemOrder } from "@lib/item-orders";
+import { arrangeOffers, filtersFor, OFFER_ORDERS, type Offer } from "./upgrade-offers";
 import { useCardDrag } from "./use-card-drag";
 import { fitsSlot, slotFor, UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
 
@@ -59,7 +60,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [order, setOrder] = useState<OfferOrder>("Drain");
+  const [order, setOrder] = useState<ItemOrder>("Drain");
   const [pointed, setPointed] = useState<Mod | Arcane | null>(null);
   const [message, setMessage] = useState("");
 

@@ -20,8 +20,8 @@ const tabs: ToolbarTab[] = [
   { path: `${BASE}/warframes`, label: "Warframes", filters: WARFRAME_FILTERS },
   { path: `${BASE}/weapons`, label: "Weapons", filters: WEAPON_FILTERS },
   { path: `${BASE}/companions`, label: "Companions", filters: COMPANION_FILTERS },
-  { path: `${BASE}/mods`, label: "Mods", filters: MOD_FILTERS },
-  { path: `${BASE}/arcanes`, label: "Arcanes", filters: ARCANE_FILTERS },
+  { path: `${BASE}/mods`, label: "Mods", filters: MOD_FILTERS, orders: ["Name", "Drain", "Polarity", "Rarity"] },
+  { path: `${BASE}/arcanes`, label: "Arcanes", filters: ARCANE_FILTERS, orders: ["Name", "Rarity"] },
   { path: `${BASE}/vehicles`, label: "Vehicles", filters: VEHICLE_FILTERS },
   { path: `${BASE}/archwing-weapons`, label: "Archwing Weapons", filters: ARCHWING_WEAPON_FILTERS },
 ];

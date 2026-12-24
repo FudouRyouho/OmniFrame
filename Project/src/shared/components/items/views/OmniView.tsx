@@ -4,13 +4,9 @@ import { useItemsFilters } from "@domains/equipment/hooks/use-items-filters";
 import { useLocation } from "react-router";
 import { useItems } from "@shared/hooks/data/use-items";
 import type { BaseItem, ItemSource } from "@shared/types";
-import WarframesView from "./WarframesView";
-import WeaponsView from "./WeaponsView";
+import ItemsView from "./ItemsView";
 import ArcanesView from "./ArcanesView";
 import ModsView from "./ModsView";
-import CompanionsView from "./CompanionsView";
-import VehiclesView from "./VehiclesView";
-import ArchwingWeaponsView from "./ArchwingWeaponsView";
 
 interface ViewConfig {
   categories: any;
@@ -19,26 +15,26 @@ interface ViewConfig {
 
 const viewConfigs: Record<string, ViewConfig> = {
   // Entidades principales
-  warframe: { categories: "warframe", View: WarframesView },
-  weapon: { categories: ["primary", "secondary", "melee"], View: WeaponsView },
+  warframe: { categories: "warframe", View: ItemsView },
+  weapon: { categories: ["primary", "secondary", "melee"], View: ItemsView },
   arcane: { categories: "arcane", View: ArcanesView },
   mod: { categories: "mod", View: ModsView },
   // Antes que `companion`: la ruta se resuelve por prefijo.
   companionWeapon: {
     categories: ["primary", "secondary", "melee"],
-    View: WeaponsView,
+    View: ItemsView,
   },
-  companion: { categories: "companion", View: CompanionsView },
-  vehicle: { categories: ["necramech", "archwing"], View: VehiclesView },
+  companion: { categories: "companion", View: ItemsView },
+  vehicle: { categories: ["necramech", "archwing"], View: ItemsView },
   "archwing-weapon": {
     categories: ["archgun", "archmelee"],
-    View: ArchwingWeaponsView,
+    View: ItemsView,
   },
 
   // Categorías de Arsenal (Granulares)
-  primary: { categories: "primary", View: WeaponsView },
-  secondary: { categories: "secondary", View: WeaponsView },
-  melee: { categories: "melee", View: WeaponsView },
+  primary: { categories: "primary", View: ItemsView },
+  secondary: { categories: "secondary", View: ItemsView },
+  melee: { categories: "melee", View: ItemsView },
 };
 
 interface OmniViewProps {
@@ -47,6 +43,8 @@ interface OmniViewProps {
   forcedCategory?: string;
   /** Reemplaza el origen de la vista: qué categorías se cargan y cuáles de sus ítems se ofrecen. */
   source?: { categories: ItemSource[]; accepts: (item: BaseItem) => boolean };
+  /** Por qué no se puede elegir un ítem, si no se puede. */
+  unavailableHint?: (item: BaseItem) => string | undefined;
   [key: string]: any;
 }
 
@@ -59,6 +57,7 @@ export const OmniView = ({
   basePath,
   forcedCategory,
   source,
+  unavailableHint,
   ...props
 }: OmniViewProps) => {
   const { pathname } = useLocation();
@@ -79,6 +78,7 @@ export const OmniView = ({
       filterState.setCategory("all");
       filterState.setFamily("all");
       filterState.setSearch("");
+      filterState.setOrder("Name");
     }
   }, [activeKey]);
 
@@ -93,8 +93,16 @@ export const OmniView = ({
     initial_category: filterState.category as any,
     initial_family: filterState.family as any,
     search: filterState.search,
-    order: filterState.order as any,
+    order: filterState.order,
   });
+
+  // Lo que no se puede elegir va siempre al final.
+  const items = React.useMemo(
+    () => (unavailableHint
+      ? [...filteredItems].sort((a, b) => Number(!!unavailableHint(a)) - Number(!!unavailableHint(b)))
+      : filteredItems),
+    [filteredItems, unavailableHint],
+  );
 
   if (!config) {
     return (
@@ -108,9 +116,10 @@ export const OmniView = ({
 
   return (
     <View
-      items={filteredItems}
+      items={items}
       isLoading={isLoading}
       onClick={onClick}
+      unavailableHint={unavailableHint}
       {...props}
     />
   );

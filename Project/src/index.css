@@ -23,6 +23,7 @@
   @import "./styles/controls.css";
   @import "./styles/arsenal.css";
   @import "./styles/upgrade.css";
+  @import "./styles/collection.css";
 }
 @theme {
   --font-roboto: "Roboto", sans-serif;

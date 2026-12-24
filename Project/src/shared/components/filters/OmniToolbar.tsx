@@ -3,9 +3,10 @@ import SearchField from "@shared/components/controls/SearchField";
 import Select from "@shared/components/controls/Select";
 import CategoryFilters from "./CategoryFilters";
 import { useFilterContext } from "./context";
-import type { FilterCategory, OrderDirection, ToolbarTab } from "./types";
+import type { ItemOrder } from "@lib/item-orders";
+import type { FilterCategory, ToolbarTab } from "./types";
 
-const ORDERS: readonly OrderDirection[] = ["A-Z", "Z-A"];
+const ITEM_ORDERS: readonly ItemOrder[] = ["Name", "Mastery rank"];
 
 interface OmniToolbarProps {
   tabs?: ToolbarTab[];
@@ -31,7 +32,7 @@ const OmniToolbar = ({ tabs = [], filters = [] }: OmniToolbarProps) => {
       )}
       <div className="wf-toolbar">
         <div className="wf-toolbar__filters">{categories.length > 0 && <CategoryFilters categories={categories} />}</div>
-        <Select label="Orden" value={order} options={ORDERS} onChange={setOrder} />
+        <Select label="Orden" value={order} options={activeTab?.orders ?? ITEM_ORDERS} onChange={setOrder} />
         <SearchField label="Buscar" value={search} onChange={setSearch} />
       </div>
     </>

@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import type { BaseItem, ItemKind, ItemFamily } from "@shared/types";
-
-export type SortOrder = "A-Z" | "Z-A" | "Newest" | "Oldest";
+import { compareItems, type ItemOrder } from "@lib/item-orders";
 
 type CategoryFilter = ItemKind | string;
 type FamilyFilter = ItemFamily | string;
@@ -11,7 +10,7 @@ interface UseItemsFiltersProps {
   initial_category?: CategoryFilter;
   initial_family?: FamilyFilter;
   search?: string;
-  order?: SortOrder;
+  order?: ItemOrder;
   exclude_kinds?: ItemKind[];
   exclude_families?: ItemFamily[];
   limit?: number;
@@ -23,7 +22,7 @@ export const useItemsFilters = ({
   initial_category = "all",
   initial_family = "all",
   search: externalSearch = "",
-  order: externalOrder = "A-Z",
+  order: externalOrder = "Name",
   exclude_kinds = [],
   exclude_families = [],
   limit = 400,
@@ -97,17 +96,7 @@ export const useItemsFilters = ({
       return matchCategory && matchFamily && matchSearch && matchExcludeKind && matchExcludeFamily;
     });
 
-    const sorted = [...base].sort((a, b) => {
-      switch (externalOrder) {
-        case "A-Z": return a.name.localeCompare(b.name);
-        case "Z-A": return b.name.localeCompare(a.name);
-        case "Newest": return b.id.localeCompare(a.id);
-        case "Oldest": return a.id.localeCompare(b.id);
-        default: return 0;
-      }
-    });
-
-    return sorted.slice(0, limit);
+    return base.sort(compareItems(externalOrder)).slice(0, limit);
   }, [items, initial_category, initial_family, externalSearch, externalOrder, exclude_kinds, exclude_families, limit]);
 
   return {

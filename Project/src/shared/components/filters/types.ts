@@ -1,3 +1,5 @@
+import type { ItemOrder } from "@lib/item-orders";
+
 export interface FilterCategory {
   key: string;
   label: string;
@@ -7,16 +9,14 @@ export interface FilterCategory {
   subcategories?: FilterCategory[];
 }
 
-export type OrderDirection = "A-Z" | "Z-A";
-
 /**
  * Estado core que cualquier Toolbar debe manejar.
  */
 export interface FilterState {
   search: string;
   setSearch: (s: string) => void;
-  order: OrderDirection;
-  setOrder: (o: OrderDirection) => void;
+  order: ItemOrder;
+  setOrder: (o: ItemOrder) => void;
   category: string;
   setCategory: (c: string) => void;
   family: string;
@@ -32,4 +32,6 @@ export interface ToolbarTab {
   path: string;
   label: string;
   filters: FilterCategory[];
+  /** Sin esto se ordena por nombre o por rango de maestría. */
+  orders?: readonly ItemOrder[];
 }
