@@ -24,7 +24,6 @@ import ArcaneDetailView from "@shared/components/items/specs/ArcaneDetailView";
 import VehicleDetailView from "@shared/components/items/specs/VehicleDetailView";
 import OmniView from "@shared/components/items/views/OmniView";
 import { toRouteSlug } from "@lib/route-id";
-import ModTestPage from "./dev/ModTestPage";
 
 import { useNavigate, useParams } from "react-router";
 
@@ -49,7 +48,6 @@ export default function App() {
     <Hud>
       <DialogAppMenu />
       <Routes>
-        <Route path="/dev/mod-test" element={<ModTestPage />} />
 
         <Route path="/arsenal" element={<ArsenalLayout />}>
           <Route index element={<ArsenalView />} />
