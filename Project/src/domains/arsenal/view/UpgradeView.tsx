@@ -12,11 +12,12 @@ import ModCard from "@shared/components/items/cards/ModCard";
 import ModSlot from "@shared/components/slots/ModSlot";
 import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { acceptsArcane, acceptsMod, fitsModSlot, onePerName } from "@shared/compat/mod-compat";
+import SearchField from "@shared/components/controls/SearchField";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { mountSupport, type EffectSupport, type Mountable } from "@providers/Ensemble/mount-support";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
-import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 
 /**
  * UpgradeView — la pantalla de mods del arsenal, con el reparto de la del juego
@@ -172,7 +173,7 @@ const UpgradeContent = () => {
         {equipped && (
           <button
             type="button"
-            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-black/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
+            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-ui-shade/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
             aria-label={`Quitar ${item?.name ?? label}`}
             onClick={() => clear(slot)}
           >
@@ -207,11 +208,7 @@ const UpgradeContent = () => {
   const topSlots = specialSlots.length > 1 ? specialSlots : [];
 
   return (
-    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-black/40 p-4">
-      <h1 className="text-lg font-bold uppercase tracking-[0.2em] text-ui-primary">
-        Upgrades / {bearerItem?.name}
-      </h1>
-
+    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-ui-shade/40 p-4">
       <main className="flex min-h-0 flex-1 gap-6">
         <aside className="w-[280px] shrink-0 overflow-y-auto pr-3 custom-scrollbar">
           <StatPanel stats={simStats} title="Attributes" />
@@ -230,13 +227,13 @@ const UpgradeContent = () => {
         )}
       </main>
 
-      <section aria-label="Disponibles" className="shrink-0">
-        <input
+      <section aria-label="Disponibles" className="shrink-0 [--search:423px]">
+        <SearchField
+          label="Buscar"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={setSearch}
           placeholder={!activeDef ? "Seleccioná un slot primero" : activeIsArcane ? "Buscar arcano…" : "Buscar mod…"}
           disabled={!activeDef}
-          className="w-[280px] border-b border-ui-primary/40 bg-black/40 px-3 py-1.5 text-sm outline-none focus:border-ui-accent disabled:opacity-40"
         />
         <div
           className="omni-upgrade__mods h-[31vh] custom-scrollbar"

@@ -1,12 +1,8 @@
-export interface FilterCategory<K extends string = string, S extends string = string> {
-  key: K;
+export interface FilterCategory {
+  key: string;
   label: string;
   icon: string;
-  subcategories?: FilterCategory<S, S>[];
-}
-
-export interface ViewFilterConfig<K extends string = string, S extends string = string> {
-  categories: FilterCategory<K, S>[];
+  subcategories?: FilterCategory[];
 }
 
 export type OrderDirection = "A-Z" | "Z-A";
@@ -23,8 +19,6 @@ export interface FilterState {
   setCategory: (c: string) => void;
   family: string;
   setFamily: (f: string) => void;
-  hovered: string | null;
-  setHovered: (label: string | null) => void;
   resetFilters: () => void;
 }
 
@@ -35,5 +29,5 @@ export interface FilterState {
 export interface ToolbarTab {
   path: string;
   label: string;
-  icon: string;
+  filters: FilterCategory[];
 }

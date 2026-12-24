@@ -9,7 +9,7 @@ const ItemDetailsPanel = ({ item }: { item: BaseItem }) => {
     <div className="item-details-panel-container flex flex-col h-full border border-ui-primary bg-ui-bg overflow-hidden">
       <ItemDetailsHeader name={item.name} />
 
-      <div className="flex-1 overflow-y-auto bg-linear-to-r from-black/80 from-10% via-black/30 via-50% to-black/80 to-90%">
+      <div className="flex-1 overflow-y-auto bg-linear-to-r from-ui-shade/80 from-10% via-ui-shade/30 via-50% to-ui-shade/80 to-90%">
         {isMod(item) ? (
           <ModDetailsView item={item} />
         ) : isWeapon(item) ? (

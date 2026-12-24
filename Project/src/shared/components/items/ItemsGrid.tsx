@@ -106,7 +106,7 @@ const ItemsGrid = <TItem extends BaseItem = BaseItem>({
         {Array.from({ length: 20 }).map((_, i) => (
           <div
             key={i}
-            className="w-full aspect-square border border-ui-primary/10 bg-black/20 animate-pulse relative flex flex-col justify-end p-2 gap-2"
+            className="w-full aspect-square border border-ui-primary/10 bg-ui-shade/20 animate-pulse relative flex flex-col justify-end p-2 gap-2"
           >
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-1/2 h-1/2 bg-ui-primary/5 rounded-full blur-3xl" />

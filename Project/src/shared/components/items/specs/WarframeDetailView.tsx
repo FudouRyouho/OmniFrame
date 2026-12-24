@@ -8,7 +8,7 @@ import { StatRow } from "./stat-row";
 
 
 const AbilityCard = ({ ability }: { ability: Ability }) => (
-  <div className="flex flex-col gap-2 p-3 bg-white/5 rounded">
+  <div className="flex flex-col gap-2 p-3 bg-ui-tint/5 rounded">
     {resolveLocalImageUrl(ability.image_name) ? (
       <img
         src={resolveLocalImageUrl(ability.image_name)}
@@ -16,11 +16,11 @@ const AbilityCard = ({ ability }: { ability: Ability }) => (
         onError={(event) => {
           event.currentTarget.style.display = "none";
         }}
-        className="w-12 h-12 object-contain"
+        className="ui-icon w-12 h-12 object-contain"
       />
     ) : (
       <div
-        className="w-12 h-12 rounded bg-white/5 border border-white/10"
+        className="w-12 h-12 rounded bg-ui-tint/5 border border-ui-tint/10"
         aria-label="No image"
       />
     )}
@@ -82,7 +82,7 @@ const WarframeDetailView = () => {
         </div>
       </div>
 
-      <div className="bg-black/35 border border-white/10 rounded-sm overflow-hidden mb-6">
+      <div className="bg-ui-shade/35 border border-ui-tint/10 rounded-sm overflow-hidden mb-6">
         {basicStats.map((stat, index) => (
           <StatRow
             key={stat.label}

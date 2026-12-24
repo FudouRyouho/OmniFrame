@@ -19,7 +19,7 @@ export const StatPanel: React.FC<StatPanelProps> = ({ stats, title, className })
   return (
     <div className={`space-y-0.5 ${className}`}>
       {title && (
-        <div className="text-ui-accent text-[11px] font-bold px-3 py-2 bg-white/5 tracking-widest uppercase mb-1">
+        <div className="text-ui-accent text-[11px] font-bold px-3 py-2 bg-ui-tint/5 tracking-widest uppercase mb-1">
           {title}
         </div>
       )}

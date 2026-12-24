@@ -28,7 +28,7 @@ const ArchwingWeaponDetailsPopover = ({
     >
       <ItemDetailsHeader name={item.name} selectedIndex={0} totalAttacks={1} />
 
-      <div className="bg-linear-to-r from-black/90 from-5% via-black/40 via-50% to-black/90 to-95% min-h-[250px] flex flex-col">
+      <div className="bg-linear-to-r from-ui-shade/90 from-5% via-ui-shade/40 via-50% to-ui-shade/90 to-95% min-h-[250px] flex flex-col">
         <div className="animate-in fade-in zoom-in-95 duration-300 p-4">
           <div className="space-y-2 text-[11px]">
             <div className="text-ui-accent uppercase tracking-wide">

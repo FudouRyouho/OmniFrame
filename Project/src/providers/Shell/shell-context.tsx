@@ -5,6 +5,8 @@
  */
 import { createContext, useContext, useMemo } from "react";
 import { useLocation } from "react-router";
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
+import type { LoadoutSlot } from "@shared/types/scene-compose";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -18,7 +20,13 @@ export type ShellZone =
   | "dev"
   | "home";
 
-export type FooterKind = "none" | "item-details" | "arsenal";
+export type FooterKind = "none" | "item-details";
+
+/** Texto fijo, o el nombre del ítem equipado en un canal: el resolver no conoce la build. */
+export type TitlePart = string | { channel: LoadoutSlot };
+
+/** Lo que dice el encabezado: `section/item`. */
+export type ShellTitle = { section: TitlePart; item?: TitlePart };
 
 export type ShellContextValue = {
   zone: ShellZone;
@@ -29,40 +37,61 @@ export type ShellContextValue = {
   /** Tercer segmento decodificado. Ej: "Boltor Prime". */
   entityId: string | null;
   footerKind: FooterKind;
-  pageTitle: string;
+  title: ShellTitle;
 };
 
 // ---------------------------------------------------------------------------
 // Pure resolver — sin hooks, testeable en aislamiento
 // ---------------------------------------------------------------------------
 
-function getPageTitle(
+const words = (slug: string) => slug.replace(/-/g, " ");
+
+const CHANNEL_LABELS: Record<LoadoutSlot, string> = {
+  warframe: "Warframe",
+  primary: "Primary",
+  secondary: "Secondary",
+  melee: "Melee",
+  companion: "Companion",
+  companion_weapon: "Companion Weapon",
+};
+
+function getArsenalTitle(view: string | null, slotId: string | null): ShellTitle {
+  const channel = slotId ? SLOT_TO_ENSEMBLE_CHANNEL[slotId] : undefined;
+  const equipped = channel && { channel };
+  switch (view) {
+    case "upgrade":
+      return { section: "Upgrades", item: equipped };
+    case "incarnon":
+      return { section: "Incarnon", item: equipped };
+    case "archon-shards":
+      return { section: { channel: "warframe" }, item: "Archon Shards" };
+    case "swap":
+      return { section: "Arsenal", item: channel && CHANNEL_LABELS[channel] };
+    default:
+      return { section: "Arsenal" };
+  }
+}
+
+function getTitle(
   zone: ShellZone,
   view: string | null,
   isDetail: boolean,
   entityId: string | null,
   rawPathname: string,
-): string {
+): ShellTitle {
   switch (zone) {
     case "equipment":
-      if (isDetail && entityId) return `ITEM DETAILS / ${entityId.toUpperCase()}`;
-      if (view) return view.replace(/-/g, " ").toUpperCase();
-      return "EQUIPMENT";
+      return isDetail ? { section: "Item Details" } : { section: "Equipment", item: view ? words(view) : undefined };
     case "arsenal":
-      if (view === "archon-shards") return "ARCHON SHARDS";
-      if (view === "swap" && entityId) return `SWAP / ${entityId.replace(/-/g, " ").toUpperCase()}`;
-      if (view === "swap") return "SWAP";
-      return "ARSENAL";
+      return getArsenalTitle(view, entityId);
     case "profile":
-      return "PROFILE";
+      return { section: "Profile" };
     case "options":
-      return "OPTIONS";
-    case "dev": {
-      const section = rawPathname.replace(/^\/dev\/?/, "").replace(/-/g, " ").trim();
-      return section ? `DEV / ${section.toUpperCase()}` : "DEV";
-    }
+      return { section: "Options", item: "Theme" };
+    case "dev":
+      return { section: "Dev", item: words(rawPathname.replace(/^\/dev\/?/, "")).trim() || undefined };
     default:
-      return "OMNIFRAME";
+      return { section: "OmniFrame" };
   }
 }
 
@@ -86,7 +115,6 @@ export function resolveShell(pathname: string): ShellContextValue {
     zone = "arsenal";
     view = second ?? null;
     entityId = third ? decodeURIComponent(third) : null;
-    footerKind = "arsenal";
   } else if (first === "profile") {
     zone = "profile";
   } else if (first === "options") {
@@ -95,9 +123,9 @@ export function resolveShell(pathname: string): ShellContextValue {
     zone = "dev";
   }
 
-  const pageTitle = getPageTitle(zone, view, isDetail, entityId, pathname);
+  const title = getTitle(zone, view, isDetail, entityId, pathname);
 
-  return { zone, view, isDetail, entityId, footerKind, pageTitle };
+  return { zone, view, isDetail, entityId, footerKind, title };
 }
 
 // ---------------------------------------------------------------------------
