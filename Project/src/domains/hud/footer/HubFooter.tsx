@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { useShell } from "@providers/Shell/shell-context";
 import Button from "@shared/components/controls/Button";
+import IncarnonFooter from "./IncarnonFooter";
 import ItemsDetailsFooter from "./ItemsDetailsFooter";
 import ShardsFooter from "./ShardsFooter";
 import UpgradeFooter from "./UpgradeFooter";
@@ -18,6 +19,7 @@ const HubFooter = () => {
       {footerKind === "item-details" && <ItemsDetailsFooter />}
       {footerKind === "upgrade" && <UpgradeFooter />}
       {footerKind === "archon-shards" && <ShardsFooter />}
+      {footerKind === "incarnon" && <IncarnonFooter />}
       <Button onClick={() => navigate(-1)}>Back</Button>
     </footer>
   );

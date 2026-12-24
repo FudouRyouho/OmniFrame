@@ -33,3 +33,4 @@ src/styles/*.css
 !src/styles/upgrade.css
 !src/styles/collection.css
 !src/styles/shards.css
+!src/styles/incarnon.css

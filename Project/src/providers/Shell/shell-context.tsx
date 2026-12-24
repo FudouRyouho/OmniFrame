@@ -20,7 +20,7 @@ export type ShellZone =
   | "dev"
   | "home";
 
-export type FooterKind = "none" | "item-details" | "upgrade" | "archon-shards";
+export type FooterKind = "none" | "item-details" | "upgrade" | "archon-shards" | "incarnon";
 
 /** Texto fijo, o el nombre del ítem equipado en un canal: el resolver no conoce la build. */
 export type TitlePart = string | { channel: LoadoutSlot };
@@ -115,7 +115,7 @@ export function resolveShell(pathname: string): ShellContextValue {
     zone = "arsenal";
     view = second ?? null;
     entityId = third ? decodeURIComponent(third) : null;
-    footerKind = view === "upgrade" || view === "archon-shards" ? view : "none";
+    footerKind = view === "upgrade" || view === "archon-shards" || view === "incarnon" ? view : "none";
   } else if (first === "profile") {
     zone = "profile";
   } else if (first === "options") {

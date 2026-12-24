@@ -1,5 +1,9 @@
 import type { IncarnorEntry, IncarnorPerk } from "./use-incarnon-catalog";
 
+export const ROMAN = ["", "I", "II", "III", "IV", "V"];
+
+export const tierName = (tier: string) => `Evolution ${ROMAN[Number(tier)]}`;
+
 /** Con qué clave (`base`, `prime`…) aparece el arma en su entrada; varios perks cambian de valor por versión. */
 const variantOf = ({ weapons }: IncarnorEntry, weaponId: string): string | undefined =>
   typeof weapons === "string" ? undefined : Object.keys(weapons).find((variant) => weapons[variant] === weaponId);

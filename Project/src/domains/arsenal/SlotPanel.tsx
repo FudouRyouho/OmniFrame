@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { isWarframe, type BaseItem } from "@shared/types";
 import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
@@ -19,6 +20,7 @@ interface SlotPanelProps {
 
 /** Qué hay en el slot elegido. Los números son los que resolvió el motor, con la build puesta. */
 const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
+  const navigate = useNavigate();
   const { entities } = useViewModel();
   const scene = useEnsemble();
   const entity = channel && entities.find((candidate) => candidate.channel === channel);
@@ -35,7 +37,7 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
       <div className="wf-arsenal__low">
         {channel === "warframe" && <ShardPreview />}
         {item && isWarframe(item) && <AbilityBar warframe={item} />}
-        {weapon && <EvolutionRing slotId={slot.id} weapon={weapon} />}
+        {weapon && <EvolutionRing weapon={weapon} onSelect={() => void navigate(`/arsenal/incarnon/${slot.id}`)} />}
         {entity && <StatTable stats={toStatEntries(entity.stats)} />}
       </div>
     </aside>

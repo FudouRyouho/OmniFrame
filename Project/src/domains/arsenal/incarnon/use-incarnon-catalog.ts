@@ -38,3 +38,10 @@ export function findEntryForWeapon(catalog: IncarnorCatalog, weaponId: string): 
   }
   return null;
 }
+
+/** El perk elegido de una evolución. La primera tiene uno solo y viene siempre puesto. */
+export const chosenPerkId = (
+  { evolutions }: IncarnorEntry,
+  weapon: { evolutionPerks?: Record<number, string> },
+  tier: string,
+): string | undefined => (tier === '1' ? Object.keys(evolutions[tier])[0] : weapon.evolutionPerks?.[Number(tier)]);

@@ -25,6 +25,7 @@
   @import "./styles/upgrade.css";
   @import "./styles/collection.css";
   @import "./styles/shards.css";
+  @import "./styles/incarnon.css";
 }
 @theme {
   --font-roboto: "Roboto", sans-serif;
