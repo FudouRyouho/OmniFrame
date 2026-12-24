@@ -4,7 +4,7 @@ Rol: "Identidad y estado del dominio Oracle (CLI / D2)"
 Impacto_ID: "O-Status"
 Fidelidad_Fisica: "Project/scripts/oracle/"
 Fecha_de_creacion: "2026-07-24"
-Fecha_de_actualizacion: "2026-08-07"
+Fecha_de_actualizacion: "2026-12-23"
 ---
 
 # Oracle — Estado del dominio
@@ -42,5 +42,5 @@ mods vs arcanos — RED, toca contrato core) — ver
 ## Punteros
 
 - Diseño de la organización actual: [`design/architecture.md`](design/architecture.md)
-- Contrato de intención que consume (A1): [`@shared/types/ensemble.ts`](../../../../Project/src/shared/types/ensemble.ts), ejercido vía [`consume()`](../../../../Project/src/core/engine/output/consume.ts)
+- Contrato de intención que consume (A1): [`@shared/types/scene.ts`](../../../../Project/src/shared/types/scene.ts), ejercido vía [`consume()`](../../../../Project/src/core/engine/output/consume.ts)
 - Estado del motor que el Oracle consume: [`domains/engine/status.md`](../engine/status.md)

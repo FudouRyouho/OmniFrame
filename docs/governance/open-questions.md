@@ -1132,8 +1132,8 @@ clamp al último valor — `ModRepository`/`ArcaneRepository`).
 
 **La mitad vestigial ya cayó, y sin decidir nada acá:** `ModIntent` es `{ uniqueName, level }` — el
 `mod.rank` heredado de `SlotIntention` no sobrevivió a la bajada de la Capa A, porque la forma nueva se
-escribió desde lo que el motor lee y no desde lo que la vieja declaraba. Sigue vivo sólo en la forma
-estacionada (`@shared/types/ensemble.ts`, `@deprecated`).
+escribió desde lo que el motor lee y no desde lo que la vieja declaraba. La forma que lo
+conservaba se borró al pasar el store a `Scene`.
 
 **Lo que queda es el rank de ítem, y no tiene consumidor.** `Bearer.rank` lo declaran los cuatro
 portadores de la `Scene` y **nadie lo lee**: `EntityIntent` no lo lleva, así que muere en el poblador

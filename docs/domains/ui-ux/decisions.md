@@ -4,7 +4,7 @@ Rol: "Ledger de decisiones de arquitectura de UI (serie U-N) — espejo de data/
 Impacto_ID: "UI-UX-Decisions"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-14"
-Fecha_de_actualizacion: "2026-08-14"
+Fecha_de_actualizacion: "2026-12-23"
 Dependencias:
   - "./workflow.md"
   - "docs/governance/open-questions.md"
@@ -106,7 +106,7 @@ exaltada que otorga un warframe) = **`OQ-ENGINE-11`** (derivación de intención
   fingiendo.
 
 **El problema no es el stub** — es el **stub que pretende simular lo que no puede, sin doc**. Eso es,
-literalmente, gran parte de la UI hoy (HD3 `active_channel_count=0`, HD5 botones sin handler, los 5
+literalmente, gran parte de la UI hoy (HD5 botones sin handler, los 5
 popover-stubs hand-rolleando stats inline). El default al tocar ese código = **stub honesto**, no
 "purgar" ni "dejar fingiendo".
 
