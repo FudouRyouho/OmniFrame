@@ -6,7 +6,10 @@ import { toStatEntries } from "@lib/format/stat-entry";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useItems } from "@shared/hooks/data/use-items";
-import type { BaseItem, Mod, Arcane } from "@shared/types";
+import type { BaseItem, Mod, Arcane, Warframe } from "@shared/types";
+import ArcaneCard from "@shared/components/items/cards/ArcaneCard";
+import ModCard from "@shared/components/items/cards/ModCard";
+import ModSlot from "@shared/components/slots/ModSlot";
 import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { acceptsArcane, acceptsMod, fitsModSlot, onePerName } from "@shared/compat/mod-compat";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -16,13 +19,11 @@ import { UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
 
 /**
- * UpgradeView — Vista de Modding del Arsenal (UI MÍNIMA FUNCIONAL).
+ * UpgradeView — la pantalla de mods del arsenal, con el reparto de la del juego
+ * (`references/visual/screenshots/arsenal-upgrade.png`): stats a la izquierda, slots al centro,
+ * arcanos a la derecha y los mods disponibles abajo.
  *
- * Decisión 2026-06-12 (function-first): se reemplazó la réplica 1:1 de la pantalla
- * de modding de Warframe (grid 2×4 + ModSlot SVG + cards canvas de OmniView) por una
- * superficie plana — botones de slot + lista buscable — para validar el loop funcional
- * equip → engine → stat sin pelear con el visual frágil. El 1:1 vive en OQ-DATA-10
- * (UI/UX), diferido. No anclar contratos a esta UI (ver feedback-ui-no-es-biblia-derivar-de-d2).
+ * Clic en un slot lo selecciona; clic en un mod lo monta ahí.
  *
  * Conexiones: las stats llegan por la Capa D (`useViewModel`); lo montado en cada slot se lee y se
  * escribe en la build (`useEnsemble`), que es lo que esta pantalla edita.
@@ -67,13 +68,10 @@ const UpgradeContent = () => {
   // StatViewModel[] → StatEntry[] vía el proyector único (lib/format). Mata el mapeo inline.
   const simStats = activeEntity ? toStatEntries(activeEntity.stats) : [];
 
-  // unique_name → nombre (mods + arcanos), para mostrar qué hay equipado en cada slot.
-  const nameById = useMemo(() => {
-    const m = new Map<string, string>();
-    for (const x of mods) m.set(x.unique_name, x.name);
-    for (const x of arcanes) m.set(x.unique_name, x.name);
-    return m;
-  }, [mods, arcanes]);
+  const itemById = useMemo(
+    () => new Map([...mods, ...arcanes].map((item) => [item.unique_name, item])),
+    [mods, arcanes],
+  );
 
   // Lo que acepta el slot activo, con lo que el motor puede computar primero.
   const offers = useMemo(() => {
@@ -137,121 +135,117 @@ const UpgradeContent = () => {
     slotDefs.filter((slot) => slot.kind === activeDef?.kind && slot !== activeDef).map(equippedIn),
   );
 
-  return (
-    <div className="h-full w-full flex flex-col p-6 gap-4 overflow-hidden bg-black/40">
-      <header className="border-b border-ui-primary/20 pb-3">
-        <h1 className="text-xl font-bold uppercase tracking-[0.2em] text-ui-primary">
-          {category} — Upgrade
-        </h1>
-        <p className="text-[11px] text-ui-primary/40">
-          Canal: {channel} · UI mínima funcional (1:1 diferido — OQ-DATA-10)
-        </p>
-      </header>
+  const renderSlot = (slot: UpgradeSlot) => {
+    const { uid, label } = slot;
+    if (slot.kind === "unavailable") {
+      return (
+        <div key={uid} className="omni-upgrade__slot opacity-40">
+          <UnavailableHint hint={NOT_IMPLEMENTED}><ModSlot label={label} /></UnavailableHint>
+        </div>
+      );
+    }
 
-      <main className="flex-1 flex gap-6 min-h-0">
-        {/* Stats resueltos por el motor */}
-        <aside className="w-[280px] shrink-0 overflow-y-auto pr-3 border-r border-ui-primary/10 custom-scrollbar">
+    const equipped = equippedIn(slot);
+    const item = equipped ? itemById.get(equipped) : undefined;
+    const isActive = activeSlot === uid;
+    const select = () => setActiveSlot(uid);
+    const emblem = slot.kind === "mod" && slot.accepts !== "general" ? slot.accepts : undefined;
+    const polarity = emblem === "aura" ? (bearerItem as Warframe | undefined)?.aura : undefined;
+
+    return (
+      <div key={uid} className="omni-upgrade__slot">
+        {item?.domain === "mod" ? (
+          <ModCard item={item as Mod} isSelected={isActive} onClick={select} />
+        ) : item ? (
+          <ArcaneCard item={item as Arcane} isSelected={isActive} onClick={select} />
+        ) : (
+          <button type="button" className="block w-full" aria-label={label} aria-pressed={isActive} onClick={select}>
+            {slot.kind === "arcane" ? (
+              <span className={`grid aspect-square place-content-center border text-xs ${isActive ? "border-ui-accent text-ui-accent" : "border-ui-primary/40 text-ui-primary/60"}`}>
+                {label}
+              </span>
+            ) : (
+              <ModSlot emblem={emblem} polarity={polarity} isSelected={isActive} />
+            )}
+          </button>
+        )}
+        {equipped && (
+          <button
+            type="button"
+            className="absolute -left-1 -top-1 z-10 grid size-6 place-content-center border border-ui-primary/40 bg-black/80 text-sm text-ui-primary hover:border-ui-accent hover:text-ui-accent"
+            aria-label={`Quitar ${item?.name ?? label}`}
+            onClick={() => clear(slot)}
+          >
+            ×
+          </button>
+        )}
+      </div>
+    );
+  };
+
+  const renderOffer = ({ item, support }: (typeof offers)[number]) => {
+    const isRepeated = equippedElsewhere.has(item.unique_name);
+    const hint =
+      support === "none" ? NOT_IMPLEMENTED
+        : isRepeated ? EQUIPPED_HINT
+          : support === "conditional" ? CONDITIONAL_HINT
+            : undefined;
+    const common = { isDisabled: support === "none" || isRepeated, hint, onClick: equip };
+    return item.domain === "arcane" ? (
+      <ArcaneCard key={item.unique_name} item={item as Arcane} {...common} />
+    ) : (
+      <ModCard key={item.unique_name} item={item as Mod} isNotImplemented={support === "none"} {...common} />
+    );
+  };
+
+  const isGeneral = (slot: UpgradeSlot) => slot.kind === "mod" && slot.accepts === "general";
+  const generalSlots = slotDefs.filter(isGeneral);
+  const specialSlots = slotDefs.filter((slot) => slot.kind !== "arcane" && !isGeneral(slot));
+  const arcaneSlots = slotDefs.filter((slot) => slot.kind === "arcane");
+  // Un Exilus solo acompaña al arcano; con Aura o Stance forma la fila de arriba.
+  const sideSlots = specialSlots.length === 1 ? specialSlots : [];
+  const topSlots = specialSlots.length > 1 ? specialSlots : [];
+
+  return (
+    <div className="omni-upgrade flex h-full w-full flex-col gap-3 overflow-hidden bg-black/40 p-4">
+      <h1 className="text-lg font-bold uppercase tracking-[0.2em] text-ui-primary">
+        Upgrades / {bearerItem?.name}
+      </h1>
+
+      <main className="flex min-h-0 flex-1 gap-6">
+        <aside className="w-[280px] shrink-0 overflow-y-auto pr-3 custom-scrollbar">
           <StatPanel stats={simStats} title="Attributes" />
         </aside>
 
-        {/* Slots como botones planos */}
-        <section className="w-[280px] shrink-0 overflow-y-auto custom-scrollbar">
-          <h2 className="text-[11px] uppercase tracking-[0.2em] text-ui-primary/60 mb-2">Slots</h2>
-          <div className="flex flex-col gap-1">
-            {slotDefs.map((slot) => {
-              const { uid, label } = slot;
-              if (slot.kind === "unavailable") {
-                return (
-                  <UnavailableHint key={uid} hint={NOT_IMPLEMENTED}>
-                    <div aria-disabled className="flex gap-2 px-3 py-2 border border-ui-primary/20 text-sm opacity-30 cursor-not-allowed">
-                      <span className="text-[11px] uppercase w-16 shrink-0">{label}</span>
-                    </div>
-                  </UnavailableHint>
-                );
-              }
-              const equipped = equippedIn(slot);
-              const isActive = activeSlot === uid;
-              return (
-                <div
-                  key={uid}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 border text-sm cursor-pointer transition-colors ${
-                    isActive
-                      ? "border-ui-accent bg-ui-accent/10"
-                      : "border-ui-primary/20 hover:border-ui-primary/40"
-                  }`}
-                  onClick={() => setActiveSlot(uid)}
-                >
-                  <span className="text-ui-primary/50 text-[11px] uppercase w-16 shrink-0">
-                    {label}
-                  </span>
-                  <span className="flex-1 truncate">
-                    {equipped ? (
-                      nameById.get(equipped) ?? equipped
-                    ) : (
-                      <span className="opacity-30">vacío</span>
-                    )}
-                  </span>
-                  {equipped && (
-                    <button
-                      type="button"
-                      className="text-ui-primary/40 hover:text-ui-accent px-1"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        clear(slot);
-                      }}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+        <section aria-label="Slots" className="flex min-w-0 flex-1 flex-col items-center gap-[1.4vh] overflow-auto p-3 custom-scrollbar">
+          {topSlots.length > 0 && <div className="omni-upgrade__row">{topSlots.map(renderSlot)}</div>}
+          <div className="omni-upgrade__row" data-count={generalSlots.length}>{generalSlots.map(renderSlot)}</div>
         </section>
 
-        {/* Picker: lista buscable plana (mods o arcanos según el slot activo) */}
-        <section className="flex-1 flex flex-col min-h-0">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={
-              !activeSlot
-                ? "Seleccioná un slot primero"
-                : activeIsArcane
-                  ? "Buscar arcano…"
-                  : "Buscar mod…"
-            }
-            disabled={!activeSlot}
-            className="mb-2 px-3 py-2 bg-black/40 border border-ui-primary/20 text-sm outline-none focus:border-ui-accent disabled:opacity-30"
-          />
-          <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-px">
-            {isLoading && <p className="text-ui-primary/40 text-sm p-2">Cargando…</p>}
-            {!isLoading &&
-              filtered.map(({ item, support }) => {
-                const isRepeated = equippedElsewhere.has(item.unique_name);
-                const isDisabled = support === "none" || isRepeated;
-                const hint =
-                  support === "none" ? NOT_IMPLEMENTED
-                    : isRepeated ? EQUIPPED_HINT
-                      : support === "conditional" ? CONDITIONAL_HINT
-                        : undefined;
-                return (
-                  <UnavailableHint key={item.unique_name} hint={hint}>
-                    <button
-                      type="button"
-                      disabled={isDisabled}
-                      onClick={() => equip(item)}
-                      className="w-full text-left px-3 py-1.5 text-sm border-l-2 border-transparent hover:border-ui-accent hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none"
-                    >
-                      {item.name}
-                      {support === "conditional" && <span className="ml-2 text-[10px] uppercase text-ui-primary/40">condicional</span>}
-                    </button>
-                  </UnavailableHint>
-                );
-              })}
-          </div>
-        </section>
+        {arcaneSlots.length > 0 && (
+          <section aria-label="Arcanes" className="flex shrink-0 flex-col items-center gap-4 p-3">
+            {arcaneSlots.map((slot) => <div key={slot.uid} className="[--card:7rem]">{renderSlot(slot)}</div>)}
+            {sideSlots.map(renderSlot)}
+          </section>
+        )}
       </main>
+
+      <section aria-label="Disponibles" className="shrink-0">
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={!activeDef ? "Seleccioná un slot primero" : activeIsArcane ? "Buscar arcano…" : "Buscar mod…"}
+          disabled={!activeDef}
+          className="w-[280px] border-b border-ui-primary/40 bg-black/40 px-3 py-1.5 text-sm outline-none focus:border-ui-accent disabled:opacity-40"
+        />
+        <div
+          className="omni-upgrade__mods h-[31vh] custom-scrollbar"
+          data-arcanes={activeIsArcane || undefined}
+          onWheel={(e) => { e.currentTarget.scrollLeft += e.deltaY; }}
+        >
+          {isLoading ? <p className="text-sm text-ui-primary/40">Cargando…</p> : filtered.map(renderOffer)}
+        </div>
+      </section>
     </div>
   );
 };
