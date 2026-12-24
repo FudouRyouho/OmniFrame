@@ -4,7 +4,7 @@ Rol: "Status operativo del dominio ui-ux — pulso por code-domain + mapas cross
 Impacto_ID: "UI-UX-Status"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-16"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-23"
 Dependencias:
   - "./workflow.md"
   - "./decisions.md"
@@ -29,7 +29,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 ### 1.1 Arsenal — **STUB** · `OQ-UI-2`
 - **C0:** STUB (`@status stub`); `UpgradeView` sin diseño definido. Mirror function-first, no spec.
 - **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
-- **Eje-2 (presentación):** `SLOT_DEFINITIONS` = chrome **3-ejes-fusionado de V1** (→ **U-3**); hidratación a mano (`Registry.getItemById` en `useEffect`, patrón **M3**); render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
+- **Eje-2 (presentación):** `SLOT_DEFINITIONS` = chrome **3-ejes-fusionado de V1** (→ **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; render de íconos de shard duplicado + lookup por nombre (→ `OQ-DATA-13`).
 
 ### 1.2 Equipment — **ESTABLE** (delegado a `@shared`)
 - Controlador de composición que delega a `@shared` (`OmniToolbar` + `FilterProvider` + `Outlet`). Chrome **data-driven** (recibe `tabs`/`toolbarMap` por props) — asimetría **positiva** vs el chrome inline de arsenal.
@@ -37,10 +37,10 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 - **Filtros** = concern-bucket cross-cutting (consumido por equipment Y arsenal-swap), ya carve-out a `@shared`.
 
 ### 1.3 HUD / Footer — **STUB** · `OQ-UI-3`
-- **1er consumidor real del canal A→D** (`useEnsemble` en `HudHeader` lee el loadout activo). Donde Ensemble se hace visible.
+- `HudHeader` y `ArsenalFooter` leen el loadout activo por la Capa D (`useViewModel`).
 - `HudHeader` STUB; footers (`Hub`/`Arsenal`/`ItemsDetails`) = delegación shell-driven por `footerKind` (discriminador limpio).
-- **False-affordance (→ U-4):** `active_channel_count = 0 //stub` (finge contador, **HD3**); `ItemsDetailsFooter` 3 botones `Build`/`Similar`/`Wiki` sin handler (fingen cliqueables, **HD5**).
-- Hidratación a mano (**HD2** = M3, n cross-domain). `OQ-UI-3` gated por **sistema de guardado de builds** (inexistente).
+- **False-affordance (→ U-4):** `ItemsDetailsFooter` 3 botones `Build`/`Similar`/`Wiki` sin handler (fingen cliqueables, **HD5**).
+- `OQ-UI-3` gated por **sistema de guardado de builds** (inexistente).
 
 ### 1.4 Menu / Shell — **más ESTABLE que STUB** · `OQ-UI-6`
 - Réplica del **orbitador clásico 1:1**: `DialogMenu` (nav ESC fullscreen), `MenuProvider` (`dialogCount` + `window keydown` = corazón de la **jerarquía de inputs** de `OQ-UI-6`), `ShellProvider`.
@@ -84,7 +84,7 @@ Es un **monolito de refactor** con sub-estructura por gate:
 ### 2.2 Inventario de deshonestidad + higiene (§E)
 
 La deuda **presente** real de la UI no es dead-code para purgar — es **deshonestidad** (lo que `U-4` nombra):
-- **False-affordances** → volver honesto al tocar: HD3 (`count=0`), HD5 (botones sin handler), `ModCard` (`disabled // for test card`, `pointer-events-none`).
+- **False-affordances** → volver honesto al tocar: HD5 (botones sin handler), `ModCard` (`disabled // for test card`, `pointer-events-none`).
 - **Dead-code / rama muerta en `mod-visual`** (`ModFrameVisual` fusion-stars `i<10?cyan:gray`, hardcodes `"Rifle"`/`"Warframe"`) → mueren con el rewrite del genérico (no fix separado).
 - **Comentarios stale (M6)** que mienten ubicación/wiring (`ProfileView`, `BaseItemCard` "domains/equipment"→`@shared`, `vehicle-popover` "se integrará ability-popover") → barrer (Pasada D).
 - **`ModSlot` `index>=200?"arcane":"mod"`** (número mágico) → familia **id-mismatch UI↔engine**.

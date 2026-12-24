@@ -6,36 +6,40 @@
 import { useNavigate, useParams } from 'react-router';
 import { useEnsemble, useEnsembleActions } from '@providers/Ensemble/EnsembleProvider';
 import { useIncarnorCatalog, findEntryForWeapon } from './use-incarnon-catalog';
+import { bearerAt } from '@shared/types/scene-compose';
 import { SLOT_TO_ENSEMBLE_CHANNEL } from '../slot-channel';
 
 export default function IncarnorEvolutionSelector() {
   const { category } = useParams<{ category: string }>();
   const navigate = useNavigate();
-  const intention = useEnsemble();
+  const scene = useEnsemble();
   const { setEvolutionPerk, setActiveProfile } = useEnsembleActions();
   const catalog = useIncarnorCatalog();
 
   // slot.id de la ruta (`primary_weapon`, …) → canal del ensemble (SSoT compartido,
   // mismo patrón que UpgradeView). Antes usaba WEAPON_CHANNELS.includes(slot.id) con
   // fallback a 'primary' → misruteaba al recibir el slot.id crudo.
-  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category]?.channel : undefined;
+  const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
 
-  if (!channel) {
+  if (!channel || channel === 'warframe' || channel === 'companion') {
     return (
       <div className="p-8 text-ui-primary/30 text-sm">Slot no reconocido: {category}</div>
     );
   }
 
-  const channelState = intention.items[channel];
-  const currentPerks = channelState.evolution_perks ?? {};
-  const currentProfile = channelState.active_profile ?? 'base';
-  const weaponId = channelState.itemId;
+  const weapon = bearerAt(scene, channel);
+  if (!weapon) {
+    return <div className="p-8 text-ui-primary/30 text-sm">No hay ningún arma equipada en este slot</div>;
+  }
 
-  if (!catalog || !weaponId) {
+  const currentPerks = weapon.evolutionPerks ?? {};
+  const currentProfile = weapon.activeProfile ?? 'base';
+
+  if (!catalog) {
     return <div className="p-8 text-ui-primary/30 text-sm">Cargando...</div>;
   }
 
-  const entry = findEntryForWeapon(catalog, weaponId);
+  const entry = findEntryForWeapon(catalog, weapon.uniqueName);
 
   if (!entry) {
     return (

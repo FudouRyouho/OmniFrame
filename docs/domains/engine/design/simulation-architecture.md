@@ -4,7 +4,7 @@ Rol: "Definición de macro y micro arquitectura del motor de simulación v2"
 Impacto_ID: "E-01"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-20"
-Fecha_de_actualizacion: "2026-08-08"
+Fecha_de_actualizacion: "2026-12-23"
 Dependencias:
   - "docs/domains/engine/design/simulation-blueprint.md"
 Dependidos:
@@ -83,9 +83,11 @@ La capa, el contrato y el flujo son idénticos en ambos casos.
   - **Scene** — contrato de datos puro (POJO tipado). Declara **quién participa** en dos grupos (`squad` ⊥ `hostile`) y qué porta cada uno; el portador contiene lo que se le monta.
 - **Responsabilidad**: Almacenar la intención del usuario como datos puros. No contiene lógica de juego ni fórmulas.
 - **Contrato**: `Scene` — ver `@shared/types/scene.ts` (+ `scene-compose.ts`, las primitivas que derivan un participante de otro).
-- ⚠️ **El store todavía escribe la forma vieja** (`EnsembleIntention`, `@shared/types/ensemble.ts` — marcada `@deprecated FORMA ESTACIONADA`). El motor consume `Scene`; quien la arma hoy son los fixtures y el CLI. Ese desfase **es** la razón por la que D1 está desconectada (`providers/Ensemble/use-view-model.ts`) y se cierra con la mudanza de la hidratación (`OQ-ENGINE-36`).
+- **Agnóstica de framework, y por eso necesita un adaptador**: el store sólo expone `getState`, `subscribe` y las mutaciones. React entra por un adaptador de hooks —`useEnsemble` refleja la `Scene`, `useEnsembleActions` la modifica— que es el canal 1 de `DC-OQ-ENGINE-10-C`. Otro framework escribiría el suyo sin tocar el store. El CLI no lo necesita: arma una `Scene` por corrida.
+- **Cada cambio reemplaza la `Scene` por otra**: la referencia identifica la build, y es lo que la Capa D usa para no recalcular.
+- **Lo montado es del ítem, no del canal**: equipar otro ítem empieza con los slots vacíos.
 - **No conoce**: fórmulas del engine, contexto de simulación, cómo la UI se renderiza.
-- **Físico**: store `ensembleStore` en `@core/intention/ensemble-store.ts`; binding React `EnsembleProvider` en `providers/Ensemble/` (composición).
+- **Físico**: store `ensembleStore` en `@core/intention/ensemble-store.ts`; adaptador de React en `providers/Ensemble/EnsembleProvider.tsx` (composición).
 
 > **Edge cases (ej: armas exaltadas):** Cuando una habilidad activa un arma exaltada (Excalibur, Valkyr), la intención debe reflejar ese cambio de estado sin que sea una selección directa del usuario. Este caso no está resuelto hoy — es una preocupación de diseño pendiente en Capa A.
 
@@ -313,7 +315,11 @@ capas — antes un build que declaraba 100 corrido con `--lvl 50` daba C1 a 100 
 - **No es el Observer de v1**: el Observer era externo y para debug. La Capa D es parte del flujo de presentación.
 - **No conoce**: fórmulas del engine, lógica de simulación.
 - **`view_mode`** *(diseñado, no implementado)*: `"classic"` expondría solo `AttributeNode.final`; `"advanced"` los buckets completos con atribución por fuente. Mismo cálculo de C1 — distinta profundidad de exposición.
-- **Estado actual**: **`ViewModelContract` v0 (display-only/C1) materializado** — `project()` en `@shared/view-model` (snapshot crudo → `token·value·unit·category`), consumido por **D1** (`UpgradeView` vía `useViewModel` en `@providers`) y **D2** (oráculo CLI, `npm run oracle -- view`). Ningún dominio importa `@core`.
+- **Estado actual**: **`ViewModelContract` v0 (display-only/C1) materializado** — `project()` en `@shared/view-model` (snapshot crudo → `token·value·unit·category`), consumido por **D1** (`useViewModel` en `@providers`) y **D2** (oráculo CLI, `pnpm run oracle display <build>`). Ningún dominio importa `@core`.
+- **Qué lee la UI de cada lado**: por D, las stats y qué ítem participa en cada canal; de A, sólo lo montado en los slots, y sólo en las pantallas que lo editan. El contenido de los slots no está en el contrato: es lo que el usuario declaró, no un resultado del motor.
+- **Un cálculo por cambio de build**: D1 guarda el resultado de la última `Scene` y lo comparte entre todas las pantallas (`providers/Ensemble/view-model-source.ts`).
+- **El motor corre sincrónico en el hilo de la UI**: medido en navegador, una build con cuatro ítems y 40 mods tarda 1,4 ms de mediana y 4,1 ms como máximo, bajo los 16 ms de un cuadro. Moverlo a un worker se decide si esa medida deja de alcanzar; el motor ya es serializable.
+- **Las dos lentes muestran la build en reposo**: `consume(scene, { flags: {} })`, sin ninguna condición activa. Un bono condicional ("al matar", "al apuntar") no se suma, así que la UI y la consola dan los mismos números. Falta una forma de activar condiciones desde la UI.
 - **Pendiente**: versión reactiva completa (diff tracker, granular emitters), `metrics`/A2 (C2). *(El contrato de salida de métricas ya cristalizó como `CombatMetrics`, `DC-OQ-ENGINE-8`; el rename residual de `ViewModelContract` display queda diferido.)* *(La **Capa E** intermedia está descartada — `DC-OQ-ENGINE-10`; la hidratación de chrome viene del piso "0", no de una capa entre D y la UI.)*
 
 > **Salida de C ≠ Capa D (frontera de dominios):** `consume()` (en `@core/engine/output/`) es el **punto de salida de C** — superficie del dominio engine, consumida directo por **scripts y tests (no-dominios)**. **No es la Capa D.** La Capa D (consumo derivado: `ViewModelContract` + mapping) vive **fuera** de `@core` y cruza por `@shared`; los dominios no importan `@core` (Restricción 1). Ver [`arch-decisions.md`](arch-decisions.md) §6-7.

@@ -4,7 +4,7 @@ import { FilterProvider } from "@shared/components/filters/context";
 import OmniToolbar from "@shared/components/filters/OmniToolbar";
 import OmniView from "@shared/components/items/views/OmniView";
 import { useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
-import type { EquipmentChannel } from "@shared/types/ensemble";
+import { SLOT_TO_ENSEMBLE_CHANNEL } from "../slot-channel";
 
 // Toolbars específicas (reutilizadas)
 import WarframesToolbar from "@shared/components/filters/toolbars/WarframesToolbar";
@@ -19,19 +19,6 @@ const ArsenalSwapContent = () => {
   const { category } = useParams<{ category: string }>();
   const swapState = useArsenalSwap();
   const { setItem } = useEnsembleActions();
-
-  // Mapeo de categorías de URL a Canales del Ensemble
-  const channelMap: Record<string, EquipmentChannel> = {
-    warframe: "warframe",
-    primary_weapon: "primary",
-    secondary_weapon: "secondary",
-    melee_weapon: "melee",
-    companion: "companion",
-    companionWeapon: "companion_weapon",
-    archwing: "archwing",
-    archgun: "archgun",
-    necramech: "necramech",
-  };
 
   const BASE = "/arsenal/swap";
 
@@ -52,9 +39,9 @@ const ArsenalSwapContent = () => {
           <OmniView
             basePath="/arsenal/swap"
             onClick={(item: any) => {
-              const channel = channelMap[category || ""];
+              const channel = category ? SLOT_TO_ENSEMBLE_CHANNEL[category] : undefined;
               if (channel) {
-                // Notificar al motor (Capa A)
+                // Registrar la elección en la build (Capa A)
                 setItem(channel, item.unique_name);
               }
               window.history.back();

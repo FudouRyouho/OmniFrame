@@ -108,7 +108,7 @@ una alternativa: no la reabre.** Lo que no se re-debate es el patrón `final/bas
 
 **Pendiente (verificado contra código 2026-07-17):**
 - **A2** — `SimulationContext` (`contracts/contracts.ts`) sigue mezclando intención (`active_profile_id`/`flags`/`variables`) + leyes (`laws`) + dato (`target`).
-- ~~**Shape de la Capa A**~~ — **resuelto**: la Capa A es `Scene` (`@shared/types/scene.ts`), donde el portador contiene lo que se le monta y la identidad es la posición. La incoherencia que este punto señalaba (tablas paralelas `slots`/`arcanes` colgando de canales) desapareció con la forma. Residual: el store todavía escribe la forma vieja, y eso lo lleva `OQ-ENGINE-36`.
+- ~~**Shape de la Capa A**~~ — **resuelto**: la Capa A es `Scene` (`@shared/types/scene.ts`), donde el portador contiene lo que se le monta y la identidad es la posición. La incoherencia que este punto señalaba (tablas paralelas `slots`/`arcanes` colgando de canales) desapareció con la forma. El store también guarda una `Scene`.
 - **Lift de `contracts/`/`primitives/` a nivel `@core`** — siguen en `engine/contracts/`; la ubicación de `damage-logic`/`damage-multipliers`/`mod-overrides` = decisión nueva.
 
 De la lista original de Stage 2 ya no queda nada más: `engine/hooks/` se purgó (era cluster muerto, no se extrajo), el bootstrap se separó de `fixtures/` (`bootstrap/engine-data.ts`; `fixtures/` solo aloja `builds.ts`) y `ProjectionSnapshot` fue reemplazado por `ViewModelContract` (consumido por D1 `use-view-model`, D2 oráculo y `UpgradeView`).

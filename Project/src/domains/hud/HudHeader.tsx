@@ -1,9 +1,10 @@
 import { useMenu } from "@providers/Menu/menu-context";
 import { useDataState } from "@providers/DataState/data-state-context";
-import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
-import { Registry } from "@shared/data/DataRegistry";
+import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
+import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { countActiveChannels } from "@shared/view-model";
 import { useShell } from "@providers/Shell/shell-context";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 /**
  * HudHeader — HUD permanente de la aplicación.
@@ -17,48 +18,28 @@ import { useEffect, useState } from "react";
  *     secundaria, melee y compañero del layout que se está buildeando.
  *     Se expande/destaca visualmente cuando el menú ESC está abierto.
  *
- * Consume: EnsembleStore (layout activo), ShellProvider (título/zona), MenuProvider (estado ESC)
+ * Consume: Capa D (ítems equipados), ShellProvider (título/zona), MenuProvider (estado ESC)
  *
  * @todo Implementación pendiente — diseño visual a cargo del usuario
  */
 
 const CHANNELS = [
-  { key: "warframe", label: "Warframe", domain: "warframe" },
-  { key: "primary", label: "Primary", domain: "weapon" },
-  { key: "secondary", label: "Secondary", domain: "weapon" },
-  { key: "melee", label: "Melee", domain: "weapon" },
+  { key: "warframe", label: "Warframe" },
+  { key: "primary", label: "Primary" },
+  { key: "secondary", label: "Secondary" },
+  { key: "melee", label: "Melee" },
 ] as const;
 
 
 const HudHeader = () => {
   const { toggle, isOpen } = useMenu();
   const { pageTitle } = useShell();
-  const intention = useEnsemble();
-  
-  const [hydratedNames, setHydratedNames] = useState<Record<string, string>>({});
+  const { entities } = useViewModel();
+  const equippedItems = useEquippedItems();
   const [isOver, setIsOver] = useState(false);
   const ref = useDataState({ hover: isOver, active: isOpen ?? false });
 
-  const active_channel_count = Object.values(intention.items).filter(i => i.itemId).length;
-
-  // Efecto de hidratación para el HUD
-  useEffect(() => {
-    let mounted = true;
-    const load = async () => {
-      const names: Record<string, string> = {};
-      const promises = CHANNELS.map(async (ch) => {
-        const id = intention.items[ch.key]?.itemId;
-        if (id) {
-          const item = await Registry.getItemById(ch.domain, id);
-          if (item) names[ch.key] = item.name;
-        }
-      });
-      await Promise.all(promises);
-      if (mounted) setHydratedNames(names);
-    };
-    load();
-    return () => { mounted = false; };
-  }, [intention.items]);
+  const active_channel_count = countActiveChannels(entities);
 
   const showUserOverlay = isOpen || isOver;
 
@@ -103,7 +84,7 @@ const HudHeader = () => {
               <div className="px-2 py-1 text-[13px] leading-tight text-ui-primary/95 flex flex-col gap-0.5">
 						{CHANNELS.map((channel) => (
 							<span key={channel.key} className="truncate">
-								{channel.label}: {hydratedNames[channel.key] || "Vacío"}
+								{channel.label}: {equippedItems[channel.key]?.name || "Vacío"}
 							</span>
 						))}
               </div>

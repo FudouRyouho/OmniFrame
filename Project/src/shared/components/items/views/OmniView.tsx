@@ -3,6 +3,7 @@ import { useFilterContext } from "../../filters/context";
 import { useItemsFilters } from "@domains/equipment/hooks/use-items-filters";
 import { useLocation } from "react-router";
 import { useItems } from "@shared/hooks/data/use-items";
+import type { BaseItem } from "@shared/types";
 import WarframesView from "./WarframesView";
 import WeaponsView from "./WeaponsView";
 import ArcanesView from "./ArcanesView";
@@ -14,6 +15,8 @@ import ArchwingWeaponsView from "./ArchwingWeaponsView";
 interface ViewConfig {
   categories: any;
   View: React.ComponentType<any>;
+  /** Restringe los ítems de `categories` cuando la categoría no alcanza para distinguirlos. */
+  accepts?: (item: BaseItem) => boolean;
 }
 
 const viewConfigs: Record<string, ViewConfig> = {
@@ -22,6 +25,12 @@ const viewConfigs: Record<string, ViewConfig> = {
   weapon: { categories: ["primary", "secondary", "melee"], View: WeaponsView },
   arcane: { categories: "arcane", View: ArcanesView },
   mod: { categories: "mod", View: ModsView },
+  // Antes que `companion`: la ruta se resuelve por prefijo.
+  companionWeapon: {
+    categories: ["primary", "secondary", "melee"],
+    View: WeaponsView,
+    accepts: (item) => item.type === "Companion Weapon",
+  },
   companion: { categories: "companion", View: CompanionsView },
   vehicle: { categories: ["necramech", "archwing"], View: VehiclesView },
   "archwing-weapon": {
@@ -76,8 +85,11 @@ export const OmniView = ({
   // Carga de datos centralizada
   const { data, isLoading } = useItems(config?.categories || []);
 
+  const accepts = config?.accepts;
+  const offered = React.useMemo(() => (accepts ? data.filter(accepts) : data), [accepts, data]);
+
   const { filteredItems } = useItemsFilters({
-    items: data,
+    items: offered,
     initial_category: filterState.category as any,
     initial_family: filterState.family as any,
     search: filterState.search,

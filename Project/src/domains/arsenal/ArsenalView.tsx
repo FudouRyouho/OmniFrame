@@ -10,10 +10,13 @@ import { Button } from "@headlessui/react";
 import PreviewPanel from "@shared/components/PreviewPanel";
 import { useArsenalUiSession } from "./state/use-arsenal-ui-session";
 import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
-import { Registry } from "@shared/data/DataRegistry";
-import { resolveLocalImageUrl } from "@lib/image-url";
+import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
+import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { countActiveChannels } from "@shared/view-model";
+import { archonShardImageUrl } from "@lib/image-url";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import type { BaseItem, ArchonShardCatalog } from "@shared/types";
+import { bearerAt } from "@shared/types/scene-compose";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "./slot-channel";
 
 // --- Tipos Locales ---
@@ -265,9 +268,11 @@ function ArsenalSlotCard({
 function ArsenalActionRail({
   slot,
   hydratedItem,
+  canSwap,
 }: {
   slot: ArsenalSlotDefinition | undefined;
   hydratedItem?: BaseItem | null;
+  canSwap: boolean;
 }) {
   const navigate = useNavigate();
 
@@ -292,7 +297,8 @@ function ArsenalActionRail({
       {slot.actions.map((action) => {
         const isFilled = !!hydratedItem;
         const isDisabled =
-          (action === "Upgrade" || action === "Abilities" || action === "Incarnon") && !isFilled;
+          (action === "Swap" && !canSwap) ||
+          ((action === "Upgrade" || action === "Abilities" || action === "Incarnon") && !isFilled);
 
         return (
           <Button
@@ -310,19 +316,15 @@ function ArsenalActionRail({
   );
 }
 
+const ARCHON_SHARD_SLOTS = 5;
+
 function ArchonShardsPreviewSection() {
   const { selectArchonShardSlot } = useArsenalUiSession();
-  const intention = useEnsemble();
+  const scene = useEnsemble();
   const navigate = useNavigate();
   const catalog = useCatalog<ArchonShardCatalog>("archon-shards");
-  const shards = intention.items.warframe.shards || [];
-
-  function findEntry(shardType: string | null) {
-    if (!catalog || !shardType) return null;
-    return Object.values(catalog).find(e =>
-      e.name.toLowerCase().startsWith(shardType.toLowerCase())
-    ) ?? null;
-  }
+  const warframe = bearerAt(scene, "warframe");
+  const slots = Array.from({ length: ARCHON_SHARD_SLOTS }, (_, index) => warframe?.shards?.[index]);
 
   function handleSlotClick(slotIndex: number) {
     selectArchonShardSlot(slotIndex);
@@ -331,14 +333,15 @@ function ArchonShardsPreviewSection() {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 py-2">
-      {shards.map((shard, index) => {
-        const isFilled = !!shard.effectId;
-        const entry = findEntry(shard.shardType);
-        const iconPath = entry ? resolveLocalImageUrl(entry.image_name) : null;
+      {slots.map((shard, index) => {
+        const isFilled = !!shard;
+        const entry = shard ? catalog?.[shard.uniqueName] : undefined;
+        const iconPath = shard && entry ? archonShardImageUrl(entry.image_name, shard.isTauforged) : null;
         return (
           <Button
             key={index}
             data-active={isFilled ? "" : undefined}
+            disabled={!warframe}
             onClick={() => handleSlotClick(index)}
             className="group relative flex h-12 w-12 items-center justify-center transition-colors"
             aria-label={`Shard slot ${index + 1}${isFilled ? " (equipado)" : " (vacío)"}`}
@@ -399,46 +402,12 @@ function ArsenalPreviewPanel({
 // --- Vista Principal ---
 
 export default function ArsenalView() {
-  const intention = useEnsemble();
-  const [hydratedData, setHydratedData] = useState<Record<string, BaseItem>>({});
-  
-  const active_channel_count = Object.values(intention.items).filter(i => i.itemId).length;
+  const { entities } = useViewModel();
+  const equippedItems = useEquippedItems();
+  const active_channel_count = countActiveChannels(entities);
   const [activeSurface, setActiveSurface] = useState<ArsenalSurfaceId>("loadout");
   const [previewSlotId, setPreviewSlotId] = useState("warframe");
   const [hoveredSlotId, setHoveredSlotId] = useState<string | null>(null);
-
-  // Hydration Effect
-  useEffect(() => {
-    let mounted = true;
-    
-    const loadItems = async () => {
-      const newHydration: Record<string, BaseItem> = {};
-      
-      const promises = Object.entries(SLOT_TO_ENSEMBLE_CHANNEL).map(async ([slotId, config]) => {
-        const itemIntention = intention.items[config.channel];
-        if (itemIntention?.itemId) {
-          try {
-             const item = await Registry.getItemById(config.domain, itemIntention.itemId);
-             if (item) {
-               newHydration[slotId] = item;
-             } else {
-               console.warn(`[ArsenalView] ⚠️ Item not found in registry: ${itemIntention.itemId} (Domain: ${config.domain})`);
-             }
-          } catch (e) {
-             console.error(`[ArsenalView] ❌ Error hydrating ${itemIntention.itemId}`, e);
-          }
-        }
-      });
-
-      await Promise.all(promises);
-      if (mounted) {
-        setHydratedData(newHydration);
-      }
-    };
-
-    loadItems();
-    return () => { mounted = false; };
-  }, [intention.items]);
 
   const visibleSlots = useMemo(
     () => SLOT_DEFINITIONS.filter((slot) => slot.surface === activeSurface),
@@ -465,6 +434,17 @@ export default function ArsenalView() {
   const selectedSlot =
     visibleSlots.find((slot) => slot.id === previewSlotId) ?? visibleSlots[0];
 
+  const itemInSlot = (slotId: string | undefined): BaseItem | null => {
+    const channel = slotId ? SLOT_TO_ENSEMBLE_CHANNEL[slotId] : undefined;
+    return (channel && equippedItems[channel]) ?? null;
+  };
+
+  // El arma de compañero cuelga del compañero: sin él no hay dónde equiparla.
+  const selectedChannel = selectedSlot ? SLOT_TO_ENSEMBLE_CHANNEL[selectedSlot.id] : undefined;
+  const canSwap =
+    !!selectedChannel &&
+    (selectedChannel !== "companion_weapon" || entities.some((entity) => entity.channel === "companion"));
+
   return (
     <section className="h-full overflow-y-auto bg-[radial-gradient(circle_at_top_right,rgba(var(--color-ui-accent),0.08),transparent_38%),linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.28))] px-4 py-3">
       <div className="w-full h-full grid grid-cols-3 items-start gap-4">
@@ -481,7 +461,7 @@ export default function ArsenalView() {
               <ArsenalSlotCard
                 key={slot.id}
                 slot={slot}
-                hydratedItem={hydratedData[slot.id]}
+                hydratedItem={itemInSlot(slot.id)}
                 selected={slot.id === selectedSlot?.id}
                 onHoverStart={() => handleSlotHoverStart(slot.id)}
                 onHoverEnd={() => setHoveredSlotId(null)}
@@ -491,10 +471,11 @@ export default function ArsenalView() {
         </div>
 
         <ArsenalActionRail 
-          slot={selectedSlot} 
-          hydratedItem={selectedSlot ? hydratedData[selectedSlot.id] : null} 
+          slot={selectedSlot}
+          hydratedItem={itemInSlot(selectedSlot?.id)}
+          canSwap={canSwap}
         />
-        <ArsenalPreviewPanel slot={selectedSlot} hydratedItem={selectedSlot ? hydratedData[selectedSlot.id] : null} />
+        <ArsenalPreviewPanel slot={selectedSlot} hydratedItem={itemInSlot(selectedSlot?.id)} />
       </div>
     </section>
   );
