@@ -68,4 +68,25 @@ describe('valores de los overrides de mods contra el texto de DE', () => {
     expect(compared).toBeGreaterThan(800)
     expect(stale).toEqual([])
   })
+
+  // U45 added a second effect to these mods (#148): the engine needs both lines, not only the physical one.
+  it.each([
+    ['Buzz Kill', 'WEAPON_ADD_STATUS_DURATION'],
+    ['Fanged Fusillade', 'WEAPON_ADD_STATUS_DURATION'],
+    ['Maim', 'WEAPON_ADD_STATUS_DURATION'],
+    ['Sweeping Serration', 'WEAPON_ADD_STATUS_DURATION'],
+    ['Crash Course', 'WEAPON_ADD_DAMAGE'],
+    ['Full Contact', 'WEAPON_ADD_DAMAGE'],
+    ['Pummel', 'WEAPON_ADD_DAMAGE'],
+    ['Collision Force', 'WEAPON_ADD_DAMAGE'],
+    ['Rending Strike', 'WEAPON_ADD_PUNCTURE_DAMAGE'],
+  ])('%s declares its second effect as %s, with the published values', (name, token) => {
+    const overrides: Record<string, ModOverride> = read('mod-stats.override.json')
+    const [id, entry] = Object.entries(overrides).find(([, mod]) => mod.name === name)!
+    const official: ModData = read('mods.json').find((mod: ModData) => mod.unique_name === id)
+    const tokens = entry.stats.flatMap((stat) => stat.values.map((value) => (value as { upgrade_type?: string }).upgrade_type))
+
+    expect(tokens).toContain(token)
+    expect(compareWithOfficial({ [id]: entry }, [official])).toEqual({ compared: 2, stale: [] })
+  })
 })
