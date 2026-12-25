@@ -2283,6 +2283,22 @@
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "+|val1|% Status Duration",
+        "values": [
+          {
+            "base_value": [
+              7.5,
+              15,
+              22.5,
+              30,
+              37.5,
+              45
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_DURATION"
+          }
+        ]
       }
     ]
   },
@@ -2815,6 +2831,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
           }
         ]
       }
@@ -3371,6 +3403,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
           }
         ]
       }
@@ -4934,6 +4982,22 @@
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "+|val1|% Status Duration",
+        "values": [
+          {
+            "base_value": [
+              7.5,
+              15,
+              22.5,
+              30,
+              37.5,
+              45
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_DURATION"
+          }
+        ]
       }
     ]
   },
@@ -5669,6 +5733,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
           }
         ]
       }
@@ -8791,6 +8871,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Duration",
+        "values": [
+          {
+            "base_value": [
+              7.5,
+              15,
+              22.5,
+              30,
+              37.5,
+              45
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_DURATION"
           }
         ]
       }
@@ -12949,6 +13045,22 @@
             "upgrade_type": "WEAPON_ADD_IMPACT_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "+|val1|% Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
       }
     ]
   },
@@ -13592,6 +13704,20 @@
               90
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Puncture",
+        "values": [
+          {
+            "base_value": [
+              27.5,
+              55,
+              82.5,
+              110
+            ],
+            "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
         ]
       }
@@ -16158,6 +16284,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_SLASH_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Duration",
+        "values": [
+          {
+            "base_value": [
+              7.5,
+              15,
+              22.5,
+              30,
+              37.5,
+              45
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_DURATION"
           }
         ]
       }
