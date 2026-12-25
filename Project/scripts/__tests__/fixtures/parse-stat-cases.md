@@ -33,3 +33,6 @@ Damage: 25x <KOUMEI_DICE_1>
 // sigue sin parsear A PROPÓSITO: falta el ':' que el README declara obligatorio (Nezha.md:42)
 ### SAFEGUARD
 Strength 50%
+
+## /Lotus/Powersuits/PowersuitAbilities/FixtureSplitAbility
+Damage: <DT_SLASH> <DT_IMPACT> 1.000 $STRENGTH <split:slash=1/4,impact=3/4/> <status:0.1/>

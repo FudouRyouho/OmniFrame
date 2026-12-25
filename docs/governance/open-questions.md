@@ -4,7 +4,7 @@ Rol: "Registrar preguntas abiertas cross-cutting del proyecto"
 Impacto_ID: "G-OQ"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: "2026-04-13"
-Fecha_de_actualizacion: "2026-12-24"
+Fecha_de_actualizacion: "2026-12-25"
 ---
 
 # Open Questions (Preguntas Abiertas)
@@ -218,15 +218,15 @@ El parser `apply-ability-md.ts` toma solo el primer token y emite `console.warn`
 ## OQ-W-8 — Qué hace la emisión con un stat de daño que el override no alcanza a describir — **ABIERTA — tres de los cinco gates dependen del source-state, dos son captura**
 **Dominio:** data / ability-stats → engine (emisión)
 
-**Contexto.** `AbilityRepository.getEmissions` emite 18 de los 28 stats marcados con `<DT_*>`. Los otros 10 se omiten **avisando** (`console.warn`, nunca en silencio), por cinco gates que `emissionGate()` evalúa en orden. `arch-decisions.md §15` los nombra al narrar Fase 3 —*"se omiten avisando por cinco gates medidos"*— pero eso describe **qué hace el código**, no qué se decidió: la única formulación de cada gate vive en el string de su propio warn.
+**Contexto.** `AbilityRepository.getEmissions` emite 20 de los 29 stats marcados con `<DT_*>`. Los otros 9 se omiten **avisando** (`console.warn`, nunca en silencio), por cinco gates que `emissionGate()` evalúa en orden. `arch-decisions.md §15` los nombra al narrar Fase 3 —*"se omiten avisando por cinco gates medidos"*— pero eso describe **qué hace el código**, no qué se decidió: la única formulación de cada gate vive en el string de su propio warn.
 
 | gate | n | qué falta para levantarlo |
 |---|---|---|
 | tipo comodín `<DT_*>` | 2 | el tipo lo elige un estado del source, que el motor no modela |
 | rango `[min,max]` sin estado que lo resuelva | 2 | quién resuelve el rango (batería de Gauss, Immolation de Ember); el par ni siquiera es siempre `(min,max)` — hay rangos descendentes en el corpus |
-| N tipos y una sola magnitud | 4 | el override no da la proporción entre tipos |
+| N tipos y una sola magnitud | 3 | falta `damage_split` en el dato: la proporción entre tipos |
 | porcentual | 2 | es multiplicador sobre otra cosa: falta declarar sobre qué |
-| declara daño sin declarar tipo | 3 | dato faltante — Radial Javelin (además el catálogo inconsistente de `Issue #6`), Breach Surge, Minelayer |
+| declara daño sin declarar tipo | 2 | dato faltante — Breach Surge, Minelayer |
 
 **Lo que falta decidir — y por qué no es una sola pregunta.** Contarlos juntos ("faltan 10 stats") oculta que **tres de los cinco no son de dato sino de modelo**: comodín, rango y porcentual dependen de **estado del source**, que es el hueco que `OQ-ENGINE-31` y `arch-decisions §17` tienen abierto — levantarlos exige construir el source-state, no capturar mejor. Los otros dos (proporción multi-tipo, daño sin tipo) sí son captura. Los costos son de orden de magnitud distinto y las decisiones no se toman juntas.
 

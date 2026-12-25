@@ -7,8 +7,8 @@
  *
  * ─── QUÉ SE MIDIÓ ANTES DE ESCRIBIRLO ─────────────────────────────────────────────────────────────
  *
- * Los 28 stats con `<DT_*>` de las habilidades marcadas: **18 limpios · 4 multi-tipo · 2 rango ·
- * 2 comodín · 2 porcentuales**. Los diez que no pasan se omiten con warn — el gate no es defensivo,
+ * Los 29 stats con `<DT_*>` de las habilidades marcadas: **20 limpios · 3 multi-tipo · 2 rango ·
+ * 2 comodín · 2 porcentuales**. Los nueve que no pasan se omiten con warn — el gate no es defensivo,
  * es la diferencia entre no saber y aproximar.
  *
  * Y **6 de 21 habilidades emiten más de una vez**, así que la unidad es la emisión, no la habilidad.
@@ -38,6 +38,8 @@ const AXIOS        = '/Lotus/Powersuits/PowersuitAbilities/HopliteImpaleAbility'
 const SPECTRAL     = '/Lotus/Powersuits/PowersuitAbilities/DragonBreathAbility';
 const RADIAL_JAV   = '/Lotus/Powersuits/PowersuitAbilities/RadialJavelinAbility';
 const RADIAL_JAV_UMBRA = '/Lotus/Powersuits/PowersuitAbilities/UmbraRadialJavelinAbility';
+const UMBRA_EXALTED_BLADE = '/Lotus/Powersuits/PowersuitAbilities/UmbraSwordOfDoomAbility';
+const MINELAYER = '/Lotus/Powersuits/PowersuitAbilities/TrapperMultinadeAbility';
 
 /** Silencia los warns esperados de los gates — se afirma el efecto, no el ruido. */
 const quiet = <T>(fn: () => T): T => {
@@ -155,33 +157,43 @@ describe('los cuatro gates — se omite y se avisa, nunca se aproxima', () => {
    * Partir en partes iguales habría dado un resultado plausible y falso — el modo de falla que esta
    * campaña viene cerrando.
    */
-  it('multi-tipo: no se parte 1000 en tres porque el override no da la proporción', () => {
+  it('multi-type without damage_split: emits nothing and says why', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const es = emit(RADIAL_JAV_UMBRA);
-    const motivos = warn.mock.calls.map((c) => String(c[0]));
+    const es = emit(UMBRA_EXALTED_BLADE);
+    const reasons = warn.mock.calls.map((c) => String(c[0]));
     warn.mockRestore();
     expect(es).toHaveLength(0);
-    expect(motivos.some((m) => m.includes('3 tipos y una sola magnitud'))).toBe(true);
+    expect(reasons.some((m) => m.includes('3 tipos y una sola magnitud'))).toBe(true);
+  });
+
+  it.each([RADIAL_JAV, RADIAL_JAV_UMBRA])('multi-type with damage_split: %s emits a third of 1000 per type at 10%% status', (id) => {
+    const [e, ...rest] = emit(id);
+    expect(rest).toHaveLength(0);
+    for (const type of ['slash', 'impact', 'puncture'] as const) {
+      expect(e.instance.damageByType[type]).toBeCloseTo(1000 / 3);
+    }
+    expect(e.instance.moddedBase).toBeCloseTo(1000);
+    expect(e.instance.statusChance).toBe(0.1);
   });
 
   /**
    * Quinto gate — Damage sin `<DT_*>` declarado, el código lo saltaba en silencio — `OQ-W-8`.
-   * Radial Javelin: catálogo con dos entradas inconsistentes para la misma habilidad — #6.
+   * Minelayer declara daño sin tipo.
    */
   it('emisión muda: declara daño sin tipo → avisa, no se salta callado', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const es = emit(RADIAL_JAV);
+    const es = emit(MINELAYER);
     const motivos = warn.mock.calls.map((c) => String(c[0]));
     warn.mockRestore();
     expect(es).toHaveLength(0);
     expect(motivos.some((m) => m.includes('declara daño sin tipo'))).toBe(true);
   });
 
-  it('el censo completo: 18 emisiones sobre las 28 marcadas', () => {
+  it('el censo completo: 20 emisiones sobre las 29 marcadas', () => {
     const total = quiet(() =>
       WEAPON_DAMAGE_ABILITIES.reduce((n, id) => n + emit(id).length, 0),
     );
-    expect(total).toBe(18);
+    expect(total).toBe(20);
   });
 });
 

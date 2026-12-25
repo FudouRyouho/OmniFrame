@@ -21,6 +21,8 @@ interface AbilityStatEntry {
   upgrade_by?: string
   /** Uno o varios nodos destino — un renglón de la UI puede cubrir N stats. */
   upgrade_type?: string | string[]
+  damage_split?: Record<string, number>
+  status_chance?: number
 }
 
 // `exclusive` se deriva del nivel de header (`###` = grupo exclusivo, `references/game-ui/
@@ -83,6 +85,23 @@ function parseStat(line: string): AbilityStatEntry | null {
   let rest = clean.slice(colonIdx + 1).trim()
   if (!rest) return null
 
+  // `<split:slash=1/3,impact=2/3/>` and `<status:0.1/>`: per-line data the game UI does not show.
+  const annotations: { damage_split?: Record<string, number>; status_chance?: number } = {}
+  const toShare = (text = '') => { const [num, den] = text.split('/'); return Number(num) / Number(den ?? 1) }
+  rest = rest.replace(/<(split|status):([^>]*?)\/>/g, (_, key: string, value: string) => {
+    if (key === 'split') {
+      annotations.damage_split = Object.fromEntries(value.split(',').map(part => {
+        const [type, share] = part.split('=')
+        return [type.trim(), toShare(share)]
+      }))
+    } else if (Number.isFinite(toShare(value))) {
+      annotations.status_chance = toShare(value)
+    } else {
+      console.warn(`  [!] status inválido en "${labelPrefix}": ${value}`)
+    }
+    return ''
+  }).trim()
+
   // N tokens por línea — ver el comentario extenso en `parse-ability-md.ts` (misma lógica,
   // duplicada inline en ambos scripts por diseño: no dependen de `src/`).
   let upgradeType: string | string[] | undefined
@@ -110,6 +129,7 @@ function parseStat(line: string): AbilityStatEntry | null {
   const extras = {
     ...(upgradeBy   ? { upgrade_by:   upgradeBy   } : {}),
     ...(upgradeType ? { upgrade_type: upgradeType } : {}),
+    ...annotations,
   }
 
   // Signo y unidad compuesta — dos formas que el corpus ya usaba y estos regex no leían (#31):

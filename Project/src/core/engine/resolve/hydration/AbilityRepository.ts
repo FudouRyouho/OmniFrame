@@ -31,7 +31,7 @@ import { makeModifier, type Modifier, type ModifierBase, type EntityId, type Sim
 import { resolveUpgradeEntry } from "@shared/types/modifier";
 import { resolveChannelEntities, resolveFamilyEntities } from "./channel-routing";
 import { makeInstance, type DamageInstance } from "../../simulate/combat/damage-instance";
-import { resolveDamageTypeTag } from "@shared/types";
+import { resolveDamageTypeTag, type DamageType } from "@shared/types";
 import { hasAbilityCritException, calculateGyreCrit } from "../../formulas/ability/ability-crit";
 import { emitterLawDeviations } from "../../contracts/law-params";
 import { ABILITY_ELIGIBLE_POOLS, isCombinedDamageToken } from "../../contracts/damage-logic";
@@ -69,6 +69,8 @@ type AbilityStatRaw = {
   upgrade_by?: string;
   /** Uno o varios nodos destino: un renglón de la UI del juego puede cubrir N stats. */
   upgrade_type?: string | string[];
+  damage_split?: Partial<Record<DamageType, number>>;
+  status_chance?: number;
 };
 
 /**
@@ -272,15 +274,15 @@ export class AbilityRepository {
    * ─── LOS CUATRO GATES, MEDIDOS SOBRE LAS 28 MARCADAS — el debate de qué haría falta para
    * levantarlos vive en `OQ-W-8`; acá está sólo lo que el gate HACE ──
    *
-   * De 28 stats con `<DT_*>`: **18 limpios** · 4 multi-tipo · 2 rango · 2 comodín · 2 porcentuales.
-   * Los diez que no pasan **se omiten y avisan**, nunca se aproximan:
+   * De 29 stats con `<DT_*>`: **20 limpios** · 3 multi-tipo · 2 rango · 2 comodín · 2 porcentuales.
+   * Los nueve que no pasan **se omiten y avisan**, nunca se aproximan:
    *
    *   - **rango** `[400, 800]` — misma regla que `getModifiers`: dónde cae dentro del rango lo decide
    *     un recurso de quien castea (la batería de Gauss, el Immolation de Ember) que no modelamos, y
    *     el par ni siquiera es siempre (min, max). Elegir un extremo es un número plausible y falso.
    *   - **comodín** `<DT_*>` — Spectral Scream: el tipo es *el elemento elegido*, estado del source.
-   *   - **multi-tipo** `<DT_SLASH> <DT_IMPACT> <DT_PUNCTURE>` — el override da UN total y **no la
-   *     proporción**. La fuente muestra que asumir partes iguales sería falso: Redline es
+   *   - **multi-tipo** `<DT_SLASH> <DT_IMPACT> <DT_PUNCTURE>` — sin `damage_split` — el override da UN total
+   *     y **no la proporción**. La fuente muestra que asumir partes iguales sería falso: Redline es
    *     `81.25% Impact / 18.75% Puncture`, no mitad y mitad.
    *   - **porcentual** `|val1|%` — no es daño absoluto sino un multiplicador sobre otra cosa
    *     (Dread Mirror: *"100% del daño guardado"*).
@@ -322,8 +324,7 @@ export class AbilityRepository {
           // ⚠️ **El stat dice "Damage" y no declara de qué tipo.** No es lo mismo que "no es un stat
           // de daño": un stat con `upgrade_type` es un buff y lo cubre `getModifiers`; uno sin él que
           // se llame Damage es una **emisión muda**, y saltarla en silencio la volvería invisible — `OQ-W-8`.
-          // Medido: 3 de las 28 marcadas (Radial Javelin, Breach Surge, Minelayer) — Radial Javelin es
-          // además el catálogo inconsistente de #6.
+          // Medido: 2 de las marcadas (Breach Surge, Minelayer).
           if (!stat.upgrade_type && /damage/i.test(label)) {
             console.warn(`[Emisión] ${abilityId} — "${label}": declara daño sin tipo, stat omitido`);
           }
@@ -336,8 +337,8 @@ export class AbilityRepository {
           continue;
         }
 
-        const type = resolveDamageTypeTag(tags[0].slice(1, -1));
-        if (!type) continue;                                   // tag fuera del canónico → gap, como token sin mapeo
+        const types = tags.map(tag => resolveDamageTypeTag(tag.slice(1, -1)));
+        if (types.some(type => !type)) continue;               // tag fuera del canónico → gap, como token sin mapeo
         const base = stat.base_value as number;
         // El escalado sólo se aplica donde el dato dice que escala. Un stat sin `upgrade_by` es plano
         // por declaración de la carta, no por falta de información. El factor de pool (Roar) sí alcanza
@@ -371,8 +372,10 @@ export class AbilityRepository {
         emissions.push({
           label,
           instance: makeInstance({
-            damageByType: { [type]: value },
-            statusChance: 1,
+            damageByType: Object.fromEntries(
+              (types as DamageType[]).map(type => [type, value * (types.length > 1 ? stat.damage_split![type]! : 1)]),
+            ),
+            statusChance: stat.status_chance ?? 1,
             ...(critResult ? { critChance: critResult.moddedCritChance * 100, critMult: critResult.moddedCritDamage } : {}),
             ...(Object.keys(lawDeviations).length > 0 ? { lawDeviations } : {}),
           }),
@@ -452,8 +455,22 @@ function groupWindow(abilityId: string, group: AbilityGroupRaw): ModifierBase['w
 function emissionGate(stat: AbilityStatRaw, tags: string[], label: string): string | null {
   if (tags.some(t => t === '<DT_*>')) return 'tipo comodín — lo elige un estado del source';
   if (Array.isArray(stat.base_value)) return `rango sin estado que lo resuelva ${JSON.stringify(stat.base_value)}`;
-  if (tags.length > 1) return `${tags.length} tipos y una sola magnitud — el override no da la proporción`;
+  if (tags.length > 1 && !splitCovers(stat, tags)) return `${tags.length} tipos y una sola magnitud — el override no da la proporción`;
+  const chance = stat.status_chance;
+  if (chance !== undefined && !(chance >= 0 && chance <= 1)) return `status_chance fuera de 0..1 (${chance})`;
   if (/\|val\d+\|\s*%/.test(label)) return 'porcentual — multiplicador sobre otra cosa, no daño absoluto';
   if (typeof stat.base_value !== 'number') return 'sin `base_value` numérico';
   return null;
+}
+
+/** True when `damage_split` names exactly the types of the label and their shares add up to 1. */
+function splitCovers(stat: AbilityStatRaw, tags: string[]): boolean {
+  const split = stat.damage_split ?? {};
+  const shares = tags.map(tag => {
+    const type = resolveDamageTypeTag(tag.slice(1, -1));
+    return type ? split[type] ?? 0 : 0;
+  });
+  return Object.keys(split).length === tags.length
+    && shares.every(share => share > 0)
+    && Math.abs(shares.reduce((sum, share) => sum + share, 0) - 1) < 1e-6;
 }

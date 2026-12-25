@@ -119,6 +119,17 @@ Damage Reduction: 75%
 
 ---
 
+## Datos que la pantalla no muestra
+
+Citar la fuente en un `//`.
+
+| Anotación | Campo output | Ejemplo |
+|---|---|---|
+| `<split:tipo=parte,…/>` | `damage_split` | `<split:slash=1/3,impact=1/3,puncture=1/3/>` |
+| `<status:N/>` | `status_chance` (0 a 1) | `<status:0.1/>` |
+
+---
+
 ## Anotaciones diseñadas — parser pendiente
 
 Los siguientes campos tienen **sintaxis `<key:value/>` acordada** pero el parser aún no los procesa. Anotarlos en `.md` hoy produce `console.warn` y el campo se ignora. Se implementan cuando haya casos reales suficientes.
