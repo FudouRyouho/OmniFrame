@@ -40,10 +40,10 @@ function group(id: string): Group | undefined {
 }
 
 beforeAll(() => {
-  // `tsx` vía npx: mismo camino que `npm run parse:ability`. `spawnSync` y no `execFileSync`
-  // porque hacen falta LAS DOS puntas: stdout es el JSON parseado y stderr son los warn, que son
-  // la otra mitad del fix — sin ellos la pérdida seguiría siendo silenciosa.
-  const run = spawnSync('npx', ['tsx', SCRIPT, FIXTURE], {
+  // `tsx` como cargador de Node y no vía npx: Windows no puede lanzar `npx` sin una shell.
+  // `spawnSync` y no `execFileSync` porque hacen falta LAS DOS puntas: stdout es el JSON parseado y
+  // stderr son los warn, que son la otra mitad del fix — sin ellos la pérdida seguiría siendo silenciosa.
+  const run = spawnSync(process.execPath, ['--import', 'tsx', SCRIPT, FIXTURE], {
     cwd: path.resolve(__dirname, '../..'),
     encoding: 'utf-8',
   })
