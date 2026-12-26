@@ -5,8 +5,11 @@
  *   pnpm run measure:data --json             todo el detalle, con los nombres
  *   pnpm run measure:data --images <carpeta> otra carpeta de imágenes: la del repo no se versiona
  *
- * No necesita dependencias instaladas. Mide, no juzga: que algo mueva un número no prueba que el valor
- * sea el del juego.
+ * El script no necesita dependencias, pero `pnpm run` las instala si faltan. Para evitarlo, desde `Project/`:
+ *
+ *   node --import ./scripts/data-status/register-aliases.mjs scripts/measure-data-status.ts
+ *
+ * Mide, no juzga: que algo mueva un número no prueba que el valor sea el del juego.
  */
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
