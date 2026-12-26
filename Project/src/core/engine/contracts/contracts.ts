@@ -9,6 +9,7 @@ import type { ItemDomain, ItemKind, ItemFamily } from '@shared/types/base';
 import type { CoBehavior } from '@shared/types/modifier';
 import type { DamageType } from '@shared/types';
 import type { EntityId, AttributeId, AttributeNode } from './primitives';
+import type { HitRule } from './hit-rules';
 
 export type { CoBehavior };
 
@@ -80,6 +81,8 @@ export interface SimulationEntity {
   // perfil ni un active_profile_id global (que es único para toda la sim y no modela el
   // perfil por-arma). Ausente = gap. Ver arch-decisions §9.
   co_behavior?: CoBehavior;
+  /** Qué hace nacer cada golpe de esta arma. Ausente = nada (`hit-rules.ts`). */
+  hit_rules?: HitRule[];
   innate_dna?: MutatedDNA;
   /**
    * Enriquecimiento C1→C2 para el escalado de DoT (`simulation-architecture §2.0.1`;

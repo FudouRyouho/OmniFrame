@@ -16,14 +16,18 @@ import type { Layer } from "../../contracts/layers";
 export type { Layer };
 
 import type { EmitterDeviations } from "../../contracts/law-params";
+import type { HitOrigin } from "../../contracts/damage-ledger";
 
 /**
  * El contexto FROZEN de la instancia que generó el proc (source-side, compute-once). El efecto
- * computa su snapshot de acá al aplicar. La re-aplicación LIVE del source (faction², pool②) NO va
- * acá — es `OQ-ENGINE-20`, entraría como ref-live en el tick.
+ * computa su snapshot de acá al aplicar. El multiplicador del emisor también queda
+ * fijo acá: que un buff caiga a mitad del DoT pide ventanas, que la simulación no tiene (`OQ-ENGINE-20`).
  */
 export interface HitContext {
-  /** Daño modded TOTAL de la instancia (sin faction, sin falloff). */
+  /**
+   * Daño modded TOTAL de la instancia, con el crítico del golpe que puso el estado y el multiplicador del
+   * emisor ya contado para el tick (sin falloff).
+   */
   moddedBase: number;
   /** Bonus de `WEAPON_ADD_STATUS_DAMAGE` (%). */
   statusDamageBonusPct: number;
@@ -42,6 +46,12 @@ export interface HitContext {
    * proc, que es exactamente la distinción que `time-model.md` marca al acotar el descarte de `stamp`.
    */
   lawDeviations?: EmitterDeviations;
+  /**
+   * Qué golpe puso este estado. **Lo guarda sólo quien emite daño**: un tick tiene que poder decir de
+   * quién es. Los contadores (Corrosive, Viral…) lo ignoran, y es lo que se midió: son uno solo y no
+   * recuerdan quién sumó (`status-stack-caps.md`).
+   */
+  origin?: HitOrigin;
 }
 
 /**
@@ -137,9 +147,11 @@ export interface ProcContext {
 }
 
 /** Una emisión de daño de un proc: `value` crudo + `as` = el tipo con el que RESUELVE (bleed→'true'). */
-export interface Resolucion {
+export interface EmittedDamage {
   value: number;
   as: DamageType;
+  /** El golpe que puso el estado que emite. Ausente = no se declaró, o lo comparten varios emisores. */
+  origin?: HitOrigin;
 }
 
 /** Cómo un efecto altera la resolución de daño contra el target (stage de resolución: armor + capa). */
@@ -152,7 +164,7 @@ export interface ResolutionModifier {
 
 /**
  * Cómo un efecto altera el CRIT del atacante según su presencia en el target (`DC-OQ-ENGINE-12`).
- * Stage ANTERIOR a la resolución de daño: se aplica en el cálculo de crit del hit (`simulateAttack`),
+ * Stage ANTERIOR a la resolución de daño: se aplica en el cálculo de crit del hit (`CombatSimulator.emitHits`),
  * no en la mitigación por capa. Aditivo. Canal separado de `ResolutionModifier` a propósito — son
  * dos momentos distintos del pipeline (crit del hit vs mitigación del target).
  */
@@ -180,7 +192,7 @@ export interface EffectBehavior<S> {
   /** Aplica un proc (o `amount` fraccional, EV): computa snapshot + acumula. Generaliza `addStacks`. */
   applyProc(state: S | undefined, ctx: ProcContext, amount: number, t: number): S;
   /** Evoluciona el estado en `[t, t+dt)`: decae/expira, y EMITE las resoluciones de DoT del intervalo. */
-  advance(state: S, t: number, dt: number): { state: S; damage: Resolucion[] };
+  advance(state: S, t: number, dt: number): { state: S; damage: EmittedDamage[] };
   /**
    * Modificador de resolución actual (armor/capa). Ausente = no modifica.
    *

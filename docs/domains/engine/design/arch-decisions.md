@@ -4,7 +4,7 @@ Rol: "Decisiones arquitectónicas críticas del motor de simulación v2 — Sim-
 Impacto_ID: "E-01-Decisions"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-21"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/simulation-architecture.md"
   - "docs/domains/engine/engine-audit.md"
@@ -470,7 +470,7 @@ del daño (target)`. Algo *instancia* el daño (disparo, habilidad, tick de proc
 (valor por tipo, crit, buckets ②, spec de aplicación de status); el paquete emanado es extensión de la
 instancia; el **estado** (stacks de status) se acumula en el **target**. Source y target son **agnósticos
 entre sí hasta el punto de resolución** — se encuentran recién cuando el paquete se resuelve contra
-defensas + estado (`simulateAttack(entity, targetState)` → `resolveHit`).
+defensas + estado (`emitHits(instance, targetState)` → `resolveHit`).
 
 **Corolario que corrige el error de ubicación:** como cualquier entidad instancia Y recibe daño, la **LEY**
 de qué hace un status es **agnóstica al eje source/target** — no es "fórmula de enemigo", es ley del juego.
@@ -1603,12 +1603,12 @@ concepto y decidió **no** acuñar (`is_cc`); que aparezca sin ir a buscarlo val
 
 | Dato | Estado |
 |---|---|
-| tipo de daño | ✅ `damageToken`; `Resolucion.as` ya lo declara explícito |
+| tipo de daño | ✅ `damageToken`; `EmittedDamage.as` ya lo declara explícito |
 | capa golpeada | ✅ `Layer` — la pila de cuatro (`contracts/layers.ts`), y la resolución devuelve cuál recibió |
 | **clase de ataque** (melee · finisher · weapon · ability) | ❌ **no existe** |
 
 **Sin el tercero, Paralysis y Lull son inmodelables** — no por su magnitud, sino porque nadie puede
-preguntar si aplican. `Resolucion` declara `as` (*con qué tipo resuelve*) y le falta el hermano: **de
+preguntar si aplican. `EmittedDamage` declara `as` (*con qué tipo resuelve*) y le falta el hermano: **de
 qué viene**. La Instancia nace target-agnóstica y llega al target sin procedencia de arsenal.
 
 La capa **dejó de ser binaria**: `contracts/layers.ts` declara la pila de cuatro y, sobre todo, mueve la

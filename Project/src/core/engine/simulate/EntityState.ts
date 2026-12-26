@@ -1,7 +1,7 @@
 import type { SimulationEntity } from "../contracts";
 import type { StatusEffect } from "@shared/types";
 import { EFFECT_BEHAVIORS } from "../formulas/status/behaviors";
-import type { EffectBehavior, HitContext, Layer, ProcContext, ReceiverContext, Resolucion } from "../formulas/status/effect-behavior";
+import type { EffectBehavior, HitContext, Layer, ProcContext, ReceiverContext, EmittedDamage } from "../formulas/status/effect-behavior";
 // NO importa `CombatSimulator`: el estado ya no invoca al resolvedor de lo que él mismo emite. La
 // composición «avanzar → resolver → recibir» vive en `../advance.ts`, que es el dueño del bucle.
 import { LAYER_STACK } from "../contracts/layers";
@@ -215,14 +215,14 @@ export class EntityState {
    * `advance` de un behavior ya devolviera `{state, damage}` mostraba la forma correcta desde abajo:
    * acá se extiende al contenedor.
    */
-  public advance(currentTime: number, dt: number): Resolucion[] {
-    const emitido: Resolucion[] = [];
+  public advance(currentTime: number, dt: number): EmittedDamage[] {
+    const emitted: EmittedDamage[] = [];
     for (const [effect, behavior] of this.activeBehaviors()) {
       const { state, damage } = behavior.advance(this.effectStates.get(effect), currentTime, dt);
       this.effectStates.set(effect, state);
-      emitido.push(...damage);
+      emitted.push(...damage);
     }
-    return emitido;
+    return emitted;
   }
 
   /**
@@ -297,7 +297,7 @@ export class EntityState {
     const law = gateLawFor(this.entity.channel);
 
     // Ventana abierta: sólo pasa la fracción que la clase declare (jugador 0, enemigo 5%).
-    let restante = this.isGated(currentTime) && law ? damage * law.leakFraction : damage;
+    let remaining = this.isGated(currentTime) && law ? damage * law.leakFraction : damage;
 
     // La DR de escudo es del PORTADOR y sólo de las capas de escudo (`shield.md`: el Tenno la tiene,
     // el compañero **no**, el enemigo tampoco). El Overguard no la comparte: es otra capa con sus
@@ -305,27 +305,27 @@ export class EntityState {
     const shieldDR = shieldDamageReductionFor(this.entity.channel);
 
     for (const l of LAYER_STACK.slice(LAYER_STACK.indexOf(layer))) {
-      if (restante <= 0) return;
-      if (l === "health") { this.current_health -= restante; return; }
-      const disponible = this.layerAmounts[l];
-      if (disponible <= 0) continue;
+      if (remaining <= 0) return;
+      if (l === "health") { this.current_health -= remaining; return; }
+      const available = this.layerAmounts[l];
+      if (available <= 0) continue;
 
       // **Un DR de capa protege a esa capa, no a la siguiente.** Por eso la capa se mide en puntos y
-      // el evento en daño: `costo` es cuánto daño cuesta vaciarla, y lo que sobra sigue de largo
-      // **sin** arrastrar esta mitigación. Con DR 0 (enemigo, compañero, Overguard) `costo ===
-      // disponible` y el camino es el de siempre.
+      // el evento en daño: `cost` es cuánto daño cuesta vaciarla, y lo que sobra sigue de largo
+      // **sin** arrastrar esta mitigación. Con DR 0 (enemigo, compañero, Overguard) `cost ===
+      // available` y el camino es el de siempre.
       const dr = (l === "shield" || l === "overshield") ? shieldDR : 0;
-      const costo = damageToDeplete(disponible, dr);
-      const absorbido = Math.min(costo, restante);
-      this.setLayer(l, disponible - absorbido * (1 - dr));
-      restante -= absorbido;
+      const cost = damageToDeplete(available, dr);
+      const absorbed = Math.min(cost, remaining);
+      this.setLayer(l, available - absorbed * (1 - dr));
+      remaining -= absorbed;
 
       // La capa se AGOTÓ en este evento (tenía algo, quedó en cero) → cierra, y el exceso no derrama.
-      // La duración la fija `disponible`: el shield que había **al romperse**, que es el argumento
+      // La duración la fija `available`: el shield que había **al romperse**, que es el argumento
       // que la fuente primaria declara. Por eso no hace falta estado acumulado.
-      if (law && restante > 0 && l === "shield") {
-        this.gateUntil = currentTime + law.duration(disponible);
-        restante *= law.leakFraction;
+      if (law && remaining > 0 && l === "shield") {
+        this.gateUntil = currentTime + law.duration(available);
+        remaining *= law.leakFraction;
       }
     }
   }
@@ -343,7 +343,7 @@ export class EntityState {
   /**
    * Bonos al crit del ATACANTE según los efectos presentes en este target (`DC-OQ-ENGINE-12`).
    * Suma los `critModifier` de los efectos activos: Weakened (Puncture) → +crit chance (%),
-   * Freeze (Cold) → +crit damage (×). Se lee LIVE por hit en `simulateAttack`.
+   * Freeze (Cold) → +crit damage (×). Se lee LIVE por hit en `CombatSimulator.emitHits`.
    */
   public getCritBonuses(currentTime: number = 0): { critChanceAdd: number; critMultAdd: number } {
     let critChanceAdd = 0;

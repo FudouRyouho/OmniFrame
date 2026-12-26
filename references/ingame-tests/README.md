@@ -42,6 +42,11 @@ un DoT elemental es armor-affected (el número observado ya está mitigado), un 
   **una vez en el golpe, dos en Toxic Lash y tres en su tick**; los fragmentos de Toxin **suman** con el status
   damage del arma. **No cierra:** contra Scaldra, Toxic Lash rinde el doble que la fórmula, y no es por
   Roar, ni por Eximus, ni por Overguard, ni por tener armadura (`P-11`).
+- [`melee-influence.md`](melee-influence.md) — qué recibe un enemigo cercano cuando Melee Influence propaga. **Cierra:**
+  Roar entra **una vez en el golpe y dos en el propagado**; el tick usa **toda la base del arma aunque un riven
+  anule el Impact**; el tick propagado **nace del golpe propagado**, y la parte del cuerpo le entra dos veces; los
+  estados que el enemigo **ya tenía no se propagan**. **Acota** `P-11`: el doble contra Scaldra aparece también acá.
+  **No cierra:** Roar en el tick propagado y Tau (`P-12`).
 - [`pending.md`](pending.md) — **preguntas que sólo se cierran midiendo**, cada una con el diseño del test.
   No son resultados: son huecos formulados para no volver a descubrirlos. Una entrada sale de ahí cuando
   se mide, y pasa a tener su propio `.md` en este directorio.

@@ -1,0 +1,65 @@
+{{Navigation|Reservoirs|Wil-O-Wisp|Breach Surge|Sol Gate}}
+<onlyinclude>{{AbilityU10.3
+| name = Breach Surge
+| gameimage = BreachSurgeIcon.png
+| cardimage = BreachSurge.png
+| hotkey = 3
+| energy = 50
+| description = Open a dimensional breach to overwhelm nearby enemies and cause them to release aggressive Surge sparks when damaged. Wisp may also target a Reservoir to teleport to it and double the range of the surge.
+| strength = 1 / 1.25 / 1.6 / 2 x (damage multiplier)<br> 20 % ({{D|Radiation}} status chance)
+| range = 11 / 13 / 16 / 18 m
+| duration = 7 / 9 / 12 / 16 s (blind duration)
+| misc = 10 % (spark chance on hit)<br>10 m (spark seek range)<br>100 % (spark chance on kill)<br>100 % (spark critical chance)<br>1.5 x (spark crit multiplier)<br>5 million (spark damage cap)<br>200 % (Reservoir surge range bonus)<br>10 m (Reservoir teleport min. range)<br>100 % (Sol Gate spark chance on hit)
+| subsumable = true
+| cardonly = {{{1|}}}
+| info = *Wisp expends {{Stat|Ability Efficiency|icon=only}}'''50''' [[energy]] to collapse a portal into an energy explosion that rapidly expands over a {{Stat|Ability Range|icon=only}}'''11 / 13 / 16 / 18''' meter radius area around the cast location. Enemies in direct [[Line of Sight]] of Wisp and within range are {{D|Blind|Blinded}} by the surge for {{Stat|Ability Duration|icon=only}}'''7 / 9 / 12 / 16''' seconds. Blinded enemies have a <u>'''10%'''</u> chance when damaged or <u>'''100%'''</u> chance when killed to release a surge spark in the form of a [[homing projectile]] that seeks another enemy within <u>'''10'''</u> meters, dealing {{D|Radiation}} damage equal to the damage dealt to the surged enemy, then amplified by a damage multiplier of {{Stat|Ability Strength|icon=only}}'''1 / 1.25 / 1.6 / 2''' and {{Stat|Ability Strength|icon=only}}'''20%''' [[status chance]].
+**Surge sparks have <u>'''100%'''</u> [[Critical Hit#Critical Chance|critical chance]] and a <u>'''1.5x'''</u> [[Critical Hit#Critical Multiplier|critical multiplier]]. Sparks can score and benefit from headshots due to their homing properties.
+**Sparks are affected by {{M|Vigorous Swap}}, {{Arcane|Arcane Arachne}}, abilities such as {{A|Eclipse}} and {{A|Rift Surge}} augmented with {{M|Rift Torrent}}.
+***Sparks are not affected by the damage bonus from {{Arcane|Theorem Demulcent}} or critical chance bonus from  {{Arcane|Arcane Avenger}} and {{M|Cat's Eye}}.
+**Blinded enemies are susceptible to [[Stealth#Stealth_Damage_Bonus|stealth damage bonus]], but are '''not''' vulnerable to [[Finisher|melee finishers]].
+**Enemies with [[Overguard]] will be affected by the Breach Surge, but will not be blinded and will not release sparks. If their Overguard is removed, they will be blinded and release sparks normally.
+**Surge sparks will attempt to home in on nearby enemies during flight. Without a target to strike, surge sparks randomly impact onto a nearby surface and explode.
+**Surge sparks cannot be created by a kill made by another surge spark.
+*Can be recast while active to blind new targets and refresh duration on previously blinded enemies in range.
+*Casting Breach Surge is a full-body animation that restricts all actions except directional movement.
+*Wisp visually conjures a sphere of dimensional energy and forcibly collapses it to release the energy explosion. Enemies blinded by the explosion have an orb of blinding light scorch their eyes for the duration of the debuff.
+*Energy explosion, blinding light, and surge sparks are affected by Wisp's chosen Energy colors.
+| helminth =
+*Subsuming Wisp to the [[Helminth]] will offer Breach Surge and its augments to be used by other Warframes.
+| interactions =
+*Casting on {{A|Reservoirs}} will teleport Wisp to their location and double Breach Surge's range.
+**Players can only target their own reservoir pods: Pods placed by allies (other players, [[Specter]]s) cannot be used.
+**Targeting a reservoir pod with the reticle will encircle it with Wisp's chosen energy color to indicate Breach Surge's ability to be cast on it and can be used at any range, provided there is line of sight.
+**Reservoir pods can be targeted through solid surfaces provided there is vision of them (e.g. windows).
+**Reservoirs pods can be targeted over '''unrestricted''' range.
+**Wisp cannot teleport to a pod while within less than <u>'''10'''</u> meters of it.
+*Casting Breach Surge while {{A|Wil-O-Wisp}}'s clone is traveling will create a second surge around the clone.
+**Casting on Reservoirs will also double the range of the cast created by the clone.
+*{{A|Sol Gate}}'s solar plasma beam has a <u>'''100%'''</u> chance to trigger a surge spark on every hit.
+| augment = [[File:CriticalSurgeMod.png|200px|left]]
+{{main|Critical Surge}}
+{{#lst:Critical Surge|intro}}
+{{#lsth:Critical Surge|Stats}}
+{{clr}}
+| tips = 
+| bugs =
+}}
+</onlyinclude>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32.3}}
+*Changed Wisp’s Breach Surge to apply multiplier before the cap to fix the Ability resulting in billions of damage.
+**''Currently: adds 100 damage up to 5m cap, then multiplies by multiplier * Power Strength''
+**''New: add 100 damage * multiplier * power strength up to 5m cap''
+}}
+
+==See Also==
+*{{WF|Wisp}}
+__NOTOC__
+[[de:Refraktionswoge]]
+[[es:Brecha repentina]]
+[[Category:Wisp]]
+[[Category:Radiation Damage]]
+[[Category:Line Of Sight Abilities]]
+[[uk:Сплеск прориву]]

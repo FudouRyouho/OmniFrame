@@ -306,7 +306,8 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 
 ## P-11 · ¿Por qué Toxic Lash rinde el doble contra Scaldra?
 
-**Estado:** acotado a los Scaldra, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 6.
+**Estado:** acotado a los Scaldra, con causa probable: **la parte del cuerpo**. Los números están en
+[`extra-hit.md`](extra-hit.md) Tests 3 a 6 y en [`melee-influence.md`](melee-influence.md) Test 1.
 
 `Toxic Lash ÷ golpe` da **el doble** de la fórmula contra Scaldra. Con la misma build, contra un Charger
 (Infestation) y un Arid Butcher (Grineer) la fórmula cierra con 0 a 2 % de error.
@@ -323,9 +324,26 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 **Qué lo cerraría, sin apuro:** un Scaldra **sin mochila**. Si el doble sigue, es de la facción; si desaparece, es
 de la mochila. También serviría un Grineer con armadura alta, para cerrar el límite del Test 6.
 
-**Quedan aparte, más chicos:** un resto de 0 a 2,5 % en todos los enemigos; y los golpes naranjas, que sólo
-aparecieron contra Scaldra y suman otro ×1,429. La wiki dice que la mochila sube el nivel del crítico
-(`../wiki/mechanics/enemy-body-parts.md`), lo que explicaría el color; el ×1,429 no está explicado.
+**Lo que agregó Melee Influence:** el golpe propagado también rinde ×2 sobre el directo, y ×2,857 en algunos casos, que
+es `2 ÷ 0,7`. Los ticks del mismo instante salen en proporción `0,7 : 1 : 2`. O sea que el Dedicant tiene partes de
+×0,7, ×1 y ×2, el golpe directo cae en las dos primeras y el derivado rinde como en la de ×2. El ×1,429 de los
+naranjas es `1 ÷ 0,7`. La wiki le da ×2 a su capa de Efervon.
+
+**Queda aparte, más chico:** un resto de 0 a 2,5 % con Toxic Lash en todos los enemigos.
 
 **Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
 Extra Hits.
+
+---
+
+## P-12 · ¿Melee Influence propaga Tau?
+
+**Estado:** abierto. La wiki dice que no; el usuario sospecha que cambió en la Update 45.
+
+Ya está medido que los estados que el enemigo tenía de antes **no** se propagan
+([`melee-influence.md`](melee-influence.md) Test 4), así que Tau sólo podría viajar si lo pone el golpe melee.
+
+**Cómo se cierra:** con un arma melee que ponga Tau por su propio golpe y el arcano activo, pegarle a un enemigo y mirar si
+otro, a más de 3 m y menos de 20 m, gana el ícono de Tau.
+
+**Qué decide:** la lista de estados que la regla de propagar acepta.

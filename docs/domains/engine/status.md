@@ -4,7 +4,7 @@ Rol: "Estado operativo del motor de simulación"
 Impacto_ID: "E-Status"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-24"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Engine Status
@@ -57,7 +57,7 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 | `CombatCalculator` · `CombatSimulator` | **Activo** |
 | `AtomicSimulator` | **Activo** — conectado a `formulas/common/crit-base` |
 | `advance.ts` | **Activo** — `advanceAndResolve`: la composición «avanzar → resolver → recibir». Vive fuera del estado a propósito: el contenedor no invoca al resolvedor de lo que él mismo emite. |
-| `TimelineSimulator` · `RngProvider` | **Activo** — generación de procs unificada (`expectedProcEvents` → `effectOfDamageType` → `applyProc`); `StatusEngine` **eliminado** (ver Nota C2) |
+| `TimelineSimulator` · `RngProvider` | **Activo** — los estados salen por tirada, proyectil por proyectil (`rollProcs` → `effectOfDamageType` → `applyProc`); `StatusEngine` **eliminado** (ver Nota C2) |
 | `EnemyRepository` · `EntityState` | **Activo**. `EntityState` vive en la **raíz** de `simulate/` (junto a `advance.ts`) y `EnemyRepository` en `enemies/`: la raíz es lo que **no es de ninguna entidad**, `combat/` particiona por proceso y `enemies/` por entidad. `EnemyRepository` es catálogo: **carga y búsqueda**, no compone participantes — la curva-S la orquesta el frame-0 (`ItemRepository.normalizeEnemy`) y `damageReductionFromArmor` (`√3a/100`, provisional `OQ-ENGINE-15`) resuelve el hit. `EntityState` nace de la **entidad resuelta de C1**, así que lo que el escenario compuso encima del enemigo llega al daño. Validado contra el calculador del wiki (`enemy-scaling.test.ts`, contraste #0 del eje enemigo). |
 
 > **El status de C2 usa el modelo unificado de proc:** un contenedor único `Map<StatusEffect, S>` +
@@ -68,24 +68,31 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 >
 > **Nota C2:** los 6 efectos con LEY (bleed/poison/ignite/corrosion/infection/disruption) viven en
 > `EFFECT_BEHAVIORS`; `EntityState.advance` itera cada behavior (decae/expira) y **devuelve** las
-> `Resolucion` emitidas — resolverlas es de `simulate/advance.ts`, no del contenedor. Cada emisión
+> `EmittedDamage` emitidas — resolverlas es de `simulate/advance.ts`, no del contenedor. Cada emisión
 > resuelve por `CombatSimulator.resolveDamageEvent` (mismo camino que un hit directo). Heat
 > sobrevive como su propia fórmula (`ignite`: pool + rampa de armor por tiempo), no como contenedor
 > compartido; Corrosion/Infection/Disruption son behaviors con estado `{count}` + decay (Familia A).
 > **Fuera del behavior-set:** Electricity/Gas (frontera 3, emisión multi-target de daño — cadena/nube; NO recursión de procs, descartada in-game 2026-07-14)
-> y los efectos sin LEY (puncture/impact/cold/… — no-op). Pool②/faction² del tick = **build-debt**
-> (`DC-OQ-ENGINE-13`, gated por poblar el pool②): es contexto que el tick evalúa al emitir. `stacks` de N-timers reales = fidelidad diferida (`OQ-ENGINE-16`). El consumo del
+> y los efectos sin LEY (puncture/impact/cold/… — no-op). El pool② del tick entra por
+> `DamageInstance.emitterFactor` (`DC-OQ-ENGINE-13`), hoy sólo con Roar. `stacks` de N-timers reales = fidelidad diferida (`OQ-ENGINE-16`). El consumo del
 > **objetivo resuelto** en el pipeline de daño (facción × DR × capa) está resuelto: `resolveDamageEvent`/`resolveHit`
 > consumen `targetFactionMult` (matriz③) + `damageReductionFromArmor` (DR), ver
 > `damage-status-model.md §Reconciliación de resolveHit`. **Ojo:** esto es acoplamiento *dentro* de C2
 > (`TimelineSimulator`/`CombatSimulator`). C2 en sí **corre en producción por D2** (el oráculo, vía
 > `computeCombatMetrics`); el que no lo consume es **D1** — `MutatorBridge → SimulationEngine` se queda
 > en C1 (`design/formulas-integration.md §1`, `DC-2`).
-> **Camino de resolución unificado:** `TimelineSimulator.simulateBurst` resuelve el hit directo vía
-> `CombatSimulator.simulateAttack` (mismo híbrido atómico/bulk que un ataque suelto). Consecuencia: con
+> **Camino de resolución unificado:** `CombatSimulator.emitHits` emite un golpe por proyectil y
+> `TimelineSimulator` lo resuelve, aplica sus estados y hace nacer sus derivados antes de pasar al siguiente
+> (`design/damage-flow-model.md` §Qué hace nacer un golpe). Consecuencia: con
 > multishot ≤ `HYBRID_THRESHOLD` (casi toda arma real) el modo es **atómico → timeline estocástico**,
 > reproducible por el `RngProvider` inyectado (seed fijo). `simulateBurst` sigue **sin call-sites**
 > (latente); quien lo cablee (oráculo CLI → C2) debe seedear el `rng` para salida determinista.
+>
+> **La semilla es parte de la entrada.** `computeCombatMetrics` la recibe: misma entrada, mismo
+> resultado. `vs_target` es **una** corrida, no un promedio.
+>
+> **El daño total incluye los ticks** y sale separado en `damage_by_source` (clase
+> `hit`/`derived`/`tick`, emisor, regla y tipo). Un tick cuenta cuando pega: si el objetivo muere antes, los que faltaban no suman.
 
 ### Salida de C — el "clic" (`engine/output/`)
 
@@ -107,6 +114,7 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 |---|---|
 | `contracts.ts` | **Activo** — cortes/DTOs. |
 | `primitives.ts` | **Activo** — `AttributeNode`, `Modifier`, ids. **`GameLaws` retirado** (§17): los seis parámetros de status viven con su fórmula en `formulas/status/stack-debuff.ts`. |
+| `hit-rules.ts` | **Activo** — qué hace nacer un golpe: suceso → regla → producto. Lo cuelga de cada arma `resolve/hydration/hit-rules.ts`, después de resolver, y lo consume `simulate/combat/derived-hits.ts`. Casos: Toxic Lash, Xata's Whisper, Melee Duplicate. |
 | `damage-logic.ts` · `damage-multipliers.ts` · `mod-overrides.ts` · `index.ts` (barrel) | **Activo** |
 | `unit-class.ts` | **Activo** — la **clase de unidad** como llave de las leyes físicas, separada de `routes` (que queda sólo para ruteo de modifiers; `arch-decisions §18`). La llave es el `channel`, sin campo nuevo. **No expone una constante "lado jugador"**: el compañero comparte vitales y gate con el Tenno y no comparte el DR — las tres agrupaciones difieren y eso queda visible. |
 | `layers.ts` | **Activo** — la pila defensiva (`overguard → overshield → shield → health`) y **la tabla de quién la atraviesa, que es de la capa y no del daño**. Declara la LEY; de las cuatro, la única sin ningún origen construido es `overshield` (el Overguard ganó el suyo con #38, camino Eximus — los otros dos que la fuente nombra siguen sin construir). ⚠️ Su tabla tiene **un eje donde la realidad tiene una pregunta**: `Toxin vs shields` no discrimina por clase pero `Overguard vs status` sí (jugador los niega, enemigo los recibe) — ver `time-model.md §8`. |
@@ -245,23 +253,15 @@ cuarta cosa que el suceso congela, junto a magnitud, duración y cap.
 **Tripwire ejecutable:** `__tests__/status/heat-armor-ramp.test.ts` — 3 `it.fails` con los targets de la
 fuente.
 
-### `GAMEPLAY_MULT_FACTION_DAMAGE` — consumo C2 incompleto (pool② en DoT ticks)
+### `GAMEPLAY_MULT_FACTION_DAMAGE` — falta la facción de los mods
 
 El token está **mapeado** (`UPGRADE_MAP`: `op: ADD, toPercent: true`); 42 mods Bane/Expel/Cleanse/Smite lo
-llevan. Falta: (1) `target.faction` **estructurado** en los mods (hoy solo en el `label` → `OQ-DATA-5`) y
-(2) el consumo en C2 como multiplicador por facción. Vocabulario destino: [`../../semantic/factions.md`](../../semantic/factions.md).
+llevan. Falta `target.faction` **estructurado** en los mods (hoy solo en el `label` → `OQ-DATA-5`). Vocabulario destino: [`../../semantic/factions.md`](../../semantic/factions.md).
 
-El tick lo computan hoy los `EffectBehavior` resueltos vía `resolveDamageEvent` — todo **menos** el
-`(1+Σpool②)²`. La fórmula objetivo sigue firme: `tick = coef × modded_base × (1+status_damage) ×
-matriz(elem, facción) × (1+Σpool②)²` (no-True) / con `[bypass ③]` (True). El pendiente **steady-state**
-(ambos buffs activos, que es toda la data medida) es un build **decidido** (`DC-OQ-ENGINE-13`), gated por
-que **el DoT lea el pool②** — hoy `dotModdedBase` solo lee `WEAPON_ADD_DAMAGE`, no la facción. El pool②
-ya tiene su primer miembro **para el HIT** (Roar, wired vía `AbilityRepository`), pero **no alimenta
-el DoT**; la facción por mods sigue diferida (shim C2·F, RED). **NO** por
-`OQ-ENGINE-20`, que hoy pregunta otra cosa (dónde cae la frontera de congelación). El transitorio —qué
-pasa cuando el buff cae a mitad del DoT— no es pregunta: el pool② es **contexto que el tick evalúa al
-emitir**, así que cae entero. Lo que falta construir es esa evaluación: el `HitContext` hoy sólo carga
-`moddedBase` + status/element.
+**El tick ya lo cobra:** `DamageInstance.emitterFactor` entra una vez por nacimiento, así que Roar da
+`(1+Σpool②)²` en el DoT de un golpe. Lo que queda es de tiempo: el factor se fija al salir el golpe, y un buff que
+cae a mitad del DoT debería dejar de contar en los ticks que faltan. Necesita ventanas, que la simulación no
+tiene.
 
 **Vínculo:** `design/damage-status-model.md §Evidencia` + `§Reconciliación de resolveHit`,
 `governance/closed-decisions.md#DC-OQ-ENGINE-13` (confirma que el double-dip es del pool②, no de

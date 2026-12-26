@@ -127,6 +127,7 @@ Citar la fuente en un `//`.
 |---|---|---|
 | `<split:tipo=parte,…/>` | `damage_split` | `<split:slash=1/3,impact=1/3,puncture=1/3/>` |
 | `<status:N/>` | `status_chance` (0 a 1) | `<status:0.1/>` |
+| `<extra-hit:estado,melee=N/>` | `extra_hit`: el stat es una parte de cada golpe del arma y pega como un golpe nuevo. `estado` es `guaranteed` o `weapon` (la chance del arma); `melee` es opcional | `<extra-hit:guaranteed,melee=2/>` |
 
 ---
 

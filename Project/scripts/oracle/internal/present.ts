@@ -135,6 +135,9 @@ function textMetrics(r: MetricsResult): void {
   console.log(`    ttk            : ${kills ? vt.ttk!.toFixed(2) + ' s' : '— (no muere en la ventana)'}`);
   console.log(`    shots_to_kill  : ${vt.shots_to_kill ?? '—'}`);
   console.log(`    total_damage   : ${vt.total_damage.toFixed(0)}`);
+  for (const s of vt.damage_by_source) {
+    console.log(`      ${s.kind} · ${s.type} · ${s.source ?? 'varios emisores'}${s.rule ? ` · ${s.rule}` : ''}: ${s.damage.toFixed(0)}`);
+  }
   console.log(`    effective_dps  : ${vt.effective_dps.toFixed(1)}  (${kills ? 'total/ttk — hasta matar' : 'total/dur — sostenido'})`);
 }
 

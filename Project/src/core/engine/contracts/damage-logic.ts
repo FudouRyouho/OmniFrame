@@ -131,7 +131,7 @@ export const ABILITY_ELIGIBLE_POOLS = ['GAMEPLAY_MULT_FACTION_DAMAGE'] as const;
 /**
  * SSoT de RESOLUCIÓN por tipo de daño: cómo un tipo resuelve contra las capas del objetivo.
  * La lee `CombatSimulator.resolveDamageEvent`. La emisión (hit o tick de DoT) declara CON QUÉ tipo
- * resuelve (`Resolucion.as`) y core deriva las reglas de acá — sin ambigüedad: el hit directo de
+ * resuelve (`EmittedDamage.as`) y core deriva las reglas de acá — sin ambigüedad: el hit directo de
  * Slash resuelve como `slash` (paga DR), el tick de bleed emite como `true` (bypass). Por eso
  * `bypassesArmorAndMatrix` SÍ puede vivir acá keyeado por `true` (antes era un opt de instancia
  * porque el tipo de origen —slash— no bastaba para distinguir). Ver `status-effects.md §Bleed`.

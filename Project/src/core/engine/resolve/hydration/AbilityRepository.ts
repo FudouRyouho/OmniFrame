@@ -32,6 +32,8 @@ import { resolveUpgradeEntry } from "@shared/types/modifier";
 import { resolveChannelEntities, resolveFamilyEntities } from "./channel-routing";
 import { makeInstance, type DamageInstance } from "../../simulate/combat/damage-instance";
 import { resolveDamageTypeTag, type DamageType } from "@shared/types";
+import type { ExtraHit } from "@shared/types/ability";
+import type { HitRule } from "../../contracts/hit-rules";
 import { hasAbilityCritException, calculateGyreCrit } from "../../formulas/ability/ability-crit";
 import { emitterLawDeviations } from "../../contracts/law-params";
 import { ABILITY_ELIGIBLE_POOLS, isCombinedDamageToken } from "../../contracts/damage-logic";
@@ -71,6 +73,7 @@ type AbilityStatRaw = {
   upgrade_type?: string | string[];
   damage_split?: Partial<Record<DamageType, number>>;
   status_chance?: number;
+  extra_hit?: ExtraHit;
 };
 
 /**
@@ -243,6 +246,40 @@ export class AbilityRepository {
   }
 
   /**
+   * EL TERCER VERBO — **el golpe del arma hace nacer otro**. La regla nace ya escalada, así que se pide
+   * con las entidades resueltas. Alcanza a las armas de quien castea: la del compañero tiene otro dueño.
+   */
+  public static getHitRules(
+    abilityId: string, sourceId: EntityId, entities: SimulationEntity[],
+  ): { target: EntityId; rule: HitRule }[] {
+    const stats = (this.index.get(abilityId)?.groups ?? []).flatMap((group) => group.stats ?? []);
+    const caster = entities.find((e) => e.id === sourceId);
+    const weapons = entities.filter((e) => e.routes?.includes('weapon') && e.owner === caster?.owner);
+
+    return stats.flatMap((stat) => {
+      const spec = stat.extra_hit;
+      if (!spec) return [];
+      const type = resolveDamageTypeTag(stat.label?.match(/<(DT_[A-Z]+)>/)?.[1] ?? '');
+      if (!type || typeof stat.base_value !== 'number') {
+        console.warn(`[Hydration] Golpe derivado sin tipo o sin valor único: ${abilityId} — "${stat.label}", stat omitido`);
+        return [];
+      }
+      const share = (stat.base_value / 100) * (stat.upgrade_by ? resolveAbilityStrength(sourceId, entities) : 1);
+      return weapons.map((weapon) => ({
+        target: weapon.id,
+        rule: {
+          id: `Ability:${abilityId}`,
+          chance: 1,
+          product: {
+            kind: 'share' as const, type, status: spec.status,
+            share: share * (weapon.routes?.includes('melee') ? spec.melee ?? 1 : 1),
+          },
+        },
+      }));
+    });
+  }
+
+  /**
    * EL SEGUNDO VERBO — **emite-instancia** (`arch-decisions §15`, Fase 3).
    *
    * ⚠️ **Devuelve una LISTA, y ése es el hallazgo del pase.** El primer diseño devolvía una instancia
@@ -318,6 +355,7 @@ export class AbilityRepository {
 
     for (const group of entry.groups) {
       for (const stat of group.stats ?? []) {
+        if (stat.extra_hit) continue;   // no se emite sola: nace de cada golpe del arma (`getHitRules`)
         const label = stat.label ?? '';
         const tags = label.match(/<DT_[A-Z*]+>/g);
         if (!tags) {

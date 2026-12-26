@@ -40,10 +40,10 @@ function group(id: string): Group | undefined {
 }
 
 beforeAll(() => {
-  // `tsx` vía npx: mismo camino que `npm run parse:ability`. `spawnSync` y no `execFileSync`
-  // porque hacen falta LAS DOS puntas: stdout es el JSON parseado y stderr son los warn, que son
-  // la otra mitad del fix — sin ellos la pérdida seguiría siendo silenciosa.
-  const run = spawnSync('npx', ['tsx', SCRIPT, FIXTURE], {
+  // `tsx` como cargador de Node y no vía npx: Windows no puede lanzar `npx` sin una shell.
+  // `spawnSync` y no `execFileSync` porque hacen falta LAS DOS puntas: stdout es el JSON parseado y
+  // stderr son los warn, que son la otra mitad del fix — sin ellos la pérdida seguiría siendo silenciosa.
+  const run = spawnSync(process.execPath, ['--import', 'tsx', SCRIPT, FIXTURE], {
     cwd: path.resolve(__dirname, '../..'),
     encoding: 'utf-8',
   })
@@ -154,5 +154,17 @@ describe('parseStat — split and status annotations (#6)', () => {
       damage_split: { slash: 0.25, impact: 0.75 },
       status_chance: 0.1,
     }])
+  })
+})
+
+describe('parseStat — extra hit annotation (#199)', () => {
+  it('reads who decides its status and the melee multiplier', () => {
+    expect(baseStats('/Lotus/Powersuits/PowersuitAbilities/FixtureExtraHitAbility')).toEqual([
+      {
+        label: 'Extra Damage: <DT_TOXIN> |val1|%', base_value: 30, upgrade_by: 'AVATAR_ABILITY_STRENGTH',
+        extra_hit: { status: 'guaranteed', melee: 2 },
+      },
+      { label: 'Extra Damage: <DT_VOID> |val1|%', base_value: 26, extra_hit: { status: 'weapon' } },
+    ])
   })
 })

@@ -43,6 +43,7 @@
 export const WEAPON_DAMAGE_ABILITIES: readonly string[] = [
   "/Lotus/Powersuits/PowersuitAbilities/GlaiveAbility",              // Ash — Shuriken
   "/Lotus/Powersuits/PowersuitAbilities/PacifistDisarmAbility",      // Baruuk — Desolate Hands
+  "/Lotus/Powersuits/PowersuitAbilities/BryskoCardsAbility",         // Brysko — Deadman's Hand
   "/Lotus/Powersuits/PowersuitAbilities/DragonBreathAbility",        // Chroma — Spectral Scream (+ Afterburn)
   "/Lotus/Powersuits/PowersuitAbilities/FireBallAbility",            // Ember — Fireball
   "/Lotus/Powersuits/PowersuitAbilities/RadialJavelinAbility",       // Excalibur — Radial Javelin
@@ -62,6 +63,9 @@ export const WEAPON_DAMAGE_ABILITIES: readonly string[] = [
   "/Lotus/Powersuits/PowersuitAbilities/HopliteImpaleAbility",       // Styanax — Axios Javelin
   "/Lotus/Powersuits/PowersuitAbilities/HopliteArmyAbility",         // Styanax — Final Stand
   "/Lotus/Powersuits/PowersuitAbilities/TempleShredAbility",         // Temple — Pyrotechnics
+  // Dante — la fuente lista a Noctua Swarm, un augment de Noctua. No se declara: la única clave del
+  // catálogo es la de Noctua, un arma exaltada, y la marca le caería al arma entera.
+  //
   // Uriel — el círculo de fuego que Gulphagor deja al hacer latch. ⚠️ La correspondencia NO es 1:1:
   // la fuente lista el **campo**, y la habilidad del catálogo es la que invoca a la criatura. Entra
   // igual porque la elegibilidad es del warframe y la fuente lo dice sin ambigüedad — *"buffs must be

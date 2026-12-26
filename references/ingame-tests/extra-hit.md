@@ -9,6 +9,7 @@
 > en Toxic Lash y tres en su tick. Extiende [`damage-buckets.md`](damage-buckets.md) Test 7, que lo había
 > medido sin Extra Hit (una vez en el golpe, dos en el tick).
 > **Abierto:** contra Scaldra, Toxic Lash rinde el doble que la fórmula, y contra Infestation y Grineer no (Tests 3 a 6) → [`pending.md`](pending.md) §P-11.
+> Pasa también con Melee Influence ([`melee-influence.md`](melee-influence.md) Test 1), con los mismos dos factores.
 
 Fórmula bajo prueba, con `fuerza` = Ability Strength y `emisor` = `1 + Roar`:
 

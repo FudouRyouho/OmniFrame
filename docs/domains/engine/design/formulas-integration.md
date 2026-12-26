@@ -4,7 +4,7 @@ Rol: "Estado e integración de formulas/ como SSoT matemático del engine"
 Impacto_ID: "E-Formulas"
 Fidelidad_Fisica: "Project/src/core/engine/formulas/"
 Fecha_de_creacion: "2026-05-27"
-Fecha_de_actualizacion: "2026-08-20"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/simulation-architecture.md"
   - "docs/domains/engine/engine-audit.md"
@@ -91,11 +91,12 @@ El caso CO —inline vs. `weapon-condition-overload.ts`— **no** es duplicació
 
 **Reconciliación — `chance × peso` unificado sobre `expectedProcEvents`.** El "3×" era
 1 canónica + 1 muerta + 1 inline:
-- `status/proc-population.ts::expectedProcEvents` = la **ley única** (usa `procWeightByType`), ya wired
-  vía `TimelineSimulator`.
+- `status/proc-population.ts::expectedProcEvents` = la **ley única del esperado** (usa `procWeightByType`). La
+  corrida usa `rollProcs`, del mismo archivo y con el mismo peso por tipo (`damage-status-model.md` §Las
+  tres formas de definir la aplicación).
 - `CombatCalculator.project` **reconciliado**: el loop inline (`status_map[id] = chance × dmg/total`,
   keyed por token) se reemplazó por `expectedProcEvents(instance.damageByType, instance.statusChance, 0)`
-  — ahora ambos proyectores consumen la misma ley, alimentada por la Instancia (seam C1→C2). **Fix de
+  — alimentada por la Instancia (seam C1→C2). **Fix de
   paso:** el inline dividía por `total_base_damage` (falloff-scaled) con numeradores crudos → los pesos
   sumaban >1 a `falloff<1`; la ley los deriva de `damageByType` crudo (falloff-independiente, correcto —
   el falloff escala daño, no la chance de proc). `status_map` pasa a keyed por `DamageType`; sin
@@ -138,9 +139,9 @@ El caso CO —inline vs. `weapon-condition-overload.ts`— **no** es duplicació
 | `status/dot-tick.ts` | `dotTickValue`, valor de un tick DoT (Familia C, parte no-faction/no-timeline) | `DotType` (⊂ `DamageType`, sin disolver — deuda G2) | ✅ **wired** vía `behaviors` (bleed/poison/ignite computan `tickValue`); `StatusEngine.projectHeatTick` **eliminado** con el rediseño |
 | `status/dot-base-scaling.ts` | `scaleDotBase` — `modded_base` del DoT = innato × factor Serration (evita el double-count del compuesto) | `DamageType` | ✅ consumido por `deriveInstance` (seam C1→C2; fix `dot_scaling` validado in-game) |
 | `status/dot-timeline.ts` | `tickTimes` — usado por el `advance` de los DoT behaviors; `pulseTotal`/`damageInWindow` aún sin consumidor de producción | `DotPulse` | ✅ **wired** — `behaviors.makeDotBehavior` (bleed/poison) usa `tickTimes` en su `advance`; Electricity/Gas fuera a propósito (frontera 3) |
-| `status/proc-population.ts` | `expectedProcEvents` — generador de eventos esperados (Población/RNG) | `ProcEvent`/`DamageType` | ✅ **wired** ← `TimelineSimulator` + **`CombatCalculator.project`** (la ley única de `chance×peso`); overlap con `weapon-status.ts` **reconciliado** (ver §2) |
+| `status/proc-population.ts` | `expectedProcEvents` — estados esperados · `rollProcs` — los de una corrida | `ProcEvent`/`DamageType` | ✅ **wired** ← **`CombatCalculator.project`** (esperado) y `TimelineSimulator` (corrida); overlap con `weapon-status.ts` **reconciliado** (ver §2) |
 | `status/dot-population.ts` | `dotPulseFromProcEvent` — glue `ProcEvent → DotPulse` pre-escalado | `DotPulse` | ⚠️ **sin llamador de producción, pero es el que sobrevive** (deuda G3): `behaviors.makeDotBehavior` construye el **mismo** pulso inline —`(t, amount)` donde éste lee `(event.timestamp, event.expected)`—, así que la copia es el inline. El colapso pide **generalizar la firma**: `ProcEvent` entero exige más de lo que el constructor usa (`type` viaja sin leerse) |
-| `status/effect-behavior.ts` | `EffectBehavior<S>` (interfaz del modelo unificado) + `HitContext`/`Resolucion`/`ResolutionModifier`/`Layer` | `StatusEffect`/`DamageType` | ✅ **wired** — contrato consumido por `behaviors` + `EntityState` (rediseño) |
+| `status/effect-behavior.ts` | `EffectBehavior<S>` (interfaz del modelo unificado) + `HitContext`/`EmittedDamage`/`ResolutionModifier`/`Layer` | `StatusEffect`/`DamageType` | ✅ **wired** — contrato consumido por `behaviors` + `EntityState` (rediseño) |
 | `status/behaviors.ts` | fórmulas-estrategia por efecto + registro `EFFECT_BEHAVIORS` (reusa `dot-tick`/`dot-timeline`/`stack-debuff`) | `StatusEffect`/`DamageType` | ✅ **wired** ← `EntityState` itera (los 6 efectos con LEY) |
 | `enemy/enemy-scaling.ts` | `scaleHealth`, `scaleArmor`, `scaleMult` + coefs curva-S | agnóstico (`faction: string`) | ✅ consumido por `ItemRepository.normalizeEnemy` (el orquestador del frame-0); **movido de `EnemyRepository` (P1)** |
 | `enemy/armor-mitigation.ts` | `damageReductionFromArmor` (√3a/100) | agnóstico | ✅ consumido por `resolveHit` (checkpoint 2 de la reconciliación) y por la lente `enemy` del oráculo; ⚠️ **migrar a scope `entity/`** con 2º consumidor DR (player/companion) — ver §7 |

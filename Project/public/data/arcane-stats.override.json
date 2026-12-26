@@ -2807,6 +2807,7 @@
           }
         ],
         "condition": "on_base_critical_hit",
+        "repeats_hit": { "crit_tier": 1 },
         "notes": [
           "engine:note — ability-like (puerta 2): 'strike a second time' = instancia de daño INDEPENDIENTE (no copia idéntica). El segundo golpe re-rolllea: status chance, tier de crit (puede ser no-crit, yellow, o orange), y aplica fuerzas de status del arma. proc:|val1|%.",
           "engine:note — 'Base Critical Hit' = yellow crits únicamente (tier 1). NO activa en orange (tier 2) ni red crits (tier 3). Funciona con AoE attacks (slam, Exodia Contagion). Bugs conocidos con Toxic Lash y Xata's Whisper (duplica esas habilidades en vez del golpe original)."

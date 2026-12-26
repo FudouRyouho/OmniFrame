@@ -4,7 +4,7 @@ Rol: "Registrar decisiones de arquitectura cerradas que no deben reabrirse sin e
 Impacto_ID: "G-ADL-Closed"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: ""
-Fecha_de_actualizacion: "2026-12-24"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Decisiones Cerradas de Arquitectura
@@ -304,12 +304,11 @@ habilidad, aditivos entre sí). Evidencia: Expel (mod) y Roar (buff) cada uno do
 juntos dan `(1+Expel+Roar)²`, no `(1+Expel)²×(1+Roar)²`. La matriz ③ del target (vulnerabilidad por
 facción×elemento) es un mecanismo **aparte** y single-dipea — no se confunde con el bucket.
 
-**Lo que NO cierra esta decisión:** el **consumo** en código (pool② + matriz③ en el tick de DoT,
-`StatusEngine`) sigue sin implementar — es deuda de implementación, no pregunta abierta. Ver
-`status.md §Deudas` y `damage-status-model.md §Reconciliación de resolveHit`.
+**Lo que NO cierra esta decisión:** la facción de los **mods**, que todavía no llega al pool ②. Roar ya
+entra en el tick por `DamageInstance.emitterFactor` (`damage-status-model.md §Reconciliación de resolveHit`).
 
 **Ref:** `damage-status-model.md §Evidencia` (test in-game 2026-07-08); `simulation-architecture.md §2.0`
-(pool②/matriz③); `status.md §Deudas` (`GAMEPLAY_MULT_FACTION_DAMAGE`, consumo pendiente).
+(pool②/matriz③); `status.md §Deudas` (`GAMEPLAY_MULT_FACTION_DAMAGE`).
 
 ---
 
@@ -362,6 +361,9 @@ El contrato vive en `@core/engine/output/combat-metrics.ts`, **separado del prod
 **Residual (diferido, no reabre):** el rename de **`ViewModelContract`** (el cut C→D **display-only/C1**, misnomer leve — no hay ViewModel) sigue sin hacerse. Es un contrato **separado** de `CombatMetrics` (aquél = stats de la hoja del arsenal; éste = métricas de combate C2), de bajo valor. Se renombra si alguien toca esa ruta; no gatea nada.
 
 **Condición para reabrir:** ninguna para el contrato de métricas — el catálogo crece aditivo sin reabrir esta decisión.
+**Ampliado:** `total_damage` incluye los ticks de los estados y sale separado en `damage_by_source`; la
+semilla de la corrida es un parámetro de `computeCombatMetrics`.
+
 **Ref:** `output/combat-metrics.ts` (contrato), `CombatCalculator`/`TimelineSimulator` (productores), `scripts/oracle/oracle.ts` (consumidor D2); `DC-OQ-ENGINE-10` (E descartada), `OQ-DATA-10` (borde de salida display, par vecino).
 
 ---
@@ -443,7 +445,7 @@ D2), `#41` (el drift que sostenía el encuadre falso), Issues #11/#12/#17/#18/#3
 mitigación por capa. Contrato `CritModifier { critChanceAdd?, critMultAdd? }` +
 `EffectBehavior.critModifier?` (`effect-behavior.ts`), consumido en el stage del **hit** (no de la
 mitigación, a propósito). `EntityState.getCritBonuses(t)` suma los aportes —espejo de
-`getEffectiveArmor`— y `CombatSimulator.simulateAttack` lo lee **LIVE**, sumándolo a
+`getEffectiveArmor`— y `CombatSimulator.emitHits` lo lee **LIVE**, sumándolo a
 critChance/critMult antes de resolver el crit (ambos modos, atómico y bulk). Behaviors `weakened`
 (Puncture, +crit chance del atacante) / `freeze` (Cold, +crit mult del atacante) vía
 `stackDebuffValue`, leyes `WEAKENED_CRIT_LAW` (`{first:5,perAdd:5,cap:25}`) / `COLD_CRIT_LAW`

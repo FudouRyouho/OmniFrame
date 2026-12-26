@@ -97,8 +97,8 @@ export function consume(
     at(coordinate: string): NodeProbe {
       const entity = result.entities.find(e => e.id === coordinate);
       if (!entity) {
-        const habia = result.entities.map(e => e.id).join(', ');
-        throw new Error(`consume: coordenada "${coordinate}" no existe en la escena. Participantes: ${habia}`);
+        const present = result.entities.map(e => e.id).join(', ');
+        throw new Error(`consume: coordenada "${coordinate}" no existe en la escena. Participantes: ${present}`);
       }
       return probe(entity);
     },

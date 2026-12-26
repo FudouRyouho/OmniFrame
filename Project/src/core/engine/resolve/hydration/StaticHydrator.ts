@@ -269,7 +269,7 @@ export class StaticHydrator {
     //
     // El motivo se guarda con el modifier porque el mensaje **no es el mismo**: nombra el alcance que
     // faltó, no el nodo — el nodo nunca llegó a estar en juego.
-    const discarded: { m: Modifier; motivo: string }[] = [];
+    const discarded: { m: Modifier; reason: string }[] = [];
     for (const m of modifiers) {
       if (!m.target_channel) {
         // ── Cruce de bando ──────────────────────────────────────────────────────────────
@@ -291,7 +291,7 @@ export class StaticHydrator {
         if (m.target_attribute.startsWith('ENEMY_')) {
           const targets = resolveFamilyEntities('ENEMY', entities);
           if (targets.length === 0) {
-            discarded.push({ m, motivo: 'no hay participante hostil declarado' });
+            discarded.push({ m, reason: 'no hay participante hostil declarado' });
             continue;
           }
           for (const id of targets) {
@@ -321,7 +321,7 @@ export class StaticHydrator {
         if (holder?.domain === 'weapon' && m.target_attribute.startsWith('AVATAR_')) {
           const targets = resolveFamilyEntities('AVATAR', entities);
           if (targets.length === 0) {
-            discarded.push({ m, motivo: 'no hay avatar al que subir' });
+            discarded.push({ m, reason: 'no hay avatar al que subir' });
             continue;
           }
           for (const id of targets) routed.push({ ...m, target_entity: id });
@@ -359,7 +359,7 @@ export class StaticHydrator {
           const targets = resolveFamilyEntities(family, entities)
             .filter(id => entityById.get(id)?.owner === holder.owner);
           if (targets.length === 0) {
-            discarded.push({ m, motivo: `el portador no tiene armas propias que reciban \`${family}\`` });
+            discarded.push({ m, reason: `el portador no tiene armas propias que reciban \`${family}\`` });
             continue;
           }
           for (const id of targets) {
@@ -372,7 +372,7 @@ export class StaticHydrator {
       }
       const targetIds = resolveChannelEntities(m.target_channel, entities);
       if (targetIds.length === 0) {
-        discarded.push({ m, motivo: `el canal \`${m.target_channel}\` no tiene participante` });
+        discarded.push({ m, reason: `el canal \`${m.target_channel}\` no tiene participante` });
         continue;
       }
       for (const id of targetIds) {
@@ -390,10 +390,10 @@ export class StaticHydrator {
     // rutear. El mensaje nombra el alcance que faltó, no el nodo, porque el nodo nunca estuvo en
     // juego. Agrupado por motivo: cuatro caminos distintos terminan acá y confundirlos al leer sería
     // volver al estado que esto arregla.
-    for (const motivo of new Set(discarded.map(d => d.motivo))) {
-      const sources = new Set(discarded.filter(d => d.motivo === motivo).map(d => d.m.source_id ?? d.m.id));
+    for (const reason of new Set(discarded.map(d => d.reason))) {
+      const sources = new Set(discarded.filter(d => d.reason === reason).map(d => d.m.source_id ?? d.m.id));
       console.warn(
-        `[Hydration] Alcance sin destino: ${motivo} — ` +
+        `[Hydration] Alcance sin destino: ${reason} — ` +
         `${sources.size} modifier(s) descartado(s): ${[...sources].join(', ')}`,
       );
     }

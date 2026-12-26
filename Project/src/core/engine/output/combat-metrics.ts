@@ -17,6 +17,8 @@
  * no lo posee.
  */
 import type { SimulationEntity, SimulationContext } from '../contracts';
+import type { DamageShare } from '../contracts/damage-ledger';
+import { RngProvider } from '../simulate/combat/RngProvider';
 import { CombatCalculator } from '../simulate/combat/CombatCalculator';
 import { TimelineSimulator } from '../simulate/combat/TimelineSimulator';
 
@@ -40,8 +42,10 @@ export interface VsTargetMetrics {
   ttk: number | null;
   /** Disparos efectuados hasta detectar la muerte. `null` = no muere en la ventana. */
   shots_to_kill: number | null;
-  /** Daño total realizado (corta al morir, o a fin de ventana si no muere). */
+  /** Daño total realizado, golpes y ticks (corta al morir, o a fin de ventana si no muere). */
   total_damage: number;
+  /** El mismo total, separado por clase, emisor y tipo. */
+  damage_by_source: DamageShare[];
   /** DPS efectivo: `total_damage / ttk` cuando mata (hasta matar); `/ dur` cuando no mata (sostenido en la ventana). */
   effective_dps: number;
 }
@@ -55,15 +59,18 @@ export interface CombatMetrics {
 /**
  * Ensambla el `CombatMetrics` corriendo los dos actos del motor contra un enemigo escalado.
  * `effective_dps` se DERIVA acá (en C), no en el consumidor — es dato que D consume, no computa.
+ *
+ * `vs_target` es UNA corrida, y `seed` la elige: misma entrada, mismo resultado.
  */
 export function computeCombatMetrics(
   weapon: SimulationEntity,
   target: SimulationEntity,
   context: SimulationContext,
   duration: number,
+  seed?: number,
 ): CombatMetrics {
   const target_agnostic = CombatCalculator.project(weapon, context);
-  const run = TimelineSimulator.simulateBurst(weapon, target, duration, duration, context);
+  const run = TimelineSimulator.simulateBurst(weapon, target, duration, duration, context, new RngProvider(seed));
 
   const effective_dps =
     run.ttk !== null && run.ttk > 0
@@ -78,6 +85,7 @@ export function computeCombatMetrics(
       ttk: run.ttk,
       shots_to_kill: run.shots_to_kill,
       total_damage: run.total_damage,
+      damage_by_source: run.damage_by_source,
       effective_dps,
     },
   };

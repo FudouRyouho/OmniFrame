@@ -2,13 +2,13 @@
  * Crit-buff-por-stack (`DC-OQ-ENGINE-12`): el target debilitado sube el crit del ATACANTE.
  *   - Weakened (Puncture) → +crit chance (%): +5×n, cap +25 a 5 stacks.
  *   - Freeze (Cold)       → +crit damage (×): +0.1+0.05(n−1), cap +0.5.
- * Verifica la LEY (getCritBonuses) + que `simulateAttack` LEE el bonus (el gancho).
+ * Verifica la LEY (getCritBonuses) + que `emitHits` LEE el bonus (el gancho).
  */
 import { loadEngineData } from '../bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { describe, it, expect } from 'vitest';
 import { consume } from '../output/consume';
-import { deriveInstance } from '../simulate/combat/damage-instance';
+import { deriveInstance, type DamageInstance } from '../simulate/combat/damage-instance';
 import { CombatSimulator } from '../simulate/combat/CombatSimulator';
 import { EntityState } from '../simulate/EntityState';
 import { hostileEntity } from './hostile-entity';
@@ -19,6 +19,9 @@ import type { HitContext } from '../formulas/status/effect-behavior';
 await loadEngineData(new NodeAdapter());
 
 const DUMMY_HIT: HitContext = { moddedBase: 0, statusDamageBonusPct: 0, elementBonusPct: {} };
+/** El daño de un disparo entero, sin que sus golpes dejen nada en el enemigo. */
+const shotDamage = (inst: DamageInstance, state: EntityState) =>
+  [...CombatSimulator.emitHits(inst, state)].reduce((n, hit) => n + CombatSimulator.resolveHit(hit.damage, state).total_damage, 0);
 const freshState = () => new EntityState(hostileEntity('Arid Butcher', 100));
 
 describe('getCritBonuses — LEY de crit-buff por stack (DC-OQ-ENGINE-12)', () => {
@@ -49,7 +52,7 @@ describe('getCritBonuses — LEY de crit-buff por stack (DC-OQ-ENGINE-12)', () =
   });
 });
 
-describe('simulateAttack LEE el bonus de crit del target (el gancho)', () => {
+describe('emitHits LEE el bonus de crit del target (el gancho)', () => {
   // Modo bulk (multishot > HYBRID_THRESHOLD) → avgCrit determinista, sin RNG.
   const bulkInstance = (critChance: number, critMult: number) => {
     const base = deriveInstance(
@@ -60,17 +63,17 @@ describe('simulateAttack LEE el bonus de crit del target (el gancho)', () => {
 
   it('Weakened (más crit chance) sube el daño esperado del hit', () => {
     const inst = bulkInstance(30, 2.0);
-    const clean = CombatSimulator.simulateAttack(inst, freshState(), 0).total_damage;
+    const clean = shotDamage(inst, freshState());
     const weakened = freshState(); weakened.applyProc('weakened', DUMMY_HIT, 5, 0); // +25% chance
-    const buffed = CombatSimulator.simulateAttack(inst, weakened, 0).total_damage;
+    const buffed = shotDamage(inst, weakened);
     expect(buffed).toBeGreaterThan(clean);
   });
 
   it('Freeze (más crit damage) sube el daño esperado del hit', () => {
     const inst = bulkInstance(30, 2.0);
-    const clean = CombatSimulator.simulateAttack(inst, freshState(), 0).total_damage;
+    const clean = shotDamage(inst, freshState());
     const frozen = freshState(); frozen.applyProc('freeze', DUMMY_HIT, 9, 0); // +0.5× mult
-    const buffed = CombatSimulator.simulateAttack(inst, frozen, 0).total_damage;
+    const buffed = shotDamage(inst, frozen);
     expect(buffed).toBeGreaterThan(clean);
   });
 

@@ -101,6 +101,7 @@ export function abilityInstance(spec: AbilityInstanceSpec): DamageInstance {
     damageByType: spec.damageByType,
     moddedBase,
     dotModdedBase: moddedBase,
+    emitterFactor: 1,
     ownElementBonusPct: {},
     critChance: spec.critChance ?? 0,
     critMult: spec.critMult ?? 1,

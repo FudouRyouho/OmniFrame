@@ -16,6 +16,7 @@
  */
 import type { SimulationEntity } from "../../contracts";
 import { isWeaponDamageToken, damageTypeFromToken, damageTokenFromType } from "../../contracts/damage-logic";
+import { globalDamageBucketFactor } from "../../formulas/weapon/stat-accumulator";
 import { scaleDotBase } from "../../formulas/status/dot-base-scaling";
 import { emitterLawDeviations, type EmitterDeviations } from "../../contracts/law-params";
 import { STATUS_DAMAGE_TOKEN, typedStatusDamage } from "../../contracts/status-damage";
@@ -47,6 +48,11 @@ export interface DamageInstance {
   typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   multishot: number;
   /**
+   * El multiplicador final del emisor (facción y Roar): 1,9 con Roar al 90 %. Entra **una vez por cada
+   * nacimiento**: `damageByType` ya lo trae puesto y `dotModdedBase` no.
+   */
+  emitterFactor: number;
+  /**
    * Los **desvíos de ley del emisor** — lo único de esta interfaz que no es output.
    *
    * `arch-decisions §17` lo nombraba como el hueco estructural del cuarto eslabón: la instancia
@@ -75,6 +81,8 @@ export interface InstanceContent {
   typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   /** Default 1. Un emisor sin multishot emite una vez, que no es lo mismo que emitir cero. */
   multishot?: number;
+  /** Default 1: el emisor no multiplica nada. */
+  emitterFactor?: number;
   lawDeviations?: EmitterDeviations;
 }
 
@@ -109,6 +117,7 @@ export function makeInstance(content: InstanceContent): DamageInstance {
     statusChance: content.statusChance ?? 0,
     statusDamageBonusPct: content.statusDamageBonusPct ?? 0,
     multishot: content.multishot ?? 1,
+    emitterFactor: content.emitterFactor ?? 1,
     ...(content.typedStatusDamagePct ? { typedStatusDamagePct: content.typedStatusDamagePct } : {}),
     ...(content.lawDeviations ? { lawDeviations: content.lawDeviations } : {}),
   };
@@ -156,5 +165,6 @@ export function deriveInstance(entity: SimulationEntity): DamageInstance {
     statusChance: (attrs["WEAPON_ADD_STATUS_CHANCE"]?.final || 0) / 100,
     statusDamageBonusPct: attrs[STATUS_DAMAGE_TOKEN]?.final ?? 0,
     multishot: attrs["WEAPON_ADD_MULTISHOT"]?.final || 1.0,
+    emitterFactor: globalDamageBucketFactor(attrs["GAMEPLAY_MULT_FACTION_DAMAGE"]),
   });
 }

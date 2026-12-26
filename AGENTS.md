@@ -65,9 +65,6 @@ El resto (lógica de dominio, formato, metadata, lint) se ejecuta y se reporta q
 
 - **Workspace pnpm:** instalar desde la raíz con `pnpm install --frozen-lockfile` y la versión fijada en `package.json`. `Project/` y `omniframe-items/` comparten el lock; `warframe-items/` queda fuera del workspace y sólo sirve para verificaciones optativas contra upstream.
 - Line endings: estrictamente LF.
-- **Los tests corren en un contenedor limpio; el host corre el tooling sin dependencias.** La regla existe
-  para no instalar *dependencias* en el host, no para prohibir ejecutar ahí: `validate:docs` y
-  `references-layout.mjs` sólo usan Node y se corren en cualquiera de los dos.
 - **Windows sin Docker usa el de otra máquina** por SSH, con `--host` (ver §Verificación). WSL queda
   descartado. Conectarse a un host remoto necesita la autorización del usuario.
 

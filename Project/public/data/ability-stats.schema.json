@@ -74,6 +74,27 @@
         "inverse": {
           "type": "boolean",
           "description": "true si el valor disminuye cuando el stat sube (ej: efficiency reduce drain)."
+        },
+        "damage_split": {
+          "type": "object",
+          "additionalProperties": { "type": "number" },
+          "description": "Parte de base_value que va a cada tipo de daño del label. Suma 1."
+        },
+        "status_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Ausente = la habilidad proquea siempre."
+        },
+        "extra_hit": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "enum": ["guaranteed", "weapon"] },
+            "melee": { "type": "number" }
+          },
+          "description": "El stat es una parte de cada golpe del arma y pega como un golpe nuevo del tipo del label."
         }
       }
     },

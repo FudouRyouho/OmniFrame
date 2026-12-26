@@ -24,6 +24,7 @@ import { populateFromScene, type MoldedIntent } from "../engine/resolve/hydratio
 import { DnaRepository } from "../engine/resolve/hydration/DnaRepository";
 import { SimulationEngine } from "../engine/resolve/SimulationEngine";
 import { StaticHydrator } from "../engine/resolve/hydration/StaticHydrator";
+import { withHitRules } from "../engine/resolve/hydration/hit-rules";
 import { conditionTokens } from "@shared/types/condition";
 
 export interface SimulationResult {
@@ -71,10 +72,10 @@ export class MutatorBridge {
     // Escribirlo de nuevo post-resolve era destructivo: se armaba desde una tabla de canales, así que
     // todo participante que no entrara por el loadout —los del grupo Hostil, que se declaran y no se
     // equipan— recibía `undefined` encima del canal que el espacio ya le había puesto.
-    const resolvedEntities = entities.map(e => ({
+    const resolvedEntities = withHitRules(intents, entities.map(e => ({
       ...e,
       attributes: this.mapCalculatedStats(e, newEngine)
-    }));
+    })));
 
     return { entities: resolvedEntities, engine: newEngine };
   }

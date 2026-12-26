@@ -1,0 +1,51 @@
+{{ArcaneBox}}
+'''Arcane Thermodynamic''' is a [[Warframe]] [[Arcane Enhancement]] that gives {{D|Cold}} and {{D|Heat}} Weapon Damage when collecting [[Energy Orb|Energy]] and [[Health Orb]]s.
+
+==Effect==
+{| class="emodtable"
+! Rank
+! {{D|Cold}}/{{D|Heat}} Weapon Damage Bonus per Orb
+! Maximum Bonus
+|-
+| 0 || 4% || 40%
+|-
+| 1 || 8% || 80%
+|-
+| 2 || 12% || 120%
+|-
+| 3 || 16% || 160%
+|-
+| 4 || 20% || 200%
+|-
+| 5 || 24% || 240%
+|}
+
+{{Acquisition|Awarded for defeating [[The Hokra Brothers]] in [[Steel Path]] missions in the [[Tau System]].}}
+
+==Notes==
+* {{D|Heat}} and {{D|Cold}} bonuses do '''not''' combine with any damage types already present on the weapon, nor do they combine with each other.
+** Bonuses are additive to elemental mods like {{M|Heated Charge}}.
+** As the bonuses are quite large, they will noticeably affect the elemental weighting of most weapon builds, causing inflicted status effects to skew heavily towards being Heat or Cold.
+* Each stack of the buff has its own timer that decays individually. New stacks beyond the maximum will replace the oldest stack.
+** An orb of each type must be consumed every '''2''' seconds (on average) in order maintain maximum stacks of both buffs.
+** As this is often not sustainable, consider instead letting orbs accumulate in an area and only collecting them when bursts of high damage are needed.
+* Allows [[Health Orb]]s and [[Energy Orb]]s to be collected while {{Stat|Health}} and {{Stat|Energy}} are full, even if both buffs are at maximum stacks.
+** Small energy mote pickups from {{Arcane|Emergence Dissipate}} do <u>'''not'''</u> grant {{D|Cold}} bonuses. 
+* [[Universal Orb]]s give a stack of both {{D|Heat}} and {{D|Cold}} bonuses.
+* The elemental buffs from this arcane are [[Universal Weapon Bonuses]], meaning they can apply to certain '''abilities''' that are categorized as "[[Universal Weapon Bonuses#List of Weapon Damage Abilities|weapon damage abilities]]," such as {{A|Jade Stars}} and {{A|Null Star}}.
+** Weapon damage abilities will have their total damage increased, similar to adding elemental mods on weapons. This also changes their elemental weighting, meaning they have a chance to proc Heat or Cold if the ability has more than '''0%''' status chance.
+** Weapon damage abilities with only forced procs and no status chance, such as {{A|Widow's Brood}}, will '''not''' be able to inflict Heat or Cold procs, but will still have their total damage increased.
+* As a universal Heat buff, Thermodynamic also increases the '''Heat status effect damage''' of ALL abilities, not just weapon damage abilities. This status damage increase is proportional to the Heat damage bonus, giving it a maximum of '''+240%'''.
+** This effect is particularly powerful on {{A|Thermal Sunder}}, allowing its damage to escalate even faster on repeated casts. 
+** Warframes like {{WF|Uriel}} and {{WF|Ember}} also make good use of this effect due to their high Heat status output.
+* The buffs apply to (pseudo-)Exalted weapons, allowing them to trigger effects such as {{M|Archon Flow}}, {{Arcane|Arcane Hot Shot}}, and {{Arcane|Arcane Impetus}} without needing to mod for Heat or Cold on the weapon itself.
+
+==Patch History==
+{{Scrollbox/Article|
+{{Ver|45.0.2}}
+*Fixed Arcane Thermodynamic not appearing in the Arcane Management screen or the Codex if unowned.
+
+{{Ver|45}}
+*Introduced.
+}}
+{{ArcaneNav}}

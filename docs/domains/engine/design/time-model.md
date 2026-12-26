@@ -4,7 +4,7 @@ Rol: "Modelo de tiempo del engine — el vocabulario (reloj · línea · ventana
 Impacto_ID: "E-TimeModel"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-08-12"
-Fecha_de_actualizacion: "2026-08-24"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/arch-decisions.md"
   - "docs/domains/engine/design/damage-status-model.md"
@@ -410,7 +410,7 @@ candidato declarado es `Decaying Dragon Key` (cap de 0.33 s) o un build sin escu
 | 6 | **¿Status Duration alarga la vuelta del strip?** | ⚠️ derivado. Power Spike da precedente **a favor**; **falta medición in-game** |
 | 7 | **Los 4 tokens `*_DURATION`** | **medido**: 2 se componen con valor real; `WEAPON_ADD_STATUS_DURATION` no tiene portador en el catálogo (sí 9 en datasets). `DECAY_DURATION = 6.0` sigue constante |
 | 8 | **Cierre conjuntivo** (`until` con varias condiciones) | ✅ **ejecutable en un caso**: el shield gate cierra por tiempo **o** por `replenishShields`, lo que ocurra primero. Sigue sin forma **genérica** — hoy es un `if` dentro del método, no un conjunto de condiciones que un hecho declare |
-| 10 | 🔴 **Las emisiones pierden su instante** | `Resolucion {value, as}` **no lleva `at`**: los ticks de un intervalo se agregan en un evento. Invisible mientras nadie dependía del evento; **el gate es el primero que sí**. Medido: 105.25 → 72.00 → 38.75 según `dt`. `it.fails` en `dt-invariance.test.ts`. No activo (`step = 0.1`) |
+| 10 | 🔴 **Las emisiones pierden su instante** | `EmittedDamage {value, as}` **no lleva `at`**: los ticks de un intervalo se agregan en un evento. Invisible mientras nadie dependía del evento; **el gate es el primero que sí**. Medido: 105.25 → 72.00 → 38.75 según `dt`. `it.fails` en `dt-invariance.test.ts`. No activo (`step = 0.1`) |
 | 9 | **La duración de Ragdoll** | *"variable · auto-kill si dura demasiado"* — **ni la wiki la declara**. Hueco de fuente, no del modelo; su dueño es `crowd-control.md` |
 | 11 | **El weak point bypasea el gate del enemigo** | `shield.md`: *"Apuntar a un weak point **bypasea por completo** el shield gate enemigo"*, y los ataques de área **no** se benefician (*"su instancia de daño se bloquea entera"*), aunque el daño asociado —status, Xata's Whisper— sí pasa. La ley del gate está construida (`ENEMY_GATE_LEAK = 0.05`); **esta excepción no**, y necesita que la Resolución sepa qué parte del cuerpo golpeó — dato que `weakpoints[]` (407 entradas) ya trae **sin consumidor** |
 
@@ -427,6 +427,10 @@ uno y no lleva procedencia. Lo que **no** está refutado —y `arch-decisions §
 **operación de aplicar** reciba los desvíos de ley del emisor: *"el parámetro resuelto es de la
 INSTANCIA, no del receptor. Con dos emisores de cap distinto, el enemigo tiene **un** contador pero el
 cap efectivo difiere por jugador"*. Persistencia ⊥ argumento.
+
+⚠️ **Vale para los contadores, no para lo que emite daño.** Un pulso de DoT sí guarda el golpe que lo puso:
+hereda su daño (`melee-influence.md` Test 5) y el total de la corrida separa los ticks por emisor.
+Detalle en [`damage-status-model.md`](damage-status-model.md) §El tick recuerda qué golpe lo puso.
 
 ✅ **Ese hueco estructural está cerrado del lado del emisor, y la distinción de arriba es lo que lo
 permitió.** La instancia lleva ahora `lawDeviations` además de su *output*, y `applyProc` resuelve el

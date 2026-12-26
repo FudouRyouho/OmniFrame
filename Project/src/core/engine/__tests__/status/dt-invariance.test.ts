@@ -105,7 +105,7 @@ describe('El gate expone que las emisiones pierden su instante', () => {
   /**
    * 🔴 **CONOCIDO-ROTO, y la causa no es el gate.**
    *
-   * `Resolucion { value, as }` **no lleva `at`**: el behavior del DoT suma todos los ticks que caen
+   * `EmittedDamage { value, as }` **no lleva `at`**: el behavior del DoT suma todos los ticks que caen
    * en `[t, t+dt)` en un solo `value`, y `advanceAndResolve` los resuelve como **un evento** en
    * `currentTime`. Los ticks declaran su instante (`DotPulse.firstTick` + `interval`) y la emisión lo
    * tira — que es exactamente lo que este archivo llama *"el reloj es del observador"*.
@@ -124,7 +124,7 @@ describe('El gate expone que las emisiones pierden su instante', () => {
    * casualidad (agrupa de a dos, en fase). **No está activo en producción**: `TimelineSimulator`
    * avanza con `step = 0.1` fijo.
    *
-   * LA CURA es que `Resolucion` lleve su `at` y que cada emisión se resuelva en SU instante, no en el
+   * LA CURA es que `EmittedDamage` lleve su `at` y que cada emisión se resuelva en SU instante, no en el
    * del muestreo. Eso además arregla algo que hoy nadie mide: el armor y los multiplicadores de capa
    * se leen con `currentTime`, así que un tick que ocurrió a mitad del intervalo se resuelve contra
    * el estado del borde.
