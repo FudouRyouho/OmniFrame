@@ -4,9 +4,9 @@
 > Rol: qué buffs alcanzan a "casi toda arma" y a qué habilidades, la clase **Weapon Damage Ability**, y la tabla de habilidades afectadas con sus stats de emisión
 > Fuente de verdad de: la partición arma ↔ habilidad-tratada-como-arma ↔ habilidad normal ↔ exalted; **qué habilidades** son elegibles para bonus universales; qué bonus existe por categoría y con qué exclusiones
 > No usar para: **los valores de daño de una habilidad** — la fuente primaria es `ability-stats.override.json` vía `references/game-ui/` (`docs/data/rules/ssot.md`) · fórmulas de daño (→ `damage-calculation.md`) · combinación elemental (→ `damage-types.md` en `docs/semantic/`) · Ability Strength, que es un stat separado
-> Última actualización: 2026-11-27
+> Última actualización: 2026-12-26
 > Fuente: https://wiki.warframe.com/w/Universal_Weapon_Bonuses
-> Fuente actualizada: 2026-08-11
+> Fuente actualizada: 2026-12-20
 > Raw: universal-weapon-bonuses.wikitext · ability-damage.wikitext
 
 ## Qué son
@@ -77,12 +77,15 @@ Cat's Eye (Adarza) **no** funciona. Arcane Hot Shot no aplica a Breach Surge, s�
 Modded: Tek Collateral 100%, Grave Spirit 50%, Biting Frost 200%, Empowered Quiver 100%.
 El crit damage absoluto universal **no aplica a ninguna habilidad de Gyre**.
 
-**Elemental Damage** — la mayoría de los augments elementales (p. ej. Fireball Frenzy) **no** aplican
-ni a exalted ni a las habilidades de esta página. Sí aplican:
+**Elemental Damage** — la mayoría de los augments elementales (p. ej. Shock Trooper o Thermal Transfer)
+**no** aplican ni a exalted ni a las habilidades de esta página, así que la fuente no los cuenta como
+universales. Sí aplican:
 
 | Elemento | Fuente | Valor |
 |---|---|---|
 | cualquiera | Valence Formation (Lavos) | 200% |
+| Heat | Arcane Thermodynamic | 24% por orbe de salud, hasta 240% |
+| Cold | Arcane Thermodynamic | 24% por orbe de energía, hasta 240% |
 | Combinados | Crucible Overflow (Alchemy) | 100% |
 | Impact | Unairu Initiative (Perita Rebellion) | 200% por orden en habilidades; 100% en armas |
 | Viral | Nourish (Grendel) | 75% (45% subsumido) |
@@ -92,11 +95,20 @@ La fuente presenta los bonus elementales como aplicables a todas las habilidades
 salvo Spectral Scream. El bonus Impact de Unairu escala como elemental sobre el daño base total, incluso
 sin Impact innato; la UI indica 25% por orden.
 
-Valence Formation también sube el DoT 200% del elemento elegido, *"due to how elemental damage
+Un bonus elemental universal hace dos cosas distintas:
+
+- **A las habilidades tratadas como arma** les suma daño de ese elemento, y con status chance pueden
+  aplicar un estado nuevo.
+- **A cualquier otra habilidad** le sube sólo el **daño del estado** de ese elemento, no el daño inicial.
+  Ejemplo de la fuente: Valence Formation en Heat potencia el estado de Thermal Sunder subsumido.
+
+Por eso Valence Formation también sube el DoT 200% del elemento elegido, *"due to how elemental damage
 increases DoT damage"* — y ese incremento aplica a cualquier fuente de aplicación de status.
 
 **Status Chance** — sólo funciona sobre habilidades **con status chance real**; los procs
-garantizados **no** se incrementan. Prismatic Gem 100%, Vazarin Initiative 25%/orden.
+garantizados **no** se incrementan. Elemental Focus 12%, Prismatic Gem 100%, Vazarin Initiative 25%/orden.
+En las habilidades cuya status chance escala con Strength (Jade Stars, Breach Surge), el bonus multiplica
+la chance **ya escalada**, no la base.
 
 **Status Duration** — pasiva de Ash 50% (sólo Slash), Prismatic Gem 100%, pasiva de Lavos 100%,
 pasiva de Saryn 25%, Harmonic Resonance 30%.
@@ -141,14 +153,18 @@ Base damage, tipos, status y crit tal como esta página los publica.
 |---|---|---|---|---|---|---|---|
 | Ash | Shuriken | 750 | Slash | 10% | 1 Slash | 0% | 1.0x |
 | Baruuk | Desolate Hands | 250 | Blast | 0% | — | N/A | — |
+| Brysko | Deadman's Hand (carta, 7 por cast) | 800 | Electricity | 10% | — | 0% | 1.0x |
+| Brysko | Deadman's Hand (rayo, AoE) | 1750 | Electricity | 200% | — | 0% | 1.0x |
 | Chroma | Spectral Scream | 400/s | Heat, Cold, Electricity o Toxin | 0% | 1/s (elemento elegido) | N/A | — |
 | Chroma | Afterburn | 0–500 | Heat, Cold, Electricity o Toxin | 0% | — | 0% | 1.0x |
+| Dante | Noctua Swarm | 500/s | Slash | 0% | 1 Slash/s | N/A | — |
 | Ember | Fireball (directo) | 800–5200 | Heat | 0% | — | N/A | — |
 | Ember | Fireball (AoE) | 300–1950 | Heat | 100% | — | N/A | — |
 | Excalibur | Radial Javelin | 1000 | I/P/S en partes iguales | 10% | 1 Slash | 0% | 1.0x |
 | Garuda | Dread Mirror (explosión) | 100% del daño guardado | Impact | 100% | — | 0% | 1.0x |
 | Garuda | Seeking Talons (contacto) | 300 | Slash | 100% | — | 0% | 1.0x |
 | Gauss | Redline (bolts) | 400 | 80% Impact + 20% Puncture | 25% | — | 0% | 1.0x |
+| Gauss | Redline Barrage (bolts) | 400 | Electricity | 100% | — | 0% | 1.0x |
 | Inaros | Sandstorm | 125/0.25s | Slash | ~15% | — | N/A | — |
 | Inaros | Elemental Sandstorm | 125/0.25s | como el melee equipado | 100% | — | N/A | — |
 | Koumei | Kumihimo (hilos) | 25 × tirada | I/P/S en partes iguales | 0% | 1 (elemento primario o secundario al azar) | N/A | — |

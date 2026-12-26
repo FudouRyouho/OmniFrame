@@ -68,12 +68,20 @@ Universal Absolute Crit Damage does not apply to any of {{WF|Gyre}}'s abilities.
 * {{WF|Ivara}}'s {{M|Empowered Quiver}} Augment - {{Stat|Ability Strength|icon=only}}'''100%'''
 
 ===Elemental Damage===
-While some weapon damage abilities are not affected by certain types of universal buffs, like base damage or critical chance, elemental bonuses affect '''all''' weapon-coded abilities (with the sole exception of {{WF|Chroma}}'s {{A|Spectral Scream}}). This makes universal elemental buffs the most reliable way to determine if an ability is affected by universal weapon bonuses.
-* While many [[Warframe Augment Mods]] will give the user an elemental damage buff, such as {{M|Fireball Frenzy}}, most of these augments apply to neither exalted weapons nor weapon damage abilities, such as the ones listed on this page. 
+While some weapon damage abilities are not affected by certain types of universal buffs, such as base damage or critical chance, elemental bonuses affect '''all''' weapon damage abilities (with the sole exception of {{WF|Chroma}}'s {{A|Spectral Scream}}). This makes universal elemental buffs the most reliable way to determine if an ability is affected by universal weapon bonuses.
+* Many [[Warframe Augment Mods]], such as {{M|Shock Trooper}} or {{M|Thermal Transfer}}, will give the user an elemental damage buff, but most of these augments apply to neither exalted weapons nor weapon damage abilities, such as the ones listed on this page. As such, they are not counted as universal elemental buffs.
+* Universal elemental bonuses will add elemental damage to weapon damage abilities, increasing their total damage and potentially allowing them to proc new status types if the ability has status chance.
+* Universal elemental bonuses will increase their respective element's status effect damage over time, '''even for abilities not affected by universal weapon bonuses'''. For example, Lavos can use {{M|Valence Formation}} to imbue a {{D|Heat}} elemental bonus and increase subsumed {{A|Thermal Sunder}}'s proc damage. Note that this does '''not''' increase the initial ability damage (except for weapon damage abilities); only the status damage is increased.
 
 ====Any Element====
 * {{WF|Lavos}}'s {{M|Valence Formation}} - '''200%'''
 ** Also increases DoT damage by '''200%''' for the selected element (if applicable), due to how elemental damage increases DoT damage. This DoT damage increase applies to any source of status application.
+
+====Heat====
+* {{Arcane|Arcane Thermodynamic}} - '''24%''' for 20s upon Health Orb pickup, up to '''240%'''.
+
+====Cold====
+* {{Arcane|Arcane Thermodynamic}} - '''24%''' for 20s upon Energy Orb pickup, up to '''240%'''.
 
 ====Combined Elements====
 * [[Alchemy#Pressure|Crucible Overflow]] (Alchemy missions) - '''100%'''
@@ -92,6 +100,9 @@ While some weapon damage abilities are not affected by certain types of universa
 ===Status Chance===
 {{Main|Status Chance}}
 Status chance bonuses only work on abilities with a base status chance above '''0%'''. Weapon damage abilities can proc whatever damage types the ability inflicts, including ones added via universal elemental buffs like {{A|Nourish}}. Forced status procs are '''not''' affected by status chance bonuses, and the damage type of a forced status proc '''cannot''' be changed by adding elemental bonuses.
+
+For weapon damage abilities like {{A|Jade Stars}} and {{A|Breach Surge}} whose status chance scales with ability strength, status bonuses are multiplicative to their total status chance after ability strength is applied, rather than only scaling with the ability's base status chance at 100% strength.
+* {{M|Elemental Focus}} - '''12%'''
 * {{WF|Citrine}}'s {{A|Prismatic Gem}} - {{Stat|Ability Strength|icon=only}}'''100%'''
 ** Despite gaining the status chance bonus like a weapon would, affected abilities still '''cannot''' trigger prismatic beam attacks like a weapon can.
 * '''Vazarin Initiative Buff''' ([[The Perita Rebellion#Focus School|Perita Rebellion]]) - '''25%''' per completed Order
@@ -139,34 +150,46 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 |-
 ! Warframe !! Ability !! Base Damage !! Damage Type(s) !! Status Chance !! Forced Procs !! Critical Chance !! Critical Multiplier !! Affected by Base Damage Buffs & Multipliers? !! Notes
 |-
-| {{WF|Ash}} || {{A|Shuriken}} || 750 || {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ ||
+| {{WF|Ash}} || {{A|Shuriken}} || 750 || {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ || Subsumable to Helminth
 |-
 
-| {{WF|Baruuk}} || {{A|Desolate Hands}} || 250 || {{D|Blast}} || 0% || ❌ || ❌ || ❌ || ✅ ||
+| {{WF|Baruuk}} || {{A|Desolate Hands}} || 250 || {{D|Blast}} || 0% || ❌ || ❌ || ❌ || ✅ || {{Stat|Ability Range|icon=only}}'''3''' meter explosion radius
+|-
+
+| rowspan=2 | {{WF|Brysko}}
+| {{A|Deadman's Hand}} direct card hit || 800 || {{D|Electricity}} || 10% || ❌ || 0% || 1.0x || ✅ || Subsumable to Helminth. <u>'''7'''</u> cards are thrown per cast.
+|-
+| {{A|Deadman's Hand}} lightning strike AoE || 1750 || {{D|Electricity}} || {{Stat|Ability Strength|icon=only}}200% || ❌ || 0% || 1.0x || ✅ || <u>'''5'''</u> meter explosion radius
 |-
 
 | rowspan=2 | {{WF|Chroma}}
 | {{A|Spectral Scream}} || 400 per second || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} || 0% || 1 per second (selected element) || ❌ || ❌ || ✅ || Not affected by elemental damage bonuses like Nourish.
 |-
-| {{M|Afterburn}} || 0 - 500 || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} || 0% || ❌ || 0% || 1.0x || ✅ || Is affected by elemental damage bonuses, unlike {{A|Spectral Scream}}.
+| {{M|Afterburn}} || 0 - 500 || {{D|Heat}}, {{D|Cold}}, {{D|Electricity}}, or {{D|Toxin}} || 0% || ❌ || 0% || 1.0x || ✅ || <u>'''3'''</u> meter explosion radius. Is affected by elemental damage bonuses, unlike {{A|Spectral Scream}}.
+|-
+
+| {{WF|Dante}} || {{M|Noctua Swarm}} || 500 per second || {{D|Slash}} || 0% || 1 {{D|Slash}} per second || ❌ || ❌ || ✅ || <u>'''8'''</u> meter targeting zone radius
 |-
 
 | rowspan=2 | {{WF|Ember}} || rowspan=2 | {{A|Fireball}}
 | 800 - 5200 direct hit damage || {{D|Heat}} || 0% || ❌ || ❌ || ❌ || ✅ ||
 |-
-| 300 - 1950 AoE damage || {{D|Heat}} || 100% || ❌ || ❌ || ❌ || ✅ ||
+| 300 - 1950 AoE damage || {{D|Heat}} || 100% || ❌ || ❌ || ❌ || ✅ || {{Stat|Ability Range|icon=only}}'''3''' meter explosion radius
 |-
 
-| {{WF|Excalibur}} || {{A|Radial Javelin}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ ||
+| {{WF|Excalibur}} || {{A|Radial Javelin}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 10% || 1 {{D|Slash}} || 0% || 1.0x || ✅ || 
 |-
 
 | rowspan=2 | {{WF|Garuda}}
-| {{A|Dread Mirror}}'s explosion damage || '''<u>100%</u>''' of stored damage || {{D|Impact}} || 100% || ❌ || 0% || 1.0x || ✅ || Damage can be further increased by charging the orb before throwing it.
+| {{A|Dread Mirror}}'s explosion damage || '''<u>100%</u>''' of stored damage || {{D|Impact}} || 100% || ❌ || 0% || 1.0x || ✅ || {{Stat|Ability Range|icon=only}}'''10''' meter explosion radius. Damage can be further increased by charging the orb before throwing it.
 |-
 | {{A|Seeking Talons}}'s talon damage || 300 || {{D|Slash}} || 100% || ❌ || 0% || 1.0x || ✅ || Seeking Talons' forced slash procs cannot trigger on the same hit as natural slash procs.
 |-
 
-| {{WF|Gauss}} || {{A|Redline}}'s bolts || 400 || 80% {{D|Impact}} and 20% {{D|Puncture}} || 25% || ❌ || 0% || 1.0x || ✅ ||
+| rowspan=2 | {{WF|Gauss}}
+| {{A|Redline}}'s bolts || 400 AoE damage || 80% {{D|Impact}} and 20% {{D|Puncture}} || 25% || ❌ || 0% || 1.0x || ✅ || <u>'''5'''</u> meter explosion radius
+|-
+| {{M|Redline Barrage}}'s bolts || 400 AoE damage || {{D|Electricity}} || {{Stat|Ability Strength|icon=only}}100% || ❌ || 0% || 1.0x || ✅ || <u>'''5'''</u> meter explosion radius
 |-
 
 | rowspan=2 | {{WF|Inaros}}
@@ -187,7 +210,7 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 | rowspan=2 | {{WF|Nekros}} || rowspan=2 | {{A|Soul Punch}} 
 | <u>'''50'''</u> projectile direct hit || {{D|Impact}} || ~10% || ❌ || 0% || 1.0x || ✅ || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
 |-
-| <u>'''200'''</u> projectile AoE || {{D|Impact}} || ~10% || ❌ || 0% || 1.0x || ✅ || Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
+| <u>'''200'''</u> projectile AoE || {{D|Impact}} || ~10% || ❌ || 0% || 1.0x || ✅ || <u>'''5'''</u> meter explosion radius. Damage does '''not''' scale with Ability Strength, but doubles after each enemy directly hit by the projectile.
 |-
 
 | rowspan=2 | {{WF|Nezha}}
@@ -197,18 +220,18 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 |-
 
 | rowspan=2 | {{WF|Nova}}
-| {{A|Null Star}} || 300 || {{D|Blast}} || 100% || ❌ || 0% || 1.0x || ✅ ||
+| {{A|Null Star}} || 300 || {{D|Blast}} || 100% || ❌ || 0% || 1.0x || ✅ || Subsumable to Helminth
 |-
-| {{M|Neutron Star}} || 240 || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ || AoE Heat damage is a separate, additional damage instance from normal Null Star damage. Also adds an extra AoE instance of Null Star's {{D|Blast}} status and damage ('''bug''').
+| {{M|Neutron Star}} || 240 || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ || {{Stat|Ability Range|icon=only}}'''8''' meter explosion radius. AoE Heat damage is a separate, additional damage instance from normal Null Star damage. Also adds an extra AoE instance of Null Star's {{D|Blast}} status and damage ('''bug''').
 |-
 
 | {{WF|Oraxia}} || {{A|Widow's Brood}}'s darts || 750 || {{D|Toxin}} || 0% || 4 {{D|Toxin}}|| 0% || 1.0x || ✅ ||
 |-
 
-| {{WF|Revenant}} || {{A|Enthrall}}'s homing projectiles || 1000 || {{D|Impact}} || 37% || ❌ || 3% || 1.5x || ✅ ||
+| {{WF|Revenant}} || {{A|Enthrall}}'s homing projectiles || 1000 || {{D|Impact}} || 37% || ❌ || 3% || 1.5x || ✅ || <u>'''?'''</u> meter explosion radius
 |-
 
-| {{WF|Sirius}} || {{A|Jade Stars}} || 500 || {{D|Heat}} || {{Stat|Ability Strength|icon=only}}100% || ❌ || 0% || 1.0x || ❌ || '''Is''' affected by elemental bonuses like {{A|Nourish}}, as well as flat critical bonuses.
+| {{WF|Sirius}} || {{A|Jade Stars}} || 500 || {{D|Heat}} || {{Stat|Ability Strength|icon=only}}100% || ❌ || 0% || 1.0x || ❌ || Subsumable to Helminth. {{Stat|Ability Range|icon=only}}'''4''' meter explosion radius
 |-
 
 | rowspan=3 | {{WF|Styanax}}
@@ -217,10 +240,10 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 | rowspan=2 | {{A|Final Stand}} 
 | 1500 direct hit || {{D|Slash}} || 50% || ❌ || ❌ || ❌ || ✅ ||
 |-
-| 1500 AoE || {{D|Blast}} || 0% || 1 {{D|Slash}} || ❌ || ❌ || ✅ ||
+| 1500 AoE || {{D|Blast}} || 0% || 1 {{D|Slash}} || ❌ || ❌ || ✅ || {{Stat|Ability Range|icon=only}}'''6''' meter explosion radius
 |-
 
-| {{WF|Temple}} || {{A|Pyrotechnics}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}} || ❌ || ❌ || ✅ ||
+| {{WF|Temple}} || {{A|Pyrotechnics}} || 1000 || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}} || ❌ || ❌ || ✅ || Subsumable to Helminth
 |-
 
 | rowspan=3 | {{WF|Uriel}}
@@ -229,7 +252,7 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 | rowspan=2 | {{M|Infernum}}
 | 1500 direct hit || {{D|Heat}} || 0% || ❌ || 0% || 1.0x || ✅ ||
 |-
-| 1500  AoE || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ ||
+| 1500  AoE || {{D|Heat}} || 0% || 1 {{D|Heat}} || 0% || 1.0x || ✅ || <u>'''5'''</u> meter explosion radius
 |-
 
 | rowspan=3 | {{WF|Vauban}}
@@ -241,13 +264,13 @@ The following [[Decree|Decrees]] can apply Extra Hits to abilities, including on
 |-
 
 | rowspan=2 | {{WF|Wisp}} 
-| {{A|Breach Surge}} sparks || {{Stat|Ability Strength|icon=only}}2.0x the proccing hit's damage || {{D|Radiation}} || {{Stat|Ability Strength|icon=only}}20% || ❌ || 100% || 1.5x || ✅ ||
+| {{A|Breach Surge}} sparks || {{Stat|Ability Strength|icon=only}}2.0x the proccing hit's damage || {{D|Radiation}} || {{Stat|Ability Strength|icon=only}}20% || ❌ || 100% || 1.5x || ✅ || Subsumable to Helminth
 |-
 | {{M|Cataclysmic Gate}} Sun Portal damage per 0.5 seconds || 500 per half second || Evenly split between {{D|Impact}}, {{D|Puncture}}, and {{D|Slash}} || 0% || 1 {{D|Heat}}, 1 {{D|Radiation}}, and 1 {{D|Corrosive}} (with Haste Mote active) per half second || ❌ || ❌ || ✅ || Initial 5000 AoE damage is not affected, only the damage per half second. Ability deals IPS damage instead of Heat damage like the mod card states (bug).
 |-
 
 | rowspan=2 | {{WF|Zephyr}} 
-| {{A|Airburst}} direct hits || 500 (+'''<u>35%</u>''' per enemy hit) || 20% {{D|Impact}}, 10% {{D|Puncture}}, and 70% {{D|Slash}} || 50% || ❌ || 0% || 1.0x || ✅ ||
+| {{A|Airburst}} direct hits || 500 (+'''<u>35%</u>''' per enemy hit) || 20% {{D|Impact}}, 10% {{D|Puncture}}, and 70% {{D|Slash}} || 50% || ❌ || 0% || 1.0x || ✅ || Subsumable to Helminth
 |-
 | {{A|Tornado}} || 40 per 0.25 seconds || 25% {{D|Impact}}, 25% {{D|Puncture}}, and 50% {{D|Slash}} || 10% || ❌ || ❌ || ❌ || ❌ || Tornadoes absorb weapon attacks, changing the tornado's damage type to whichever type has been absorbed the most. Universal Elemental buffs like Nourish can add an additional damage type that is dealt alongside the tornado's current element.
 |-

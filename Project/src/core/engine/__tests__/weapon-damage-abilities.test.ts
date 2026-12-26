@@ -69,8 +69,9 @@ describe('Weapon Damage Abilities — la marca contra el dato real', () => {
    */
   it('la tabla de la fuente no creció sin que lo miráramos', () => {
     const warframes = sourceWarframes();
-    // 23 al 2026-08-14. Todos declarados.
-    expect(warframes.length).toBe(23);
+    // 25 al 2026-12-26. Declarados todos menos Dante: ver `emitter-class.ts`.
+    expect(warframes.length).toBe(25);
+    expect(isWeaponDamageAbility('/Lotus/Powersuits/PowersuitAbilities/BryskoCardsAbility')).toBe(true);
     expect(warframes).toContain('Uriel');
     expect(warframes).toContain('Sirius');
   });
