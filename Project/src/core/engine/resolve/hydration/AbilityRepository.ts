@@ -34,6 +34,7 @@ import { makeInstance, type DamageInstance } from "../../simulate/combat/damage-
 import { resolveDamageTypeTag, type DamageType } from "@shared/types";
 import type { ExtraHit } from "@shared/types/ability";
 import type { HitRule } from "../../contracts/hit-rules";
+import { isMultiplierLabel } from "../../formulas/ability/ability-scaling";
 import { hasAbilityCritException, calculateGyreCrit } from "../../formulas/ability/ability-crit";
 import { emitterLawDeviations } from "../../contracts/law-params";
 import { ABILITY_ELIGIBLE_POOLS, isCombinedDamageToken } from "../../contracts/damage-logic";
@@ -94,7 +95,7 @@ type AbilityStatRaw = {
  * tripwire es `volt.test.ts` (Speed: 75% desde 1,75x). Contexto: `wiki/mechanics/movement-speed.md`.
  */
 function toAdditivePercent(raw: number, label: string | undefined): number {
-  return /\|val\d+\|\s*x/i.test(label ?? '') ? (raw - 1) * 100 : raw;
+  return isMultiplierLabel(label) ? (raw - 1) * 100 : raw;
 }
 // Tipo más angosto que el contrato real (`@shared/types/ability.ts` declara además
 // `id`/`label`/`default_active`/`exclusive`) — deliberado: ninguno de los dos verbos gatea por grupo

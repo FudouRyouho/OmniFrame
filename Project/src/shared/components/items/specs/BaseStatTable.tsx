@@ -19,10 +19,12 @@ const BaseStatTable = ({ groups, compared }: BaseStatTableProps) => (
         <div key={index}>
           {title && <h3>{title}</h3>}
           <dl>
-            {[...rows, ...added.map((row) => ({ ...row, value: ABSENT }))].map(({ label, value, damageTypes = [] }) => {
-              const other = compared && (others.find((row) => row.label === label)?.value ?? ABSENT);
+            {[...rows, ...added.map((row) => ({ ...row, value: ABSENT }))].map(({ label, value, damageTypes = [] }, position) => {
+              // Un título puede repetirse en el grupo: primero vale el de la misma posición.
+              const twin = others[position]?.label === label ? others[position] : others.find((row) => row.label === label);
+              const other = compared && (twin?.value ?? ABSENT);
               return (
-                <div key={label}>
+                <div key={`${label}-${position}`}>
                   <dt>
                     {damageTypes.map((type) => {
                       const icon = getDamageTypeIconPath(type, "colored");

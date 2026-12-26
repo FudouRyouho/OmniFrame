@@ -16,6 +16,7 @@ import { toStatEntries } from "@lib/format/stat-entry";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
 import { mountSupport } from "@providers/Ensemble/mount-support";
 import AbilityBar from "@shared/components/items/specs/AbilityBar";
@@ -53,6 +54,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const scene = useEnsemble();
   const { setMod, setArcane } = useEnsembleActions();
   const { entities } = useViewModel();
+  const abilityValues = useAbilityValues();
   const bearerItem = useEquippedItems()[channel];
   const { data: mods, isLoading: modsLoading } = useItems("mod");
   const { data: arcanes, isLoading: arcanesLoading } = useItems("arcane");
@@ -231,7 +233,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
           <Capacity />
           <StatTable stats={statsOf(entities)} preview={preview && statsOf(preview)} onSearch={(words) => setQuery(words === query ? "" : words)} />
           <RankBonuses />
-          {bearerItem && isWarframe(bearerItem) && <AbilityBar warframe={bearerItem} />}
+          {bearerItem && isWarframe(bearerItem) && <AbilityBar warframe={bearerItem} resolve={abilityValues} />}
         </aside>
         <div className="wf-upgrade__center">
           <ConfigTabs />

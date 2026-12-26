@@ -4,7 +4,7 @@ Rol: "Manual técnico de la arquitectura de vistas y centralización de componen
 Impacto_ID: "UI-UX-Views"
 Fidelidad_Fisica: "Project/src/shared/components/items/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-24"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Equipment Views Architecture
@@ -56,7 +56,7 @@ Mod, arcano, vehículo y arma de archwing conservan cada uno su vista en `specs/
 
 - **`BaseStatTable`**: stats base del catálogo; la usan `ItemTip` y el detalle.
 - **`StatTable`**: stats calculadas por el motor; la usan las pantallas del Arsenal.
-- **`AbilityBar`**: la barra de habilidades con tooltip. Comparte `lib/ability-entries.ts` con `AbilityTabs`.
+- **`AbilityBar`**: la barra de habilidades con tooltip: su texto, sus números base y los de la build. Comparte `lib/ability-entries.ts` con `AbilityTabs`.
 
 `item-details-panel.tsx`, `item-details-popover.tsx` y `popovers/popovers/mod-details-popover.tsx` no los usa
 ninguna pantalla.
