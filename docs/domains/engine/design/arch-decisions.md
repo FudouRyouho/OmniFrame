@@ -1603,12 +1603,12 @@ concepto y decidió **no** acuñar (`is_cc`); que aparezca sin ir a buscarlo val
 
 | Dato | Estado |
 |---|---|
-| tipo de daño | ✅ `damageToken`; `Resolucion.as` ya lo declara explícito |
+| tipo de daño | ✅ `damageToken`; `EmittedDamage.as` ya lo declara explícito |
 | capa golpeada | ✅ `Layer` — la pila de cuatro (`contracts/layers.ts`), y la resolución devuelve cuál recibió |
 | **clase de ataque** (melee · finisher · weapon · ability) | ❌ **no existe** |
 
 **Sin el tercero, Paralysis y Lull son inmodelables** — no por su magnitud, sino porque nadie puede
-preguntar si aplican. `Resolucion` declara `as` (*con qué tipo resuelve*) y le falta el hermano: **de
+preguntar si aplican. `EmittedDamage` declara `as` (*con qué tipo resuelve*) y le falta el hermano: **de
 qué viene**. La Instancia nace target-agnóstica y llega al target sin procedencia de arsenal.
 
 La capa **dejó de ser binaria**: `contracts/layers.ts` declara la pila de cuatro y, sobre todo, mueve la

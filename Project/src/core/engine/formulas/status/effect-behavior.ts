@@ -147,7 +147,7 @@ export interface ProcContext {
 }
 
 /** Una emisión de daño de un proc: `value` crudo + `as` = el tipo con el que RESUELVE (bleed→'true'). */
-export interface Resolucion {
+export interface EmittedDamage {
   value: number;
   as: DamageType;
   /** El golpe que puso el estado que emite. Ausente = no se declaró, o lo comparten varios emisores. */
@@ -192,7 +192,7 @@ export interface EffectBehavior<S> {
   /** Aplica un proc (o `amount` fraccional, EV): computa snapshot + acumula. Generaliza `addStacks`. */
   applyProc(state: S | undefined, ctx: ProcContext, amount: number, t: number): S;
   /** Evoluciona el estado en `[t, t+dt)`: decae/expira, y EMITE las resoluciones de DoT del intervalo. */
-  advance(state: S, t: number, dt: number): { state: S; damage: Resolucion[] };
+  advance(state: S, t: number, dt: number): { state: S; damage: EmittedDamage[] };
   /**
    * Modificador de resolución actual (armor/capa). Ausente = no modifica.
    *

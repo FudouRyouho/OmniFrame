@@ -68,7 +68,7 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 >
 > **Nota C2:** los 6 efectos con LEY (bleed/poison/ignite/corrosion/infection/disruption) viven en
 > `EFFECT_BEHAVIORS`; `EntityState.advance` itera cada behavior (decae/expira) y **devuelve** las
-> `Resolucion` emitidas — resolverlas es de `simulate/advance.ts`, no del contenedor. Cada emisión
+> `EmittedDamage` emitidas — resolverlas es de `simulate/advance.ts`, no del contenedor. Cada emisión
 > resuelve por `CombatSimulator.resolveDamageEvent` (mismo camino que un hit directo). Heat
 > sobrevive como su propia fórmula (`ignite`: pool + rampa de armor por tiempo), no como contenedor
 > compartido; Corrosion/Infection/Disruption son behaviors con estado `{count}` + decay (Familia A).

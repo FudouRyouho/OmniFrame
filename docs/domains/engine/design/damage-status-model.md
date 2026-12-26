@@ -579,12 +579,12 @@ que **rompe la agnosticidad source a propósito** (fidelidad, no accidente). Dó
 ```ts
 interface HitContext { moddedBase: number; statusDamageBonusPct: number;
                        elementBonusPct: Partial<Record<DamageType, number>>; }   // lo FROZEN de la instancia
-interface Resolucion { value: number; as: DamageType; }                          // 'as' = tipo con el que RESUELVE
+interface EmittedDamage { value: number; as: DamageType; }                          // 'as' = tipo con el que RESUELVE
 
 interface EffectBehavior<S> {
   effect: StatusEffect;                                                          // canónico (@shared)
   applyProc(state: S | undefined, hit: HitContext, amount: number, t): S;        // snapshot + ACUMULACIÓN (generaliza addStacks)
-  advance(state: S, t, dt): { state: S; damage: Resolucion[] };                  // ciclo de vida + EMISIÓN (DoT). No-DoT: []
+  advance(state: S, t, dt): { state: S; damage: EmittedDamage[] };                  // ciclo de vida + EMISIÓN (DoT). No-DoT: []
   resolutionModifier?(state: S, t): ResolutionModifier;                          // SOLO stage de resolución (armor + layer)
 }
 interface ResolutionModifier { armorMult?: number; layerMult?: Partial<Record<Layer, number>>; }

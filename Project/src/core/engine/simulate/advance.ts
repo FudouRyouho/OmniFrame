@@ -16,10 +16,10 @@
  */
 import type { EntityState } from "./EntityState";
 import { CombatSimulator } from "./combat/CombatSimulator";
-import type { Resolucion } from "../formulas/status/effect-behavior";
+import type { EmittedDamage } from "../formulas/status/effect-behavior";
 
 /** Un tick ya cobrado: lo que emitió y cuánto daño hizo. */
-export interface ResolvedTick { emission: Resolucion; damage: number; }
+export interface ResolvedTick { emission: EmittedDamage; damage: number; }
 
 /**
  * Avanza el estado en `[currentTime, +dt)` y aplica lo que sus efectos emitieron, resolviendo cada

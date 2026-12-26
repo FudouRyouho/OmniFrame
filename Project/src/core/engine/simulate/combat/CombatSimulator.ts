@@ -139,7 +139,7 @@ export class CombatSimulator {
   /**
    * Resuelve UN evento de daño (un `DamageType`) contra el estado actual del target — el átomo de
    * RESOLUCIÓN, **AGNÓSTICO AL ORIGEN**: lo comparten el hit directo (`resolveHit`, una vez por tipo)
-   * y el tick de un proc DoT (`EntityState`, que emite `Resolucion{value, as}`). Todas las reglas se
+   * y el tick de un proc DoT (`EntityState`, que emite `EmittedDamage{value, as}`). Todas las reglas se
    * derivan del CANÓNICO keyeadas por el **tipo**: bypass de shields (Toxin), bypass de armor/matriz③
    * de True (`as:'true'` del bleed), DR, y el multiplicador de capa (Viral/Magnetic).
    * La emisión declara CON QUÉ tipo resuelve — sin opt ad-hoc. Ver `contracts/damage-logic.ts`.

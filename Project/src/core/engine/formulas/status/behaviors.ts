@@ -12,7 +12,7 @@
  */
 
 import type { DamageType, StatusEffect } from "@shared/types";
-import type { EffectBehavior, HitContext, Resolucion } from "./effect-behavior";
+import type { EffectBehavior, HitContext, EmittedDamage } from "./effect-behavior";
 import { dotTickValue, type DotType } from "./dot-tick";
 import { tickTimes, type DotPulse } from "./dot-timeline";
 import {
@@ -64,7 +64,7 @@ function makeDotBehavior(effect: StatusEffect, dotType: DotType, as: DamageType)
     },
     advance(state, t, dt) {
       const windowEnd = t + dt;
-      const damage: Resolucion[] = [];
+      const damage: EmittedDamage[] = [];
       for (const p of state.pulses) {
         for (const tt of tickTimes(p)) {
           if (tt >= t && tt < windowEnd) damage.push({ value: p.value, as, ...(p.origin ? { origin: p.origin } : {}) });
@@ -148,8 +148,8 @@ function applyStackInstances(
   const count = prev.reduce((n, s) => n + s.amount, 0);
   if (count >= cap) {
     if (prev.length === 0) return prev;
-    const [masViejo, ...resto] = prev;
-    return [...resto, { at: t, amount: masViejo.amount }];
+    const [oldest, ...rest] = prev;
+    return [...rest, { at: t, amount: oldest.amount }];
   }
   // Bajo el cap: entra sin pasarse — misma acotación que `applyStackProc` (`min(cap, count+amount)`).
   return [...prev, { at: t, amount: Math.min(amount, cap - count) }];
@@ -199,8 +199,8 @@ const corrosionBehavior: EffectBehavior<StackState> = {
     return stackState(applyStackInstances(instancesOf(state, t), amount, cap, t));
   },
   advance(state, t, dt) {
-    const vivas = expireStacks(instancesOf(state, t), STACK_DURATION.corrosion, t + dt);
-    return { state: stackState(vivas), damage: [] };
+    const live = expireStacks(instancesOf(state, t), STACK_DURATION.corrosion, t + dt);
+    return { state: stackState(live), damage: [] };
   },
   resolutionModifier(state, _t, receiver) {
     if (state.count <= 0) return {};
@@ -221,8 +221,8 @@ const infectionBehavior: EffectBehavior<StackState> = {
     return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t));
   },
   advance(state, t, dt) {
-    const vivas = expireStacks(instancesOf(state, t), STACK_DURATION.infection, t + dt);
-    return { state: stackState(vivas), damage: [] };
+    const live = expireStacks(instancesOf(state, t), STACK_DURATION.infection, t + dt);
+    return { state: stackState(live), damage: [] };
   },
   resolutionModifier(state) {
     if (state.count <= 0) return {};
@@ -236,8 +236,8 @@ const disruptionBehavior: EffectBehavior<StackState> = {
     return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t));
   },
   advance(state, t, dt) {
-    const vivas = expireStacks(instancesOf(state, t), STACK_DURATION.disruption, t + dt);
-    return { state: stackState(vivas), damage: [] };
+    const live = expireStacks(instancesOf(state, t), STACK_DURATION.disruption, t + dt);
+    return { state: stackState(live), damage: [] };
   },
   resolutionModifier(state) {
     if (state.count <= 0) return {};
@@ -295,8 +295,8 @@ const weakenedBehavior: EffectBehavior<StackState> = {
     return stackState(applyStackInstances(instancesOf(state, t), amount, WEAKENED_MAX_STACKS, t));
   },
   advance(state, t, dt) {
-    const vivas = expireStacks(instancesOf(state, t), STACK_DURATION.weakened, t + dt);
-    return { state: stackState(vivas), damage: [] };
+    const live = expireStacks(instancesOf(state, t), STACK_DURATION.weakened, t + dt);
+    return { state: stackState(live), damage: [] };
   },
   critModifier(state) {
     if (state.count <= 0) return {};
@@ -347,8 +347,8 @@ const freezeBehavior: EffectBehavior<FreezeState> = {
     // ninguna fuente conocida sube el cap de Cold, así que este parámetro sólo tiene lado receptor —
     // que es una respuesta medida, no un hueco (`stack-debuff.ts`, la nota sobre los caps `f(maxStacks)`).
     const cap = resolveParam(FREEZE_MAX_STACKS, { receiver: receiverMaxStacks(receiver, "freeze") });
-    const vivas = applyStackInstances(instancesOf(settled, t), amount, cap, t);
-    const next = stackState(vivas);
+    const live = applyStackInstances(instancesOf(settled, t), amount, cap, t);
+    const next = stackState(live);
     const frozenUntil = next.count >= FREEZE_MAX_STACKS ? t + COLD_FREEZE_DURATION : null;
     return { ...next, frozenUntil };
   },
@@ -359,8 +359,8 @@ const freezeBehavior: EffectBehavior<FreezeState> = {
     if (settled !== state) return { state: settled, damage: [] };
     // Congelado, sin vencer todavía: el contador no decae mientras dura.
     if (isFrozen(state)) return { state, damage: [] };
-    const vivas = expireStacks(instancesOf(state, t), STACK_DURATION.freeze, t + dt);
-    return { state: { ...stackState(vivas), frozenUntil: null }, damage: [] };
+    const live = expireStacks(instancesOf(state, t), STACK_DURATION.freeze, t + dt);
+    return { state: { ...stackState(live), frozenUntil: null }, damage: [] };
   },
   critModifier(state) {
     if (isFrozen(state)) return { critMultAdd: COLD_FREEZE_CRIT_ADD };
@@ -403,7 +403,7 @@ const igniteBehavior: EffectBehavior<HeatState> = {
     };
   },
   advance(state, _t, dt) {
-    const damage: Resolucion[] = state.pool > 0
+    const damage: EmittedDamage[] = state.pool > 0
       ? [{ value: state.pool * dt, as: "heat", ...(state.source ? { origin: { source: state.source } } : {}) }]
       : [];
     return {
