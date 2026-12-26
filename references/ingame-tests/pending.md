@@ -301,3 +301,29 @@ así que la separación no es fina en ningún caso.
 **Qué decide:** la forma de la Instancia. Si el combo se congela, lo que el suceso guarda es *"el
 resultado del hit"*; si se evalúa, es *"un puntero al emisor"* — y eso ya no es un detalle de DoT, es
 qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
+
+---
+
+## P-11 · ¿Por qué Toxic Lash rinde el doble contra los Eximus Scaldra?
+
+**Estado:** medido y sin explicación. Los números están en [`extra-hit.md`](extra-hit.md) Test 3.
+
+`Toxic Lash ÷ golpe` debería dar 2,24 y da **4,56** (6,52 en golpes naranjas). Con la misma build, contra un
+Charger la fórmula cierra con 1,4 % de error.
+
+**Descartado, porque ya está en el golpe y se cancela en la división:** Condition Overload, el crítico, los mods
+y el reparto entre objetivos. **Descartado con los datos:** Viral (el cociente no cambia con o sin él) y
+Magnetic (no hay ninguna fuente en la build).
+
+**Sin confirmar:** que todos esos números hayan caído sobre Overguard. En el video, la barra de vida de uno de
+los Eximus ya baja desde el primer golpe.
+
+| # | Tirada | Qué separa |
+|---|---|---|
+| 1 | Eximus Scaldra, Toxic Lash, **sin Roar** | cociente ≈ **2,44** → el extra es del enemigo; ≈ **1,31** → Roar entra una vez más |
+| 2 | Scaldra **que no sea Eximus**, misma build | si vuelve a la fórmula, es de Eximus u Overguard; si no, es de la facción |
+| 3 | Eximus **de otra facción** | si se mantiene, es de Eximus u Overguard |
+| 4 | golpe al cuerpo contra golpe a la mochila | si los naranjas son golpes a la mochila (inferido, no observado) |
+
+**Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
+Extra Hits.

@@ -38,6 +38,9 @@ un DoT elemental es armor-affected (el número observado ya está mitigado), un 
   tracker, escrito para un solo emisor. **Corrigió el motor:** `min(cap, count+1)` colapsaba el
   contador hacia abajo donde el juego lo mantiene; hoy lo mantiene (`applyStackProc`). Queda que el
   estado escalar `{count}` no puede expresar "el más viejo" (dato para `OQ-ENGINE-16`).
+- [`extra-hit.md`](extra-hit.md) — qué hereda Toxic Lash del golpe que la dispara. **Cierra:** Roar entra
+  **una vez en el golpe, dos en Toxic Lash y tres en su tick**; los fragmentos de Toxin **suman** con el status
+  damage del arma. **No cierra:** contra Eximus Scaldra, Toxic Lash rinde ×2,04 sobre la fórmula (`P-11`).
 - [`pending.md`](pending.md) — **preguntas que sólo se cierran midiendo**, cada una con el diseño del test.
   No son resultados: son huecos formulados para no volver a descubrirlos. Una entrada sale de ahí cuando
   se mide, y pasa a tener su propio `.md` en este directorio.
