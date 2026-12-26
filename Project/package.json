@@ -19,6 +19,7 @@
     "audit:data": "tsx scripts/audit-data-integrity.ts",
     "audit:upgradeby": "node scripts/audit-upgradeby.mjs",
     "measure:tokens": "node scripts/measure-token-coverage.mjs",
+    "measure:data": "node --import ./scripts/data-status/register-aliases.mjs scripts/measure-data-status.ts",
     "verify:abilities": "node scripts/verify-ability-stats.mjs",
     "verify:polarity": "node scripts/verify-polarity-normalization.mjs",
     "validate:docs": "node scripts/validate-docs.mjs"
