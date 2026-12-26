@@ -14,9 +14,9 @@ const catalog = vi.hoisted(() => {
     domain: 'mod', kind: 'mod', name, unique_name: name, compat_name: 'WARFRAME', polarity: 'vazarin', rarity: 'Common',
     stats: { base_drain: 2, rank: 5, level_stats: [{ stats: [effect] }] }, ...over,
   });
-  const arcane = (name: string) => ({
-    domain: 'arcane', kind: 'arcane', name, unique_name: name, compat_name: 'warframe', rarity: 'Rare', max_rank: 5,
-    level_stats: [{ stats: ['On Hit'] }],
+  const arcane = (name: string, effect: string, rarity = 'Rare') => ({
+    domain: 'arcane', kind: 'arcane', name, unique_name: name, compat_name: 'warframe', rarity, max_rank: 5,
+    level_stats: [{ stats: [effect] }],
   });
   return {
     mod: [
@@ -28,7 +28,7 @@ const catalog = vi.hoisted(() => {
       mod('Unknown', { stats: { base_drain: 9, rank: 9, level_stats: [{ stats: ['x'] }] } }),
       mod('Serration', { compat_name: 'Rifle' }),
     ],
-    arcane: [arcane('Arcane Grace')],
+    arcane: [arcane('Arcane Grace', 'On Hit:\n+6% Health Regeneration/s'), arcane('Arcane Velocity', '+120% Fire Rate', 'Legendary')],
   };
 });
 
@@ -44,6 +44,8 @@ vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => en
 vi.mock('@providers/Ensemble/mount-support', () => ({
   mountSupport: (_: string, { uniqueName }: { uniqueName: string }) => (uniqueName === 'Unknown' ? 'none' : 'full'),
 }));
+
+vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 
 const offers = () => screen.getByRole('region', { name: 'Disponibles' });
 const offered = () => within(offers()).getAllByRole('button').map((b) => b.getAttribute('aria-label')!.split('.')[0]);
@@ -155,6 +157,41 @@ describe('Upgrade', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Arcane 2' }));
     await userEvent.click(offer('Arcane Grace'));
     expect(bearerAt(ensembleStore.getState(), 'warframe')!.arcanes).toEqual({ 1: { uniqueName: 'Arcane Grace', rank: 5 } });
+  });
+
+  it('los arcanos tienen sus filtros y sus órdenes, y cada lista recuerda los suyos', async () => {
+    const pressed = () => screen.getAllByRole('button', { pressed: true }).map((b) => b.getAttribute('aria-label')).filter((label) => label !== 'Arcane 1');
+    const labels = () => within(screen.getByRole('group', { name: 'Filtros' })).getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+    await userEvent.click(screen.getByRole('button', { name: 'Augment' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Arcane 1' }));
+    expect(labels()).toEqual(['All', 'Health', 'Weapon Stats']);
+    expect(offered()).toEqual(['Arcane Grace', 'Arcane Velocity']);
+    await userEvent.click(screen.getByRole('button', { name: 'Orden: Name' }));
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Name', 'Rarity']);
+    await userEvent.click(screen.getByRole('option', { name: 'Rarity' }));
+    expect(offered()).toEqual(['Arcane Velocity', 'Arcane Grace']);
+    await userEvent.click(screen.getByRole('button', { name: 'Health' }));
+    expect(offered()).toEqual(['Arcane Grace']);
+    await userEvent.click(screen.getByRole('button', { name: 'Arcane 1' }));
+    expect(pressed()).toEqual(['Augment']);
+    expect(screen.getByRole('button', { name: 'Orden: Drain' })).toBeInTheDocument();
+  });
+
+  it('la búsqueda también lee el efecto, y `|` busca cualquiera de los dos', async () => {
+    const search = screen.getByRole('searchbox', { name: 'Buscar' });
+    await userEvent.type(search, 'shield');
+    expect(offered()).toEqual(['Redirection']);
+    await userEvent.clear(search);
+    await userEvent.type(search, 'shield|seeks');
+    expect(offered()).toEqual(['Redirection', 'Seeking Shuriken']);
+  });
+
+  it('un clic en una stat busca los mods que la tocan, y otro la suelta', async () => {
+    const health = within(screen.getByRole('region', { name: 'Stats' })).getByRole('button', { name: 'health' });
+    await userEvent.click(health);
+    expect(screen.getByRole('searchbox', { name: 'Buscar' })).toHaveValue('Health');
+    await userEvent.click(health);
+    expect(screen.getByRole('searchbox', { name: 'Buscar' })).toHaveValue('');
   });
 
   it('«Remove all» vacía la build y lo pendiente está apagado', async () => {

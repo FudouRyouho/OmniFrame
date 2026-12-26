@@ -15,7 +15,7 @@
  *     (sin label en el dict) la derivan de `DAMAGE_TYPE_DEFINITIONS` (su SSoT — decisión Stage A).
  */
 
-import { normalizeDamageType, DAMAGE_TYPE_DEFINITIONS } from "@shared/types";
+import { normalizeDamageType, DAMAGE_TYPE_DEFINITIONS, type DamageType } from "@shared/types";
 import type { StatViewModel } from "@shared/view-model";
 import { getPresentationMeta, type PresentationMeta } from "./stat-presentation";
 
@@ -48,17 +48,19 @@ export function formatStatValue(value: number, unit: PresentationMeta["unit"]): 
   }
 }
 
+/** El tipo de daño que nombra un token `WEAPON_ADD_<TIPO>_DAMAGE`; `null` si no nombra ninguno. */
+export function damageTypeOf(id: string): DamageType | null {
+  const m = /^WEAPON_ADD_(.+)_DAMAGE$/.exec(id);
+  return m ? normalizeDamageType(m[1]) ?? null : null;
+}
+
 /** Token de nodo → label humana. meta.label primero; daño → SSoT; resto → humaniza el token. */
 function resolveLabel(id: string, meta: PresentationMeta): string {
   if (meta.label) return meta.label;
 
   // Tokens de daño (`WEAPON_ADD_<TIPO>_DAMAGE`) sin label en el dict: derivar del SSoT del daño.
-  const m = /^WEAPON_ADD_(.+)_DAMAGE$/.exec(id);
-  if (m) {
-    const dt = normalizeDamageType(m[1]);
-    const label = dt ? DAMAGE_TYPE_DEFINITIONS[dt].label : "";
-    if (label) return label.toUpperCase();
-  }
+  const type = damageTypeOf(id);
+  if (type && DAMAGE_TYPE_DEFINITIONS[type].label) return DAMAGE_TYPE_DEFINITIONS[type].label.toUpperCase();
 
   // Último recurso: humanizar el token (token desconocido / sin meta).
   return id.replace(/_/g, " ").toUpperCase();

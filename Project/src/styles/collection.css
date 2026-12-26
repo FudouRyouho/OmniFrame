@@ -122,18 +122,6 @@
   margin-top: 18px;
 }
 
-:is(.wf-tip, .wf-detail) .wf-stats dt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-:is(.wf-tip, .wf-detail) .wf-stats dt img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
 @media (height < 880px) {
   .wf-tip .wf-stats {
     padding: 6px 0 8px;

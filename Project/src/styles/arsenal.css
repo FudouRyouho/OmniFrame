@@ -297,8 +297,21 @@
   background: color-mix(in srgb, var(--ui-secondary) 9%, transparent);
 }
 
-.wf-stats dt {
+.wf-stats :is(dt, dt button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   text-transform: capitalize;
+}
+
+.wf-stats dt button:is(:hover, :focus-visible) {
+  color: var(--ui-accent);
+}
+
+.wf-stats dt img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 
 .wf-stats dd {

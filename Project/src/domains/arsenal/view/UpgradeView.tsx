@@ -22,7 +22,7 @@ import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import SlotPlace from "./SlotPlace";
 import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
 import type { ItemOrder } from "@lib/item-orders";
-import { arrangeOffers, filtersFor, OFFER_ORDERS, type Offer } from "./upgrade-offers";
+import { ALL, arrangeOffers, filtersFor, OFFER_ORDERS, type Offer, type OfferKind } from "./upgrade-offers";
 import { useCardDrag } from "./use-card-drag";
 import { fitsSlot, slotFor, UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
 
@@ -59,14 +59,21 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
 
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [order, setOrder] = useState<ItemOrder>("Drain");
+  // Cada lista recuerda su filtro y su orden.
+  const [choices, setChoices] = useState<Record<OfferKind, { filter: string; order: ItemOrder }>>({
+    mod: { filter: ALL, order: "Drain" },
+    arcane: { filter: ALL, order: "Name" },
+  });
   const [pointed, setPointed] = useState<Mod | Arcane | null>(null);
   const [message, setMessage] = useState("");
 
   const slots = UPGRADE_SLOTS[channel];
   const selected = slots.find(({ uid }) => uid === selectedUid);
   const showsArcanes = selected?.kind === "arcane";
+  const listed: OfferKind = showsArcanes ? "arcane" : "mod";
+  const { filter, order } = choices[listed];
+  const choose = (change: Partial<{ filter: string; order: ItemOrder }>) =>
+    setChoices((all) => ({ ...all, [listed]: { ...all[listed], ...change } }));
 
   const itemById = useMemo(
     () => new Map<string, BaseItem>([...mods, ...arcanes].map((item) => [item.unique_name, item])),
@@ -108,9 +115,9 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const mounted = new Set(slots.map((slot) => mountedIn(slot)?.uniqueName));
   const offers = catalog.filter(({ item }) =>
     !mounted.has(item.unique_name) && (selected ? fitsSlot(selected, item) : slots.some((slot) => fitsSlot(slot, item))));
-  const filters = filtersFor(offers);
+  const filters = filtersFor(listed, offers);
   // Al cambiar de slot, el filtro elegido puede no aplicar: ahí se ve todo.
-  const activeFilter = filters.some(({ key }) => key === filter) ? filter : "all";
+  const activeFilter = filters.some(({ key }) => key === filter) ? filter : ALL;
   const shown = arrangeOffers(offers, { query, filter: activeFilter, order });
 
   const targetFor = (item: BaseItem) => slotFor(slots, item, selected, (slot) => !mountedIn(slot));
@@ -222,7 +229,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
       <div className="wf-upgrade__board">
         <aside className="wf-upgrade__side">
           <Capacity />
-          <StatTable stats={statsOf(entities)} preview={preview && statsOf(preview)} />
+          <StatTable stats={statsOf(entities)} preview={preview && statsOf(preview)} onSearch={(words) => setQuery(words === query ? "" : words)} />
           <RankBonuses />
           {bearerItem && isWarframe(bearerItem) && <AbilityBar warframe={bearerItem} />}
         </aside>
@@ -244,9 +251,9 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
       <div className="wf-upgrade__bar">
         <SearchField label="Buscar" value={query} onChange={setQuery} />
         {filters.length > 1
-          ? <FilterGroup label="Filtros" categories={filters} selected={activeFilter} onSelect={setFilter} />
+          ? <FilterGroup label="Filtros" categories={filters} selected={activeFilter} onSelect={(key) => choose({ filter: key })} />
           : <span />}
-        <Select label="Orden" value={order} options={OFFER_ORDERS} onChange={setOrder} />
+        <Select label="Orden" value={order} options={OFFER_ORDERS[listed]} onChange={(next) => choose({ order: next })} />
       </div>
       <section
         className="wf-offers"
