@@ -28,6 +28,7 @@
  *    dato distinta (un solo `values`, sin par per-stack/total-a-máximo) y no se portó igual.
  */
 import { makeModifier, type Modifier, type EntityId, type SimulationEntity } from "../../contracts";
+import type { HitRule } from "../../contracts/hit-rules";
 import type { ConditionInput } from "@shared/types/condition";
 import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier";
 import { isCombinedDamageToken } from "../../contracts/damage-logic";
@@ -45,6 +46,8 @@ type ArcaneStatRaw = {
   /** Presente sólo en la familia `STACK_DECAY_BUFF` (mismo contrato que `ModStatRaw`,
    *  `contracts/mod-overrides.ts`) — cap de stacks; `base_value` sigue total-a-máximo. */
   max_stacks?: number;
+  /** El arcano repite el golpe con la chance de su primer valor, sólo en este nivel de crítico. */
+  repeats_hit?: { crit_tier: number };
 };
 
 type ArcaneOverrideEntry = {
@@ -59,6 +62,16 @@ export class ArcaneRepository {
     this.index.clear();
     Object.entries(data).forEach(([uniqueName, entry]) => {
       this.index.set(uniqueName, entry);
+    });
+  }
+
+  /** Las reglas de golpe de un arcano. Las cobra sólo el arma que lo lleva. */
+  public static getHitRules(uniqueName: string, rank: number): HitRule[] {
+    return (this.index.get(uniqueName)?.stats ?? []).flatMap((stat) => {
+      const chances = stat.values[0]?.base_value;
+      if (!stat.repeats_hit || !chances) return [];
+      const chance = chances[Math.max(0, Math.min(rank, chances.length - 1))] / 100;
+      return [{ id: `Arcane:${uniqueName}`, chance, crit_tier: stat.repeats_hit.crit_tier, product: { kind: 'repeat' } }];
     });
   }
 

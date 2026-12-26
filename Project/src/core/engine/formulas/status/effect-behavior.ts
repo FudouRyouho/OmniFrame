@@ -20,13 +20,13 @@ import type { HitOrigin } from "../../contracts/damage-ledger";
 
 /**
  * El contexto FROZEN de la instancia que generó el proc (source-side, compute-once). El efecto
- * computa su snapshot de acá al aplicar. La re-aplicación LIVE del source (faction², pool②) NO va
- * acá — es `OQ-ENGINE-20`, entraría como ref-live en el tick.
+ * computa su snapshot de acá al aplicar. El multiplicador del emisor también queda
+ * fijo acá: que un buff caiga a mitad del DoT pide ventanas, que la simulación no tiene (`OQ-ENGINE-20`).
  */
 export interface HitContext {
   /**
-   * Daño modded TOTAL de la instancia, con el crítico del golpe que puso el estado (sin faction, sin
-   * falloff).
+   * Daño modded TOTAL de la instancia, con el crítico del golpe que puso el estado y el multiplicador del
+   * emisor ya contado para el tick (sin falloff).
    */
   moddedBase: number;
   /** Bonus de `WEAPON_ADD_STATUS_DAMAGE` (%). */
@@ -164,7 +164,7 @@ export interface ResolutionModifier {
 
 /**
  * Cómo un efecto altera el CRIT del atacante según su presencia en el target (`DC-OQ-ENGINE-12`).
- * Stage ANTERIOR a la resolución de daño: se aplica en el cálculo de crit del hit (`simulateAttack`),
+ * Stage ANTERIOR a la resolución de daño: se aplica en el cálculo de crit del hit (`CombatSimulator.emitHits`),
  * no en la mitigación por capa. Aditivo. Canal separado de `ResolutionModifier` a propósito — son
  * dos momentos distintos del pipeline (crit del hit vs mitigación del target).
  */

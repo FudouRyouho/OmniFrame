@@ -343,7 +343,7 @@ export class EntityState {
   /**
    * Bonos al crit del ATACANTE según los efectos presentes en este target (`DC-OQ-ENGINE-12`).
    * Suma los `critModifier` de los efectos activos: Weakened (Puncture) → +crit chance (%),
-   * Freeze (Cold) → +crit damage (×). Se lee LIVE por hit en `simulateAttack`.
+   * Freeze (Cold) → +crit damage (×). Se lee LIVE por hit en `CombatSimulator.emitHits`.
    */
   public getCritBonuses(currentTime: number = 0): { critChanceAdd: number; critMultAdd: number } {
     let critChanceAdd = 0;

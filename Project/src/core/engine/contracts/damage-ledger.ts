@@ -17,16 +17,20 @@ export interface HitOrigin {
   source: EntityId;
   /** Qué golpe de la corrida. Ausente donde varios se consolidan en un solo total (Heat). */
   hit?: number;
+  /** La regla que lo hizo nacer (`hit-rules.ts`). Ausente = es un golpe del arma. */
+  rule?: string;
 }
 
-/** Un golpe del emisor, o el pulso de un estado que ese emisor puso. */
-export type DamageKind = 'hit' | 'tick';
+/** Un golpe del emisor, uno que nació de ese golpe, o el pulso de un estado que puso cualquiera de los dos. */
+export type DamageKind = 'hit' | 'derived' | 'tick';
 
-/** La parte del daño total que comparte clase, emisor y tipo. Sumadas dan el total. */
+/** La parte del daño total que comparte clase, emisor, regla y tipo. Sumadas dan el total. */
 export interface DamageShare {
   kind: DamageKind;
   /** `null` = lo alimentaron varios emisores y el estado no los distingue. */
   source: EntityId | null;
+  /** La regla que hizo nacer el golpe, o el golpe que puso el estado. */
+  rule?: string;
   /** El tipo con el que resolvió: un sangrado de Slash figura como `true`. */
   type: DamageType;
   damage: number;
@@ -36,11 +40,11 @@ export interface DamageShare {
 export class DamageLedger {
   private readonly shares = new Map<string, DamageShare>();
 
-  public add(kind: DamageKind, source: EntityId | null, type: DamageType, damage: number): void {
-    const key = JSON.stringify([kind, source, type]);
+  public add(kind: DamageKind, source: EntityId | null, type: DamageType, damage: number, rule?: string): void {
+    const key = JSON.stringify([kind, source, type, rule]);
     const share = this.shares.get(key);
     if (share) share.damage += damage;
-    else this.shares.set(key, { kind, source, type, damage });
+    else this.shares.set(key, { kind, source, type, damage, ...(rule ? { rule } : {}) });
   }
 
   public get total(): number {

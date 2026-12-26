@@ -4,7 +4,7 @@ Rol: "Definición de macro y micro arquitectura del motor de simulación v2"
 Impacto_ID: "E-01"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-20"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/simulation-blueprint.md"
 Dependidos:
@@ -351,9 +351,9 @@ cuando una mecánica real la fuerza**, nunca para prevenir. Separar sobre dato-s
 mueve sea una función pura** (`scaleHealth`/`scaleArmor` se reubicaron en un move; su viejo orquestador
 no, porque alimentaba un camino paralelo entero y arrastraba a `EntityState` y sus tests — lo que
 terminó de resolverlo no fue moverlo sino **borrarlo**, una vez que el estado nació del escenario),
-**refactorizar lo enredado es caro** — `simulateAttack` (que fusiona
-ejecución del Hit + ② + invocación de ③ + elección de paradigma en una god-function, abajo) es la evidencia
-viva de lo segundo.
+**refactorizar lo enredado es caro** — `simulateAttack`, que fusionaba
+ejecución del Hit + ② + invocación de ③ + elección de paradigma, fue la evidencia de lo segundo hasta que se
+partió en `emitHits` y `resolveHit`.
 
 **El trazado — 3 etapas:**
 
@@ -399,14 +399,11 @@ viva de lo segundo.
   llama las mismas. DR es entidad-level (con variantes: enemigo `√3a/100`, jugador `armor/(armor+300)`);
   encerrarla por tipo de entidad fue el origen del bug de `resolveHit` (usa la DR del jugador sobre enemigos).
 
-**El split ②③ ya está en el código; el drift restante es `simulateAttack`.** La
-resolución ③ (target-keyed: facción/DR/capa/stacks) vive limpia en `resolveDamageEvent` (extraída,
-agnóstica al origen — lo comparten el hit directo y el tick de DoT); ② (crit) se aplica upstream en
-`simulateAttack`; la Instancia (§2.0.1) ya nace target-agnóstica. `resolveHit` quedó como **fan-out por tipo**
-sobre `resolveDamageEvent`, no como el colapso ②③ que este párrafo describía antes. Lo que sigue enredado es
-**`simulateAttack` como god-function**: fusiona ejecución del Hit (rolls multishot/crit) + ② + invocación de ③
-+ **elección de paradigma** (atómico vs bulk por `HYBRID_THRESHOLD` escondido — el eje consecuencia/predictivo
-sin identidad). Darle a ② **identidad-de-objeto** (una etapa COMPONE-TRAYECTO reutilizable) es **gated — sin
+**El split ②③ ya está en el código.** La resolución ③ (target-keyed: facción/DR/capa/stacks) vive en
+`resolveDamageEvent`, agnóstica al origen: la comparten el hit directo, el derivado y el tick de DoT.
+`CombatSimulator.emitHits` ejecuta el Hit (multishot y crit, ②) y **sólo emite**; quien resuelve y aplica es
+`TimelineSimulator`, golpe por golpe. Queda adentro de `emitHits` la **elección de paradigma** (crítico tirado o
+promediado por `HYBRID_THRESHOLD`). Darle a ② **identidad-de-objeto** (una etapa COMPONE-TRAYECTO reutilizable) es **gated — sin
 consumidor que lo fuerce hoy**: el crit ya está centralizado en `crit-base`, el falloff tiene un solo hogar
 (`CombatCalculator`, gated por `OQ-ENGINE-7`), y Roar/Bane (la sinergia externa que ② nombra) no existen aún.
 Se difiere hasta el forcing-case (1ª sinergia externa, o falloff-en-timeline). Separar el paradigma = Opción C,
@@ -449,8 +446,8 @@ recalculado) es **deuda de re-implementación**: el fix sube a lo que C1 emite, 
 
 **Consecuencias estructurales:**
 - La Instancia target-agnóstica **ya habilitó** la separación ②③: la física del target vive en
-  `resolveDamageEvent` (③, extraído), no dentro de la Instancia. El drift restante no es `resolveHit` sino
-  `simulateAttack` god-function (arriba) — y darle identidad a la etapa ② es gated (sin consumidor hoy).
+  `resolveDamageEvent` (③, extraído), no dentro de la Instancia. Darle
+  identidad a la etapa ② es gated (sin consumidor hoy).
 - El **contrato C1→C2** (qué emite C1 para consumo de C2, no solo para display) es el cimiento **simétrico al
   contrato de salida C2→D** (`DC-OQ-ENGINE-8`, ya cristalizado): ambos = *emitir rico para el consumidor*. Diseñarlo mata la re-implementación.
 - **Hueco estructural único que esto deja abierto:** el **`source-state` vivo** (buffs con duración, combo)

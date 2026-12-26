@@ -1,10 +1,10 @@
 ---
 Estado: "referencia"
-Rol: "Casework del marco de propiedad y flujo del daño (instancia→daño→estado). El núcleo normativo vive en arch-decisions §14; lo gated, en decision-frontier §4."
+Rol: "Flujo del daño (instancia→daño→estado) y qué golpes nacen de otro golpe. El núcleo normativo vive en arch-decisions §14; lo gated, en decision-frontier §4."
 Impacto_ID: "E-DamageFlow"
 Fidelidad_Fisica: "Project/src/core/engine/formulas/status/"
 Fecha_de_creacion: "2026-07-10"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/arch-decisions.md"
   - "docs/domains/engine/design/damage-status-model.md"
@@ -14,8 +14,7 @@ Dependencias:
 
 > **El SSoT del marco es [`arch-decisions.md`](./arch-decisions.md) §14**; lo gated vive en
 > [`../../../governance/decision-frontier.md`](../../../governance/decision-frontier.md) §4. Acá queda
-> el **casework** —el marco estresado contra casos reales (Toxic Lash, Xata) y conceptuales— que
-> informa el trabajo gated cuando su gate se abra (§O5: primer daño-de-habilidad). **No duplicar §14**:
+> **qué hace nacer un golpe**: las reglas que construyen Toxic Lash, Xata's Whisper y Melee Duplicate. **No duplicar §14**:
 > si el marco evoluciona, se edita §14.
 
 ## El marco en una línea
@@ -34,33 +33,59 @@ Extracción de **Familia A** (`f(n) = first + perAdd × max(0, n−1)`, clamp op
 (corrosion/infection/ignite/disruption). Tests falsables en `status-family-a.test.ts` (función pura +
 regresión + suite enumerada vs wiki + key-por-efecto). Ver §14 para el detalle completo.
 
-## Casework que informa el trabajo gated (NO modelar hoy)
+## Qué hace nacer un golpe
 
-Casos reales que tocan puntos que C1 aún no cubre (gate O5 = primer daño-de-habilidad resuelto). Se
-conservan porque **afinan la hipótesis** del `DamageInstance` de primera clase + Arista 2 cuando toque.
+Un golpe del arma puede hacer nacer otros. Se describe con datos (`contracts/hit-rules.ts`): **suceso →
+regla → producto**. Ninguna habilidad tiene código propio; si alguna necesita un `if` con su nombre, lo que
+está mal es el contrato.
 
-**Saryn — Toxic Lash** (`/w/Toxic_Lash`, verificado 2026-07-10). *"extra Toxin attack that scales with
-weapon damage, before health and armor resistances"* + *"guaranteed Toxin proc / 100% status chance"*.
-- **El spec de aplicación es per-INSTANCIA, no per-source (prueba dura).** Un golpe = 2 instancias: la del
-  arma (su status chance) + la de Toxic Lash (`forced_proc = Toxin`). Dos specs del mismo golpe → imposible
-  si el spec viviera en el source.
-- **"Source afecta el daño" = 2 sabores:** **CREAR** instancia nueva (Toxic Lash) vs **MODIFICAR** una
-  existente (mod `+daño`). Toxic Lash es CREAR.
-- **`instancia ≠ trigger-pull`:** una acción emite N instancias (ya visto en multishot). **Cross-entity:** la
-  instancia deriva su magnitud del daño del arma = patrón `source_attribute` (§12) + ruteo cross-entity de
-  Roar (`rhino.test.ts` fixture_04) → mismo gate O5.
+| | Toxic Lash | Xata's Whisper | Melee Duplicate |
+|---|---|---|---|
+| Disparo | todo golpe | todo golpe | crítico amarillo |
+| Producto | 30 % de lo emitido, 60 % en melee, como Toxin | 26 %, como Void | repite un golpe |
+| Estado | garantizado | con la chance del arma | el de lo que repite |
+| Crítico | el de su golpe | el de su golpe | ver abajo |
+| Dato | `extra_hit` en `ability-stats.override.json` | ídem | `repeats_hit` en `arcane-stats.override.json` |
 
-**Xaku — Xata's Whisper** (`/w/Xata's_Whisper`, verificado 2026-07-10). *"separate damage instance… does
-not dilute weapon elements"* · *"17–26% of total weapon damage as Void"* · *"double dips on faction damage"*
-· *"proc based on the weapon's total status chance"*.
-- **Estructuralmente = Toxic Lash** (CREAR instancia derivada, % del daño del arma, cross-entity), NO Roar.
-- **Spec de aplicación distinto en el mismo sabor:** Xata = `chance` (hereda status chance) vs Toxic Lash =
-  `forced`. Refuerza: el spec es per-instancia.
-- **Generaliza el double-dip (hipótesis a testear):** no es exclusivo del DoT ni del sabor MODIFICAR — es
-  propiedad de la **estructura de derivación** (`(1+Σpool②)²`). Falsable: predice Xata-void ×(1+faction)²
-  (multiplicidad no verificada numéricamente aún).
-- **Abierto empírico:** ¿el void alimenta el tick de Ignite? Predicción del marco (instancias independientes
-  → NO), sin confirmar. Parkeado (Familia C + habilidad, doble-gate).
+**El orden dentro de un disparo**, golpe por golpe (`TimelineSimulator`):
+
+1. El golpe pega y deja sus estados.
+2. Nacen los derivados. Cada uno se resuelve contra el enemigo **ya modificado**: el primer Viral de un golpe
+   duplica su propia Toxic Lash.
+3. Sigue el próximo proyectil, que también encuentra lo anterior.
+
+**El emisor (Roar) entra una vez por nacimiento:** una en el golpe, dos en Toxic Lash, tres en su tick. En un
+golpe común, dos en el tick. `DamageInstance.emitterFactor` lo lleva una sola vez y cada nacimiento multiplica.
+
+**Un derivado no hace nacer otro.** Las reglas se aplican sólo a los golpes del arma, así que la cadena termina
+por construcción. Una regla que pueda redispararse va a necesitar un freno declarado.
+
+**Melee Duplicate repite lo primero que nació, y el golpe sólo si no nació nada.** Es lo medido: con Toxic Lash
+activa, el número repetido es el de Toxic Lash y el del golpe no. La wiki lo lista como bug y agrega que, con dos
+habilidades, manda la del slot más temprano. Consecuencia: con Xata's Whisper activa el arcano rinde menos, porque
+repite un 26 % en vez del golpe entero. Al repetir el golpe, el crítico se vuelve a tirar.
+
+**Contra lo medido** ([`extra-hit.md`](../../../../references/ingame-tests/extra-hit.md)), cociente entre
+Toxic Lash y su golpe:
+
+| Caso | Motor | Juego | Diferencia |
+|---|---|---|---|
+| Charger, sin Roar | 1,112 | 1,127 | 1,4 % |
+| Charger, con Roar | 2,163 | 2,192 | 1,3 % |
+| Arid Butcher, sin Roar | 1,301 | 1,327 | 2,0 % |
+| Arid Butcher, con Roar | 2,584 | 2,586 | 0,1 % |
+
+El juego da siempre un poco más y no se sabe por qué. El tick no arrastra ese error: 4,5 y 8,41 veces la Toxic
+Lash que lo puso, igual que en el juego.
+
+**Sin modelar o sin confirmar:**
+
+- El doble contra Scaldra (`pending.md` P-11).
+- Toxic Lash con arma de fuego: el 30 % sale del dato y de la wiki, sin medición propia.
+- Xata's Whisper: que Roar entre dos veces lo dice la wiki para los mods de facción; no está medido.
+- Roar siempre activo: el factor queda fijo al salir el golpe. Que un buff entre o caiga a mitad del DoT
+  necesita ventanas de tiempo, que la simulación no tiene.
+- El promedio (`CombatCalculator.project`) no incluye golpes derivados.
 
 ## Vínculos
 

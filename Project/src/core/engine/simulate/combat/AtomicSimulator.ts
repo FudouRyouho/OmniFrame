@@ -38,22 +38,16 @@ export class AtomicSimulator {
 
   public static readonly HYBRID_THRESHOLD = 20;
 
-  /**
-   * Generates a burst of individual pellets (Atomic Mode).
-   */
-  public static rollPellets(multishot: number, critChance: number, rng: RngProvider): AtomicRoll[] {
+  /** Cuántos proyectiles salen: los garantizados, y uno más según la fracción del multishot. */
+  public static rollPelletCount(multishot: number, rng: RngProvider): number {
     const { base, extra_prob } = this.calculatePelletCount(multishot);
-    const totalPellets = base + (rng.roll(extra_prob) ? 1 : 0);
-    
-    const rolls: AtomicRoll[] = [];
+    return base + (rng.roll(extra_prob) ? 1 : 0);
+  }
+
+  /** El nivel de crítico de un golpe. */
+  public static rollCritTier(critChance: number, rng: RngProvider): number {
     const { guaranteedTier, chanceToNextTier } = resolveCritTier(critChance / 100);
-
-    for (let i = 0; i < totalPellets; i++) {
-      const tier = guaranteedTier + (rng.roll(chanceToNextTier) ? 1 : 0);
-      rolls.push({ tier, multiplier: 0 });
-    }
-
-    return rolls;
+    return guaranteedTier + (rng.roll(chanceToNextTier) ? 1 : 0);
   }
 
   /**

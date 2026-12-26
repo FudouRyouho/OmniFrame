@@ -4,7 +4,7 @@ Rol: "Snapshot congelado de la auditoría diseño↔código de Sim-v2 (2026-05-1
 Impacto_ID: "E-01"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-05-18"
-Fecha_de_actualizacion: "2026-07-19"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/simulation-architecture.md"
   - "docs/domains/engine/design/simulation-contracts.md"
@@ -36,7 +36,7 @@ Dependencias:
 | MutatorBridge — ruta única | `simulateFromIntention(EnsembleIntention)` | Ruta legacy `simulate(LoadoutState)` eliminada (2026-05-21). Una sola entrada canónica. |
 | ~~GameLaws centralizadas~~ | ~~`BASELINE_GAME_LAWS` en `contracts/index.ts`~~ | **RETIRADO** (`arch-decisions §17`) — la SSoT de los seis parámetros son las constantes de `formulas/status/stack-debuff.ts`, con su fórmula. Una tabla plana no tiene dónde poner la procedencia del desvío. |
 | ~~SimulationAuditor (AI-Ready)~~ | ~~`audit/SimulationAuditor.ts`~~ | **ELIMINADO** — directorio `engine/audit/` purgado junto con `TraceObserver.ts`. Funcionalidad no migrada. |
-| Hybrid Simulation (Atómico vs Bulk) | `CombatSimulator.simulateAttack()` | `HYBRID_THRESHOLD = 20` perdigones. Modo atómico bajo ≤20, EV bulk sobre 20. Alineado. |
+| Hybrid Simulation (Atómico vs Bulk) | `CombatSimulator.emitHits()` | `HYBRID_THRESHOLD = 20` perdigones. Crítico tirado hasta 20, promediado por encima; siempre un golpe por perdigón. Alineado. |
 | SimulationContext (flags, variables, active_profile_id, laws, target) | `contracts/index.ts` | Contrato materializado correctamente. |
 | Falloff por distancia (Distance Bucket) | `CombatCalculator.project()` | `falloff_start`, `falloff_end`, `falloff_min_pct` operativos. |
 | ProjectionSnapshot como POJO serializable | `SimulationEngine.getProjectionSnapshot()` | Existe y es serializable. Ver ⚠️ sobre riqueza de contenido. |

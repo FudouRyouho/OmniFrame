@@ -3,7 +3,8 @@
  */
 import type { SimulationEntity, SimulationContext } from "../../contracts";
 import type { Layer } from "../../contracts/layers";
-import { CombatSimulator } from "./CombatSimulator";
+import { CombatSimulator, type EmittedHit } from "./CombatSimulator";
+import { hitsBornFrom } from "./derived-hits";
 import { RngProvider } from "./RngProvider";
 import { EntityState } from "../EntityState";
 import { advanceAndResolve } from "../advance";
@@ -94,18 +95,43 @@ export class TimelineSimulator {
     // no re-extrae de `attributes`. Contexto FROZEN source-side (estático por burst en este modelo). Cada
     // behavior computa su snapshot del `HitContext` (subset de la Instancia) al aplicar el proc.
     const instance = deriveInstance(weapon);
-    const damageBreakdown = instance.damageByType;
-    const statusChance = instance.statusChance;
-    // El DoT usa el `dotModdedBase` (base innato × Serration, SIN mods de elemento) y el `ownElementBonusPct`
-    // (mods del propio elemento) — NO el daño compuesto. Ver `damage-instance.ts` + `ingame-tests/dot-scaling.md`.
-    const hitContext: HitContext = {
-      moddedBase: instance.dotModdedBase,
-      statusDamageBonusPct: instance.statusDamageBonusPct,
-      typedStatusDamagePct: instance.typedStatusDamagePct,
-      elementBonusPct: instance.ownElementBonusPct,
-      // Lo único del contexto que no es output del emisor: sus desvíos de ley. Viaja con la instancia
-      // porque el cap es **del que aplica** — con dos emisores, un mismo contador y caps distintos.
-      lawDeviations: instance.lawDeviations,
+    const rules = weapon.hit_rules ?? [];
+
+    /**
+     * Un golpe llega al enemigo: pega, y recién entonces deja sus estados. Del arma o derivado, es el
+     * MISMO camino, y el que sigue ya encuentra lo que éste dejó (medido: el primer Viral de un golpe
+     * duplica su propia Toxic Lash — `ingame-tests/extra-hit.md`).
+     */
+    const land = (hit: EmittedHit, t: number): void => {
+      const resolution = CombatSimulator.resolveHit(hit.damage, state, t);
+
+      // EL HIT ESCRIBE POR EL MISMO CAMINO QUE EL DoT: `state.receive(capa, daño)`, dueño del derrame
+      // entre capas. La resolución ya devuelve la partición completa (`by_layer`).
+      for (const [layer, dmg] of Object.entries(resolution.by_layer) as Array<[Layer, number]>) {
+        if (dmg > 0) state.receive(layer, dmg, t);
+      }
+      state.clampVitals();
+      for (const [type, dmg] of Object.entries(resolution.breakdown) as Array<[DamageType, number]>) {
+        ledger.add(hit.rule ? "derived" : "hit", weapon.id, type, dmg, hit.rule);
+      }
+
+      // El DoT parte de la base del golpe que lo puso —sin los mods de elemento, que entran aparte
+      // (`ingame-tests/dot-scaling.md`)— y cada tick es otro nacimiento: el emisor entra otra vez.
+      const context: HitContext = {
+        moddedBase: hit.dotBase * instance.emitterFactor,
+        statusDamageBonusPct: instance.statusDamageBonusPct,
+        typedStatusDamagePct: instance.typedStatusDamagePct,
+        elementBonusPct: instance.ownElementBonusPct,
+        // Lo único del contexto que no es output del emisor: sus desvíos de ley. Viaja con la instancia
+        // porque el cap es **del que aplica** — con dos emisores, un mismo contador y caps distintos.
+        lawDeviations: instance.lawDeviations,
+        origin: { source: weapon.id, hit: hitCount++, ...(hit.rule ? { rule: hit.rule } : {}) },
+      };
+      // Cada golpe tira sus propios estados al SC nominal, sin dividir (post-27.2). Efecto sin modelar = no-op.
+      for (const type of rollProcs(hit.damage, hit.statusChance, () => rng.next())) {
+        const effect = effectOfDamageType(type);
+        if (effect) state.applyProc(effect, context, 1, t);
+      }
     };
 
     // Bucle Temporal
@@ -115,7 +141,7 @@ export class TimelineSimulator {
 
       // 1. Procesar DoTs del intervalo previo
       for (const { emission, damage } of advanceAndResolve(state, currentTime, step)) {
-        ledger.add("tick", emission.origin?.source ?? null, emission.as, damage);
+        ledger.add("tick", emission.origin?.source ?? null, emission.as, damage, emission.origin?.rule);
       }
 
       // 2. ¿Hay disparo en este momento? 
@@ -126,47 +152,10 @@ export class TimelineSimulator {
       
       if (isFiring) {
         shotsFired++;
-        // Resolución del ataque = MISMO camino que un hit directo (`CombatSimulator.simulateAttack`:
-        // híbrido atómico/bulk, con multishot+crit YA adentro). `simulateBurst` ya no reimplementa la
-        // resolución ni re-multiplica post-hoc — camino único (ver `status.md §C2`, nota "camino de
-        // resolución unificado"). Con multishot ≤ HYBRID_THRESHOLD (casi toda arma real) el modo es
-        // atómico → el timeline es estocástico pero reproducible por `rng` (seed fijo).
-        const resolution = CombatSimulator.simulateAttack(instance, state, currentTime, rng);
-
-        // EL HIT ESCRIBE POR EL MISMO CAMINO QUE EL DoT: `state.receive(capa, daño)`.
-        //
-        // Acá vivía un segundo derrame, escrito a mano (`if (state.current_shields > 0)` … y el
-        // excedente a `current_health`), y **conocía sólo dos de las cuatro capas de la pila**. La
-        // divergencia era medible: 210 de daño contra un target con `overguard 500` lo absorbía el
-        // Overguard por el camino del DoT y **lo atravesaba** por éste, pegando a la salud. No era un
-        // bug activo —ningún build del catálogo tiene Overguard— pero sí una ley escrita dos veces, y
-        // las leyes duplicadas divergen: es cuestión de cuándo, no de si.
-        //
-        // La resolución ya devuelve la partición completa (`by_layer`); `receive` es dueño del
-        // derrame. `shield_damage`/`health_damage` quedan como atajos de lectura, no como el camino.
-        for (const [layer, dmg] of Object.entries(resolution.by_layer) as Array<[Layer, number]>) {
-          if (dmg > 0) state.receive(layer, dmg, currentTime);
-        }
-        state.clampVitals();
-
-        for (const [type, dmg] of Object.entries(resolution.breakdown) as Array<[DamageType, number]>) {
-          ledger.add("hit", weapon.id, type, dmg);
-        }
-
-        // Cada proyectil tira sus propios estados al SC nominal, sin dividir (post-27.2), y le pasa a
-        // cada uno SU crítico: el tick lo hereda del golpe que lo puso
-        // (`ingame-tests/melee-influence.md` Test 5). El tipo mapea a su efecto
-        // (`effectOfDamageType`, canónico) y `applyProc` rutea al behavior. Efecto sin modelar = no-op.
-        for (const hit of resolution.hits) {
-          const context: HitContext = {
-            ...hitContext,
-            moddedBase: hitContext.moddedBase * hit.crit_multiplier,
-            origin: { source: weapon.id, hit: hitCount++ },
-          };
-          for (const type of rollProcs(damageBreakdown, statusChance, () => rng.next())) {
-            const effect = effectOfDamageType(type);
-            if (effect) state.applyProc(effect, context, 1, currentTime);
-          }
+        // Golpe por golpe, y detrás de cada uno lo que hace nacer. Estocástico pero reproducible por `rng`.
+        for (const hit of CombatSimulator.emitHits(instance, state, currentTime, rng)) {
+          land(hit, currentTime);
+          for (const born of hitsBornFrom(hit, rules, instance, state, currentTime, rng)) land(born, currentTime);
         }
       }
 

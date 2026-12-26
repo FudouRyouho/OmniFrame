@@ -7,7 +7,7 @@ import type { DamageInstance } from "./damage-instance";
 import { targetFactionMult } from "../../contracts/damage-multipliers";
 import { damageReductionFromArmor } from "../../formulas/enemy/armor-mitigation";
 import { tennoDamageReductionFromArmor } from "../../formulas/warframe/armor-mitigation";
-import { AtomicSimulator, type AtomicRoll } from "./AtomicSimulator";
+import { AtomicSimulator } from "./AtomicSimulator";
 import { RngProvider } from "./RngProvider";
 import { bypassesArmorAndMatrix } from "../../contracts/damage-logic";
 import { layerFor, type Layer } from "../../contracts/layers";
@@ -63,15 +63,18 @@ export interface HitResolution {
   breakdown: Partial<Record<DamageType, number>>;
 }
 
-/** Un proyectil que pegó. Es el golpe del que después nacen sus estados. */
-export interface PelletHit {
-  /** Cuánto multiplicó su crítico. En modo bulk, el promedio. */
-  crit_multiplier: number;
-}
-
-/** Un disparo entero: el daño sumado y los proyectiles que lo hicieron. */
-export interface AttackResolution extends HitResolution {
-  hits: PelletHit[];
+/** Un golpe que salió y todavía no miró al enemigo: del arma, o nacido de otro (`derived-hits.ts`). */
+export interface EmittedHit {
+  /** Con mods, crítico y el multiplicador del emisor. */
+  damage: DamageByType;
+  /** De dónde parten los ticks de los estados que ponga: su base, con el mismo crítico y emisor. */
+  dotBase: number;
+  /** 0..1. */
+  statusChance: number;
+  /** 0 = blanco, 1 = amarillo… `null` cuando el crítico va promediado y no hay nivel que nombrar. */
+  crit_tier: number | null;
+  /** La regla que lo hizo nacer. Ausente = es un golpe del arma. */
+  rule?: string;
 }
 
 /**
@@ -79,67 +82,58 @@ export interface AttackResolution extends HitResolution {
  */
 export class CombatSimulator {
   /**
-   * Simula un ataque completo (incluyendo Multishot) contra un objetivo.
-   * Utiliza el Modo Híbrido (Atómico vs Bulk) basado en la densidad de perdigones.
+   * Los golpes de un disparo, uno por proyectil. Sólo los emite: quién los resuelve y qué dejan en el
+   * enemigo es de quien los recibe.
+   *
+   * Es un generador porque **cada golpe se tira contra el enemigo como está en ese momento**: si el
+   * anterior le dejó Puncture o Cold, éste ya sale con ese crítico (`DC-OQ-ENGINE-12`).
+   *
+   * Por encima de `HYBRID_THRESHOLD` proyectiles el crítico va promediado; cuántos salieron, no.
    */
-  public static simulateAttack(instance: DamageInstance, targetState: EntityState, currentTime: number = 0, rng: RngProvider = new RngProvider()): AttackResolution {
-    // La Instancia (①②) ya trae el potencial modded por tipo + crit spec + multishot — C2 la CONSUME,
-    // no re-extrae de `attributes` (seam C1→C2, `damage-instance.ts`). Multishot/crit se ejecutan acá (Hit).
-    // Se consume `damageByType`, no `damageByToken`: los dos llevan la misma información, pero el que
-    // la resolución necesita es el que **no tiene dueño** (`damage-logic.ts` §los dos trabajos).
-    const { multishot, critChance: baseCritChance, critMult: baseCritMult, damageByType: baseDamageMap } = instance;
-
-    // Gancho DC-OQ-ENGINE-12: el target debilitado buffea el crit del atacante — Weakened (Puncture) → +crit
-    // chance, Freeze (Cold) → +crit damage. Leído LIVE del estado del target; ambos modos lo heredan.
-    const critBonus = targetState.getCritBonuses(currentTime);
-    const critChance = baseCritChance + critBonus.critChanceAdd;
-    const critMult = baseCritMult + critBonus.critMultAdd;
-
-    // 2. ¿Modo Atómico o Modo Bulk?
-    if (multishot <= AtomicSimulator.HYBRID_THRESHOLD) {
-      // Modo Atómico: Cada perdigón es independiente
-      const pellets = AtomicSimulator.rollPellets(multishot, critChance, rng);
-      
-      const aggregated: AttackResolution = { total_damage: 0, by_layer: {}, shield_damage: 0, health_damage: 0, breakdown: {}, hits: [] };
-
-      pellets.forEach((p: AtomicRoll) => {
-        const pCritMult = 1 + p.tier * (critMult - 1);
-        aggregated.hits.push({ crit_multiplier: pCritMult });
-        const pDamageMap: DamageByType = {};
-        (Object.entries(baseDamageMap) as Array<[DamageType, number]>).forEach(([type, dmg]) => {
-          pDamageMap[type] = dmg * pCritMult;
-        });
-
-        const res = this.resolveHit(pDamageMap, targetState, currentTime);
-        aggregated.total_damage += res.total_damage;
-        for (const [layer, dmg] of Object.entries(res.by_layer) as Array<[Layer, number]>) {
-          aggregated.by_layer[layer] = (aggregated.by_layer[layer] ?? 0) + dmg;
-        }
-        aggregated.shield_damage = aggregated.by_layer.shield ?? 0;
-        aggregated.health_damage = aggregated.by_layer.health ?? 0;
-
-        (Object.entries(res.breakdown) as Array<[DamageType, number]>).forEach(([type, dmg]) => {
-          aggregated.breakdown[type] = (aggregated.breakdown[type] ?? 0) + dmg;
-        });
-      });
-
-      return aggregated;
-    } else {
-      // Modo Bulk: Usar Valor Esperado (EV)
-      const avgCrit = AtomicSimulator.calculateAverageMultiplier(critChance, critMult);
-      const bulkDamageMap: DamageByType = {};
-      (Object.entries(baseDamageMap) as Array<[DamageType, number]>).forEach(([type, dmg]) => {
-        bulkDamageMap[type] = dmg * avgCrit * multishot;
-      });
-
-      // El daño va promediado; cuántos proyectiles salieron, no: cada uno pone sus propios estados.
-      const { base, extra_prob } = AtomicSimulator.calculatePelletCount(multishot);
-      const count = base + (rng.roll(extra_prob) ? 1 : 0);
-      return {
-        ...this.resolveHit(bulkDamageMap, targetState, currentTime),
-        hits: Array.from({ length: count }, () => ({ crit_multiplier: avgCrit })),
-      };
+  public static *emitHits(
+    instance: DamageInstance, targetState: EntityState, currentTime: number = 0, rng: RngProvider = new RngProvider(),
+  ): Generator<EmittedHit> {
+    const averaged = instance.multishot > AtomicSimulator.HYBRID_THRESHOLD;
+    const pellets = AtomicSimulator.rollPelletCount(instance.multishot, rng);
+    for (let i = 0; i < pellets; i++) {
+      yield averaged
+        ? this.averageHit(instance, targetState, currentTime)
+        : this.emitHit(instance, targetState, currentTime, rng);
     }
+  }
+
+  /** Un golpe solo, con su propia tirada de crítico. */
+  public static emitHit(
+    instance: DamageInstance, targetState: EntityState, currentTime: number, rng: RngProvider,
+  ): EmittedHit {
+    const { critChance, critMult } = this.critAgainst(instance, targetState, currentTime);
+    const tier = AtomicSimulator.rollCritTier(critChance, rng);
+    return this.withCrit(instance, 1 + tier * (critMult - 1), tier);
+  }
+
+  private static averageHit(instance: DamageInstance, targetState: EntityState, currentTime: number): EmittedHit {
+    const { critChance, critMult } = this.critAgainst(instance, targetState, currentTime);
+    return this.withCrit(instance, AtomicSimulator.calculateAverageMultiplier(critChance, critMult), null);
+  }
+
+  /** El crítico del arma más lo que le suma un enemigo debilitado: Puncture la chance, Cold el daño. */
+  private static critAgainst(instance: DamageInstance, targetState: EntityState, currentTime: number) {
+    const bonus = targetState.getCritBonuses(currentTime);
+    return { critChance: instance.critChance + bonus.critChanceAdd, critMult: instance.critMult + bonus.critMultAdd };
+  }
+
+  private static withCrit(instance: DamageInstance, multiplier: number, tier: number | null): EmittedHit {
+    const damage: DamageByType = {};
+    for (const [type, dmg] of Object.entries(instance.damageByType) as Array<[DamageType, number]>) {
+      damage[type] = dmg * multiplier;
+    }
+    return {
+      damage,
+      // `damageByType` ya trae el emisor adentro; la base del DoT, no.
+      dotBase: instance.dotModdedBase * multiplier * instance.emitterFactor,
+      statusChance: instance.statusChance,
+      crit_tier: tier,
+    };
   }
 
   /**

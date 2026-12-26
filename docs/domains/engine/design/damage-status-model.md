@@ -189,27 +189,22 @@ Ambos checkpoints (matriz③ + DR) verificados sin regresiones: suite 175 passed
 todo, `tsc` limpio; `enemy-state-status-multiplier.test.ts` y `enemy-scaling.test.ts` corridos aparte y
 confirmados verdes.
 
-**Checkpoint 3 (pool② double-dip en DoT) — el único término que falta hoy.** El modelo unificado de proc
-reemplazó al viejo `StatusEngine`: el tick se computa en `dot-tick.ts` (`dotTickValue`) y **resuelve contra
-el target vía `resolveDamageEvent`** (el mismo átomo agnóstico-al-origen que comparte con el hit directo).
-Contra la fórmula objetivo, el código de hoy **ya aplica**: `coef`, `modded_base` (innato × Serration, vía
-`dotModdedBase`), `(1+own_element)` y `(1+status_damage)` — los cuatro en `dotTickValue` — más la **matriz③
-(elem×facción) + DR + bypass de True + `DV(target,t)`** en `resolveDamageEvent`. **Lo único ausente es el `(1+Σpool②)²`**: el
-double-dip del bucket de facción/buffs del source, elevado al cuadrado. Y hoy es no-op incluso
-estructuralmente — `dotModdedBase` lee solo `WEAPON_ADD_DAMAGE`, y el pool② (`GAMEPLAY_MULT_FACTION_DAMAGE`)
-está **sin miembros**: facción diferida (shim C2·F, `arch-decisions §16`), Roar sin wired.
+**Checkpoint 3 (pool② double-dip en DoT) — construido para Roar.** El tick se computa en `dot-tick.ts`
+(`dotTickValue`) y **resuelve contra el target vía `resolveDamageEvent`**, el mismo átomo que usa el hit
+directo. El `(1+Σpool②)²` sale de multiplicar `DamageInstance.emitterFactor` **una vez por nacimiento**: una
+cuando sale el golpe y otra cuando nace el tick, así que nadie calcula una potencia. Un tick de Toxic Lash lo
+lleva tres veces ([`damage-flow-model.md`](./damage-flow-model.md) §Qué hace nacer un golpe). El pool② sólo
+tiene a Roar: los mods de facción siguen diferidos (shim C2·F, `arch-decisions §16`).
 
-Es un término **decidido y cross-validado** (`DC-OQ-ENGINE-13` cerrada; wiki formal + `§Evidencia` propio),
-no una incógnita — pero su implementación está **gated aguas arriba** por poblar el pool②: Roar es
-incondicional (wireable hoy), los mods de facción son C2·F (RED). Fórmula objetivo:
+Término decidido y cross-validado (`DC-OQ-ENGINE-13`; wiki formal + `§Evidencia` propio):
 
 ```
 DoT no-True (Toxin/Heat/Gas/Elec):  0.5  × modded_base × (1+status_damage) × matriz(elem,facción) × DV(target,t) × (1+Σpool②)²
 DoT True (Slash bleed):             0.35 × modded_base × (1+status_damage) ×          [bypass ③]     × DV(target,t) × (1+Σpool②)²
 ```
 
-Datos crudos: `references/ingame-tests/double-dip.md` (**PROVISIONAL** — pendiente re-medición). Al
-implementar: **seguir el patrón de `resolveHit`** (accessor dedicado por naturaleza), no inline.
+Datos crudos: `references/ingame-tests/double-dip.md` (**PROVISIONAL** — pendiente re-medición). Test:
+`__tests__/derived-hits.test.ts`.
 
 ---
 
@@ -520,7 +515,7 @@ pulso guarda su `origin`: emisor y número de golpe.
 | Ignite (Heat) | sólo el emisor, y mientras sea uno: los procs se suman en un total único que no se puede repartir. Con dos emisores contesta `null` |
 | Contadores (Corrosive, Viral, Magnetic…) | nada — es un contador solo, medido en [`status-stack-caps.md`](../../../../references/ingame-tests/status-stack-caps.md) |
 
-Hoy el tick hereda **el crítico**. Los demás multiplicadores del golpe (parte del cuerpo, combo) no están
+Hoy el tick hereda **el crítico y el multiplicador del emisor**. Los demás multiplicadores del golpe (parte del cuerpo, combo) no están
 modelados, y dónde cae la línea exacta sigue en `OQ-ENGINE-20`.
 
 ### Gated — nombrado, no cerrado (no predecir cómo el modelo lo aplica)
@@ -575,9 +570,9 @@ fijó el **primer** proc aunque después lo refresquen otras armas
 *Secondary Fortifier* se "herede" si el primer Heat vino de la secundaria).
 
 Consecuencia: el aporte del emisor vive **entero** del lado evaluado, así que al caer el buff cae entero.
-El `DotPulse.value` actual ya es la base (compute-once, §frame); falta —gated— la evaluación del contexto
-source en el tick (faction², pool②), que **rompe la agnosticidad source a propósito** (fidelidad, no
-accidente). Dónde cae exactamente esa frontera —el caso testigo es el combo de melee— = **`OQ-ENGINE-20`**.
+El `DotPulse.value` actual trae la base **y** el pool② puestos al nacer. Mientras la simulación no tenga
+ventanas de buff las dos lecturas dan el mismo número; cuando las tenga, el pool② pasa a evaluarse al emitir, lo
+que **rompe la agnosticidad source a propósito** (fidelidad, no accidente). Dónde cae exactamente esa frontera —el caso testigo es el combo de melee— = **`OQ-ENGINE-20`**.
 
 ### La interfaz
 
@@ -597,7 +592,7 @@ interface ResolutionModifier { armorMult?: number; layerMult?: Partial<Record<La
 
 - Un canal de **emisión** + un **modificador de resolución** genérico (armor + layer). Armor NO es canal
   privilegiado; crit-vs-target (cold/puncture) es un 2º canal del stage atacante (hits-only) — **construido**
-  (`EffectBehavior.critModifier` → `EntityState.getCritBonuses` → `simulateAttack`), con efecto real
+  (`EffectBehavior.critModifier` → `EntityState.getCritBonuses` → `emitHits`), con efecto real
   (behaviors `weakened`/`freeze`, `DC-OQ-ENGINE-12`). Fidelidad de suelo; las dos ausencias que se
   destilaron a Issues ya cerraron —cap-Overguard (#11) y 10º stack (#12)—; Puncture/AoE sigue gateado en
   `OQ-ENGINE-12` y el cap de bosses en #39.
