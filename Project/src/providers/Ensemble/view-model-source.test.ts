@@ -10,6 +10,7 @@ import type { BaseItem } from '@shared/types';
 import type { LoadoutSlot } from '@shared/types/scene-compose';
 import { project } from '@shared/view-model';
 import { createViewModelSource } from './view-model-source';
+import { abilityAxesOf } from './use-ability-values';
 
 const source = new NodeAdapter();
 await loadEngineData(source);
@@ -85,5 +86,19 @@ describe('createViewModelSource', () => {
       }
     }
     expect(failures).toEqual([]);
+  });
+});
+
+describe('abilityAxesOf', () => {
+  const INTENSIFY = { uniqueName: '/Lotus/Upgrades/Mods/Warframe/AvatarAbilityStrengthMod', level: 5 };
+
+  it('los ejes salen de las stats del warframe, donde 1 es la base', () => {
+    const store = new EnsembleStore();
+    const read = createViewModelSource(store);
+    expect(abilityAxesOf(read())).toBeNull();
+    store.setItem('warframe', VOLT);
+    expect(abilityAxesOf(read())).toEqual({ strength: 1, duration: 1, range: 1, efficiency: 1 });
+    store.setMod('warframe', 0, INTENSIFY);
+    expect(abilityAxesOf(read())!.strength).toBeCloseTo(1.3);
   });
 });

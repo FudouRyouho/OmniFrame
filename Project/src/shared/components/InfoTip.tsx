@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FormattedText } from "@lib/presentation/FormattedText";
 
 /** Quita las marcas del juego que no son tipos de daño: `<ENERGY>`, `**negrita**` y los saltos. */
@@ -13,10 +14,12 @@ interface InfoTipProps {
   /** Un estado del ítem, antes del texto: «Active», por qué no se puede usar… */
   note?: string;
   lines: string[];
+  /** Lo que va debajo del texto, como una tabla de stats. */
+  children?: ReactNode;
 }
 
 /** El tooltip del juego: un nombre y su texto. */
-export const InfoTip = ({ title, subtitle, note, lines }: InfoTipProps) => (
+export const InfoTip = ({ title, subtitle, note, lines, children }: InfoTipProps) => (
   <div className="wf-tip">
     <header>
       {subtitle && <p>{subtitle}</p>}
@@ -26,5 +29,6 @@ export const InfoTip = ({ title, subtitle, note, lines }: InfoTipProps) => (
       {note && <p className="wf-tip__note">{note}</p>}
       {lines.flatMap(cleanLines).map((line, index) => <p key={index}><FormattedText text={line} /></p>)}
     </div>
+    {children}
   </div>
 );

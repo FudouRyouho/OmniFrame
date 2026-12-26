@@ -12,7 +12,7 @@ import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 import CustomPopover from "@shared/components/CustomPopover";
 import { InfoTip } from "@shared/components/InfoTip";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { toStatEntries } from "@lib/format/stat-entry";
+import { statIcon, toStatEntries } from "@lib/format/stat-entry";
 import { getPresentationMeta } from "@lib/format/stat-presentation";
 import { useBuildBreakdown, type EntityBreakdown, type SourceContribution } from "@providers/Ensemble/use-build-breakdown";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
@@ -152,23 +152,26 @@ export default function AdvancedView() {
           <article key={entity.id} aria-label={nameOf(entity)}>
             <h3>{nameOf(entity)}</h3>
             {sectionsOf(entity).map(({ title, rows }) => (
-              <div key={title}>
-                <h4>{title}</h4>
+              <div key={title ?? "general"}>
+                {title && <h4>{title}</h4>}
                 <dl>
-                  {rows.map(({ id, label, value, expression }) => (
-                    <div key={id} data-row={`${entity.id}.${id}`} data-here={marked === `${entity.id}.${id}` || undefined}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                      <dd>{expression.length > 0 && <>= {expression.map((piece, index) => pieceOf(entity, piece, index))}</>}</dd>
-                    </div>
-                  ))}
+                  {rows.map(({ id, label, value, expression }) => {
+                    const icon = statIcon(id);
+                    return (
+                      <div key={id} data-row={`${entity.id}.${id}`} data-here={marked === `${entity.id}.${id}` || undefined}>
+                        <dt>{icon && <img src={icon} alt="" />}{label}</dt>
+                        <dd>{value}</dd>
+                        <dd>{expression.length > 0 && <>= {expression.map((piece, index) => pieceOf(entity, piece, index))}</>}</dd>
+                      </div>
+                    );
+                  })}
                 </dl>
               </div>
             ))}
             {entity.assumedStatusTypes !== undefined && (
               <p>Bonuses per Status Type count {entity.assumedStatusTypes}: the damage types of this weapon.</p>
             )}
-            <UnavailableHint hint={NOT_IMPLEMENTED}><h4 data-out>{entity.path ? "4 Target" : "Abilities"}</h4></UnavailableHint>
+            <UnavailableHint hint={NOT_IMPLEMENTED}><h4 data-out>{entity.path ? "Target" : "Abilities"}</h4></UnavailableHint>
           </article>
         ))}
       </section>

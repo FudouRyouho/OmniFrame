@@ -3,6 +3,7 @@ import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
 import { isWarframe, type BaseItem } from "@shared/types";
 import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
 import { toStatEntries } from "@lib/format/stat-entry";
 import { FormattedText } from "@lib/presentation/FormattedText";
 import StatTable from "@shared/components/items/specs/StatTable";
@@ -22,6 +23,7 @@ interface SlotPanelProps {
 const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
   const navigate = useNavigate();
   const { entities } = useViewModel();
+  const abilityValues = useAbilityValues();
   const scene = useEnsemble();
   const entity = channel && entities.find((candidate) => candidate.channel === channel);
   const weapon =
@@ -36,7 +38,7 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
       </div>
       <div className="wf-arsenal__low">
         {channel === "warframe" && <ShardPreview />}
-        {item && isWarframe(item) && <AbilityBar warframe={item} />}
+        {item && isWarframe(item) && <AbilityBar warframe={item} resolve={abilityValues} />}
         {weapon && <EvolutionRing weapon={weapon} onSelect={() => void navigate(`/arsenal/incarnon/${slot.id}`)} />}
         {entity && <StatTable stats={toStatEntries(entity.stats)} />}
       </div>

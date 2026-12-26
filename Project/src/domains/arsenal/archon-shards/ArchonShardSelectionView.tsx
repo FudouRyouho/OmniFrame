@@ -7,6 +7,7 @@ import { useArsenalUiSession } from "@domains/arsenal/state/use-arsenal-ui-sessi
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
+import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
 import { mountSupport } from "@providers/Ensemble/mount-support";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import { isWarframe, type ArchonShardCatalog } from "@shared/types";
@@ -36,6 +37,7 @@ export default function ArchonShardSelectionView() {
   const warframe = bearerAt(useEnsemble(), "warframe");
   const { setShard } = useEnsembleActions();
   const { entities } = useViewModel();
+  const abilityValues = useAbilityValues();
   const frame = useEquippedItems().warframe;
   const catalog = useCatalog<ArchonShardCatalog>("archon-shards");
 
@@ -146,7 +148,7 @@ export default function ArchonShardSelectionView() {
       </section>
 
       <div className="wf-shardview__stats">
-        {frame && isWarframe(frame) && <AbilityBar warframe={frame} />}
+        {frame && isWarframe(frame) && <AbilityBar warframe={frame} resolve={abilityValues} />}
         {entity && <StatTable stats={toStatEntries(entity.stats)} />}
       </div>
       <p className="wf-shardview__say" role="status">{message}</p>

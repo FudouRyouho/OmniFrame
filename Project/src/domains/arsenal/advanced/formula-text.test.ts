@@ -66,7 +66,7 @@ describe('sectionsOf: el trayecto', () => {
   ];
   const gun = weapon(stats, { total: 10, averageCrit: 2, averageShot: 40, gun: { burst: 160, sustained: 80, reloadTime: 2 } });
   const melee = weapon(stats, { total: 10, averageCrit: 2, averageShot: 20 });
-  const path = (entity: EntityBreakdown) => Object.fromEntries(sectionsOf(entity)[2].rows.map(({ label, value, expression: e }) => [label, `${value} = ${written(e)}`]));
+  const path = (entity: EntityBreakdown) => Object.fromEntries(sectionsOf(entity).find(({ title }) => title === 'DPS')!.rows.map(({ label, value, expression: e }) => [label, `${value} = ${written(e)}`]));
 
   it('un arma de fuego llega al DPS sostenido', () => {
     expect(path(gun)).toEqual({
@@ -82,7 +82,12 @@ describe('sectionsOf: el trayecto', () => {
   });
 
   it('un warframe sólo tiene stats', () => {
-    const { path: _, ...frame } = weapon([stat('AVATAR_ADD_HEALTH_MAX', { base: 100, value: 100 })]);
-    expect(sectionsOf(frame).map(({ title }) => title)).toEqual(['Stats']);
+    const { path: _, ...frame } = weapon([stat('AVATAR_ADD_HEALTH_MAX', { base: 100, value: 100 }), stat('AVATAR_ADD_ABILITY_RANGE', { base: 100, value: 100 })]);
+    expect(sectionsOf(frame).map(({ title, rows }) => [title, ...rows.map(({ label }) => label)])).toEqual([[undefined, 'health'], ['Ability', 'range']]);
+  });
+
+  it('un arma se reparte como el panel de stats, y al final su DPS', () => {
+    expect(sectionsOf(melee).map(({ title }) => title)).toEqual([undefined, 'Damage', 'DPS']);
+    expect(sectionsOf(melee)[1].rows.map(({ label }) => label)).toEqual(['crit chance', 'crit multiplier', 'heat', 'damage', 'total']);
   });
 });

@@ -51,6 +51,15 @@ const CATEGORIES = {
   stance: { label: "Stance", icon: icon("Stance.png") },
   exilus: { label: "Exilus", icon: icon("Exilus.png") },
 
+  health: { label: "Health", icon: icon("IconArcaneHealth256.png") },
+  shields: { label: "Shields", icon: icon("IconArcaneShields256.png") },
+  armor: { label: "Armor", icon: icon("IconArcaneArmor256.png") },
+  resistance: { label: "Resistance", icon: icon("IconArcaneResistance256.png") },
+  energy: { label: "Energy", icon: icon("IconArcaneEnergy256.png") },
+  abilities: { label: "Abilities", icon: icon("IconArcaneAbilities256.png") },
+  "weapon damage": { label: "Weapon Damage", icon: icon("IconArcaneWeaponDamage256.png") },
+  "weapon stats": { label: "Weapon Stats", icon: icon("IconArcaneWeaponStats256.png") },
+
   vehicle: { label: "Vehicles", icon: icon("Archwing.png") },
   archwing: { label: "Archwing", icon: icon("Archwing.png") },
   archgun: { label: "Arch-Gun", icon: icon("Archgun.png") },

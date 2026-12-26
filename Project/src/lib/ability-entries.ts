@@ -1,4 +1,4 @@
-import { resolveDamageTypeTag, type Ability, type DamageType, type Warframe } from "@shared/types";
+import { resolveDamageTypeTag, type Ability, type AbilityStatEntry, type DamageType, type Warframe } from "@shared/types";
 import { resolveLocalImageUrl } from "@lib/image-url";
 import type { BaseStatGroup } from "@lib/format/base-stats";
 
@@ -7,31 +7,38 @@ export interface AbilityEntry {
   /** Vacío cuando los datos no alcanzan para mostrarlo. */
   text: string;
   icon?: string;
-  /** Los números base, sin build. */
+  /** Los números base o, si se pasa cómo resolverlos, los de la build. */
   groups: BaseStatGroup[];
 }
+
+/** Da los valores de un renglón: uno, o los dos de un rango. */
+export type AbilityResolver = (stat: AbilityStatEntry) => readonly number[];
+
+const baseOf: AbilityResolver = ({ base_value }) => (Array.isArray(base_value) ? base_value : [base_value]);
+const write = (value: number | undefined) => (typeof value === "number" ? String(Number(value.toFixed(2))) : "?");
 
 /** Un texto con huecos (`|PERCENT|`) cuyo valor nadie resuelve todavía. */
 const hasUnresolvedValue = (text: string) => /\|(?!DT_)\w+\|/.test(text);
 
 /** `Damage: <DT_SLASH> |val1|` → la etiqueta, sus tipos de daño y el valor. */
-function abilityGroups({ stats }: Ability): BaseStatGroup[] {
+function abilityGroups({ stats }: Ability, resolve: AbilityResolver): BaseStatGroup[] {
   return (stats?.groups ?? []).map((group) => ({
     title: group.label,
-    rows: group.stats.map(({ label, base_value: base }) => {
-      const values = Array.isArray(base) ? base : [base];
+    rows: group.stats.map((stat) => {
+      const { label } = stat;
+      const values = resolve(stat);
       const damageTypes = [...label.matchAll(/<(DT_\w+)>/g)]
         .map(([, tag]) => resolveDamageTypeTag(tag))
         .filter((type): type is DamageType => !!type);
       const [name, ...rest] = label.replace(/<\w+>\s*/g, "").split(":");
-      const value = rest.join(":").replace(/\|val(\d)\|/g, (_, index: string) => String(values[Number(index) - 1] ?? "?"));
+      const value = rest.join(":").replace(/\|val(\d)\|/g, (_, index: string) => write(values[Number(index) - 1]));
       return { label: name.trim(), value: value.trim(), damageTypes };
     }),
   }));
 }
 
 /** La pasiva y las habilidades de un warframe, en el orden del juego. */
-export function abilityEntries(warframe: Warframe): AbilityEntry[] {
+export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = baseOf): AbilityEntry[] {
   const passive = warframe.passive_description ?? "";
   return [
     { name: "Passive", text: hasUnresolvedValue(passive) ? "" : passive, groups: [] },
@@ -39,7 +46,7 @@ export function abilityEntries(warframe: Warframe): AbilityEntry[] {
       name: ability.name,
       text: ability.description,
       icon: resolveLocalImageUrl(ability.image_name),
-      groups: abilityGroups(ability),
+      groups: abilityGroups(ability, resolve),
     })),
   ];
 }

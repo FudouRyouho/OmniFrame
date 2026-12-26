@@ -3,6 +3,7 @@
  * viene hecho y la expresión dice con qué se llegó a él.
  */
 import { toStatEntries } from "@lib/format/stat-entry";
+import { groupStats } from "@lib/format/stat-groups";
 import { getPresentationMeta } from "@lib/format/stat-presentation";
 import type { EntityBreakdown, FormulaTerm, StatFormula } from "@providers/Ensemble/use-build-breakdown";
 
@@ -22,7 +23,8 @@ export interface FormulaRow {
 }
 
 export interface FormulaSection {
-  title: string;
+  /** Las stats generales no llevan título, como en el panel. */
+  title?: string;
   rows: FormulaRow[];
 }
 
@@ -80,19 +82,21 @@ function expressionOf(stat: StatFormula, stats: StatFormula[]): Piece[] {
   return pieces;
 }
 
-/** Las filas de una pieza, en el orden del motor. Un warframe o un compañero sólo tienen stats. */
+/** Las filas de una pieza, repartidas como el panel de stats. Un arma suma al final cómo se llega a su DPS. */
 export function sectionsOf({ stats, path }: EntityBreakdown): FormulaSection[] {
-  const labels = new Map(toStatEntries(stats.map(({ attribute, value }) => ({ id: attribute, value, ...getPresentationMeta(attribute) })))
-    .map(({ key, label }) => [key, label.toLowerCase()]));
-  const rowOf = (stat: StatFormula): FormulaRow => ({
+  const entries = toStatEntries(stats.map(({ attribute, value }) => ({ id: attribute, value, ...getPresentationMeta(attribute) })));
+  const rowOf = (stat: StatFormula, label: string): FormulaRow => ({
     id: stat.attribute,
-    label: labels.get(stat.attribute)!,
+    label: label.toLowerCase(),
     value: write(stat.value, getPresentationMeta(stat.attribute).unit),
     expression: expressionOf(stat, stats),
   });
   const types = stats.filter(({ scaledBy }) => scaledBy.length > 0);
-  const own: FormulaSection = { title: "1 Stats", rows: stats.filter((stat) => !types.includes(stat)).map(rowOf) };
-  if (!path) return [{ ...own, title: "Stats" }];
+  const groups: FormulaSection[] = groupStats(entries).map(({ title, rows }) => ({
+    title,
+    rows: rows.map(({ key, label }) => rowOf(stats.find(({ attribute }) => attribute === key)!, label)),
+  }));
+  if (!path) return groups;
 
   const refTo = (attribute: string): Piece => {
     const stat = stats.find((candidate) => candidate.attribute === attribute);
@@ -100,10 +104,10 @@ export function sectionsOf({ stats, path }: EntityBreakdown): FormulaSection[] {
   };
   const total: Piece = { text: write(path.total), row: "total" };
   const shot: Piece = { text: write(path.averageShot), row: "shot" };
-  const instance: FormulaRow[] = [
-    ...types.map(rowOf),
-    { id: "total", label: "total", value: write(path.total), expression: types.flatMap(({ attribute }, index) => [...(index ? [text(" + ")] : []), refTo(attribute)]) },
-  ];
+  groups.find(({ title }) => title === "Damage")?.rows.push({
+    id: "total", label: "total", value: write(path.total),
+    expression: types.flatMap(({ attribute }, index) => [...(index ? [text(" + ")] : []), refTo(attribute)]),
+  });
   const travel: FormulaRow[] = [
     {
       id: "average-crit", label: "average critical", value: write(path.averageCrit, "x"),
@@ -124,5 +128,5 @@ export function sectionsOf({ stats, path }: EntityBreakdown): FormulaSection[] {
       },
     );
   }
-  return [own, { title: "2 Damage instance", rows: instance }, { title: "3 Path", rows: travel }];
+  return [...groups, { title: "DPS", rows: travel }];
 }

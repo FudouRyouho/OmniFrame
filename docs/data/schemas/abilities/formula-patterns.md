@@ -4,7 +4,7 @@ Rol: "Los patrones de fórmula que una carta de habilidad puede declarar, y cuá
 Impacto_ID: "data-abilities-formulas"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-14"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Ability Formula Patterns
@@ -18,18 +18,22 @@ anotado.
 
 | Patrón | Fórmula | Resuelto por |
 |---|---|---|
-| **Lineal** | `variable * baseValue` | ✅ el grafo. `AbilityRepository` traduce `upgrade_by` a un nodo del warframe (`ABILITY_SCALE_NODE`) y emite un `Modifier` con esa arista |
+| **Lineal** | `variable * baseValue` | ✅ la carta y el grafo. `AbilityRepository` traduce `upgrade_by` a un nodo del warframe (`ABILITY_SCALE_NODE`) y emite un `Modifier` con esa arista |
 | **Fijo** | `baseValue` | ✅ trivial: sin `upgrade_by`, el valor no escala |
-| **Caps** | `clamp(val, min, max)` | ❌ hay `clamp` en `formulas/`, ninguno para habilidades |
-| **Inverse** | `baseValue / variable` | ❌ sin ruta: no hay nodo de eficiencia en `ABILITY_SCALE_NODE` |
-| **Energía (Uso)** | `(2 - EFF) * baseValue` | ❌ sin implementación en ningún punto de `core/` |
-| **Energía (Drain)** | `(2 - EFF) * baseValue / DUR` | ❌ ídem |
+| **Caps** | `clamp(val, min, max)` | ✅ en la carta. Sólo dos stats declaran su tope: sin él, una reducción de daño puede pasar del 100 % |
+| **Inverse** | `baseValue / variable` | ✅ en la carta. Ningún stat lo declara todavía |
+| **Energía (Uso)** | `(2 - EFF) * baseValue`, mínimo 25 % | ✅ en la carta |
+| **Energía (Drain)** | `(2 - EFF) * baseValue / DUR`, entre 25 % y 175 % | ✅ en la carta |
+| **Multiplicador** | `1 + (baseValue - 1) * variable` | ⚠️ sólo los que declaran `upgrade_type`. La carta no dice si un `x` es un bono o un total: los demás quedan en su base |
 | **Cross-stat** | lee otro stat del portador, no un eje de habilidad | ❌ **ninguna existe todavía**; Iron Skin es la primera prevista |
 
-**El corte exacto.** `ABILITY_SCALE_NODE` mapea tres tokens —`AVATAR_ABILITY_STRENGTH`, `_RANGE`,
+**La carta** es `scaleAbilityStat` (`formulas/ability/ability-scaling.ts`): cuánto vale cada renglón con la build
+puesta, para mostrarlo. No aplica buffs ni crea golpes; eso es del grafo y de las instancias.
+
+**El corte exacto del grafo.** `ABILITY_SCALE_NODE` mapea tres tokens —`AVATAR_ABILITY_STRENGTH`, `_RANGE`,
 `_DURATION`. `AVATAR_ABILITY_EFFICIENCY`, `ENERGY_COST` y `ENERGY_DRAIN` **existen en el tipo y en el
-dato** (232 y 27 usos en `ability-stats.override.json`) pero no tienen nodo destino: se anotan, se
-guardan, y el motor no los consume. Todo lo que escala por eficiencia es hoy display puro.
+dato** (232 y 27 usos en `ability-stats.override.json`) pero no tienen nodo destino: el grafo no
+los consume. Todo lo que escala por eficiencia es display puro.
 
 ## Cross-stat — por qué es su propia categoría
 
@@ -43,7 +47,7 @@ Por eso requiere **fórmula dedicada**, no una arista más del grafo
 
 1. **Declaración**: el schema declara `base_value`, `upgrade_by` (cómo escala en la carta) y
    `upgrade_type` (a qué nodo aterriza). Un stat **sin `upgrade_type` es display puro** y el motor lo
-   omite — `upgrade_by` solo no alcanza para que algo se compute.
+   omite al aplicar buffs: `upgrade_by` solo alcanza para escalar el número de la carta.
 2. **Resolución**: el orden de operaciones es responsabilidad del motor (`core/engine`), nunca del
    dato. Lo que el motor no implementa, no pasa: queda anotado y visible, no calculado.
 3. **Fuentes**: las fórmulas salen de la lógica de la comunidad documentada en `references/`.
