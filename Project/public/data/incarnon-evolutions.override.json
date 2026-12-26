@@ -917,7 +917,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.5,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -1299,7 +1299,7 @@
                 "vandal": 0.4,
                 "prime": 0.2
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -1316,7 +1316,7 @@
                 "vandal": 3.0,
                 "prime": 3.0
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ],
           "notes": [
@@ -1795,7 +1795,7 @@
             {
               "label": "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "on_first_attack_with_primary"
             }
           ],
@@ -1955,7 +1955,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -2107,7 +2107,7 @@
                 "base": 0.6,
                 "vandal": 0.4
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -2290,7 +2290,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x",
               "base_value": 0.4,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -2444,7 +2444,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x",
               "base_value": 1,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -3285,7 +3285,7 @@
             {
               "label": "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 3,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "with_crit_chance_below_40"
             }
           ],
@@ -3428,7 +3428,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -4152,7 +4152,7 @@
                 "base": 1.4,
                 "mk1": 1
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ],
           "notes": [
@@ -4585,7 +4585,7 @@
                 "vandal": 2.6,
                 "prime": 2.3
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ],
           "notes": [
@@ -4779,7 +4779,7 @@
                 "base": 0.6,
                 "prime": 0.2
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -4951,7 +4951,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.4,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -5125,7 +5125,7 @@
                 "base": 1.0,
                 "sancti_magistar": 0.2
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -6007,7 +6007,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x on undamaged enemies.",
               "base_value": 2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "while_enemy_undamaged"
             }
           ],
@@ -6810,7 +6810,7 @@
             {
               "label": "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "on_first_attack_with_primary"
             }
           ],
@@ -7330,7 +7330,7 @@
             {
               "label": "Increase Base Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.6,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         }
@@ -8216,7 +8216,7 @@
                 "base": 2.2,
                 "prime": 0.8
               },
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "on_equip_from_primary",
               "notes": [
                 "engine:note — Duration buff (3s)."
@@ -8390,7 +8390,7 @@
             {
               "label": "On Reload From Empty: Increase Base Critical Damage Multiplier by +|val1|x. Stacks up to 2x.",
               "base_value": 1,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "on_reload_from_empty",
               "notes": [
                 "engine:class:c2/stack (2x, pierde en reload parcial o muerte)."
