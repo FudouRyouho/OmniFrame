@@ -46,4 +46,4 @@ Es un **bonus universal**:
 - **Armas exaltadas y pseudo-exaltadas**, que pasan a activar efectos como *Archon Flow*, *Arcane Hot
   Shot* y *Arcane Impetus* sin llevar un mod de Heat o Cold.
 
-Se consigue derrotando a *The Hokra Brothers* en Steel Path, en el sistema Tau. Agregado en {{ver|45}}.
+Se consigue derrotando a *The Hokra Brothers* en Steel Path, en el sistema Tau. Agregado en el parche 45.

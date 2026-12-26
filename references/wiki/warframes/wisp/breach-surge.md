@@ -32,7 +32,7 @@ objetivos nuevos y renueva la duración de los que ya estaban ciegos.
 - **Una muerte causada por una chispa no crea otra chispa.**
 - Sin objetivo cerca, la chispa choca contra una superficie al azar y explota.
 
-El tope se aplica **después** de los multiplicadores: {{ver|32.3}} cambió el orden, porque antes topeaba
+El tope se aplica **después** de los multiplicadores: el parche 32.3 cambió el orden, porque antes topeaba
 primero y multiplicaba después, *"resulting in billions of damage"*.
 
 ## Qué la alcanza y qué no
