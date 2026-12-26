@@ -64,6 +64,15 @@ export interface AbilityStatEntry {
   damage_split?: Partial<Record<DamageType, number>>;
   /** 0..1. Absent means the ability always procs. */
   status_chance?: number;
+  /** The stat is a share of every weapon hit, dealt as a new hit of the label's damage type. */
+  extra_hit?: ExtraHit;
+}
+
+export interface ExtraHit {
+  /** Always applies its own status, or rolls it with the weapon's status chance. */
+  status: 'guaranteed' | 'weapon';
+  /** Multiplies the share on melee weapons. */
+  melee?: number;
 }
 
 export interface AbilityGroup {

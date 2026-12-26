@@ -4,7 +4,7 @@ Rol: "Contrato + catálogo de cobertura de arcane-stats.override.json — defini
 Impacto_ID: "data-arcane"
 Fidelidad_Fisica: "Project/public/data/arcane-stats.override.json"
 Fecha_de_creacion: "2026-05-28"
-Fecha_de_actualizacion: "2026-08-08"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Arcane Stats Override — Schema y mapa semántico
@@ -28,6 +28,7 @@ interface ArcaneStat {
   label:      string;          // texto del efecto con |val1|, |val2| como placeholders
   values:     ArcaneValue[];   // uno por valor escalable en el label
   condition?: string | null;   // ausente = sin condición · null = condición sin token · token = condicional (D-18)
+  repeats_hit?: { crit_tier: number };  // el arcano repite el golpe en ese nivel de crítico; la chance es values[0]
   notes?:     string[];        // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 interface ArcaneValue {

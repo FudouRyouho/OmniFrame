@@ -156,3 +156,15 @@ describe('parseStat — split and status annotations (#6)', () => {
     }])
   })
 })
+
+describe('parseStat — extra hit annotation (#199)', () => {
+  it('reads who decides its status and the melee multiplier', () => {
+    expect(baseStats('/Lotus/Powersuits/PowersuitAbilities/FixtureExtraHitAbility')).toEqual([
+      {
+        label: 'Extra Damage: <DT_TOXIN> |val1|%', base_value: 30, upgrade_by: 'AVATAR_ABILITY_STRENGTH',
+        extra_hit: { status: 'guaranteed', melee: 2 },
+      },
+      { label: 'Extra Damage: <DT_VOID> |val1|%', base_value: 26, extra_hit: { status: 'weapon' } },
+    ])
+  })
+})

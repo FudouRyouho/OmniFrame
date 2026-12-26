@@ -22,6 +22,7 @@ interface AbilityStatEntry {
   upgrade_type?: string | string[]
   damage_split?: Record<string, number>
   status_chance?: number
+  extra_hit?: { status: string; melee?: number }
 }
 
 interface AbilityGroup {
@@ -78,14 +79,19 @@ function parseStat(line: string, src: string): AbilityStatEntry | null {
   if (!rest) return null
 
   // `<split:slash=1/3,impact=2/3/>` and `<status:0.1/>`: per-line data the game UI does not show.
-  const annotations: { damage_split?: Record<string, number>; status_chance?: number } = {}
+  // `<extra-hit:guaranteed,melee=2/>`: a share of every weapon hit, dealt as a new hit.
+  const annotations: Pick<AbilityStatEntry, 'damage_split' | 'status_chance' | 'extra_hit'> = {}
   const toShare = (text = '') => { const [num, den] = text.split('/'); return Number(num) / Number(den ?? 1) }
-  rest = rest.replace(/<(split|status):([^>]*?)\/>/g, (_, key: string, value: string) => {
+  rest = rest.replace(/<(split|status|extra-hit):([^>]*?)\/>/g, (_, key: string, value: string) => {
     if (key === 'split') {
       annotations.damage_split = Object.fromEntries(value.split(',').map(part => {
         const [type, share] = part.split('=')
         return [type.trim(), toShare(share)]
       }))
+    } else if (key === 'extra-hit') {
+      const [status, melee] = value.split(',').map(part => part.trim())
+      if (status !== 'guaranteed' && status !== 'weapon') throw new Error(`extra-hit inválido en "${labelPrefix}": ${value}`)
+      annotations.extra_hit = { status, ...(melee ? { melee: toShare(melee.replace('melee=', '')) } : {}) }
     } else if (Number.isFinite(toShare(value))) {
       annotations.status_chance = toShare(value)
     } else {

@@ -1550,14 +1550,17 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Void Damage Bonus: |val1|%",
+            "label": "Extra Damage: <DT_VOID> |val1|%",
             "base_value": 26,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "extra_hit": {
+              "status": "weapon"
+            }
           },
           {
             "label": "Duration: |val1|s",
@@ -9270,7 +9273,11 @@
           {
             "label": "Extra Damage: <DT_TOXIN> |val1|%",
             "base_value": 30,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "extra_hit": {
+              "status": "guaranteed",
+              "melee": 2
+            }
           },
           {
             "label": "Duration: |val1|s",

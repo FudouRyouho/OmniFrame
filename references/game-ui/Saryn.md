@@ -36,7 +36,7 @@ Heal Time: 10s
 ## /Lotus/Powersuits/PowersuitAbilities/WeaponPoisonAbility
 // 3 - TOXIC LASH
 Drain: <ENERGY> 50 $EFFICIENCY
-Extra Damage: <DT_TOXIN> 30% $STRENGTH
+Extra Damage: <DT_TOXIN> 30% $STRENGTH <extra-hit:guaranteed,melee=2/>
 Duration: 45s $DURATION
 #### CONTAGION CLOUD
 Effect Radius: 5m $RANGE

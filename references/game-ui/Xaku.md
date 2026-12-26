@@ -5,7 +5,7 @@
 ## /Lotus/Powersuits/PowersuitAbilities/BrokenRotAbility
 // 1 - XATA'S WHISPER
 Drain: <ENERGY> 25 $EFFICIENCY
-Extra Damage: <DT_VOID> 26% $STRENGTH
+Extra Damage: <DT_VOID> 26% $STRENGTH <extra-hit:weapon/>
 Duration: 35s $DURATION
 
 ## /Lotus/Powersuits/PowersuitAbilities/BrokenGraspAbility

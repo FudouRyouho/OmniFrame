@@ -4,7 +4,7 @@ Rol: "Documentar el esquema operativo de ability-stats.override.json"
 Impacto_ID: "data-abilities-schema"
 Fidelidad_Fisica: "Project/public/data/ability-stats.override.json"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-25"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Ability Stats Override Schema
@@ -104,6 +104,7 @@ interface AbilityStatEntry {
   inverse?: boolean;
   damage_split?: Partial<Record<DamageType, number>>;
   status_chance?: number;
+  extra_hit?: { status: 'guaranteed' | 'weapon'; melee?: number };
 }
 ```
 
@@ -111,6 +112,11 @@ interface AbilityStatEntry {
 `damage_split` dice qué parte va a cada tipo. Nombra exactamente los tipos del label y suma 1; sin él no se
 emite instancia. `status_chance` va de 0 a 1 y, ausente, la habilidad proquea siempre. El proc forzado no
 tiene campo ([#188](https://github.com/FudouRyouho/OmniFrame/issues/188)).
+
+**`extra_hit`:** el stat es una parte de cada golpe del arma y pega como un golpe nuevo del tipo del label (Toxic
+Lash, Xata's Whisper). `status` dice si pone siempre su estado o lo tira con la chance del arma; `melee` multiplica
+la parte en armas melee. Reglas en
+[`damage-flow-model.md`](../../../domains/engine/design/damage-flow-model.md) §Qué hace nacer un golpe.
 
 `|val1|` resuelve `base_value` (escalar) o `base_value[0]` (rango).
 `|val2|` resuelve `base_value[1]` — solo válido si `base_value` es rango.
