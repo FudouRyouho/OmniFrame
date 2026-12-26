@@ -336,21 +336,14 @@ Extra Hits.
 
 ---
 
-## P-12 · ¿Melee Influence propaga los estados que el enemigo ya tenía?
+## P-12 · ¿Melee Influence propaga Tau?
 
-**Estado:** abierto. Lo que se vio apunta a que no ([`melee-influence.md`](melee-influence.md) Test 3), sin cerrarlo.
+**Estado:** abierto. La wiki dice que no; el usuario sospecha que cambió en la Update 45.
 
-| Lectura | Qué dice |
-|---|---|
-| El usuario | Un arma de pura Electricity propaga los 15 estados que tenga el enemigo golpeado |
-| La wiki | Se propaga el estado que puso el golpe melee, con el daño de ese elemento en el golpe |
-| El juego | *"elemental Melee Status Effects"*, sin aclarar |
+Ya está medido que los estados que el enemigo tenía de antes **no** se propagan
+([`melee-influence.md`](melee-influence.md) Test 4), así que Tau sólo podría viajar si lo pone el golpe melee.
 
-**Cómo se cierra:** dos enemigos a menos de 20 m y a más de 3 m entre sí, para que la cadena de Electricity no los una.
-Ponerle a uno solo Viral, Heat y Cold con un arma secundaria. Con el arcano ya activo, pegarle **a ese** con la
-Tenet Agendus, sin gema ni compañero, y mirar los íconos del otro. Si aparece sólo Electricity, viaja lo que puso el golpe.
+**Cómo se cierra:** con un arma melee que ponga Tau por su propio golpe y el arcano activo, pegarle a un enemigo y mirar si
+otro, a más de 3 m y menos de 20 m, gana el ícono de Tau.
 
-**De paso, Tau:** la wiki dice que no se propaga y el usuario sospecha que cambió en la Update 45. Se prueba igual,
-con un arma melee que ponga Tau por su propio golpe.
-
-**Qué decide:** si la regla de propagar lee el golpe o el estado del enemigo.
+**Qué decide:** la lista de estados que la regla de propagar acepta.

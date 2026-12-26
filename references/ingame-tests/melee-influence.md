@@ -8,9 +8,11 @@
 > **Confirma:** `wiki/arcanes/melee-influence.md` — se propaga el daño del elemento en el golpe original, y el
 > bucket del emisor entra dos veces en el golpe propagado.
 > **Acota:** [`pending.md`](pending.md) §P-11 — el doble contra Scaldra no es propio de Toxic Lash.
-> **Abierto:** el tick de un estado propagado, y si se propagan estados que no puso el golpe → [`pending.md`](pending.md) §P-12.
+> **Cierra:** no se propagan los estados que el enemigo ya tenía (Test 4), y el tick de un estado propagado parte del
+> golpe propagado, no del directo (Test 5).
+> **Abierto:** cuántas veces entra Roar en el tick propagado, y si Tau se propaga → [`pending.md`](pending.md) §P-12.
 
-**Método:** números leídos cuadro a cuadro de tres videos a 60 fps. Con 20 enemigos los números se tapan entre
+**Método:** números leídos cuadro a cuadro de cinco videos a 60 fps. Con 20 enemigos los números se tapan entre
 sí: cada golpe propagado se emparejó con el directo de la misma pasada **por su cociente**, no siguiendo a un
 enemigo. Sólo se anotan los que se leen enteros.
 
@@ -23,8 +25,10 @@ enemigo. Sólo se anotan los que se leen enteros.
   Elementalist, Condition Overload, Primed Reach, Gladiator Might, Organ Shatter, Berserker Fury; riven con +2,4
   Range, +101,6 % Status Damage, +56,4 % Attack Speed y −169,2 % Impact; arcano Melee Influence rango 5.
 - **Hoja del arma:** Electricity 290,6 · crítico 50,4 % a 5x · status 28 % · heavy 1162. El riven deja el Impact en 0.
+- **Epitaph Prime** (Tests 4 y 5, para poner otros estados): Pistol Pestilence, Jolt, Lethal Torrent, Sure Shot, Barrel
+  Diffusion, Perpetual Agony, Primed Heated Charge, Magnetic Might; arcano Secondary Encumber. Status 155 %, multishot 2,8.
 
-**Enemigo:** 20 Scaldra Dedicant Eximus 230, Steel Path.
+**Enemigo:** Scaldra Dedicant Eximus, Steel Path. Nivel 230 en los Tests 1 a 3 (20 enemigos) y 205 en los Tests 4 y 5.
 
 ---
 
@@ -99,11 +103,48 @@ La gema pone Heat, Cold, Electricity, Toxin y Corrosive en el enemigo golpeado.
 - El mismo golpe da `1133` en un enemigo y `11331` en otro: ×10, como corresponde a una armadura al tope (90 %)
   contra un Overguard, que no tiene armadura.
 
-**Lectura:** apunta a que se propaga lo que puso **el golpe**, no lo que el enemigo ya tenía. **No lo cierra:** en el
-video no se puede asegurar que el golpe que se propagó haya caído en el enemigo con los cinco estados (`P-12`).
+**Lectura:** apunta a que se propaga lo que puso **el golpe**, no lo que el enemigo ya tenía. Lo cierra el Test 4.
+
+## Test 4 — Estados puestos antes con la Epitaph → **no se propagan** (2026-12-26)
+
+Se rocía al grupo con la Epitaph y, con el arcano ya activo y Roar 60 %, se pega una pasada con la Agendus.
+
+| Enemigo | Antes de la pasada | Después |
+|---|---|---|
+| Shock Eximus | Heat 2, Cold 3, Blast, Corrosive | Heat 2, Cold 3, Blast, Corrosive, **Electricity 4** |
+| Jade Light Eximus | Heat 3, Cold 3, Radiation, Corrosive | Heat 3, Cold 3, Radiation, Corrosive, **Electricity 4** |
+
+- Cada uno recibió cuatro Electricity y **ningún otro contador subió**. El Shock tampoco ganó la Radiation del Jade
+  Light, ni éste el Blast del Shock.
+- Todos los golpes propagados llevan sólo el ícono de Electricity.
+- El propagado vuelve a dar `2 × Roar`: 60172 → 192190, 10745 → 34319 y 3239 → 10346, los tres `2 × 1,597`.
+
+## Test 5 — El tick de un estado propagado → **nace del golpe propagado** (2026-12-26)
+
+Sin Roar y con sólo tres enemigos vivos, cada número de tick es la suma de los estados de **un** enemigo. Con la fórmula
+del Test 2 sin Roar, `k = 0,5 × 2,816 × 410,5 ÷ 295,1 = 1,959`:
+
+```
+tick de un golpe directo     = k × golpe directo
+tick de un golpe propagado   = k × golpe propagado = 2k × golpe directo
+```
+
+| Enemigo | Golpes directos | Golpes propagados | Calculado | Leído |
+|---|---|---|---|---|
+| Arctic | 1468, 38 | 1922 | 6715 | **6715** |
+| Arctic, lo que sumó la pasada siguiente | 367 | 440, 1922 | 5346 | **5347** |
+| Leech, lo que sumó la pasada siguiente | 220 | 734, 1922 | 5634 | **5634** |
+| Energy Leech, en la parte de ×2 | 961, 961 | 2935 | 19033 | **19031** |
+| Energy Leech, en la parte de ×2 | 961 | 2935, 734, 440 | 23633 | **23632** |
+
+- **La parte del cuerpo entra dos veces en el tick:** una en el golpe del que nace y otra donde pega. Un estado
+  propagado que pega en la parte de ×2 rinde `4k`, contra `k` de uno directo que pega en una de ×1.
+- El tick no hereda sólo el estado: hereda **el daño del golpe que lo puso**, con todos sus multiplicadores.
+- Cada tick le pega también a los enemigos cercanos con la suma entera. El daño total crece con los estados
+  acumulados **y** con la cantidad de enemigos juntos.
 
 ## Lo que no se pudo leer
 
-- **El tick de un estado propagado.** Cada número en pantalla ya suma varios estados del mismo enemigo, y faltan
-  golpes tapados para rehacer la suma. La wiki dice que Roar entra tres veces; acá no se midió.
-- **Los 100 millones** que se vieron en partida no aparecen: el tick más alto leído es `949293`.
+- **Roar en el tick propagado.** La wiki dice que entra tres veces. Con Roar hay demasiados enemigos en pantalla para
+  separar la suma de uno solo.
+- **Los 100 millones** que se vieron en partida no aparecen: el tick más alto leído en los Tests 1 a 3 es `949293`.
