@@ -1,5 +1,4 @@
-import { getDamageTypeIconPath } from "@shared/types";
-import { damageTypeOf, type StatEntry } from "@lib/format/stat-entry";
+import { statIcon, type StatEntry } from "@lib/format/stat-entry";
 import { groupStats } from "@lib/format/stat-groups";
 import { searchFor } from "@lib/format/stat-search";
 
@@ -11,10 +10,6 @@ interface StatTableProps {
   onSearch?: (words: string) => void;
 }
 
-const iconOf = (key: string) => {
-  const type = damageTypeOf(key);
-  return type && getDamageTypeIconPath(type, "colored");
-};
 
 const ABSENT = "0";
 const valuesOf = (stats: StatEntry[]) => new Map(stats.map(({ key, value }) => [key, value]));
@@ -34,7 +29,7 @@ const StatTable = ({ stats, preview, onSearch }: StatTableProps) => {
             {rows.map(({ key, label }) => {
               const value = current.get(key) ?? ABSENT;
               const changed = next && (next.get(key) ?? ABSENT);
-              const icon = iconOf(key);
+              const icon = statIcon(key);
               const words = onSearch && searchFor(key);
               const name = <>{icon && <img src={icon} alt="" />}<span>{label.toLowerCase()}</span></>;
               return (

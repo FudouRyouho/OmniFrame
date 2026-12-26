@@ -15,7 +15,7 @@
  *     (sin label en el dict) la derivan de `DAMAGE_TYPE_DEFINITIONS` (su SSoT — decisión Stage A).
  */
 
-import { normalizeDamageType, DAMAGE_TYPE_DEFINITIONS, type DamageType } from "@shared/types";
+import { getDamageTypeIconPath, normalizeDamageType, DAMAGE_TYPE_DEFINITIONS, type DamageType } from "@shared/types";
 import type { StatViewModel } from "@shared/view-model";
 import { getPresentationMeta, type PresentationMeta } from "./stat-presentation";
 
@@ -52,6 +52,12 @@ export function formatStatValue(value: number, unit: PresentationMeta["unit"]): 
 export function damageTypeOf(id: string): DamageType | null {
   const m = /^WEAPON_ADD_(.+)_DAMAGE$/.exec(id);
   return m ? normalizeDamageType(m[1]) ?? null : null;
+}
+
+/** El icono de la stat: hoy sólo lo tienen los tipos de daño. */
+export function statIcon(id: string): string | null {
+  const type = damageTypeOf(id);
+  return type && getDamageTypeIconPath(type, "colored");
 }
 
 /** Token de nodo → label humana. meta.label primero; daño → SSoT; resto → humaniza el token. */
