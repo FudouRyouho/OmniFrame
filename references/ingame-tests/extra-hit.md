@@ -8,7 +8,7 @@
 > **Confirma:** `wiki/warframes/saryn/toxic-lash.md` — el bucket del emisor entra una vez en el golpe, dos
 > en Toxic Lash y tres en su tick. Extiende [`damage-buckets.md`](damage-buckets.md) Test 7, que lo había
 > medido sin Extra Hit (una vez en el golpe, dos en el tick).
-> **Abierto:** contra Scaldra, Toxic Lash rinde el doble que la fórmula (Tests 3 a 5) → [`pending.md`](pending.md) §P-11.
+> **Abierto:** contra Scaldra, Toxic Lash rinde el doble que la fórmula, y contra Infestation y Grineer no (Tests 3 a 6) → [`pending.md`](pending.md) §P-11.
 
 Fórmula bajo prueba, con `fuerza` = Ability Strength y `emisor` = `1 + Roar`:
 
@@ -122,6 +122,39 @@ Dos golpes seguidos al mismo enemigo, sin Roar, fuerza 208,1 %. El marco blanco 
 - **El sobrante sigue sin Overguard**: no depende de esa capa.
 - **Contra la salud, el Viral del golpe ya cuenta para su propia Toxic Lash**, stack por stack. Es lo mismo que
   se ve contra el Charger; contra Overguard, donde Viral no amplifica, no aparece.
+
+## Test 6 — Arid Butcher → **sin doble, y tiene armadura** (2026-12-26)
+
+**Enemigo:** Arid Butcher 230 (Grineer), sin Overguard, vulnerable a Impact y Corrosive. El códice que se
+capturó es el del Butcher: armadura 5, salud 50. La fórmula ya divide por la vulnerabilidad a Impact (×1,017).
+
+| Roar | Fuerza | Golpe | Estados | Toxic Lash | Cociente | Fórmula | Primer Viral | Sobra |
+|---|---|---|---|---|---|---|---|---|
+| no | 220,6 % | 4935 | Slash | 6548 | 1,327 | 1,301 | — | ×1,020 |
+| no | 220,6 % | 59221 | Viral | 157162 | 2,654 | 1,301 | ×2 | ×1,020 |
+| no | 220,6 % | 2740 | Viral | 7268 | 2,653 | 1,301 | ×2 | ×1,019 |
+| 94,5 % | 225,2 % | 57607 | Viral | 303558 | 5,270 | 2,584 | ×2 | ×1,020 |
+| 94,5 % | 225,2 % | 6210 | Heat | 16058 | 2,586 | 2,584 | — | **×1,001** |
+| 94,5 % | 225,2 % | 3105 | Viral | 16058 | 5,172 | 2,584 | ×2 | **×1,001** |
+
+- **La fórmula cierra** entre 0 y 2 %, con y sin Roar: **la armadura no causa el doble**.
+- **El primer Viral vuelve a duplicar a Toxic Lash**, exacto: es el mismo resultado que contra el Charger.
+- No apareció ningún golpe naranja, con la misma probabilidad de crítico que contra los Scaldra.
+
+**Límite:** la armadura base del Butcher es 5 y la del Scaldra Dedicant, 500. Un efecto que sólo aparezca con
+mucha armadura no queda descartado, aunque un ×2 exacto no se parece a algo que dependa de la cantidad.
+
+---
+
+**Resumen por enemigo**, con el Viral ya descontado:
+
+| Enemigo | Facción | Armadura | Sobra |
+|---|---|---|---|
+| Charger | Infestation | no | ×1,01 |
+| Arid Butcher | Grineer | poca | ×1,00 a ×1,02 |
+| Scaldra Dedicant, sin Overguard | Scaldra | mucha | **×2,00** |
+| Scaldra Dedicant, con Overguard | Scaldra | mucha | **×2,05** |
+| Eximus Scaldra, con Overguard | Scaldra | mucha | **×2,04** |
 
 **Cómo se lee la barra:** la salud va adentro y el Overguard es el marco blanco que la rodea. El tramo verdoso
 que los va rompiendo es el DoT que ya se está comiendo la barra, no daño ya recibido.

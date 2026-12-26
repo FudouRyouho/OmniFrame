@@ -306,10 +306,10 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 
 ## P-11 · ¿Por qué Toxic Lash rinde el doble contra Scaldra?
 
-**Estado:** acotado, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 5.
+**Estado:** acotado a los Scaldra, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 6.
 
 `Toxic Lash ÷ golpe` da **el doble** de la fórmula contra Scaldra. Con la misma build, contra un Charger
-(Infestation) la fórmula cierra con 1,4 % de error.
+(Infestation) y un Arid Butcher (Grineer) la fórmula cierra con 0 a 2 % de error.
 
 | Hipótesis | Resultado |
 |---|---|
@@ -317,17 +317,15 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 | Es propio de los Eximus | ❌ pasa igual con un Scaldra Dedicant |
 | Es propio del Overguard | ❌ sin Overguard sigue sobrando ×2,00 |
 | Viral, Condition Overload, crítico, reparto entre objetivos | ❌ el cociente no cambia, o ya están en el golpe y se cancelan |
-| Es de la **facción** Scaldra | ❓ |
-| Es de los enemigos **con armadura** | ❓ el Charger no tiene; los Scaldra medidos sí |
+| Tener armadura | ❌ el Arid Butcher tiene y no pasa (con armadura muy alta, sin medir) |
+| Es de los Scaldra: la facción, o algo de su cuerpo como la mochila | ❓ lo que queda |
 
-**Cómo se mide:** la misma build contra un enemigo **con armadura que no sea Scaldra**, por ejemplo un Grineer
-que no sea Eximus. Cociente entre un golpe y su Toxic Lash, sin Roar:
+**Qué lo cerraría, sin apuro:** un Scaldra **sin mochila**. Si el doble sigue, es de la facción; si desaparece, es
+de la mochila. También serviría un Grineer con armadura alta, para cerrar el límite del Test 6.
 
-- cerca de **1,25** → el doble es de los Scaldra;
-- cerca de **2,5** → el doble viene de la armadura.
-
-**Quedan aparte, más chicos:** con Overguard el sobrante es 2,04 a 2,05 y no 2,00; y los golpes naranjas suman
-otro ×1,429, que podría ser un nivel de crítico más en la mochila (inferido, no observado).
+**Quedan aparte, más chicos:** un resto de 0 a 2,5 % en todos los enemigos; y los golpes naranjas, que sólo
+aparecieron contra Scaldra y suman otro ×1,429. La wiki dice que la mochila sube el nivel del crítico
+(`../wiki/mechanics/enemy-body-parts.md`), lo que explicaría el color; el ×1,429 no está explicado.
 
 **Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
 Extra Hits.

@@ -41,7 +41,7 @@ un DoT elemental es armor-affected (el número observado ya está mitigado), un 
 - [`extra-hit.md`](extra-hit.md) — qué hereda Toxic Lash del golpe que la dispara. **Cierra:** Roar entra
   **una vez en el golpe, dos en Toxic Lash y tres en su tick**; los fragmentos de Toxin **suman** con el status
   damage del arma. **No cierra:** contra Scaldra, Toxic Lash rinde el doble que la fórmula, y no es por
-  Roar, ni por Eximus, ni por Overguard (`P-11`).
+  Roar, ni por Eximus, ni por Overguard, ni por tener armadura (`P-11`).
 - [`pending.md`](pending.md) — **preguntas que sólo se cierran midiendo**, cada una con el diseño del test.
   No son resultados: son huecos formulados para no volver a descubrirlos. Una entrada sale de ahí cuando
   se mide, y pasa a tener su propio `.md` en este directorio.
