@@ -4,7 +4,7 @@ Rol: "Registrar decisiones de arquitectura cerradas que no deben reabrirse sin e
 Impacto_ID: "G-ADL-Closed"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: ""
-Fecha_de_actualizacion: "2026-12-24"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Decisiones Cerradas de Arquitectura
@@ -362,6 +362,9 @@ El contrato vive en `@core/engine/output/combat-metrics.ts`, **separado del prod
 **Residual (diferido, no reabre):** el rename de **`ViewModelContract`** (el cut C→D **display-only/C1**, misnomer leve — no hay ViewModel) sigue sin hacerse. Es un contrato **separado** de `CombatMetrics` (aquél = stats de la hoja del arsenal; éste = métricas de combate C2), de bajo valor. Se renombra si alguien toca esa ruta; no gatea nada.
 
 **Condición para reabrir:** ninguna para el contrato de métricas — el catálogo crece aditivo sin reabrir esta decisión.
+**Ampliado:** `total_damage` incluye los ticks de los estados y sale separado en `damage_by_source`; la
+semilla de la corrida es un parámetro de `computeCombatMetrics`.
+
 **Ref:** `output/combat-metrics.ts` (contrato), `CombatCalculator`/`TimelineSimulator` (productores), `scripts/oracle/oracle.ts` (consumidor D2); `DC-OQ-ENGINE-10` (E descartada), `OQ-DATA-10` (borde de salida display, par vecino).
 
 ---

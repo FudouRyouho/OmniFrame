@@ -16,6 +16,10 @@
  */
 import type { EntityState } from "./EntityState";
 import { CombatSimulator } from "./combat/CombatSimulator";
+import type { Resolucion } from "../formulas/status/effect-behavior";
+
+/** Un tick ya cobrado: lo que emitió y cuánto daño hizo. */
+export interface ResolvedTick { emission: Resolucion; damage: number; }
 
 /**
  * Avanza el estado en `[currentTime, +dt)` y aplica lo que sus efectos emitieron, resolviendo cada
@@ -26,13 +30,19 @@ import { CombatSimulator } from "./combat/CombatSimulator";
  * disfrazarlo de token de arma para que el resolvedor la aceptara — un DoT que nace del target
  * hablando en vocabulario de arma. Con la resolución keyeada por tipo, `res.as` pasa directo. El
  * envoltorio no era un detalle de estilo: era la traducción que ocultaba que la llave tenía dueño.
+ *
+ * Devuelve los ticks que cobró. Si uno mata, los que faltaban no se cobran: no pegaron.
  */
-export function advanceAndResolve(state: EntityState, currentTime: number, dt: number): void {
+export function advanceAndResolve(state: EntityState, currentTime: number, dt: number): ResolvedTick[] {
+  const resolved: ResolvedTick[] = [];
   for (const res of state.advance(currentTime, dt)) {
+    if (state.isDead()) break;
     const { layer, finalDamage } = CombatSimulator.resolveDamageEvent(
       res.as, res.value, state, currentTime,
     );
     state.receive(layer, finalDamage, currentTime);
+    resolved.push({ emission: res, damage: finalDamage });
   }
   state.clampVitals();
+  return resolved;
 }

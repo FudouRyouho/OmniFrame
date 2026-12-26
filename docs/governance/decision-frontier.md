@@ -4,7 +4,7 @@ Rol: "Separar lo ya decidido de lo que sigue en debate o solo sugerido"
 Impacto_ID: "G-ADL-Frontier"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-20"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Decision Frontier
@@ -76,13 +76,13 @@ Este documento marca la frontera de lo que ya no se debate porque ya tiene una s
 - **Contenedor de ESTADO entidad-neutral** (jugador self-status, companion) — **CAÍDO POR CONSECUENCIA, no por refactor.** El estado nace del escenario consolidado (`simulation-architecture.md` §*El escenario consolidado*): `EntityState` recibe la **entidad resuelta de C1** y lee de ella sus tres vitales + su facción, así que la clase no sabe de qué lado está su portador. El gate que lo motivaba —primera entidad no-enemigo que porte status— ya no es el camino.
   - **La neutralidad es de forma Y de vocabulario, y la segunda mitad costó una medición.** La lectura de vitales nombraba la familia `ENEMY_*` fija: un warframe —que declara los mismos tres vitales como `AVATAR_*`— devolvía `0/0/0` y nacía `isDead()`, **en silencio**. `vitalsOf` resuelve la familia por la **marca de ruteo** del participante — el mecanismo de `familyRoute` (§18) en la dirección inversa: allá el token declara a quién alcanza, acá el participante declara con qué nombres se lo lee. Una familia sin entrada **tira**, porque un cero creíble no es diagnosticable. Tripwire: `__tests__/state-neutrality.test.ts`. El **rename de la clase** sigue pendiente, pero **ya no por falta de caso**: ese mismo tripwire construye `EntityState` sobre un warframe del catálogo, sobre un compañero y sobre un hostil —11 de sus 15 construcciones no son hostiles— y lo que contrasta es que el mismo contenedor recibe leyes distintas según quién lo porta. Queda pendiente por ser contrato de `@core` (RED), y ya se ejecutó: la clase es **`EntityState`** — el estado base de una entidad, extensible por portador (`../domains/engine/design/vocabulary.md` §2). No es el `NeutralState` de esta misma sección: aquél deriva por **naturaleza del nodo** y tendría a ésta como uno de sus derivados.
   - **Lo que sigue abierto es el otro lado:** el `neutral-state` como objeto derivado y el `source-state` vivo (arriba).
-- **Arista 2 (aplicación del proc):** spec `{forced_procs, status_chance}` (2a, C1-declarable) + el ROLL (2b, C2). El disparo desde la resolución YA existe (`TimelineSimulator` → `applyProc` vía `expectedProcEvents`, modelo unificado); lo gated es el ROLL exacto (2b) y `forced_procs` como spec.
+- **Arista 2 (aplicación del proc):** spec `{forced_procs, status_chance}` (2a, C1-declarable) + el ROLL (2b, C2). El disparo desde la resolución YA existe (`TimelineSimulator` → `applyProc` vía `rollProcs`, modelo unificado) y el ROLL también; lo gated es cuántos salen por encima de 100 % (`OQ-ENGINE-19`, hoy una hipótesis) y `forced_procs` como spec.
 - **Familia C (DoT-tick dependiente del daño del arma)** — **wired** en el modelo unificado: `formulas/status/dot-tick.ts` (`coef × modded_base × (1+own_element) × (1+status_damage)`) alimenta los DoT behaviors (bleed/poison/ignite); el `advance` emite y `resolveDamageEvent` resuelve (verificado en `__tests__/status/{dot-tick-law,slash,proc-model}`). **Sigue gated:** el `×(1+faction)²` (pool②/faction² — **contexto que el tick evalúa al emitir**; build-debt gated por poblar el pool②, `DC-OQ-ENGINE-13`) — `StatusEngine` ya no existe.
 - **Modelo de timeline (superposición de pulsos)** — el DoT-en-el-tiempo se parte en **agregación cerrada de pulsos declarados** (suelo C1, `total = Σ ticks×valor` + curva `DPS(t)`) vs **substrato steppeado / dedicado** (C2). El lado C1 (3a) está **CONSTRUIDO**: `formulas/status/dot-timeline.ts` (`pulseTotal`/`timelineByTick`), sin tocar el substrato. Las **5 fronteras** que fuerzan el substrato (Heat consolidado, coupling Viral-en-vivo/snapshot, pulsos-que-generan-pulsos, terminación por muerte/detonación, densidad→EV) + el hueco de Status Duration (A vs B, `OQ-ENGINE-18`) están estresadas y documentadas en `damage-status-model.md §Modelo de timeline` + `todo` en `__tests__/status/`. El substrato (3b) sigue gated por consumidor real.
 - **Eje Población/RNG del DoT — generador wired al modelo unificado.** `esperado =
   forzado × chance × peso` con generador de eventos (2 niveles colapsados en una sola llamada vía
   identidad de Wald, agnóstico a DoT vs stack-debuff) — `damage-status-model.md §Población/RNG`.
-  `formulas/status/proc-population.ts::expectedProcEvents` **cableado** vía `TimelineSimulator` →
+  `formulas/status/proc-population.ts::rollProcs` **cableado** vía `TimelineSimulator` →
   `effectOfDamageType` → `applyProc` (rutea al behavior de cada uno de los 6 efectos con LEY). Cada tick
   resuelve vía `CombatSimulator.resolveDamageEvent` (matriz③+DR; `as: DamageType` deriva las reglas del
   canónico — Slash emite `as:'true'`, bypasa matriz③+DR pero no el layer-mult de Viral). `dot-population.ts`

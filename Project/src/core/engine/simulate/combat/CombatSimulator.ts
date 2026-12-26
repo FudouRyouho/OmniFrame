@@ -63,6 +63,17 @@ export interface HitResolution {
   breakdown: Partial<Record<DamageType, number>>;
 }
 
+/** Un proyectil que pegó. Es el golpe del que después nacen sus estados. */
+export interface PelletHit {
+  /** Cuánto multiplicó su crítico. En modo bulk, el promedio. */
+  crit_multiplier: number;
+}
+
+/** Un disparo entero: el daño sumado y los proyectiles que lo hicieron. */
+export interface AttackResolution extends HitResolution {
+  hits: PelletHit[];
+}
+
 /**
  * CombatSimulator - Resuelve la interacción física entre Daño y Resistencia del Objetivo.
  */
@@ -71,7 +82,7 @@ export class CombatSimulator {
    * Simula un ataque completo (incluyendo Multishot) contra un objetivo.
    * Utiliza el Modo Híbrido (Atómico vs Bulk) basado en la densidad de perdigones.
    */
-  public static simulateAttack(instance: DamageInstance, targetState: EntityState, currentTime: number = 0, rng: RngProvider = new RngProvider()): HitResolution {
+  public static simulateAttack(instance: DamageInstance, targetState: EntityState, currentTime: number = 0, rng: RngProvider = new RngProvider()): AttackResolution {
     // La Instancia (①②) ya trae el potencial modded por tipo + crit spec + multishot — C2 la CONSUME,
     // no re-extrae de `attributes` (seam C1→C2, `damage-instance.ts`). Multishot/crit se ejecutan acá (Hit).
     // Se consume `damageByType`, no `damageByToken`: los dos llevan la misma información, pero el que
@@ -89,10 +100,11 @@ export class CombatSimulator {
       // Modo Atómico: Cada perdigón es independiente
       const pellets = AtomicSimulator.rollPellets(multishot, critChance, rng);
       
-      const aggregated: HitResolution = { total_damage: 0, by_layer: {}, shield_damage: 0, health_damage: 0, breakdown: {} };
+      const aggregated: AttackResolution = { total_damage: 0, by_layer: {}, shield_damage: 0, health_damage: 0, breakdown: {}, hits: [] };
 
       pellets.forEach((p: AtomicRoll) => {
         const pCritMult = 1 + p.tier * (critMult - 1);
+        aggregated.hits.push({ crit_multiplier: pCritMult });
         const pDamageMap: DamageByType = {};
         (Object.entries(baseDamageMap) as Array<[DamageType, number]>).forEach(([type, dmg]) => {
           pDamageMap[type] = dmg * pCritMult;
@@ -120,7 +132,13 @@ export class CombatSimulator {
         bulkDamageMap[type] = dmg * avgCrit * multishot;
       });
 
-      return this.resolveHit(bulkDamageMap, targetState, currentTime);
+      // El daño va promediado; cuántos proyectiles salieron, no: cada uno pone sus propios estados.
+      const { base, extra_prob } = AtomicSimulator.calculatePelletCount(multishot);
+      const count = base + (rng.roll(extra_prob) ? 1 : 0);
+      return {
+        ...this.resolveHit(bulkDamageMap, targetState, currentTime),
+        hits: Array.from({ length: count }, () => ({ crit_multiplier: avgCrit })),
+      };
     }
   }
 

@@ -4,7 +4,7 @@ Rol: "Registrar preguntas abiertas cross-cutting del proyecto"
 Impacto_ID: "G-OQ"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: "2026-04-13"
-Fecha_de_actualizacion: "2026-12-25"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Open Questions (Preguntas Abiertas)
@@ -678,8 +678,9 @@ escribe letra por letra para status — a diferencia de multishot.
 
 **Por qué no bloquea:** para el total esperado y la curva esperada, el valor exacto del generador es
 irrelevante — por identidad de Wald, `E[N]=chance` alcanza sin importar la distribución completa de N.
-Solo importaría para un futuro sampler de corrida individual (Monte Carlo, varianza) o para UI que
-muestre "qué pasó en este hit exacto" — ninguno de los dos existe hoy.
+Solo importa para una corrida individual, y desde que los estados salen por tirada (`rollProcs`) esa
+corrida existe: usa la hipótesis de arriba, **declarada y sin confirmar**. Si la medición la desmiente
+cambia la dispersión entre corridas, no el promedio.
 
 **Ramificación — folding contra el cap del primitivo de stack (no confundir).** Si N≥2 slots del mismo
 efecto stack-debuff (Corrosive, Viral, etc.) nacen del mismo hit simultáneamente, ¿el primitivo de

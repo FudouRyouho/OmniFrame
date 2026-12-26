@@ -4,7 +4,7 @@ Rol: "Micro-arquitectura interna de C2 — modelo de daño elemental/status/DoT,
 Impacto_ID: "E-C2-Damage"
 Fidelidad_Fisica: "Project/src/core/engine/simulate/"
 Fecha_de_creacion: "2026-07-02"
-Fecha_de_actualizacion: "2026-08-08"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "docs/domains/engine/design/arch-decisions.md"
   - "references/wiki/mechanics/status-effects.md"
@@ -423,9 +423,9 @@ usado directo como cantidad esperada.
 **El generador es agnóstico al tipo de proc.** No hay nada DoT-específico en la selección de tipo ni en
 el conteo de slots — la tabla tipo→proc trata Slash/Toxin/Heat (DoT) igual que Corrosive/Viral/Puncture
 (stack-debuff). Lo acotado es el **consumidor**, no el generador: el output limpio es una lista de
-eventos `(tipo, timestamp)`. En el modelo unificado el generador (`expectedProcEvents`)
-alimenta por igual a los DoT behaviors (`dot-tick`/`dot-timeline`) y a los stack-debuff (Familia A):
-`TimelineSimulator` rutea cada evento a su `EffectBehavior` vía `applyProc`, sin dos consumidores separados.
+eventos `(tipo, timestamp)`. En la corrida el generador es `rollProcs`, que alimenta por igual a los DoT
+behaviors (`dot-tick`/`dot-timeline`) y a los stack-debuff (Familia A): `TimelineSimulator` rutea cada
+estado a su `EffectBehavior` vía `applyProc`, sin dos consumidores separados.
 
 **Compute-once, sin superficie de código nueva.** No hace falta una función de "curva esperada"
 separada de la de "total esperado": basta con producir `DotPulse[]` con `value` pre-escalado por
@@ -478,7 +478,7 @@ INSTANCIA ─ejecutar─► HIT ─┬─ consecuencia inmediata ──► ⟨RE
 
 ### Principios (el cimiento)
 
-- **El peso se consume en la Aplicación.** El peso decide *qué* proc sale (probabilidad); no persiste como factor del daño. Salió Corrosive, no "0.667 de un proc". (Hoy `expectedProcEvents` lo deja multiplicando para siempre — el síntoma de tratar la selección como valor.)
+- **El peso se consume en la Aplicación.** El peso decide *qué* proc sale (probabilidad); no persiste como factor del daño. Salió Corrosive, no "0.667 de un proc". (`rollProcs` lo hace así; `expectedProcEvents` lo deja multiplicando porque contesta otra pregunta: cuánto se espera.)
 - **"stack" y "DoT" NO son dos procesos** — divergen SOLO en el último eslabón (qué clase de Efecto es consecuencia del Estado). Segmentar arriba (`DotType`, generador propio, Familia A/C) fue el error.
 - **El Estado muta sobre sí mismo** ("dentro, no fuera"): las consecuencias salen (daño, strip leído) pero **no re-depositan** estado — **sin excepción**: el tick es siempre Resolución, nunca re-genera una instancia (frontera 3 = emisión multi-target de daño, no recursión de procs — verificado in-game, §Frontera 3).
 - **target-local vs cross-entity** decide dónde vive cada cosa: lo que opera sobre el *mismo* target (tick, strip, stack-mult) es del behavior/estado; lo que **cruza una entidad** (buffs del source re-leídos, targets vecinos en un radio) es del **orquestador**, no del behavior.
@@ -492,9 +492,9 @@ INSTANCIA ─ejecutar─► HIT ─┬─ consecuencia inmediata ──► ⟨RE
 | Estado | `EntityState.effectStates: Map<StatusEffect,S>` | ✅ existe, muta dentro |
 | Efecto — modificador | `EffectBehavior.resolutionModifier` (stacks) | ✅ ya es "consecuencia del estado" |
 | Efecto — emisión | `dot-tick` / `behaviors` (DoT) | ⚠️ desviado (SSoT propio: `DotType`, `dot-population`) |
-| **Aplicación** | diluida en `expectedProcEvents` (predictivo) | 🔴 **la brecha estructural** — no existe como objeto, no consume el peso |
+| **Aplicación** | `rollProcs` por proyectil → `applyProc` con el crítico y el origen de ese golpe | ⚠️ sale por tirada y consume el peso; todavía no es un objeto que otra regla pueda leer (#199) |
 
-Casi todo el lenguaje **ya está implementado**. La brecha real es **una**: la Aplicación como objeto de primera clase (hoy es un valor esperado; debe ser una consecuencia con traza).
+Casi todo el lenguaje **ya está implementado**. La brecha real es **una**: la Aplicación como objeto de primera clase. Ya es una consecuencia de la corrida; falta que quede escrita como hecho para que otra regla reaccione a ella (#199).
 
 ### Las tres formas de definir la aplicación (marco)
 
@@ -503,7 +503,25 @@ La selección de proc es una de tres proyecciones, para tres preguntas distintas
 - **Predictiva** (valor esperado) — "el daño *esperado*" (proyección cerrada; legítima para su pregunta, **mal usada como mecanismo**).
 - **Consecuencia** (RNG) — "qué pasó en *esta* corrida" (fiel, estocástica).
 
-Incoherencia raíz actual: en el mismo loop, el **hit directo** ya es consecuencia (`simulateAttack`, RNG atómico) pero los **procs** son predictivos (`expected × pellets`). La meta no es borrar el predictivo (`E[N]` es la media de las corridas) — es **dejar de usarlo como mecanismo**.
+**Las dos últimas conviven y ninguna alimenta a la otra.** La predictiva es de C1
+(`CombatCalculator.project` ← `expectedProcEvents`) y la consecuencia es de C2 (`TimelineSimulator` ←
+`rollProcs`). Comparten las leyes —el peso por tipo, el tick, la resolución— y se controlan entre sí: el
+promedio de muchas corridas tiene que dar el esperado (`__tests__/status/proc-roll.test.ts`).
+
+### El tick recuerda qué golpe lo puso
+
+Un DoT hereda el golpe que lo puso con sus multiplicadores
+([`melee-influence.md`](../../../../references/ingame-tests/melee-influence.md) Test 5), y por eso cada
+pulso guarda su `origin`: emisor y número de golpe.
+
+| Estado | Qué recuerda |
+|---|---|
+| Bleed, Poison | el golpe de cada pulso |
+| Ignite (Heat) | sólo el emisor, y mientras sea uno: los procs se suman en un total único que no se puede repartir. Con dos emisores contesta `null` |
+| Contadores (Corrosive, Viral, Magnetic…) | nada — es un contador solo, medido en [`status-stack-caps.md`](../../../../references/ingame-tests/status-stack-caps.md) |
+
+Hoy el tick hereda **el crítico**. Los demás multiplicadores del golpe (parte del cuerpo, combo) no están
+modelados, y dónde cae la línea exacta sigue en `OQ-ENGINE-20`.
 
 ### Gated — nombrado, no cerrado (no predecir cómo el modelo lo aplica)
 

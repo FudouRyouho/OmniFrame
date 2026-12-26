@@ -8,9 +8,11 @@ import { RngProvider } from "./RngProvider";
 import { EntityState } from "../EntityState";
 import { advanceAndResolve } from "../advance";
 import { effectOfDamageType } from "@shared/types";
-import { expectedProcEvents } from "../../formulas/status/proc-population";
+import { rollProcs } from "../../formulas/status/proc-population";
 import type { HitContext } from "../../formulas/status/effect-behavior";
 import { deriveInstance } from "./damage-instance";
+import { DamageLedger, type DamageShare } from "../../contracts/damage-ledger";
+import type { DamageType } from "@shared/types";
 
 /**
  * Un tick del timeline: el estado del RECEPTOR tras resolver el disparo de ese instante.
@@ -26,6 +28,7 @@ import { deriveInstance } from "./damage-instance";
  */
 export interface TimelineEvent {
   time: number;
+  /** Lo que recibió en este paso: golpes y ticks. */
   damage: number;
   cumulative_damage: number;
   current_health: number;
@@ -37,7 +40,10 @@ export interface SimulationResult {
   events: TimelineEvent[];
   ttk: number | null; // Time to Kill en segundos (nunca 0: piso = 1 ciclo de disparo)
   shots_to_kill: number | null; // disparos efectuados hasta detectar la muerte
+  /** Golpes y ticks. */
   total_damage: number;
+  /** El mismo total, separado por clase, emisor y tipo. */
+  damage_by_source: DamageShare[];
 }
 
 /**
@@ -78,7 +84,8 @@ export class TimelineSimulator {
     const fireRate = weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.final || 1;
     const timeStep = 1 / fireRate;
     let currentTime = 0;
-    let totalDamage = 0;
+    const ledger = new DamageLedger();
+    let hitCount = 0;
     let ttk: number | null = null;
     let shotsFired = 0;
     let shotsToKill: number | null = null;
@@ -104,12 +111,17 @@ export class TimelineSimulator {
     // Bucle Temporal
     const step = 0.1;
     while (currentTime <= simDuration + 0.001 && !state.isDead()) {
+      const before = ledger.total;
+
       // 1. Procesar DoTs del intervalo previo
-      advanceAndResolve(state, currentTime, step);
+      for (const { emission, damage } of advanceAndResolve(state, currentTime, step)) {
+        ledger.add("tick", emission.origin?.source ?? null, emission.as, damage);
+      }
 
       // 2. ¿Hay disparo en este momento? 
       // Calculado como: ¿El tiempo actual coincide con un múltiplo del intervalo de disparo?
-      const isFiring = currentTime <= burstDuration && 
+      // Un tick pudo matarlo recién: a un cadáver no se le dispara.
+      const isFiring = !state.isDead() && currentTime <= burstDuration &&
                       (currentTime === 0 || Math.abs((currentTime % timeStep)) < 0.01 || Math.abs((currentTime % timeStep) - timeStep) < 0.01);
       
       if (isFiring) {
@@ -118,11 +130,8 @@ export class TimelineSimulator {
         // híbrido atómico/bulk, con multishot+crit YA adentro). `simulateBurst` ya no reimplementa la
         // resolución ni re-multiplica post-hoc — camino único (ver `status.md §C2`, nota "camino de
         // resolución unificado"). Con multishot ≤ HYBRID_THRESHOLD (casi toda arma real) el modo es
-        // atómico → el timeline es estocástico pero reproducible por `rng` (seed fijo). `pellets`
-        // (multishot EV) se conserva SOLO para la población de status (eje EV — proc-population), NO
-        // para el daño.
+        // atómico → el timeline es estocástico pero reproducible por `rng` (seed fijo).
         const resolution = CombatSimulator.simulateAttack(instance, state, currentTime, rng);
-        const pellets = instance.multishot;
 
         // EL HIT ESCRIBE POR EL MISMO CAMINO QUE EL DoT: `state.receive(capa, daño)`.
         //
@@ -140,26 +149,32 @@ export class TimelineSimulator {
         }
         state.clampVitals();
 
-        totalDamage += resolution.total_damage;
+        for (const [type, dmg] of Object.entries(resolution.breakdown) as Array<[DamageType, number]>) {
+          ledger.add("hit", weapon.id, type, dmg);
+        }
 
-        // Generación de procs UNIFICADA (colapsa las 3 ramas viejas): un solo loop para todos los
-        // efectos modelados. `expectedProcEvents` da los procs esperados por tipo (chance×peso); el
-        // tipo mapea a su efecto (`effectOfDamageType`, canónico) y `applyProc` rutea al behavior, que
-        // computa su snapshot del `hitContext`. `expected × pellets` (cada pellet es un roll
-        // independiente al SC nominal, sin dividir — post-27.2). Efecto sin modelar = no-op.
-        const procEvents = expectedProcEvents(damageBreakdown, statusChance, currentTime);
-        for (const ev of procEvents) {
-          const effect = effectOfDamageType(ev.type);
-          if (!effect) continue;
-          state.applyProc(effect, hitContext, ev.expected * pellets, currentTime);
+        // Cada proyectil tira sus propios estados al SC nominal, sin dividir (post-27.2), y le pasa a
+        // cada uno SU crítico: el tick lo hereda del golpe que lo puso
+        // (`ingame-tests/melee-influence.md` Test 5). El tipo mapea a su efecto
+        // (`effectOfDamageType`, canónico) y `applyProc` rutea al behavior. Efecto sin modelar = no-op.
+        for (const hit of resolution.hits) {
+          const context: HitContext = {
+            ...hitContext,
+            moddedBase: hitContext.moddedBase * hit.crit_multiplier,
+            origin: { source: weapon.id, hit: hitCount++ },
+          };
+          for (const type of rollProcs(damageBreakdown, statusChance, () => rng.next())) {
+            const effect = effectOfDamageType(type);
+            if (effect) state.applyProc(effect, context, 1, currentTime);
+          }
         }
       }
 
       // 3. Registrar Evento
       events.push({
         time: currentTime,
-        damage: isFiring ? totalDamage : 0,
-        cumulative_damage: totalDamage,
+        damage: ledger.total - before,
+        cumulative_damage: ledger.total,
         current_health: Math.max(0, state.current_health),
         effective_armor: state.getEffectiveArmor(currentTime),
         stacks: Object.fromEntries(state.activeEffects().map((e) => [e, 1])),
@@ -180,7 +195,8 @@ export class TimelineSimulator {
       events,
       ttk,
       shots_to_kill: shotsToKill,
-      total_damage: totalDamage
+      total_damage: ledger.total,
+      damage_by_source: ledger.list(),
     };
   }
 }

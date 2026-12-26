@@ -16,6 +16,7 @@ import type { Layer } from "../../contracts/layers";
 export type { Layer };
 
 import type { EmitterDeviations } from "../../contracts/law-params";
+import type { HitOrigin } from "../../contracts/damage-ledger";
 
 /**
  * El contexto FROZEN de la instancia que generó el proc (source-side, compute-once). El efecto
@@ -23,7 +24,10 @@ import type { EmitterDeviations } from "../../contracts/law-params";
  * acá — es `OQ-ENGINE-20`, entraría como ref-live en el tick.
  */
 export interface HitContext {
-  /** Daño modded TOTAL de la instancia (sin faction, sin falloff). */
+  /**
+   * Daño modded TOTAL de la instancia, con el crítico del golpe que puso el estado (sin faction, sin
+   * falloff).
+   */
   moddedBase: number;
   /** Bonus de `WEAPON_ADD_STATUS_DAMAGE` (%). */
   statusDamageBonusPct: number;
@@ -42,6 +46,12 @@ export interface HitContext {
    * proc, que es exactamente la distinción que `time-model.md` marca al acotar el descarte de `stamp`.
    */
   lawDeviations?: EmitterDeviations;
+  /**
+   * Qué golpe puso este estado. **Lo guarda sólo quien emite daño**: un tick tiene que poder decir de
+   * quién es. Los contadores (Corrosive, Viral…) lo ignoran, y es lo que se midió: son uno solo y no
+   * recuerdan quién sumó (`status-stack-caps.md`).
+   */
+  origin?: HitOrigin;
 }
 
 /**
@@ -140,6 +150,8 @@ export interface ProcContext {
 export interface Resolucion {
   value: number;
   as: DamageType;
+  /** El golpe que puso el estado que emite. Ausente = no se declaró, o lo comparten varios emisores. */
+  origin?: HitOrigin;
 }
 
 /** Cómo un efecto altera la resolución de daño contra el target (stage de resolución: armor + capa). */

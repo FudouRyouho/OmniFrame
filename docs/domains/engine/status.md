@@ -4,7 +4,7 @@ Rol: "Estado operativo del motor de simulación"
 Impacto_ID: "E-Status"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-08-24"
+Fecha_de_actualizacion: "2026-12-26"
 ---
 
 # Engine Status
@@ -57,7 +57,7 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 | `CombatCalculator` · `CombatSimulator` | **Activo** |
 | `AtomicSimulator` | **Activo** — conectado a `formulas/common/crit-base` |
 | `advance.ts` | **Activo** — `advanceAndResolve`: la composición «avanzar → resolver → recibir». Vive fuera del estado a propósito: el contenedor no invoca al resolvedor de lo que él mismo emite. |
-| `TimelineSimulator` · `RngProvider` | **Activo** — generación de procs unificada (`expectedProcEvents` → `effectOfDamageType` → `applyProc`); `StatusEngine` **eliminado** (ver Nota C2) |
+| `TimelineSimulator` · `RngProvider` | **Activo** — los estados salen por tirada, proyectil por proyectil (`rollProcs` → `effectOfDamageType` → `applyProc`); `StatusEngine` **eliminado** (ver Nota C2) |
 | `EnemyRepository` · `EntityState` | **Activo**. `EntityState` vive en la **raíz** de `simulate/` (junto a `advance.ts`) y `EnemyRepository` en `enemies/`: la raíz es lo que **no es de ninguna entidad**, `combat/` particiona por proceso y `enemies/` por entidad. `EnemyRepository` es catálogo: **carga y búsqueda**, no compone participantes — la curva-S la orquesta el frame-0 (`ItemRepository.normalizeEnemy`) y `damageReductionFromArmor` (`√3a/100`, provisional `OQ-ENGINE-15`) resuelve el hit. `EntityState` nace de la **entidad resuelta de C1**, así que lo que el escenario compuso encima del enemigo llega al daño. Validado contra el calculador del wiki (`enemy-scaling.test.ts`, contraste #0 del eje enemigo). |
 
 > **El status de C2 usa el modelo unificado de proc:** un contenedor único `Map<StatusEffect, S>` +
@@ -86,6 +86,12 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 > multishot ≤ `HYBRID_THRESHOLD` (casi toda arma real) el modo es **atómico → timeline estocástico**,
 > reproducible por el `RngProvider` inyectado (seed fijo). `simulateBurst` sigue **sin call-sites**
 > (latente); quien lo cablee (oráculo CLI → C2) debe seedear el `rng` para salida determinista.
+>
+> **La semilla es parte de la entrada.** `computeCombatMetrics` la recibe: misma entrada, mismo
+> resultado. `vs_target` es **una** corrida, no un promedio.
+>
+> **El daño total incluye los ticks** y sale separado en `damage_by_source` (clase `hit`/`tick`, emisor y
+> tipo). Un tick cuenta cuando pega: si el objetivo muere antes, los que faltaban no suman.
 
 ### Salida de C — el "clic" (`engine/output/`)
 
