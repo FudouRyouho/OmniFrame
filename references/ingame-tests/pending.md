@@ -304,26 +304,30 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 
 ---
 
-## P-11 · ¿Por qué Toxic Lash rinde el doble contra los Eximus Scaldra?
+## P-11 · ¿Por qué Toxic Lash rinde el doble contra Scaldra?
 
-**Estado:** medido y sin explicación. Los números están en [`extra-hit.md`](extra-hit.md) Test 3.
+**Estado:** acotado, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 5.
 
-`Toxic Lash ÷ golpe` debería dar 2,24 y da **4,56** (6,52 en golpes naranjas). Con la misma build, contra un
-Charger la fórmula cierra con 1,4 % de error.
+`Toxic Lash ÷ golpe` da **el doble** de la fórmula contra Scaldra. Con la misma build, contra un Charger
+(Infestation) la fórmula cierra con 1,4 % de error.
 
-**Descartado, porque ya está en el golpe y se cancela en la división:** Condition Overload, el crítico, los mods
-y el reparto entre objetivos. **Descartado con los datos:** Viral (el cociente no cambia con o sin él) y
-Magnetic (no hay ninguna fuente en la build).
+| Hipótesis | Resultado |
+|---|---|
+| Roar entra una vez más | ❌ sobra ×2,051 con y sin Roar |
+| Es propio de los Eximus | ❌ pasa igual con un Scaldra Dedicant |
+| Es propio del Overguard | ❌ sin Overguard sigue sobrando ×2,00 |
+| Viral, Condition Overload, crítico, reparto entre objetivos | ❌ el cociente no cambia, o ya están en el golpe y se cancelan |
+| Es de la **facción** Scaldra | ❓ |
+| Es de los enemigos **con armadura** | ❓ el Charger no tiene; los Scaldra medidos sí |
 
-**Sin confirmar:** que todos esos números hayan caído sobre Overguard. En el video, la barra de vida de uno de
-los Eximus ya baja desde el primer golpe.
+**Cómo se mide:** la misma build contra un enemigo **con armadura que no sea Scaldra**, por ejemplo un Grineer
+que no sea Eximus. Cociente entre un golpe y su Toxic Lash, sin Roar:
 
-| # | Tirada | Qué separa |
-|---|---|---|
-| 1 | Eximus Scaldra, Toxic Lash, **sin Roar** | cociente ≈ **2,44** → el extra es del enemigo; ≈ **1,31** → Roar entra una vez más |
-| 2 | Scaldra **que no sea Eximus**, misma build | si vuelve a la fórmula, es de Eximus u Overguard; si no, es de la facción |
-| 3 | Eximus **de otra facción** | si se mantiene, es de Eximus u Overguard |
-| 4 | golpe al cuerpo contra golpe a la mochila | si los naranjas son golpes a la mochila (inferido, no observado) |
+- cerca de **1,25** → el doble es de los Scaldra;
+- cerca de **2,5** → el doble viene de la armadura.
+
+**Quedan aparte, más chicos:** con Overguard el sobrante es 2,04 a 2,05 y no 2,00; y los golpes naranjas suman
+otro ×1,429, que podría ser un nivel de crítico más en la mochila (inferido, no observado).
 
 **Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
 Extra Hits.

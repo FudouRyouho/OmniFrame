@@ -8,7 +8,7 @@
 > **Confirma:** `wiki/warframes/saryn/toxic-lash.md` — el bucket del emisor entra una vez en el golpe, dos
 > en Toxic Lash y tres en su tick. Extiende [`damage-buckets.md`](damage-buckets.md) Test 7, que lo había
 > medido sin Extra Hit (una vez en el golpe, dos en el tick).
-> **Abierto:** el Test 3 no cierra con la fórmula → [`pending.md`](pending.md) §P-11.
+> **Abierto:** contra Scaldra, Toxic Lash rinde el doble que la fórmula (Tests 3 a 5) → [`pending.md`](pending.md) §P-11.
 
 Fórmula bajo prueba, con `fuerza` = Ability Strength y `emisor` = `1 + Roar`:
 
@@ -90,12 +90,48 @@ El HUD muestra Roar 87 %; el 86,9 % sale de la fuerza en ese momento.
 - Naranjas: **×2,91** sobre lo esperado, o sea **×1,429** sobre los amarillos.
 - El tick de estas mismas Toxic Lash cierra exacto (Test 2): lo que sobra está **entre el golpe y Toxic Lash**.
 
+## Test 4 — Scaldra Dedicant, con y sin Roar → **el sobrante no es Roar ni es de los Eximus** (2026-12-26)
+
+**Enemigo:** Scaldra Dedicant 230. **No es Eximus**, pero tiene Overguard propio (22 en el códice), armadura 500
+y salud 2000; vulnerable a Impact y Corrosive, resistente a Gas. Golpes con el Overguard entero.
+
+| Roar | Fuerza | Golpe | Color | Estados | Toxic Lash | Cociente | Fórmula | Sobra |
+|---|---|---|---|---|---|---|---|---|
+| no | 208,1 % | 25564 | amarillo | Viral | 65457 | 2,561 | 1,249 | **×2,051** |
+| no | 208,1 % | 51127 | amarillo | Heat | 130915 | 2,561 | 1,249 | **×2,051** |
+| no | 208,1 % | 12782 | amarillo | Impact | 32729 | 2,561 | 1,249 | **×2,051** |
+| no | 208,1 % | 1598 | amarillo | Slash | 4091 | 2,560 | 1,249 | **×2,050** |
+| no | 208,1 % | 5261 | naranja | Slash, Viral | 19248 | 3,659 | 1,249 | **×2,930** |
+| 90,4 % | 211,5 % | 48684 | amarillo | Viral | 241230 | 4,955 | 2,417 | **×2,051** |
+| 90,4 % | 211,5 % | 6938 | blanco | Puncture, Slash | 34387 | 4,956 | 2,417 | **×2,051** |
+| 90,4 % | 211,5 % | 93719 | naranja | Viral | 663407 | 7,079 | 2,417 | **×2,929** |
+
+- **Sobra lo mismo con Roar y sin Roar**: Roar no entra de más.
+- **Aparece sin ser Eximus.**
+- Los naranjas vuelven a rendir **×1,429** sobre los amarillos, igual que en el Test 3.
+
+## Test 5 — El mismo Dedicant, ya sin Overguard → **sobra ×2,00** (2026-12-26)
+
+Dos golpes seguidos al mismo enemigo, sin Roar, fuerza 208,1 %. El marco blanco de Overguard ya no está en la barra.
+
+| Golpe | Color | Viral en el enemigo | Toxic Lash | Cociente | Fórmula | Viral que suma el golpe | Sobra |
+|---|---|---|---|---|---|---|---|
+| 7681 | blanco | 1 → 2 stacks | 21634 | 2,817 | 1,249 | `2,25 / 2,00 = 1,125` | **×2,005** |
+| 9678 | amarillo | 2 → 3 stacks | 26922 | 2,782 | 1,249 | `2,50 / 2,25 = 1,111` | **×2,005** |
+
+- **El sobrante sigue sin Overguard**: no depende de esa capa.
+- **Contra la salud, el Viral del golpe ya cuenta para su propia Toxic Lash**, stack por stack. Es lo mismo que
+  se ve contra el Charger; contra Overguard, donde Viral no amplifica, no aparece.
+
+**Cómo se lee la barra:** la salud va adentro y el Overguard es el marco blanco que la rodea. El tramo verdoso
+que los va rompiendo es el DoT que ya se está comiendo la barra, no daño ya recibido.
+
 ## Otras lecturas
 
 - **Toxic Lash hereda el crítico pero no el color.** Blanco y amarillo dan el mismo cociente, y sus números
   salen siempre blancos.
 - **Contra el Charger, el Viral del golpe ya cuenta para su propia Toxic Lash.** Golpe sin ícono de Viral:
   `14317 → 16138`. Mismo golpe con Viral: `14317 → 32276`, exactamente el doble. Con Roar: `27204 → 59631` y
-  `27204 → 119262`. Contra los Eximus no pasa.
+  `27204 → 119262`. Contra Overguard no pasa (Tests 3 y 4); contra salud sí (Test 5).
 - **Melee Duplicate:** en crítico amarillo, Toxic Lash aparece dos veces con el mismo número; en blanco y
   naranja, una. El número del golpe no se repite.
