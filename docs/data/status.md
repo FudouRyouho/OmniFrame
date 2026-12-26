@@ -4,7 +4,7 @@ Rol: "Entry point operativo del dominio data/ — estado de overrides, pipeline 
 Impacto_ID: "D-Data-Status"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-22"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-25"
 ---
 
 # Data Domain — Estado Operativo
@@ -23,15 +23,24 @@ Fecha_de_actualizacion: "2026-12-23"
 
 Decisión activa: condiciones son tracking-only en Fase 0 (D-15). La integración de una fuente al engine requiere ≥70% en su sector antes de proceder.
 
-| Sector | Estado actual | Target | Prioridad |
-|---|---|---|---|
-| `arcanes/condition` | ~80% (140/175) | ⚠️ | normalizar tokens inconsistentes |
-| `arcanes/upgrade_type` | ~43% (83/193) | ❌ | Gate 2a auditado: 1 token corregido (Melee Exposure), 9 stacking/formula con `note`, 2 condiciones faltantes corregidas; data:class:cat/d fuera del modelo actual |
-| `mods/condition` | ~5% (43/669 con token real) | ❌ | exilus ✅ → galvanizados ✅ → resto |
-| `mods/upgrade_type` | ~18% (119/669 verificadas usuario) | ❌ | Gate 2c.i+ii auditados: 14 correcciones D-6 + 6 renames non-D6 + notas Condition Overload family (cross-schema con incarnon); 201 non-D6 restantes clasificados como out-of-model / deuda-documentada / acuñables-sin-nodo |
-| `incarnon/condition` | ~24.5% (175 tokens / 714 stats) | ⚠️ | 4 conditions pendientes (G3/tokens nuevos) |
-| `incarnon/upgrade_type` | ~49.8% (348/699 engine-ready) | ⚠️ | G3 debate + trabajo manual usuario |
-| `archon/upgrade_type` | ~74% (20/27) | ⚠️ | Gate 2b auditado: sin issues nuevos; 4 entradas ⚠ heredadas de Gate 1 (AVATAR_ADD_ABILITY_DAMAGE / GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE); 7 nulos (3 out-of-model, 1 token deuda, 3 recovery events) |
+Las cifras **no se escriben acá**: driftean en silencio (D-16). Se miden con un comando, desde `Project/`, y la
+última medición vive en [#195](https://github.com/FudouRyouho/OmniFrame/issues/195) junto con los issues que explican cada hueco:
+
+```bash
+pnpm run measure:data          # tablas por dominio
+pnpm run measure:data --json   # con los nombres de cada hueco
+```
+
+El umbral de D-16 se compara con la columna **Traducido**, la que mide `upgrade_type`. Que un efecto esté
+traducido o mueva un número no prueba que su valor sea el del juego.
+
+El comando **no mide `condition`**:
+
+| Sector | Estado actual | Prioridad |
+|---|---|---|
+| `arcanes/condition` | sin medir | normalizar tokens inconsistentes |
+| `mods/condition` | sin medir | mods que no son exilus ni galvanizados |
+| `incarnon/condition` | sin medir | 4 conditions pendientes (G3/tokens nuevos) |
 
 > **L\* no es un sector de cobertura.** El eje estado/umbral/evento (`while_*`/`with_*`/`on_*` ≈ `engine:class:c2/*`) fue planteado como escalera de % pero quedó **consolidado como duda real** — es un eje de *clasificación* no consolidado, bajo revisión en [OQ-SEM-2](../governance/open-questions.md). No se reporta como % a cerrar ni habilita ningún gate D-16 por sí mismo. La cobertura real de `condition` se mide **por fuente** (filas `*/condition` arriba), no por nivel L\*. Ver `conditions.md §Altitud de los debates`.
 
@@ -46,16 +55,7 @@ Decisión activa: condiciones son tracking-only en Fase 0 (D-15). La integració
 **Vocabulario:** D-6 aplicado — `shared/types/modifier.ts` → `UPGRADES` + `UPGRADE_MAP`
 **Condition vocab:** `docs/semantic/conditions.md` ✅ (agrupado por prefijo `while_`/`with_`/`on_`)
 
-| Estado | Cantidad |
-|---|---|
-| Entradas totales en override | 669 |
-| Revisadas y verificadas (usuario) | 119 |
-| Pendientes de revisión (upgrade_type) | ~550 |
-| Tokens en UPGRADES[] | 104 |
-| Con entrada en UPGRADE_MAP (explícito) | 35 |
-| Weapon exilus cubiertos | 80/80 (100%) |
-| Galvanizados cubiertos | 12/12 (100%) |
-| Con condition token asignado | ~43 (exilus + galvanizados) |
+**Cobertura:** [#195](https://github.com/FudouRyouho/OmniFrame/issues/195). El comando no distingue qué verificó el usuario contra el juego: son 119 entradas.
 
 Ver `docs/semantic/upgrade-tokens.md` para el breakdown completo.
 
@@ -90,7 +90,7 @@ Ver `docs/semantic/upgrade-tokens.md` para el breakdown completo.
 
 **Schema JSON:** `Project/public/data/ability-stats.schema.json` ✅ — draft-07, VS Code validation activa
 **Schema de dominio:** `docs/data/schemas/abilities/schema.md` ✅ — actualizado
-**Estado:** 305 entradas: 286 con datos reales y 19 con los stats pendientes (#82), 704 stats aplicados vía pipeline
+**Cobertura:** [#195](https://github.com/FudouRyouho/OmniFrame/issues/195); los stats pendientes se siguen en [#82](https://github.com/FudouRyouho/OmniFrame/issues/82).
 
 ### Pipeline de datos (activo)
 
@@ -164,13 +164,7 @@ grep -rl "UPDATE NEEDED" references/game-ui/
 **Override:** `Project/public/data/arcane-stats.override.json` ✅
 **Generador:** `Project/scripts/generate-arcane-override.py`
 
-| Estado | Cantidad |
-|---|---|
-| Entradas totales | 164 |
-| Stats con `upgrade_type` mapeado | 83 (43%) |
-| Stats con `upgrade_type: null` | 110 (57%) |
-| Stats con `condition` capturado | 122 / 175 total |
-| Tokens activos cubiertos | 24 |
+**Cobertura:** [#195](https://github.com/FudouRyouho/OmniFrame/issues/195)
 
 **Schema:** idéntico a `mod-stats.override.json` — `base_value` siempre array de 6 ranks, `condition` capturado de triggers "On X:" / "While X:".
 
@@ -188,18 +182,10 @@ grep -rl "UPDATE NEEDED" references/game-ui/
 
 **Schema:** `docs/data/schemas/incarnon/schema.md` ✅
 
-| Estado | Cantidad |
-|---|---|
-| Armas con datos | 48 |
-| Stats totales | 699 |
-| Engine-ready — data:class:cat/a (mapped, sin condición) | 333 (47.6%) |
-| Engine-ready — data:class:cat/b (mapped, condición token) | 15 (2.1%) |
-| **Engine-ready total** | **348 (49.8%)** |
-| Sin-token data:class:cat/d (sin upgrade_type, sin condition) | 240 (34.3%) |
-| Sin-token data:class:cat/e (sin upgrade_type, con condition) | 110 (15.7%) |
-| data:class:cat/f (variante null en base_value) | 1 — gorgon/prisma confirmado correcto |
-| Condition tokens activos | 125 |
-| Condition null (condición real sin token) | 2 — paris/vicious_promise ×2 |
+**Cobertura:** [#195](https://github.com/FudouRyouho/OmniFrame/issues/195)
+
+**Vacíos que no son errores de carga:** la variante `null` en `base_value` de gorgon/prisma es correcta
+(data:class:cat/f). `paris/vicious_promise` tiene dos stats con una condición real que todavía no tiene token.
 
 **Deuda conocida (activa):**
 - `[SEM data:debt` G3 abiertos: duration buffs mapeados como estáticos (7 stats) `[inferred]`, SET vs ADD (12 stats) `[needs-verification]`, multi-value labels (3 stats) `[needs-verification]`
@@ -218,7 +204,7 @@ grep -rl "UPDATE NEEDED" references/game-ui/
 
 **Schema:** `docs/data/schemas/archon-shards/schema.md` ✅
 **Mapeo upgrade_type detallado:** `docs/data/schemas/archon-shards/upgrade-mapping.md` (referencia)
-**Estado:** ⚠️ Parcial — 6 entradas / 27 stats. Mapeado solo donde existe token D-6 sin ambigüedad. Bloqueos y deuda en mapping.
+**Estado:** ⚠️ Parcial — mapeado solo donde existe token D-6 sin ambigüedad. Bloqueos y deuda en mapping. Cobertura: [#195](https://github.com/FudouRyouho/OmniFrame/issues/195).
 **UI:** ✅ `useArchonShardCatalog`, `ArchonShardSelectionView`, iconos en Arsenal.
 
 ---
