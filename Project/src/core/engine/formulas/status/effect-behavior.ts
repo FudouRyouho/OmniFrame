@@ -27,6 +27,8 @@ export interface HitContext {
   moddedBase: number;
   /** Bonus de `WEAPON_ADD_STATUS_DAMAGE` (%). */
   statusDamageBonusPct: number;
+  /** Status Damage que sólo vale para un tipo (%) — ej. Emerald Archon Shard con Toxin. */
+  typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   /** Bonus del propio elemento por tipo (%) — ej. +Toxin% amplifica el tick de Toxin. */
   elementBonusPct: Partial<Record<DamageType, number>>;
   /**

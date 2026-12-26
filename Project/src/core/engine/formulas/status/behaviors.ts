@@ -12,7 +12,7 @@
  */
 
 import type { DamageType, StatusEffect } from "@shared/types";
-import type { EffectBehavior, Resolucion } from "./effect-behavior";
+import type { EffectBehavior, HitContext, Resolucion } from "./effect-behavior";
 import { dotTickValue, type DotType } from "./dot-tick";
 import { tickTimes, type DotPulse } from "./dot-timeline";
 import {
@@ -39,12 +39,16 @@ const DOT_SHAPE = { ticks: 6, procDelay: 1, interval: 1 } as const;
 
 interface DotState { pulses: DotPulse[]; }
 
+/** El Status Damage de un tick: el general más el de su propio tipo. */
+const statusDamageOf = (hit: HitContext, type: DotType): number =>
+  hit.statusDamageBonusPct + (hit.typedStatusDamagePct?.[type] ?? 0);
+
 function makeDotBehavior(effect: StatusEffect, dotType: DotType, as: DamageType): EffectBehavior<DotState> {
   return {
     effect,
     applyProc(state, { hit }, amount, t) {
       const ownElement = hit.elementBonusPct[dotType] ?? 0;   // dot-tick fuerza 0 para slash internamente
-      const tickValue = dotTickValue(dotType, hit.moddedBase, ownElement, hit.statusDamageBonusPct);
+      const tickValue = dotTickValue(dotType, hit.moddedBase, ownElement, statusDamageOf(hit, dotType));
       const pulse: DotPulse = {
         firstTick: t + DOT_SHAPE.procDelay,
         ticks: DOT_SHAPE.ticks,
@@ -372,7 +376,7 @@ const igniteBehavior: EffectBehavior<HeatState> = {
   effect: "ignite",
   applyProc(state, { hit }, amount, t) {
     const s = state ?? { pool: 0, ignite: 0, firstProcTime: null };
-    const tickValue = dotTickValue("heat", hit.moddedBase, hit.elementBonusPct.heat ?? 0, hit.statusDamageBonusPct);
+    const tickValue = dotTickValue("heat", hit.moddedBase, hit.elementBonusPct.heat ?? 0, statusDamageOf(hit, "heat"));
     return {
       pool: s.pool + tickValue * amount,
       ignite: Math.min(999, s.ignite + amount),

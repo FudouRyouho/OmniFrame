@@ -61,3 +61,27 @@ describe('Galvanized Chamber — familia STACK_DECAY_BUFF', () => {
     expect(chamber(2).node('WEAPON_ADD_MULTISHOT').mods_add_pct).toBeCloseTo(80 + 60, 1);
   });
 });
+
+/** Sin `flags` el bridge promete todo lo del equipamiento activo: encendía las condiciones y dejaba los stacks en 0 (#191). */
+describe('Modo "todas activas": los stacks van al tope', () => {
+  const multishot = (context?: Parameters<typeof consume>[1]) =>
+    consume(boltor({ mods: { 0: GALVANIZED_CHAMBER } }), context).weapon(BOLTOR_PRIME)
+      .node('WEAPON_ADD_MULTISHOT').mods_add_pct;
+
+  it('sin contexto: 80 + 30×5', () => {
+    expect(multishot()).toBeCloseTo(230, 1);
+  });
+
+  it('lo declarado manda, también el cero', () => {
+    expect(multishot({ variables: { [STACKS_VAR]: 2 } })).toBeCloseTo(140, 1);
+    expect(multishot({ variables: { [STACKS_VAR]: 0 } })).toBeCloseTo(80, 1);
+  });
+
+  it('declarar otro contador no apaga los stacks', () => {
+    expect(multishot({ variables: { status_type_count: 3 } })).toBeCloseTo(230, 1);
+  });
+
+  it('el reposo sigue en 0 stacks', () => {
+    expect(multishot({ flags: {} })).toBeCloseTo(80, 1);
+  });
+});

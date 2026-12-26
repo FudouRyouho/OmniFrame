@@ -57,8 +57,10 @@ export class MutatorBridge {
 
     const fullContext: SimulationContext = {
       active_profile_id: context?.active_profile_id || "base",
-      flags: context?.flags !== undefined ? context.flags : this.deriveStaticFlags(modifiers),
-      variables: context?.variables || {}
+      flags: context?.flags ?? this.deriveStaticFlags(modifiers),
+      variables: context?.flags
+        ? context.variables ?? {}
+        : this.fillStaticStacks(modifiers, context?.variables ?? {}),
     };
 
     if (options?.trace) newEngine.enableTrace();
@@ -141,6 +143,22 @@ export class MutatorBridge {
       for (const token of conditionTokens(mod.condition)) flags[token] = true;
     }
     return flags;
+  }
+
+  /**
+   * La otra mitad del modo estático: cada buff con stacks, en su propio tope. Lo declarado manda.
+   *
+   * Condition Overload queda afuera: pide cuántos tipos de estado tiene el enemigo, y eso no sale del
+   * equipamiento. Hereda de `declared` en vez de copiarlo porque puede contestar claves que no enumera.
+   */
+  private fillStaticStacks(modifiers: Modifier[], declared: Record<string, number>): Record<string, number> {
+    const variables: Record<string, number> = Object.create(declared);
+    for (const mod of modifiers) {
+      if (mod.operation !== 'STACK_DECAY_BUFF') continue;
+      const { stacks_var, cap } = mod.stack_decay_factors;
+      if (declared[stacks_var] === undefined) variables[stacks_var] = cap;
+    }
+    return variables;
   }
 
   private mapCalculatedStats(entity: SimulationEntity, engine: SimulationEngine): Record<AttributeId, AttributeNode> {

@@ -301,3 +301,31 @@ así que la separación no es fina en ningún caso.
 **Qué decide:** la forma de la Instancia. Si el combo se congela, lo que el suceso guarda es *"el
 resultado del hit"*; si se evalúa, es *"un puntero al emisor"* — y eso ya no es un detalle de DoT, es
 qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
+
+---
+
+## P-11 · ¿Por qué Toxic Lash rinde el doble contra Scaldra?
+
+**Estado:** acotado a los Scaldra, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 6.
+
+`Toxic Lash ÷ golpe` da **el doble** de la fórmula contra Scaldra. Con la misma build, contra un Charger
+(Infestation) y un Arid Butcher (Grineer) la fórmula cierra con 0 a 2 % de error.
+
+| Hipótesis | Resultado |
+|---|---|
+| Roar entra una vez más | ❌ sobra ×2,051 con y sin Roar |
+| Es propio de los Eximus | ❌ pasa igual con un Scaldra Dedicant |
+| Es propio del Overguard | ❌ sin Overguard sigue sobrando ×2,00 |
+| Viral, Condition Overload, crítico, reparto entre objetivos | ❌ el cociente no cambia, o ya están en el golpe y se cancelan |
+| Tener armadura | ❌ el Arid Butcher tiene y no pasa (con armadura muy alta, sin medir) |
+| Es de los Scaldra: la facción, o algo de su cuerpo como la mochila | ❓ lo que queda |
+
+**Qué lo cerraría, sin apuro:** un Scaldra **sin mochila**. Si el doble sigue, es de la facción; si desaparece, es
+de la mochila. También serviría un Grineer con armadura alta, para cerrar el límite del Test 6.
+
+**Quedan aparte, más chicos:** un resto de 0 a 2,5 % en todos los enemigos; y los golpes naranjas, que sólo
+aparecieron contra Scaldra y suman otro ×1,429. La wiki dice que la mochila sube el nivel del crítico
+(`../wiki/mechanics/enemy-body-parts.md`), lo que explicaría el color; el ×1,429 no está explicado.
+
+**Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
+Extra Hits.

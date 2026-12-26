@@ -18,6 +18,7 @@ import type { SimulationEntity } from "../../contracts";
 import { isWeaponDamageToken, damageTypeFromToken, damageTokenFromType } from "../../contracts/damage-logic";
 import { scaleDotBase } from "../../formulas/status/dot-base-scaling";
 import { emitterLawDeviations, type EmitterDeviations } from "../../contracts/law-params";
+import { STATUS_DAMAGE_TOKEN, typedStatusDamage } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
 
 export interface DamageInstance {
@@ -42,6 +43,8 @@ export interface DamageInstance {
   /** 0..1 (ya dividido /100). */
   statusChance: number;
   statusDamageBonusPct: number;
+  /** Status Damage de un solo tipo (%), que se suma al general. Ausente = el emisor no declara ninguno. */
+  typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   multishot: number;
   /**
    * Los **desvíos de ley del emisor** — lo único de esta interfaz que no es output.
@@ -69,6 +72,7 @@ export interface InstanceContent {
   /** 0..1. Default **0**: quien no declara chance, no proquea (`ausencia ≠ 0` — no es "siempre"). */
   statusChance?: number;
   statusDamageBonusPct?: number;
+  typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   /** Default 1. Un emisor sin multishot emite una vez, que no es lo mismo que emitir cero. */
   multishot?: number;
   lawDeviations?: EmitterDeviations;
@@ -105,6 +109,7 @@ export function makeInstance(content: InstanceContent): DamageInstance {
     statusChance: content.statusChance ?? 0,
     statusDamageBonusPct: content.statusDamageBonusPct ?? 0,
     multishot: content.multishot ?? 1,
+    ...(content.typedStatusDamagePct ? { typedStatusDamagePct: content.typedStatusDamagePct } : {}),
     ...(content.lawDeviations ? { lawDeviations: content.lawDeviations } : {}),
   };
 }
@@ -138,16 +143,18 @@ export function deriveInstance(entity: SimulationEntity): DamageInstance {
   // que suma Serration— y no de aritmética escrita acá. El nodo existe **sólo si alguien lo declaró**
   // (`contracts/law-params.ts`): ausente ⇒ el emisor calla, que no es lo mismo que declarar 0.
   const lawDeviations = emitterLawDeviations(attrs);
+  const typedStatusDamagePct = typedStatusDamage(attrs);
 
   return makeInstance({
     damageByType,
     dotModdedBase: dot ? scaleDotBase(dot.innateBaseTotal, attrs["WEAPON_ADD_DAMAGE"]) : moddedBase,
     ownElementBonusPct: dot?.ownElementBonusPct ?? {},
     ...(Object.keys(lawDeviations).length > 0 ? { lawDeviations } : {}),
+    ...(Object.keys(typedStatusDamagePct).length > 0 ? { typedStatusDamagePct } : {}),
     critChance: attrs["WEAPON_ADD_CRIT_CHANCE"]?.final || 0,
     critMult: attrs["WEAPON_ADD_CRIT_MULT"]?.final || 1.0,
     statusChance: (attrs["WEAPON_ADD_STATUS_CHANCE"]?.final || 0) / 100,
-    statusDamageBonusPct: attrs["WEAPON_ADD_STATUS_DAMAGE"]?.final ?? 0,
+    statusDamageBonusPct: attrs[STATUS_DAMAGE_TOKEN]?.final ?? 0,
     multishot: attrs["WEAPON_ADD_MULTISHOT"]?.final || 1.0,
   });
 }
