@@ -4,7 +4,7 @@ Rol: "Status operativo del dominio ui-ux — pulso por code-domain + mapas cross
 Impacto_ID: "UI-UX-Status"
 Fidelidad_Fisica: "Project/src/"
 Fecha_de_creacion: "2026-06-16"
-Fecha_de_actualizacion: "2026-12-24"
+Fecha_de_actualizacion: "2026-12-26"
 Dependencias:
   - "./workflow.md"
   - "./decisions.md"
@@ -30,6 +30,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 - **C0:** `ArsenalView`, `UpgradeView`, `ArsenalSwapView`, `ArchonShardSelectionView` e `IncarnonView` copian el reparto de la pantalla del juego. Helminth y Remove Incarnon se ven deshabilitados. `ItemDetailView` hace lo mismo con el detalle de warframe, arma y compañero: valores base, sin build, con Build, Similar y Wiki deshabilitados. En `ArsenalView` lo que el motor no calcula (Focus, Parazon, vehículos, Abilities) se ve deshabilitado con "No implementado". Sin construir en Upgrade: capacidad, polaridad de los slots, configs A/B/C y stance.
 - **Eje-1 (estado):** **view-local**, 3 mecanismos (`context`/`swap` per-mount + `use-arsenal-ui-session` store cross-route para el slot elegido y el de archon shard). No hay "estado de dominio global". `configSlot` (multi-config) **purgado** (false-affordance, Stage 1+2; `DC-OQ-STUB-1`). Intención vía `useEnsemble`.
 - **Eje-2 (presentación):** los slots salen de `ARSENAL_SURFACES` (`arsenal-slots.ts`, → **U-3**); hidratación por `useEquippedItems`, compartida con el HUD; stats por el proyector único y `StatTable`. Íconos de categoría por `categoryOf()` (`DC-OQ-DATA-13`).
+- **`AdvancedView`** (`/arsenal/advanced/:category?`): de dónde sale cada número. Sin slot muestra todo lo equipado; con slot, una pieza y lo que le llega de las demás. Lee `breakDownBuild` por `useBuildBreakdown`; `formula-text.ts` escribe las expresiones y no calcula resultados. No copia una pantalla del juego. Sin construir: el enemigo (4 Target) y las habilidades.
 - **Sin dato para mostrar:** los números de las habilidades con la build (el motor no los emite) y las pasivas con valores sin resolver; el tooltip muestra la descripción o "No implementado".
 
 ### 1.2 Equipment — **ESTABLE** (delegado a `@shared`)
@@ -39,7 +40,7 @@ stub como spec** — distinguir el clásico 1:1 Warframe (estable) del function-
 
 ### 1.3 HUD / Footer — **STUB** · `OQ-UI-3`
 - `HudHeader`: menú (ESC), título `sección/ítem` y panel del loadout activo, con los ítems de `useEquippedItems`.
-- Un solo pie, `HubFooter`: las acciones de la vista según `footerKind` (hoy sólo `ItemsDetailsFooter`) y Back.
+- Un solo pie, `HubFooter`: las acciones de la vista según `footerKind` y Back.
 - `ItemsDetailsFooter`: `Build`, `Similar` y `Wiki` están deshabilitados con el tooltip "No implementado".
 - `OQ-UI-3` gated por **sistema de guardado de builds** (inexistente).
 

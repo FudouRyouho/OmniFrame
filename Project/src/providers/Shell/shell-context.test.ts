@@ -7,6 +7,8 @@ describe('resolveShell — título y pie', () => {
     ['/arsenal/swap/primary_weapon', { section: 'Arsenal', item: 'Primary' }],
     ['/arsenal/swap/companionWeapon', { section: 'Arsenal', item: 'Companion Weapon' }],
     ['/arsenal/upgrade/warframe', { section: 'Upgrades', item: { channel: 'warframe' } }],
+    ['/arsenal/advanced', { section: 'Advanced', item: 'Arsenal' }],
+    ['/arsenal/advanced/melee_weapon', { section: 'Advanced', item: { channel: 'melee' } }],
     ['/arsenal/incarnon/secondary_weapon', { section: 'Incarnon', item: { channel: 'secondary' } }],
     ['/arsenal/archon-shards', { section: { channel: 'warframe' }, item: 'Archon Shards' }],
     ['/equipment/archwing-weapons', { section: 'Equipment', item: 'archwing weapons' }],
@@ -23,6 +25,8 @@ describe('resolveShell — título y pie', () => {
     expect(resolveShell('/arsenal/incarnon/primary_weapon').footerKind).toBe('incarnon');
     expect(resolveShell('/equipment/weapons/boltor-prime').footerKind).toBe('item-details');
     expect(resolveShell('/equipment/weapons').footerKind).toBe('none');
-    expect(resolveShell('/arsenal').footerKind).toBe('none');
+    expect(resolveShell('/arsenal').footerKind).toBe('arsenal');
+    expect(resolveShell('/arsenal/advanced').footerKind).toBe('advanced');
+    expect(resolveShell('/arsenal/swap/warframe').footerKind).toBe('none');
   });
 });

@@ -20,7 +20,9 @@ export type ShellZone =
   | "dev"
   | "home";
 
-export type FooterKind = "none" | "item-details" | "upgrade" | "archon-shards" | "incarnon";
+export type FooterKind = "none" | "item-details" | "arsenal" | "upgrade" | "archon-shards" | "incarnon" | "advanced";
+
+const ARSENAL_FOOTERS: readonly string[] = ["upgrade", "archon-shards", "incarnon", "advanced"] satisfies FooterKind[];
 
 /** Texto fijo, o el nombre del ítem equipado en un canal: el resolver no conoce la build. */
 export type TitlePart = string | { channel: LoadoutSlot };
@@ -61,6 +63,8 @@ function getArsenalTitle(view: string | null, slotId: string | null): ShellTitle
   switch (view) {
     case "upgrade":
       return { section: "Upgrades", item: equipped };
+    case "advanced":
+      return { section: "Advanced", item: equipped ?? "Arsenal" };
     case "incarnon":
       return { section: "Incarnon", item: equipped };
     case "archon-shards":
@@ -115,7 +119,7 @@ export function resolveShell(pathname: string): ShellContextValue {
     zone = "arsenal";
     view = second ?? null;
     entityId = third ? decodeURIComponent(third) : null;
-    footerKind = view === "upgrade" || view === "archon-shards" || view === "incarnon" ? view : "none";
+    footerKind = view === null ? "arsenal" : ARSENAL_FOOTERS.includes(view) ? (view as FooterKind) : "none";
   } else if (first === "profile") {
     zone = "profile";
   } else if (first === "options") {
