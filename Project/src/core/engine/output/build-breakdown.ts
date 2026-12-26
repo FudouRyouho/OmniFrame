@@ -42,13 +42,24 @@ export interface StatFormula {
   value: number;
 }
 
+/** Lo que rinde un arma sin enemigo y sin contar los DoT. */
+export interface DamagePath {
+  /** Suma de los tipos de daño. */
+  total: number;
+  averageCrit: number;
+  /** `total × averageCrit × multishot` */
+  averageShot: number;
+  /** Un arma de fuego. La melee no lo lleva: faltan los tiempos de cada golpe del combo. */
+  gun?: { burst: number; sustained: number; reloadTime: number };
+}
+
 export interface EntityBreakdown {
   id: EntityId;
   slot: LoadoutSlot;
   uniqueName: string;
   stats: StatFormula[];
-  /** Daño por segundo del disparo, sin DoT ni enemigo. Sólo en armas. */
-  dps?: number;
+  /** Del daño por tipo al daño por segundo. Sólo en armas. */
+  path?: DamagePath;
   /** Cuántos tipos de estado se suponen en el objetivo: los del daño del arma. Sólo en armas y con condiciones. */
   assumedStatusTypes?: number;
 }
@@ -56,7 +67,10 @@ export interface EntityBreakdown {
 export interface SourceContribution extends BuildSource {
   /** Dónde escribe un término. Vacío = el motor no usa nada de la pieza con esta build. */
   landsIn: { entity: EntityId; attribute: AttributeId }[];
-  /** Por arma cuyo DPS cambia, cuánto lo multiplica. `Infinity` si sin ella no hay DPS. */
+  /**
+   * Por arma cuyo DPS cambia, cuánto lo multiplica. `Infinity` si sin ella no hay DPS. Vale también en una
+   * melee, cuyo DPS no se conoce: lo que falta es igual con la pieza y sin ella.
+   */
   dps: Record<EntityId, number>;
 }
 
@@ -111,8 +125,26 @@ const conditionalsWith = (statusTypes: number): Partial<SimulationContext> => ({
 const statusTypesOf = (weapon: SimulationEntity): number =>
   Object.values(deriveInstance(weapon).damageByType).filter((damage) => damage > 0).length;
 
-const dpsOf = (weapon: SimulationEntity): number =>
-  CombatCalculator.project(weapon, { active_profile_id: 'base', flags: {}, variables: {} }).burst_dps;
+const metricsOf = (weapon: SimulationEntity) =>
+  CombatCalculator.project(weapon, { active_profile_id: 'base', flags: {}, variables: {} });
+
+/** El DPS; en una melee, el daño por golpe a su velocidad de ataque, que sólo sirve para comparar. */
+const outputOf = (weapon: SimulationEntity): number =>
+  weapon.kind === 'melee'
+    ? metricsOf(weapon).average_shot * (weapon.attributes['MELEE_ADD_ATTACK_SPEED']?.final ?? 1)
+    : metricsOf(weapon).burst_dps;
+
+function pathOf(weapon: SimulationEntity): DamagePath {
+  const metrics = metricsOf(weapon);
+  return {
+    total: deriveInstance(weapon).moddedBase,
+    averageCrit: metrics.average_crit_multiplier,
+    averageShot: metrics.average_shot,
+    ...(weapon.kind === 'melee' ? {} : {
+      gun: { burst: metrics.burst_dps, sustained: metrics.sustained_dps, reloadTime: metrics.reload_time },
+    }),
+  };
+}
 
 const isWeapon = (entity: SimulationEntity): boolean => entity.domain === 'weapon';
 
@@ -140,10 +172,11 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
     slot: entity.channel as LoadoutSlot,
     uniqueName: entity.unique_name,
     stats: Object.keys(entity.attributes).map((attribute) => formulaOf(entity, attribute, probe.trace(attribute))),
-    ...(isWeapon(entity) ? { dps: dpsOf(entity) } : {}),
+    ...(isWeapon(entity) ? { path: pathOf(entity) } : {}),
     ...(assumed.get(entity.id) ? { assumedStatusTypes: assumed.get(entity.id) } : {}),
   }));
 
+  const output = new Map(resolved.filter(({ entity }) => isWeapon(entity)).map(({ entity }) => [entity.id, outputOf(entity)]));
   const sources = buildSources(scene).map((source): SourceContribution => {
     const landsIn = entities.flatMap(({ id, stats }) =>
       stats.filter(({ terms }) => terms.some((term) => term.source === source.id)).map(({ attribute }) => ({ entity: id, attribute })));
@@ -152,7 +185,7 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
     const dps: SourceContribution['dps'] = {};
     for (const { entity } of resolveAll(withoutSource(scene, source), false)) {
       if (!isWeapon(entity)) continue;
-      const ratio = entities.find(({ id }) => id === entity.id)!.dps! / dpsOf(entity);
+      const ratio = output.get(entity.id)! / outputOf(entity);
       if (Math.abs(ratio - 1) > NOISE) dps[entity.id] = ratio;
     }
     return { ...source, landsIn, dps };

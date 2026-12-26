@@ -100,7 +100,7 @@ describe('cuánto aporta cada pieza', () => {
     const mods = { ...primary.mods };
     delete mods[3];
     const rest = breakDownBuild(writeLoadoutBearer(saryn, 'primary', { ...primary, mods }), { conditionals: true });
-    expect(source(on, MOD.PRIMED_RAVAGE).dps[PRIMARY]).toBeCloseTo(entityOf(on, PRIMARY).dps! / entityOf(rest, PRIMARY).dps!, 9);
+    expect(source(on, MOD.PRIMED_RAVAGE).dps[PRIMARY]).toBeCloseTo(entityOf(on, PRIMARY).path!.gun!.burst / entityOf(rest, PRIMARY).path!.gun!.burst, 9);
   });
 
   it('Galvanized Hell: con condiciones multiplica por (1 + 230%) y en reposo por (1 + 110%)', () => {
@@ -112,6 +112,28 @@ describe('cuánto aporta cada pieza', () => {
     expect(Object.keys(source(on, ROAR).dps).sort()).toEqual([MELEE, PRIMARY]);
     expect(source(on, MOD.BLIND_RAGE).landsIn.every(({ entity }) => entity === WARFRAME)).toBe(true);
     expect(source(on, MOD.BLIND_RAGE).dps[PRIMARY]).toBeGreaterThan(1);
+  });
+
+  it('en una melee la velocidad de ataque cuenta, aunque su DPS no se conozca', () => {
+    const berserker = '/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod';
+    const melee = bearerAt(saryn, 'melee')!;
+    const fast = writeLoadoutBearer(saryn, 'melee', { ...melee, mods: { ...melee.mods, 6: { uniqueName: berserker, level: 5 } } });
+    const breakdown = breakDownBuild(fast, { conditionals: true });
+    expect(source(breakdown, berserker).dps[MELEE]).toBeGreaterThan(1);
+    expect(entityOf(breakdown, MELEE).path).toMatchObject({ total: expect.any(Number) });
+    expect(entityOf(breakdown, MELEE).path!.gun).toBeUndefined();
+  });
+
+  it('el trayecto se rehace con los números de las stats', () => {
+    const primary = entityOf(on, PRIMARY), value = (attribute: string) => statOf(primary, attribute).value, { path } = primary;
+    const total = primary.stats.filter((s) => s.scaledBy.length > 0).reduce((sum, s) => sum + s.value, 0);
+    const { burst, sustained, reloadTime } = path!.gun!;
+    expect(path!.total).toBeCloseTo(total, 6);
+    expect(path!.averageCrit).toBeCloseTo(1 + (value('WEAPON_ADD_CRIT_CHANCE') / 100) * (value('WEAPON_ADD_CRIT_MULT') - 1), 6);
+    expect(path!.averageShot).toBeCloseTo(total * path!.averageCrit * value('WEAPON_ADD_MULTISHOT'), 4);
+    expect(burst).toBeCloseTo(path!.averageShot * value('WEAPON_ADD_FIRE_RATE'), 4);
+    const magazine = value('WEAPON_ADD_MAGAZINE_MAX');
+    expect(sustained).toBeCloseTo((path!.averageShot * magazine) / (magazine / value('WEAPON_ADD_FIRE_RATE') + reloadTime), 4);
   });
 
   it('lo que sólo sube los DoT aterriza en el arma y no le cambia el DPS', () => {

@@ -23,8 +23,11 @@ import { TimelineSimulator } from '../simulate/combat/TimelineSimulator';
 /** Grupo target-agnóstico: closed-form de C1, sin target. Lo produce `CombatCalculator.project`. */
 export interface TargetAgnosticMetrics {
   average_crit_multiplier: number;
+  /** Daño de un disparo: total × crítico promedio × multishot. */
+  average_shot: number;
   burst_dps: number;
   sustained_dps: number;
+  reload_time: number;
   status_map: Record<string, number>;
   crit_distribution: Record<number, number>;
   pellet_count: number;
