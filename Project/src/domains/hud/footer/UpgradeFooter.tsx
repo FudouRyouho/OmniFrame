@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { bearerAt } from "@shared/types/scene-compose";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 import Button from "@shared/components/controls/Button";
@@ -8,6 +9,7 @@ import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsemblePro
 const indexes = (mounted?: Record<number, unknown>) => Object.keys(mounted ?? {}).map(Number);
 
 const UpgradeFooter = () => {
+  const navigate = useNavigate();
   const { entityId } = useShell();
   const scene = useEnsemble();
   const { setMod, setArcane } = useEnsembleActions();
@@ -24,6 +26,7 @@ const UpgradeFooter = () => {
 
   return (
     <>
+      <Button disabled={!bearer} onClick={() => navigate(`/arsenal/advanced/${entityId}`)}>Advanced</Button>
       {["Actions", "Mods"].map((action) => (
         <UnavailableHint key={action} hint={NOT_IMPLEMENTED}><Button disabled>{action}</Button></UnavailableHint>
       ))}

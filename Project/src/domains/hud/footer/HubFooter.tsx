@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { useShell } from "@providers/Shell/shell-context";
 import Button from "@shared/components/controls/Button";
+import AdvancedFooter from "./AdvancedFooter";
 import IncarnonFooter from "./IncarnonFooter";
 import ItemsDetailsFooter from "./ItemsDetailsFooter";
 import ShardsFooter from "./ShardsFooter";
@@ -17,6 +18,8 @@ const HubFooter = () => {
   return (
     <footer className="wf-footer">
       {footerKind === "item-details" && <ItemsDetailsFooter />}
+      {footerKind === "arsenal" && <Button onClick={() => navigate("/arsenal/advanced")}>Advanced</Button>}
+      {footerKind === "advanced" && <AdvancedFooter />}
       {footerKind === "upgrade" && <UpgradeFooter />}
       {footerKind === "archon-shards" && <ShardsFooter />}
       {footerKind === "incarnon" && <IncarnonFooter />}

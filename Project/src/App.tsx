@@ -12,6 +12,7 @@ import ArsenalLayout from "@domains/arsenal/ArsenalLayout";
 import ArsenalView from "@domains/arsenal/ArsenalView";
 import ArsenalSwapView from "@domains/arsenal/swap/ArsenalSwapView";
 import ArchonShardSelectionView from "@domains/arsenal/archon-shards/ArchonShardSelectionView";
+import AdvancedView from "@domains/arsenal/advanced/AdvancedView";
 import IncarnonView from "@domains/arsenal/incarnon/IncarnonView";
 import UpgradeView from "@domains/arsenal/view/UpgradeView";
 import ProfileView from "@domains/profile/ProfileView";
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="upgrade/:category" element={<UpgradeView />} />
           <Route path="archon-shards" element={<ArchonShardSelectionView />} />
           <Route path="incarnon/:category" element={<IncarnonView />} />
+          <Route path="advanced/:category?" element={<AdvancedView />} />
         </Route>
         <Route path="/profile" element={<ProfileView />} />
 

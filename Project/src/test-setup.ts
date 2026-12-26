@@ -27,6 +27,7 @@ const CONVERGENCE_EPSILON = 1e-6;
 interface EngineInternals {
   entities: Map<string, { id: string; attributes: Record<string, { final: number }> }>;
   sorted_nodes: string[];
+  trace_enabled: boolean;
   resetAccumulators: () => void;
   resolveNode: (entityId: string, attributeId: string, context: SimulationContext, pass: number) => void;
 }
@@ -50,12 +51,16 @@ SimulationEngine.prototype.resolve = function (this: SimulationEngine, context: 
 
   const before = snapshotFinals();
 
-  // Pass topológico de confirmación: re-deriva todo en el mismo orden de pass-1.
+  // Pass topológico de confirmación: re-deriva todo en el mismo orden de pass-1. Sin trace: si no,
+  // cada modifier quedaría anotado dos veces y un test vería una procedencia que producción no tiene.
+  const traceEnabled = engine.trace_enabled;
+  engine.trace_enabled = false;
   engine.resetAccumulators();
   engine.sorted_nodes.forEach(key => {
     const [entityId, attributeId] = key.split(':');
     engine.resolveNode(entityId, attributeId, context, 99);
   });
+  engine.trace_enabled = traceEnabled;
 
   const after = snapshotFinals();
 

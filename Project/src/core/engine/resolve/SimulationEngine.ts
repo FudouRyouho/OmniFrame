@@ -172,6 +172,16 @@ const FAMILY_RESOLVERS: {
   STACK_DECAY_BUFF:   resolveStackDecayBuff,
 };
 
+/** Qué acumulador cambió. Se mira el nodo en vez de deducirlo de la operación: una familia elige el suyo al resolver. */
+function movedBucket(before: AttributeNode, after: AttributeNode): TraceStep['moved'] {
+  for (const bucket of ['base_flat', 'mods_add_pct', 'total_flat'] as const) {
+    if (after[bucket] !== before[bucket]) return { bucket, amount: after[bucket] - before[bucket] };
+  }
+  return after.multiplicative === before.multiplicative
+    ? undefined
+    : { bucket: 'multiplicative', amount: after.multiplicative / before.multiplicative };
+}
+
 export class SimulationEngine {
   private entities: Map<EntityId, SimulationEntity> = new Map();
   private modifiers: Modifier[] = [];
@@ -326,6 +336,7 @@ export class SimulationEngine {
       const conditionMet = evalCondition(mod.condition, context.flags);
       let modValue = 0;
       let context_value: number | undefined;
+      const before = this.trace_enabled ? { ...node } : node;
 
       if (conditionMet) {
         // Dos clases de modifier (discriminated union `Modifier`, §10): mecánicas de FAMILIA (el
@@ -371,7 +382,9 @@ export class SimulationEngine {
           impact: conditionMet ? modValue : 0,
           resulting_value: this.calculateCurrentValue(entity, attributeId),
           condition_met: conditionMet,
-          context_value
+          context_value,
+          origin: mod.origin,
+          moved: movedBucket(before, node),
         });
       }
     });

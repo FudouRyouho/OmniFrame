@@ -16,6 +16,7 @@ import { isUpgrade } from "@shared/types/modifier";
 import { DamageCombiner, PHYSICAL_TYPES, type ElementalMod } from "./DamageCombiner";
 import { isWeaponDamageToken, isCombinedDamageToken, damageTypeFromToken, GLOBAL_DAMAGE_POOLS, POOL_BEARER_DOMAINS } from "../../contracts/damage-logic";
 import { lawParamOf } from "../../contracts/law-params";
+import { originId } from "../../contracts/origin";
 import { isStatusDamageToken } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
 
@@ -64,11 +65,12 @@ export class StaticHydrator {
       Object.entries(intent.mods).forEach(([index_str, slot]) => {
         if (!slot.uniqueName) return;
         const index = parseInt(index_str);
+        const origin = originId({ bearer: intent.entity_id, kind: 'mod', slot: index });
         const mod_modifiers = ModRepository.getModifiers(slot.uniqueName, intent.entity_id, slot.level || 0);
 
         mod_modifiers.forEach(m => {
           // Add source info for Audit Trace
-          const enriched_mod = { ...m, source_id: `Mod:${slot.uniqueName}` };
+          const enriched_mod = { ...m, source_id: `Mod:${slot.uniqueName}`, origin };
 
           const isCombat = isWeaponDamageToken(m.target_attribute);
 
@@ -78,7 +80,8 @@ export class StaticHydrator {
             combination_mods.push({
                type: m.target_attribute,
                percentage: 'value' in m ? m.value : 0,
-               index: index
+               index: index,
+               origin,
             });
           } else {
             modifiers.push(enriched_mod);
@@ -117,7 +120,8 @@ export class StaticHydrator {
       });
 
       // Injectar nuevos nodos de daño
-      Object.entries(combined_damage).forEach(([type, value]) => {
+      entity.damage_shares = combined_damage;
+      Object.entries(combined_damage).forEach(([type, { value }]) => {
          // Ley: Cada tipo de daño se inicializa con su valor base combinado
          entity.attributes[type] = {
            base: value,
@@ -133,16 +137,21 @@ export class StaticHydrator {
       // `assertSlotKeys` la valida en el poblador, porque una clave rota no matchea y el perk
       // desaparecería sin decir nada.
       if (intent.evolutionPerks) {
-        const perk_mods = IncarnonRepository.getModifiers(intent.unique_name, intent.evolutionPerks, intent.entity_id);
-        modifiers.push(...perk_mods);
+        for (const [tier, perkId] of Object.entries(intent.evolutionPerks)) {
+          const origin = originId({ bearer: intent.entity_id, kind: 'perk', slot: Number(tier) });
+          modifiers.push(...IncarnonRepository.getModifiers(intent.unique_name, { [tier]: perkId }, intent.entity_id)
+            .map(m => ({ ...m, origin })));
+        }
       }
 
       // Arcanos: directo a modifiers[], SIN pasar por DamageCombiner (su daño no se
       // combina con el del arma — naturaleza distinta, como los shards). Ver ArcaneRepository.
       // Se leen por `Object.values`: la clave no participa de nada, por eso el poblador no la valida.
       if (intent.arcanes) {
-        Object.values(intent.arcanes).forEach(arc => {
-          modifiers.push(...ArcaneRepository.getModifiers(arc.uniqueName, arc.rank, intent.entity_id, entity));
+        Object.entries(intent.arcanes).forEach(([slot, arc]) => {
+          const origin = originId({ bearer: intent.entity_id, kind: 'arcane', slot: Number(slot) });
+          modifiers.push(...ArcaneRepository.getModifiers(arc.uniqueName, arc.rank, intent.entity_id, entity)
+            .map(m => ({ ...m, origin })));
         });
       }
 
@@ -203,7 +212,7 @@ export class StaticHydrator {
     // arcano o un mod. Acá ya no se resuelve el canal: hacerlo era la razón de que el ruteo
     // existiera una sola vez y solo para shards.
     for (const intent of intents) {
-      for (const shard of intent.shards ?? []) {
+      for (const [slot, shard] of (intent.shards ?? []).entries()) {
         const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged);
         if (!resolved) continue;
 
@@ -211,6 +220,7 @@ export class StaticHydrator {
           {
             id: `shard:${shard.uniqueName}:${shard.effectId}`,
             source_id: `Shard:${shard.uniqueName}`,
+            origin: originId({ bearer: intent.entity_id, kind: 'shard', slot }),
             target_entity: intent.entity_id,
             target_channel: resolved.target_channel,
             target_attribute: resolved.attr,
@@ -234,8 +244,10 @@ export class StaticHydrator {
     // aterrizar en el warframe mismo (`AVATAR_ADD_MOVEMENT_SPEED`), en una sola arma
     // (`MELEE_ADD_ATTACK_SPEED`) o en todas (`WEAPON_ADD_RELOAD_SPEED` — el ALL-scope de Roar).
     for (const intent of intents) {
-      for (const ability of intent.abilities ?? []) {
-        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities));
+      for (const [slot, ability] of (intent.abilities ?? []).entries()) {
+        const origin = originId({ bearer: intent.entity_id, kind: 'ability', slot });
+        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities)
+          .map(m => ({ ...m, origin })));
       }
     }
 

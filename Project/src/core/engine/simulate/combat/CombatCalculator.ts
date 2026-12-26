@@ -69,8 +69,10 @@ export class CombatCalculator {
 
     return {
       average_crit_multiplier: avg_crit_mult,
+      average_shot: damage_per_shot,
       burst_dps,
       sustained_dps,
+      reload_time: final_reload_time,
       status_map,
       crit_distribution,
       pellet_count: multishot,
