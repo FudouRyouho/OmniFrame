@@ -135,7 +135,7 @@ export default function AdvancedView() {
                           {...point(source.id)}
                         >
                           <span>{sourceName(source)}</span>
-                          <b>{effect}</b>
+                          <b data-dps={weapon ? true : undefined}>{effect}</b>
                         </button>
                       </CustomPopover>
                     </li>
