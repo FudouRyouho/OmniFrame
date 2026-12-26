@@ -8,7 +8,7 @@
  * (`UPGRADE_MAP`, op `ADD_FLAT`): un `%` sobre base 0 daría siempre 0.
  */
 import type { DamageType } from "@shared/types";
-import type { AttributeNode } from "./contracts";
+import type { AttributeNode } from "./primitives";
 
 /** El que vale para todos los estados. */
 export const STATUS_DAMAGE_TOKEN = "WEAPON_ADD_STATUS_DAMAGE";
