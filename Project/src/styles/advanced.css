@@ -67,9 +67,13 @@
 
 .wf-from b {
   font-variant-numeric: tabular-nums;
-  text-transform: capitalize;
   white-space: nowrap;
   color: var(--ui-accent);
+}
+
+/* Nombra una stat o un ítem; el multiplicador de DPS va en minúscula. */
+.wf-from b:not([data-dps]) {
+  text-transform: capitalize;
 }
 
 .wf-from button:is(:hover, :focus-visible, [data-same]) {
