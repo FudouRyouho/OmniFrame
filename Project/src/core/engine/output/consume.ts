@@ -72,7 +72,8 @@ export interface Consumption {
 /**
  * Resuelve UNA vez la intención y expone los nodos trazables.
  * @param context  flags/laws opcionales. `{ flags: {} }` = modo base sin condiciones.
- *                 Si se omite, el bridge deriva las flags estáticas del equipamiento.
+ *                 Sin `flags`, el bridge enciende las condiciones del equipamiento y pone cada buff
+ *                 con stacks en su tope, salvo los que `variables` declare.
  * @param options  `{ trace: true }` activa el trace de procedencia (`.trace()`) —
  *                 apagado por default (Fase 3: opt-in, el path UI nunca lo lee).
  */
