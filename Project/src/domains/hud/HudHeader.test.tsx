@@ -50,7 +50,14 @@ describe('pie', () => {
   });
 
   it('en el resto sólo está Back', () => {
-    renderAt('/arsenal');
+    renderAt('/arsenal/swap/warframe');
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Esc', 'Back']);
+  });
+
+  it('el Arsenal abre Advanced, y Advanced deja apagar las condiciones', async () => {
+    renderAt('/arsenal');
+    await userEvent.click(screen.getByRole('button', { name: 'Advanced' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Advanced/Arsenal');
+    expect(screen.getByRole('checkbox', { name: 'Apply conditionals' })).toBeChecked();
   });
 });

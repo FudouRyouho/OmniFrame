@@ -78,14 +78,18 @@ describe('AdvancedView', () => {
     expect(screen.getAllByRole('article').map((a) => a.getAttribute('aria-label'))).toEqual(['Saryn Prime', 'Kuva Sobek']);
   });
 
-  it('señalar una pieza marca sus números y explica qué hace', async () => {
+  it('señalar una pieza marca sus números', async () => {
     open('/arsenal/advanced/primary_weapon');
     const term = screen.getByRole('button', { name: '230%, Galvanized Hell' });
     await userEvent.hover(screen.getByRole('button', { name: /^Galvanized Hell/ }));
     expect(term).toHaveAttribute('data-same');
     await userEvent.hover(screen.getByRole('button', { name: /^Acid Shells/ }));
     expect(term).not.toHaveAttribute('data-same');
-    await userEvent.hover(term);
+  });
+
+  it('el tooltip de un número dice qué pieza lo pone y cuánto aporta', async () => {
+    open('/arsenal/advanced/primary_weapon');
+    await userEvent.hover(screen.getByRole('button', { name: '230%, Galvanized Hell' }));
     expect(await screen.findByText('x3.3 DPS')).toBeInTheDocument();
   });
 
