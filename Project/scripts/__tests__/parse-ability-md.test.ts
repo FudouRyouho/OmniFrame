@@ -144,3 +144,15 @@ describe('lo que NO se recupera es deliberado, no un gap sin cerrar', () => {
     expect(stderr).toContain('Strength 50%')
   })
 })
+
+describe('parseStat — split and status annotations (#6)', () => {
+  it('reads them as fields and keeps them out of the label', () => {
+    expect(baseStats('/Lotus/Powersuits/PowersuitAbilities/FixtureSplitAbility')).toEqual([{
+      label: 'Damage: <DT_SLASH> <DT_IMPACT> |val1|',
+      base_value: 1000,
+      upgrade_by: 'AVATAR_ABILITY_STRENGTH',
+      damage_split: { slash: 0.25, impact: 0.75 },
+      status_chance: 0.1,
+    }])
+  })
+})

@@ -4,7 +4,7 @@ Rol: "Documentar el esquema operativo de ability-stats.override.json"
 Impacto_ID: "data-abilities-schema"
 Fidelidad_Fisica: "Project/public/data/ability-stats.override.json"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2026-12-25"
 ---
 
 # Ability Stats Override Schema
@@ -102,8 +102,15 @@ interface AbilityStatEntry {
   helminth_base?: number;
   helminth_cap?: number;
   inverse?: boolean;
+  damage_split?: Partial<Record<DamageType, number>>;
+  status_chance?: number;
 }
 ```
+
+**`damage_split` y `status_chance`:** cuando un renglón declara varios `<DT_*>` con una sola magnitud,
+`damage_split` dice qué parte va a cada tipo. Nombra exactamente los tipos del label y suma 1; sin él no se
+emite instancia. `status_chance` va de 0 a 1 y, ausente, la habilidad proquea siempre. El proc forzado no
+tiene campo ([#188](https://github.com/FudouRyouho/OmniFrame/issues/188)).
 
 `|val1|` resuelve `base_value` (escalar) o `base_value[0]` (rango).
 `|val2|` resuelve `base_value[1]` — solo válido si `base_value` es rango.

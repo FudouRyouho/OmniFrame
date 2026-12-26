@@ -6512,9 +6512,15 @@
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Damage: |val1|",
+            "label": "Damage: <DT_SLASH> <DT_IMPACT> <DT_PUNCTURE> |val1|",
             "base_value": 1000,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "damage_split": {
+              "slash": 0.3333333333333333,
+              "impact": 0.3333333333333333,
+              "puncture": 0.3333333333333333
+            },
+            "status_chance": 0.1
           },
           {
             "label": "Range: |val1|m",
@@ -9027,15 +9033,24 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 75
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage: <DT_SLASH> <DT_IMPACT> <DT_PUNCTURE> |val1|",
-            "base_value": 1000
+            "base_value": 1000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "damage_split": {
+              "slash": 0.3333333333333333,
+              "impact": 0.3333333333333333,
+              "puncture": 0.3333333333333333
+            },
+            "status_chance": 0.1
           }
         ]
       },
@@ -9045,7 +9060,13 @@
         "stats": [
           {
             "label": "Melee Damage: |val1|%",
-            "base_value": 15
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 16,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -9060,15 +9081,18 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 15
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       },
@@ -9078,7 +9102,8 @@
         "stats": [
           {
             "label": "Finisher Damage: |val1|%",
-            "base_value": 300
+            "base_value": 300,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -9093,15 +9118,18 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 20
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Chain Range: |val1|m",
-            "base_value": 7
+            "base_value": 7,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       },
@@ -9111,7 +9139,23 @@
         "stats": [
           {
             "label": "Bonus Combo Hits: |val1|",
-            "base_value": 8
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "purging-slash",
+        "label": "PURGING SLASH",
+        "stats": [
+          {
+            "label": "Debuff Amount: |val1|",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Shield: <SHIELD> |val1|%",
+            "base_value": 70
           }
         ]
       }
@@ -9125,28 +9169,29 @@
       {
         "stats": [
           {
-            "label": "Duration: |val1|s",
-            "base_value": 16
-          },
-          {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Drain / Second: |val1|",
-            "base_value": 2.5
+            "label": "Drain / Second: <ENERGY> |val1|",
+            "base_value": 2.5,
+            "upgrade_by": "ENERGY_DRAIN"
           },
           {
             "label": "Damage: <DT_SLASH> <DT_IMPACT> <DT_PUNCTURE> |val1|",
-            "base_value": 250
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Blind Radius: |val1|m",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Blind Duration: |val1|s",
-            "base_value": 6
+            "base_value": 6,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       },
@@ -9156,7 +9201,8 @@
         "stats": [
           {
             "label": "Status Chance: |val1|%",
-            "base_value": 300
+            "base_value": 300,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }

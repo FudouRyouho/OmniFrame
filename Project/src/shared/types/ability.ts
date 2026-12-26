@@ -3,6 +3,8 @@
  * @SSoT docs/data/schemas/abilities/formula-patterns.md
  */
 
+import type { DamageType } from './damage';
+
 export type AbilityUpgradeBy =
   | 'AVATAR_ABILITY_STRENGTH'
   | 'AVATAR_ABILITY_RANGE'
@@ -58,6 +60,10 @@ export interface AbilityStatEntry {
   helminth_base?: number;
   helminth_cap?: number;
   inverse?: boolean;
+  /** Share of `base_value` per damage type; adds up to 1. Without it, a multi-type stat emits nothing. */
+  damage_split?: Partial<Record<DamageType, number>>;
+  /** 0..1. Absent means the ability always procs. */
+  status_chance?: number;
 }
 
 export interface AbilityGroup {

@@ -26,7 +26,8 @@ Finisher Damage: 300% $STRENGTH
 // 3 - RADIAL JAVELIN
 Drain: <ENERGY> 75 $EFFICIENCY
 Radius: 25m $RANGE
-Damage: <DT_SLASH> <DT_IMPACT> <DT_PUNCTURE> 1.000 $STRENGTH
+// Split and status chance from the wiki, not the UI: wiki/warframes/excalibur/radial-javelin.wikitext
+Damage: <DT_SLASH> <DT_IMPACT> <DT_PUNCTURE> 1.000 $STRENGTH <split:slash=1/3,impact=1/3,puncture=1/3/> <status:0.1/>
 #### FURIOUS JAVELIN
 Melee Damage: 15% $STRENGTH
 Duration: 16s $DURATION
