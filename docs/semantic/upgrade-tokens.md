@@ -248,7 +248,7 @@ confirmar un mod o mecánica que lo requiera.
 | `WEAPON_ADD_MAGAZINE_MAX` | `[empirical]` | `C1` | Ammo Stock, Trick Mag |
 | `WEAPON_ADD_AMMO_MAX` | `[empirical]` | `—` | Ammo Drum, Ammo Chain, Shell Compression — pool total, distinto de MAGAZINE_MAX (cargador). `[ref: ammo.md]` |
 | `WEAPON_ADD_RELOAD_SPEED` | `[ref: reload.md]` | `C1` | Fast Hands, Tactical Reload |
-| `WEAPON_ADD_STATUS_DAMAGE` | `[empirical]` | `C1` | Rifle/Shotgun/Pistol/Melee Elementalist (+90%) |
+| `WEAPON_ADD_STATUS_DAMAGE` | `[empirical]` | `C1` | Rifle/Shotgun/Pistol/Melee Elementalist (+90%). Pool sin base: el porcentaje es el valor del nodo (`ADD_FLAT` en `UPGRADE_MAP`), que nace sólo si algo lo declara. |
 | `WEAPON_ADD_FINISHER_DAMAGE` | `[empirical]` | `C1` | Finishing Touch, Covert Lethality |
 | `WEAPON_ADD_SLAM_DAMAGE` | `[empirical]` | `C1` | Seismic Wave, Necramech Seismic Wave — daño de slam attack. Distinto de `WEAPON_ADD_SLAM_RADIUS` (radio de AoE del slam) |
 | `WEAPON_ADD_HEADSHOT_MULT` | verificado | `C1` | Primary/Secondary Deadhead "+30% to Headshot Multiplier". Op ADD confirmada por usuario y por la ley: el multiplicador de la parte del cuerpo es el **base**, y los bonus **se suman entre sí** antes de multiplicar — `3 × (1 + 0.30 + 0.75)` es el ejemplo textual de la wiki. Semántica **estricta**: "headshot" aplica **sólo a la cabeza**, no a cualquier weak point (`references/wiki/mechanics/enemy-body-parts.md`) |
@@ -471,7 +471,7 @@ Tokens de familia `AVATAR_CHANCE_RESIST_*` no siguen D-6 estrictamente (CHANCE n
 | Tipo OmniFrame D-6 | Evidencia | Modelo | Ejemplo de mod |
 | :--- | :--- | :--- | :--- |
 | `GAMEPLAY_MULT_FACTION_DAMAGE` | `[empirical]` | `C2·F` | Bane/Expel/Cleanse y familia. **Pool de facción** (`arch-decisions §16`): op `ADD` = los miembros **SUMAN** en su nodo global propio (Roar+Bane aditivos, ×2.428 verificado `faction-damage.md`). ⚠️ **El segmento `_MULT_` es incorrecto** — por §OPERATION (mapeo 1:1) `MULT` ⇒ op `MULTIPLICATIVE`, pero la op real es `ADD` (`UPGRADE_MAP` la pisa). Por D-6 debería ser `GAMEPLAY_ADD_FACTION_DAMAGE`. **No se renombra todavía**: sale junto con la normalización del token que el shim ya declara ↓. Ver `../domains/engine/design/vocabulary.md` §4 (L-8). **C2·F**: el gate depende de la facción del target, que vive en `EntityState`/③ (NO en `SimulationContext`/C1). ⚠️ **Shim FLAGGED** (`ModRepository.C2F_FACTION_TOKENS_DEFERRED`): NO se emite en C1 hasta normalizar la semántica del token (facción + gate) y migrar a resolución. El pool C1 queda para bonos incondicionales (Roar, §15). |
-| `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | `[needs-verification]` | `C2·F` | Archon Shard Emerald. Instancias aditivas. ⚠ Scope real sin confirmar. Afecta proc de Toxin en C2. |
+| `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | `[empirical]` | `C2·F` | Archon Shard Emerald. Se suma al Status Damage general, sólo en el tick de Toxin (medido con armas, `references/ingame-tests/extra-hit.md`). Falta medirlo con habilidades. |
 | `GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS` | `[empirical]` | **acuñado sin nodo** | Archon Shard Emerald: **+2** planos al cap de stacks de Corrosive, **+3** Tauforged. Es un **parámetro de ley**, no un atributo — ver abajo. Sin nodo a propósito: falta el canal que lleve el desvío hasta la aplicación del proc (`../domains/engine/design/arch-decisions.md` §17). Medición: `../../references/ingame-tests/status-stack-caps.md` (cap 19 = 10 + 3×3). |
 
 > **Por qué un parámetro de ley entra por `GAMEPLAY_` y no por otra familia.** `GAMEPLAY_` es la única
@@ -580,7 +580,7 @@ hasta resolver** (regla anti "trust-me-bro", `docs/governance/deuda-taxonomy.md`
 | `AVATAR_ADD_ABILITY_DAMAGE` | Pending — engine de habilidades no diseñado aún | Defer hasta diseño de engine de habilidades |
 | `AVATAR_ADD_HEALTH_REGEN` | Hipótesis usuario: toda regen en WF es plana (HP/s); si confirma, los 2 emisores del token `%` (Arcane Grace, Arcane Victory) estarían mal clasificados frente a los 4 del token plano. **No confundir con `L-9`:** ahí lo descartado es la fusión **mecánica** de los segmentos `ADD`/`FLAT` en `resolveToken` — ciega y sin evidencia. Esto es lo contrario: una pregunta **empírica** sobre 2 fuentes concretas. Si el juego dice que son la misma cosa, se re-clasifica el dato; el mecanismo sigue sin fusionarse. | Verificar valor real de Arcane Grace rank 5 en juego |
 | `AVATAR_FLAT_ENERGY_REGEN` | Sin resolver — Energy Nexus puede tener ramp-up temporal | Investigación propia |
-| `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | Sin sujeto de prueba (no hay companion/habilidad con Toxin conocida) | Pendiente más pruebas; no bloquea schema ni datos |
+| `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | Medido con armas. Con habilidades y compañeros, sin sujeto de prueba | Pendiente más pruebas; el engine sólo lo aplica a las armas |
 | `WEAPON_FIRE_ITERATIONS` | ✅ **Cerrado** — alias conocido con UPGRADE_MAP entry; OQ-ENGINE-6 trackea la resolución formal | — |
 
 > Los ⚠ que quedan **no bloquean el mapeo de datos** (Fases 2a–2c) pero sí bloquean implementación en engine.

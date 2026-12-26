@@ -16,6 +16,7 @@ import { isUpgrade } from "@shared/types/modifier";
 import { DamageCombiner, PHYSICAL_TYPES, type ElementalMod } from "./DamageCombiner";
 import { isWeaponDamageToken, isCombinedDamageToken, damageTypeFromToken, GLOBAL_DAMAGE_POOLS, POOL_BEARER_DOMAINS } from "../../contracts/damage-logic";
 import { lawParamOf } from "../../contracts/law-params";
+import { isStatusDamageToken } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
 
 export class StaticHydrator {
@@ -400,14 +401,15 @@ export class StaticHydrator {
     // `add` (0 es neutro); el día que un portador declare un `replace` o un techo por nodo, sembrar
     // de más cambia el resultado.
     //
-    // Dos predicados hoy — mismo mecanismo, distinto molde de origen:
+    // Tres predicados hoy — mismo mecanismo, distinto molde de origen:
     //   - `lawParamOf` — el atributo NUNCA es identidad del portador; sólo lo externo lo declara.
     //   - `isCombinedDamageToken` — el atributo SÍ puede ser identidad del portador (el arma lo
     //     compone por sus propios mods, vía `DamageCombiner`, arriba en este mismo método) — pero
     //     cuando NO lo es, una fuente externa (ability/arcano con daño combinado "paralelo",
     //     Nourish/Melee Exposure) necesita el mismo neutro para poder aterrizar. Es el mismo Molde 3
     //     con un segundo productor que los parámetros de ley no tienen — #30.
-    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken];
+    //   - `isStatusDamageToken` — un pool que sólo lee el tick: el arma no trae Status Damage propio.
+    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken];
     for (const m of routed) {
       if (!LAZY_SEED_PREDICATES.some(p => p(m.target_attribute))) continue;
       const target = entityById.get(m.target_entity);

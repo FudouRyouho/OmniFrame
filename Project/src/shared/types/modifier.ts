@@ -485,6 +485,11 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   // (ver docs/domains/engine/design/vocabulary.md §4/L-8).
   GAMEPLAY_MULT_FACTION_DAMAGE:     { attr: 'GAMEPLAY_MULT_FACTION_DAMAGE',     op: 'ADD', toPercent: true },
 
+  // ── Status Damage — pool sin base: el porcentaje ES el valor del nodo ─────────
+  // `resolveToken()` derivaría `ADD`, y un % sobre base 0 da siempre 0 (`contracts/status-damage.ts`).
+  WEAPON_ADD_STATUS_DAMAGE:         { attr: 'WEAPON_ADD_STATUS_DAMAGE',         op: 'ADD_FLAT' },
+  GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { attr: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', op: 'ADD_FLAT' },
+
   // ── (3) CONVERGENCIA — FLAT/BASE comparten nodo con su par ADD ────────────────
   // NO derivable por sintaxis: cuál FLAT/BASE converge al nodo ADD vs cuál es
   // acumulador propio es conocimiento de dominio (ej. AVATAR_FLAT_HEALTH_REGEN —

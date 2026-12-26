@@ -116,6 +116,7 @@ export const STAT_PRESENTATION: Partial<Record<Upgrade, PresentationMeta>> = {
   AVATAR_ADD_HEALTH_REGEN:         { label: 'HEALTH REGEN',    category: 'utility', unit: '%' },
 
   // ── GAMEPLAY ────────────────────────────────────────────────────────────────
+  GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { label: 'TOXIN STATUS DAMAGE', category: 'offensive', unit: '%' },
   GAMEPLAY_MULT_FACTION_DAMAGE: { label: 'FACTION DAMAGE', category: 'offensive', unit: '%' },
 };
 

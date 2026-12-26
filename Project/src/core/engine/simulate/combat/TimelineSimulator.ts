@@ -94,6 +94,7 @@ export class TimelineSimulator {
     const hitContext: HitContext = {
       moddedBase: instance.dotModdedBase,
       statusDamageBonusPct: instance.statusDamageBonusPct,
+      typedStatusDamagePct: instance.typedStatusDamagePct,
       elementBonusPct: instance.ownElementBonusPct,
       // Lo único del contexto que no es output del emisor: sus desvíos de ley. Viaja con la instancia
       // porque el cap es **del que aplica** — con dos emisores, un mismo contador y caps distintos.
