@@ -18434,5 +18434,108 @@
         ]
       }
     ]
+  },
+  "/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaAugment": {
+    "name": "Higasa Serration",
+    "stats": [
+      {
+        "label": "+|val1|% Damage",
+        "values": [
+          {
+            "base_value": [
+              75,
+              150,
+              225,
+              300,
+              375,
+              450
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataAugment": {
+    "name": "Amanata Pressure",
+    "stats": [
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              55,
+              110,
+              165,
+              220,
+              275,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/ParisHealOnStatusMod": {
+    "name": "Bhisaj-Bal",
+    "stats": [
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Nightwave/GlaxionNightwaveMod": {
+    "name": "Photon Overcharge",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/BallisticaMod": {
+    "name": "Soaring Truth",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance",
+        "values": [
+          {
+            "base_value": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          }
+        ]
+      }
+    ]
   }
 }
