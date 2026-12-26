@@ -111,7 +111,7 @@ const FIELD = { mod: 'mods', arcane: 'arcanes', perk: 'evolutionPerks', shard: '
 
 /** La misma escena sin una pieza. Los slots vecinos conservan su índice, que decide cómo combinan los elementos. */
 function withoutSource(scene: Scene, { bearer, kind, slot }: BuildSource): Scene {
-  const item = bearerAt(scene, bearer) as Record<string, unknown>;
+  const item = bearerAt(scene, bearer) as unknown as Record<string, unknown>;
   const mounted = item[FIELD[kind]] as object;
   const rest = Array.isArray(mounted)
     ? mounted.filter((_, index) => index !== slot)
