@@ -94,6 +94,11 @@ export interface SimulationEntity {
     /** Σ % de mods del propio elemento por tipo (Hellfire→heat). Físicos NO cuentan; Slash → ausente. */
     ownElementBonusPct: Partial<Record<DamageType, number>>;
   };
+  /**
+   * Con qué se armó la base de cada tipo de daño, por token. Sin esto no se puede escribir su fórmula:
+   * los mods de elemento entran en la composición y no dejan modifier.
+   */
+  damage_shares?: Record<AttributeId, { innate: number; mods: { percentage: number; origin?: string }[] }>;
 }
 
 export interface MutatedDNA {
@@ -133,6 +138,9 @@ export interface SimulationContext {
   };
 }
 
+/** Los cuatro acumuladores de un nodo. */
+export type NodeBucket = 'base_flat' | 'mods_add_pct' | 'total_flat' | 'multiplicative';
+
 export interface TraceStep {
   pass: number;
   source: string;
@@ -141,6 +149,10 @@ export interface TraceStep {
   resulting_value: number;
   condition_met?: boolean;
   context_value?: number;
+  /** La pieza de la escena que lo pone (`contracts/origin.ts`). Ausente = intrínseco del arma. */
+  origin?: string;
+  /** El acumulador del nodo que movió, y cuánto: la suma o, en `multiplicative`, el factor. */
+  moved?: { bucket: NodeBucket; amount: number };
 }
 
 export interface TraceResponse {

@@ -10,6 +10,14 @@ export interface ElementalMod {
   type: string; // AttributeId / token D-6 (e.g. "WEAPON_ADD_HEAT_DAMAGE")
   percentage: number; // e.g. 90 for +90%
   index: number;
+  origin?: string; // Qué pieza de la escena lo pone (`contracts/origin.ts`)
+}
+
+/** Con qué se armó un tipo de daño: lo que el arma trae y los mods que suman a él. */
+export interface DamageShare {
+  value: number;
+  innate: number;
+  mods: ElementalMod[];
 }
 
 export const PHYSICAL_TYPES = ["WEAPON_ADD_IMPACT_DAMAGE", "WEAPON_ADD_PUNCTURE_DAMAGE", "WEAPON_ADD_SLASH_DAMAGE"];
@@ -35,8 +43,14 @@ export class DamageCombiner {
   public static combine(
     innateDamage: Record<string, number>,
     mods: ElementalMod[]
-  ): Record<string, number> {
-    const finalDamage: Record<string, number> = {};
+  ): Record<string, DamageShare> {
+    const finalDamage: Record<string, DamageShare> = {};
+    const add = (type: string, value: number, innate: number, from: ElementalMod[]) => {
+      const share = finalDamage[type] ??= { value: 0, innate: 0, mods: [] };
+      share.value += value;
+      share.innate += innate;
+      share.mods.push(...from);
+    };
     const innateCopy = { ...innateDamage };
     
     // Calcular el daño base total para escalar los mods elementales. Escala en BASE-UNITS a propósito:
@@ -49,56 +63,50 @@ export class DamageCombiner {
     const sortedMods = [...mods].sort((a, b) => a.index - b.index);
     
     // 2. Cola de elementos primarios para combinación
-    const primaryQueue: { type: string; value: number }[] = [];
+    const primaryQueue: (DamageShare & { type: string })[] = [];
     
     sortedMods.forEach(mod => {
       // -- LEY FÍSICA --
       if (PHYSICAL_TYPES.includes(mod.type)) {
         // Los mods físicos solo escalan su tipo innato: Innate_Type * (Percentage / 100)
         const innateVal = innateDamage[mod.type] || 0;
-        finalDamage[mod.type] = (finalDamage[mod.type] || 0) + (innateVal * mod.percentage) / 100;
+        add(mod.type, (innateVal * mod.percentage) / 100, 0, [mod]);
         return;
       }
 
       // -- LEY ELEMENTAL --
       if (isPrimaryElement(mod.type)) {
-        let valueToAdd = (totalBaseDamage * mod.percentage) / 100;
+        let innate = 0;
         
         // Si el arma tiene el mismo tipo innato, se "fusiona" en este slot
         if (innateCopy[mod.type] !== undefined) {
-          valueToAdd += innateCopy[mod.type]!;
+          innate = innateCopy[mod.type]!;
           delete innateCopy[mod.type];
         }
-        primaryQueue.push({ type: mod.type, value: valueToAdd });
+        primaryQueue.push({ type: mod.type, value: (totalBaseDamage * mod.percentage) / 100 + innate, innate, mods: [mod] });
       } else {
         // Elementos ya combinados escalan del daño base total
-        finalDamage[mod.type] = (finalDamage[mod.type] || 0) + (totalBaseDamage * mod.percentage) / 100;
+        add(mod.type, (totalBaseDamage * mod.percentage) / 100, 0, [mod]);
       }
     });
 
     // 3. Consolidar elementos duplicados (Ej. dos mods de Toxina se suman antes de combinar)
-    const consolidatedQueue: { type: string; value: number }[] = [];
-    const tempMap: Record<string, number> = {};
-    
-    primaryQueue.forEach(p => {
-      tempMap[p.type] = (tempMap[p.type] || 0) + p.value;
-    });
-
-    // Mantener el orden original de aparición para la combinación
-    const seen = new Set<string>();
-    primaryQueue.forEach(p => {
-      if (!seen.has(p.type)) {
-        consolidatedQueue.push({ type: p.type, value: tempMap[p.type] });
-        seen.add(p.type);
-      }
-    });
+    // en el orden de su primera aparición, que es el que decide con quién combinan
+    const consolidatedQueue: typeof primaryQueue = [];
+    for (const p of primaryQueue) {
+      const same = consolidatedQueue.find(q => q.type === p.type);
+      if (!same) { consolidatedQueue.push({ ...p }); continue; }
+      same.value += p.value;
+      same.innate += p.innate;
+      same.mods = [...same.mods, ...p.mods];
+    }
 
     // Añadir el daño innato al final si no fue absorbido
     Object.entries(innateCopy).forEach(([type, value]) => {
       if (isPrimaryElement(type)) {
-        consolidatedQueue.push({ type, value: value! });
+        consolidatedQueue.push({ type, value, innate: value, mods: [] });
       } else {
-        finalDamage[type] = (finalDamage[type] || 0) + value!;
+        add(type, value, value, []);
       }
     });
 
@@ -112,13 +120,13 @@ export class DamageCombiner {
         const resultType = combineElementTokens(first.type, second.type);
 
         if (resultType) {
-          finalDamage[resultType] = (finalDamage[resultType] || 0) + first.value + second.value;
+          add(resultType, first.value + second.value, first.innate + second.innate, [...first.mods, ...second.mods]);
           i += 2;
           continue;
         }
       }
       
-      finalDamage[first.type] = (finalDamage[first.type] || 0) + first.value;
+      add(first.type, first.value, first.innate, first.mods);
       i++;
     }
 

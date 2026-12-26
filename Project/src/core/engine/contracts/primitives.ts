@@ -35,6 +35,8 @@ export interface AttributeNode {
 export interface ModifierBase {
   id: string;
   source_id?: string;
+  /** La pieza de la escena que lo pone, en la forma de `originId`. Sólo se reporta. */
+  origin?: string;
   target_entity: EntityId;
   // El `{cuál}`: canal al que apunta el modifier cuando su token trae sub-familia
   // (`WEAPON_MELEE_ADD_CRIT_MULT` → 'melee'). Pisa `target_entity`, que hasta ese momento es
