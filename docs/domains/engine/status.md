@@ -92,6 +92,7 @@ campaña de saneamiento A+B+C. Modelo de 5 capas
 | Componente | Estado |
 |---|---|
 | `consume.ts` | **Activo** — superficie de salida de C: `consume(intention).weapon(id).node(...)` (buckets+final) · `.trace(...)` (procedencia) · `snapshot()` (crudo). Consumido por la suite (asertar) y el oráculo CLI (inspeccionar). **No es Capa D.** |
+| `build-breakdown.ts` | **Activo** — `breakDownBuild(scene, {conditionals})`: la fórmula de cada stat con la pieza que pone cada número, el trayecto del daño y cuánto aporta cada pieza al DPS (se resuelve la build sin ella). Sin enemigo ni DoT; la melee llega al golpe promedio, sin DPS. |
 
 ### Entrada compartida (`engine/bootstrap/` + `engine/fixtures/`)
 
