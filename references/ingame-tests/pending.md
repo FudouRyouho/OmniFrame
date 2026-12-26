@@ -306,7 +306,8 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 
 ## P-11 · ¿Por qué Toxic Lash rinde el doble contra Scaldra?
 
-**Estado:** acotado a los Scaldra, sin causa. Los números están en [`extra-hit.md`](extra-hit.md) Tests 3 a 6.
+**Estado:** acotado a los Scaldra, con causa probable: **la parte del cuerpo**. Los números están en
+[`extra-hit.md`](extra-hit.md) Tests 3 a 6 y en [`melee-influence.md`](melee-influence.md) Test 1.
 
 `Toxic Lash ÷ golpe` da **el doble** de la fórmula contra Scaldra. Con la misma build, contra un Charger
 (Infestation) y un Arid Butcher (Grineer) la fórmula cierra con 0 a 2 % de error.
@@ -323,9 +324,33 @@ qué lleva adentro el objeto que C1 le pasa a C2. Va a `OQ-ENGINE-20`.
 **Qué lo cerraría, sin apuro:** un Scaldra **sin mochila**. Si el doble sigue, es de la facción; si desaparece, es
 de la mochila. También serviría un Grineer con armadura alta, para cerrar el límite del Test 6.
 
-**Quedan aparte, más chicos:** un resto de 0 a 2,5 % en todos los enemigos; y los golpes naranjas, que sólo
-aparecieron contra Scaldra y suman otro ×1,429. La wiki dice que la mochila sube el nivel del crítico
-(`../wiki/mechanics/enemy-body-parts.md`), lo que explicaría el color; el ×1,429 no está explicado.
+**Lo que agregó Melee Influence:** el golpe propagado también rinde ×2 sobre el directo, y ×2,857 en algunos casos, que
+es `2 ÷ 0,7`. Los ticks del mismo instante salen en proporción `0,7 : 1 : 2`. O sea que el Dedicant tiene partes de
+×0,7, ×1 y ×2, el golpe directo cae en las dos primeras y el derivado rinde como en la de ×2. El ×1,429 de los
+naranjas es `1 ÷ 0,7`. La wiki le da ×2 a su capa de Efervon.
+
+**Queda aparte, más chico:** un resto de 0 a 2,5 % con Toxic Lash en todos los enemigos.
 
 **Qué decide:** si un Extra Hit lee al receptor distinto que el golpe que lo dispara. El motor todavía no modela
 Extra Hits.
+
+---
+
+## P-12 · ¿Melee Influence propaga los estados que el enemigo ya tenía?
+
+**Estado:** abierto. Lo que se vio apunta a que no ([`melee-influence.md`](melee-influence.md) Test 3), sin cerrarlo.
+
+| Lectura | Qué dice |
+|---|---|
+| El usuario | Un arma de pura Electricity propaga los 15 estados que tenga el enemigo golpeado |
+| La wiki | Se propaga el estado que puso el golpe melee, con el daño de ese elemento en el golpe |
+| El juego | *"elemental Melee Status Effects"*, sin aclarar |
+
+**Cómo se cierra:** dos enemigos a menos de 20 m y a más de 3 m entre sí, para que la cadena de Electricity no los una.
+Ponerle a uno solo Viral, Heat y Cold con un arma secundaria. Con el arcano ya activo, pegarle **a ese** con la
+Tenet Agendus, sin gema ni compañero, y mirar los íconos del otro. Si aparece sólo Electricity, viaja lo que puso el golpe.
+
+**De paso, Tau:** la wiki dice que no se propaga y el usuario sospecha que cambió en la Update 45. Se prueba igual,
+con un arma melee que ponga Tau por su propio golpe.
+
+**Qué decide:** si la regla de propagar lee el golpe o el estado del enemigo.
