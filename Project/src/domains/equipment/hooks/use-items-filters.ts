@@ -6,6 +6,13 @@ import { compareItems, type ItemOrder } from "@lib/item-orders";
 type CategoryFilter = ItemKind | string;
 type FamilyFilter = ItemFamily | string;
 
+// The game lists scythes apart from staves and polearms, so these groups read the weapon type:
+// the `polearm` tag puts all four together.
+const MELEE_GROUPS: Record<string, string[]> = {
+  polearm: ["Polearm", "Staff"],
+  scythe: ["Scythe", "Heavy Scythe"],
+};
+
 interface UseItemsFiltersProps {
   items: BaseItem[];
   initial_category?: CategoryFilter;
@@ -42,6 +49,8 @@ export const useItemsFilters = ({
       if (item.family && item.family.toLowerCase() === filterStr) return true;
       if (item.domain && item.domain.toLowerCase() === filterStr) return true;
 
+      if (item.kind === "melee" && filterStr in MELEE_GROUPS) return MELEE_GROUPS[filterStr].includes(item.type);
+
       // 2. Match con Playstyle (Warframes)
       if (item.playstyle && Array.isArray(item.playstyle)) {
         if (item.playstyle.some((p: string) => p.toLowerCase() === filterStr)) return true;
@@ -72,8 +81,6 @@ export const useItemsFilters = ({
 
       if (filterStr === "light blade" && (item.tags?.includes("sword") || item.tags?.includes("dagger"))) return true;
       if (filterStr === "2h blade" && item.tags?.includes("sword")) return true;
-      if (filterStr === "scythe" && item.tags?.includes("polearm")) return true;
-      if (filterStr === "polearm" && item.tags?.includes("polearm")) return true;
       if (filterStr === "hammer" && item.tags?.includes("hammer")) return true;
 
       return false;
