@@ -14,7 +14,7 @@ export const WARFRAME_FILTERS = pick("damage", "crowd control", "support", "surv
 export const WEAPON_FILTERS = [
   group("primary", "rifle", "shotgun", "bow", "launcher", "sniper"),
   group("secondary", "pistol", "dual pistols", "thrown"),
-  group("melee", "sword", "polearm", "hammer", "dagger"),
+  group("melee", "sword", "polearm", "scythe", "hammer", "dagger"),
 ];
 
 export const COMPANION_FILTERS = [

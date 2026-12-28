@@ -30,6 +30,7 @@ const CATEGORIES = {
   melee: { label: "Melee", icon: icon("Melee.png") },
   sword: { label: "Sword", icon: icon("Melee/LightBlade.png") },
   polearm: { label: "Polearm", icon: icon("Melee/Polearm.png") },
+  scythe: { label: "Scythe", icon: icon("Melee/Scythe.png") },
   hammer: { label: "Hammer", icon: icon("Melee/Hammer.png") },
   dagger: { label: "Dagger", icon: icon("Melee/LightBlade.png") },
 

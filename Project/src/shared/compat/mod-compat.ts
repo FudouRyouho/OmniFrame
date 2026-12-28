@@ -17,6 +17,14 @@ const PRIMARY_CLASSES: Record<string, string[]> = {
   Shotgun: ['Shotgun'],
 };
 
+// Melee mods bound to a class name it in plural; `type` holds the weapon's class.
+const MELEE_CLASS_COMPAT: Record<string, string> = {
+  Dagger: 'Daggers',
+  'Dual Daggers': 'Dual Daggers',
+  Polearm: 'Polearms',
+  Whip: 'Whips',
+};
+
 /** Las armas de compañero comparten `type`: su clase sale de los tags, y sin gatillo es cuerpo a cuerpo. */
 function companionWeaponClasses(item: BaseItem): string[] {
   const tags = item.tags ?? [];
@@ -44,7 +52,11 @@ function modClasses(slot: LoadoutSlot, item: BaseItem): string[] {
       ...(item.type === 'Throwing' ? ['Thrown'] : []),
       ...(item.name === 'Grimoire' ? ['Tome'] : []),
     ];
-    case 'melee': return ['Melee', ...(item.tags?.includes('glaive') ? ['Thrown Melee'] : [])];
+    case 'melee': return [
+      'Melee',
+      ...(item.tags?.includes('glaive') ? ['Thrown Melee'] : []),
+      ...(item.type && MELEE_CLASS_COMPAT[item.type] ? [MELEE_CLASS_COMPAT[item.type]] : []),
+    ];
     case 'companion': return companionClasses(item);
     case 'companion_weapon': return companionWeaponClasses(item);
   }
