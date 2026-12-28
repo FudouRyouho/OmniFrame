@@ -9,6 +9,7 @@
 import { useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
+import type { Warframe } from "@shared/types/warframe";
 import CustomPopover from "@shared/components/CustomPopover";
 import { InfoTip } from "@shared/components/InfoTip";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -17,6 +18,8 @@ import { getPresentationMeta } from "@lib/format/stat-presentation";
 import { useBuildBreakdown, type EntityBreakdown, type SourceContribution } from "@providers/Ensemble/use-build-breakdown";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { sectionsOf, type Piece } from "./formula-text";
+import { instanceRows } from "./instance-rows";
+import InstanceTable from "./InstanceTable";
 import { useSourceInfo } from "./use-source-info";
 
 const slotIdOf = (channel: string) =>
@@ -49,6 +52,13 @@ export default function AdvancedView() {
   const bearerName = ({ bearer }: SourceContribution) => {
     const entity = entities.find(({ slot }) => slot === bearer);
     return entity ? nameOf(entity) : bearer;
+  };
+  /** The ability or arcane behind a derived instance, by its `Ability:…` / `Arcane:…` cause. */
+  const causeName = (cause: string) => {
+    const uniqueName = cause.slice(cause.indexOf(":") + 1);
+    const ability = (equipped.warframe as Warframe | undefined)?.abilities?.find((candidate) => candidate.unique_name === uniqueName)?.name;
+    const source = sources.find((candidate) => candidate.uniqueName === uniqueName);
+    return ability ?? (source && sourceName(source)) ?? uniqueName.split("/").at(-1)!;
   };
   const landsIn = (source: SourceContribution, entity: EntityBreakdown) => source.landsIn.some((place) => place.entity === entity.id);
 
@@ -151,6 +161,7 @@ export default function AdvancedView() {
         {shown.map((entity) => (
           <article key={entity.id} aria-label={nameOf(entity)}>
             <h3>{nameOf(entity)}</h3>
+            {entity.instances && entity.instances.length > 0 && <InstanceTable rows={instanceRows(entity.instances, causeName)} />}
             {sectionsOf(entity).map(({ title, rows }) => (
               <div key={title ?? "general"}>
                 {title && <h4>{title}</h4>}

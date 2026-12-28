@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { breakDownBuild, type BuildBreakdown } from '@core/engine/output/build-breakdown';
 import { useEnsemble } from './EnsembleProvider';
 
+export type { BuildInstance } from '@core/engine/contracts/build-instance';
 export type {
   BuildBreakdown, BuildSource, EntityBreakdown, FormulaTerm, SourceContribution, StatFormula,
 } from '@core/engine/output/build-breakdown';

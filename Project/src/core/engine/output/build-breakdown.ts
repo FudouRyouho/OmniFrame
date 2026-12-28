@@ -13,6 +13,7 @@ import { CombatCalculator } from '../simulate/combat/CombatCalculator';
 import { deriveInstance } from '../simulate/combat/damage-instance';
 import { consume } from './consume';
 import { listInstances, possibleStatusTypes } from './build-instances';
+import type { BuildInstance } from '../contracts/build-instance';
 
 /** Una pieza montada en la build. `id` es su coordenada: dos piezas iguales tienen dos. */
 export interface BuildSource {
@@ -63,6 +64,8 @@ export interface EntityBreakdown {
   path?: DamagePath;
   /** Cuántos tipos de estado se suponen en el objetivo: los del daño del arma. Sólo en armas y con condiciones. */
   assumedStatusTypes?: number;
+  /** What one hit of a weapon produces (`listInstances`). */
+  instances?: BuildInstance[];
 }
 
 export interface SourceContribution extends BuildSource {
@@ -173,7 +176,7 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
     slot: entity.channel as LoadoutSlot,
     uniqueName: entity.unique_name,
     stats: Object.keys(entity.attributes).map((attribute) => formulaOf(entity, attribute, probe.trace(attribute))),
-    ...(isWeapon(entity) ? { path: pathOf(entity) } : {}),
+    ...(isWeapon(entity) ? { path: pathOf(entity), instances: listInstances([entity]) } : {}),
     ...(assumed.get(entity.id) ? { assumedStatusTypes: assumed.get(entity.id) } : {}),
   }));
 
