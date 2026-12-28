@@ -37,7 +37,7 @@ export function* hitsBornFrom(
 const sharesOf = (rules: readonly HitRule[]) =>
   rules.flatMap((rule) => (rule.product.kind === 'share' ? [{ rule, product: rule.product }] : []));
 
-function shareOf(hit: EmittedHit, rule: string, product: ShareProduct, instance: DamageInstance): EmittedHit {
+export function shareOf(hit: EmittedHit, rule: string, product: ShareProduct, instance: DamageInstance): EmittedHit {
   const parent = Object.values(hit.damage).reduce((sum, dmg) => sum + (dmg ?? 0), 0);
   // El emisor entra una vez por nacimiento: el golpe ya lo trae, y acá entra de nuevo.
   const damage = parent * product.share * instance.emitterFactor;

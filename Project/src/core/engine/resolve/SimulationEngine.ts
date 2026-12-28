@@ -42,7 +42,7 @@ function resolveConditionOverload(
 ): { value: number; context_value: number } {
   const { stacks_var, status_count_var } = mod.co_factors;
   const stacks = context.variables[stacks_var] ?? 1;
-  const n      = context.variables[status_count_var] ?? 0;
+  const n      = context.variables[status_count_var] ?? context.variables[`${status_count_var}:${entity.id}`] ?? 0;
   let value = coBonusPct({ perStatusBonusPct: mod.value, activeStacks: stacks }, n);
 
   const cob = entity.co_behavior;

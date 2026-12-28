@@ -15,13 +15,14 @@
  * que distingue 'adding' de 'multiplying' — ver co-behavior-resolution.test.ts.
  *
  * Condición: el stat es on_kill; el modo estático (sin flags explícitas) lo activa.
- * Sin declarar las variables de contexto, los factores son 0 → el bonus NO aplica
- * (perfect-clic requiere declarar el techo).
+ * Without a declared status count, the engine counts the statuses the weapon can put (user ruling,
+ * 2026-12-28); a declared count wins.
  */
 import { loadEngineData } from '../bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { describe, it, expect } from 'vitest';
 import { consume } from '../output/consume';
+import { listInstances, possibleStatusTypes } from '../output/build-instances';
 import { cedo, CEDO_PRIME } from '../fixtures/builds';
 
 await loadEngineData(new NodeAdapter());
@@ -60,13 +61,26 @@ describe('Cedo — GunCO estático: linealidad en N y en stacks', () => {
   });
 });
 
-// ─── Honestidad: sin declarar el techo, el bonus NO se asume ──────────────────────
+// ─── Without a declaration, the statuses the weapon can put are counted ───────────
 
-describe('Cedo — GunCO estático: el techo se declara, no se asume', () => {
-  it('modo estático sin context vars → factores ausentes → CO no aplica (165 = base PPB)', () => {
-    const n = staticSinVars().node('WEAPON_ADD_DAMAGE');
-    expect(n.mods_add_pct).toBeCloseTo(165, 0);
-    expect(n.final).toBeCloseTo(84.8, 1);
+describe('Cedo — static GunCO: possible statuses', () => {
+  const possible = () => possibleStatusTypes(listInstances(consume(cedo(true)).snapshot()), consume(cedo(true)).snapshot()
+    .find((e) => e.unique_name === CEDO_PRIME)!.id).length;
+
+  it('counts the statuses of the weapon when nobody declares them', () => {
+    const n = possible();
+    expect(n).toBeGreaterThan(0);
+    expect(staticSinVars().node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165 + 40 * n, 0);
+  });
+
+  it('keeps the declared count over the derived one', () => {
+    const declared = consume(cedo(true), { variables: { status_type_count: 0 } }).weapon(CEDO_PRIME);
+    expect(declared.node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165, 0);
+  });
+
+  it('derives nothing when the conditions are explicit', () => {
+    const atRest = consume(cedo(true), { flags: { on_kill: true } }).weapon(CEDO_PRIME);
+    expect(atRest.node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165, 0);
   });
 });
 

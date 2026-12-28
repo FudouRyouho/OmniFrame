@@ -26,7 +26,7 @@ await loadEngineData(new NodeAdapter());
 const CF_STACKS = cascadiaFlareStacksVar(CASCADIA_FLARE);
 
 const damage = (stacks?: number) =>
-  consume(laetumCascadiaFlare(), stacks === undefined ? { flags: {} } : { variables: { [CF_STACKS]: stacks } })
+  consume(laetumCascadiaFlare(), stacks === undefined ? { flags: {} } : { variables: { [CF_STACKS]: stacks, status_type_count: 0 } })
     .weapon(LAETUM)
     .node('WEAPON_ADD_DAMAGE');
 

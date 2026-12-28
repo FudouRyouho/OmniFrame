@@ -121,7 +121,7 @@ describe('Nikana Prime — perfiles Slam / Heavy Slam (hit-base por perfil)', ()
 
 const co = (n: number) =>
   consume(nikana(false, 'base', true), { variables: { status_type_count: n } }).weapon(NIKANA_PRIME);
-const coSinN = () => consume(nikana(false, 'base', true)).weapon(NIKANA_PRIME);
+const coSinN = () => consume(nikana(false, 'base', true), { variables: { status_type_count: 0 } }).weapon(NIKANA_PRIME);
 
 describe('Nikana Prime — Condition Overload (adding, melee shot_type None)', () => {
   it('N=3 → +240% en mods_add_pct (80 × 1 × 3), NO multiplicative', () => {
@@ -135,7 +135,7 @@ describe('Nikana Prime — Condition Overload (adding, melee shot_type None)', (
   it('linealidad en N (1x): N=5 → +400%', () => {
     expect(co(5).node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(400, 0);
   });
-  it('sin declarar N → el CO no aplica (mods_add_pct 0)', () => {
+  it('con cero estados declarados → el CO no aplica (mods_add_pct 0)', () => {
     expect(coSinN().node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(0, 0);
   });
 });

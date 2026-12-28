@@ -44,7 +44,7 @@ const base = (withGH = false) => consume(cedo(withGH), { flags: {} }).weapon(CED
  * se declara el cap (4) explícito para reproducir el escenario "techo" honestamente, no implícito.
  */
 const stat = (withGH = false) =>
-  consume(cedo(withGH), withGH ? { variables: { [GH_STACKS]: 4 } } : undefined).weapon(CEDO_PRIME);
+  consume(cedo(withGH), { variables: { status_type_count: 0, ...(withGH ? { [GH_STACKS]: 4 } : {}) } }).weapon(CEDO_PRIME);
 
 // ─── Estabilidad: stats no condicionales (.final) ────────────────────────────────
 
