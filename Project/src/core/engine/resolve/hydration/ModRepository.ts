@@ -102,6 +102,7 @@ export class ModRepository {
                   target_entity: target_id,
                   target_channel: entry.target_channel,
                   target_attribute: entry.attr,
+                  ...(stat.condition ? { condition: stat.condition } : {}),
                 },
                 entry.op,
                 value,
