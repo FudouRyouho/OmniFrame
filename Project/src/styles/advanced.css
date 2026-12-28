@@ -172,6 +172,67 @@
   color: var(--ui-accent);
 }
 
+/* --- Damage instances --- */
+.wf-inst {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-inst :is(th, td) {
+  padding: 4px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wf-inst thead th {
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--ui-secondary);
+  border-bottom: 1px solid var(--line);
+}
+
+.wf-inst tbody tr:nth-child(even) {
+  background: var(--stripe);
+}
+
+.wf-inst th small {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ui-secondary);
+}
+
+.wf-inst td span {
+  display: inline-block;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.wf-inst td:nth-child(3) {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ui-accent);
+}
+
+.wf-inst-sum {
+  padding: 4px 14px 8px;
+  font-size: 18px;
+  color: var(--ui-secondary);
+}
+
+.wf-inst-sum span {
+  margin-left: 18px;
+}
+
+.wf-inst-sum b {
+  color: var(--ui-accent);
+}
+
 /* --- El pie --- */
 .wf-check {
   display: flex;
