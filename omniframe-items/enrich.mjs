@@ -25,6 +25,8 @@ const loadCache = (name) =>
  */
 export function enrichItems(items, { fields = false } = {}) {
   const abilities = loadCache('abilities')
+  // Keyed by weapon type, not uniqueName: every melee of a class shares its default combo.
+  const stances = fields ? loadCache('stances') : {}
   const fieldMaps = fields
     ? [loadCache('weapons'), loadCache('mods'), loadCache('warframes'), loadCache('arcanes')]
     : []
@@ -60,6 +62,7 @@ export function enrichItems(items, { fields = false } = {}) {
         }
       }
     }
+    if (item?.category === 'Melee') Object.assign(item, stances[item.weaponClass])
     // Habilidades (merge por ability.uniqueName/name, réplica del hook del fork)
     if (Array.isArray(item?.abilities) && item.abilities.length) {
       item.abilities = item.abilities.map((ability) => {

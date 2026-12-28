@@ -91,6 +91,8 @@ export interface SimulationEntity {
    * base-damage-mods**; y el `own_element` sale de los mods del propio elemento. Ambos se pierden al
    * componer (`DamageCombiner` los descarta) — C1 los preserva acá para que C2 no los reconstruya.
    */
+  /** Melee without a stance: damage per impact of its class's first neutral hit. */
+  stanceless_multiplier?: number;
   dot_scaling?: {
     /** Σ del daño innato (pre-combine, pre-Serration). × serrationMult = `modded_base` del DoT. */
     innateBaseTotal: number;
@@ -127,6 +129,7 @@ export interface MutatedDNA {
   // de profiles (que es cuantitativo). Reemplaza el muerto `behaviors: string[]` (engine v1,
   // prototipo prematuro de CO con la granularidad y el tipo inversos — purgado 2026-07-03).
   co_behavior?: Record<string, CoBehavior>;
+  stanceless_multiplier?: number;
 }
 
 export interface SimulationContext {

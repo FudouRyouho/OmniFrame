@@ -66,4 +66,18 @@ describe('weapon type', () => {
     } as SourceItem
     assert.equal(typesOf([rifle]).Braton.type, 'Rifle')
   })
+
+  it('publishes the stanceless multiplier in the stats of a melee that has one', () => {
+    const blade = { ...melee('Caustacyst', 'Melee', 'Scythe'), stancelessMultiplier: 2 } as SourceItem
+    const { weapons } = buildRuntimeDataArtifacts({
+      sourceItems: [blade, melee('Unlisted', 'Melee')],
+      arcaneNormalizationState: createArcaneNormalizationState(),
+      weaponNormalizationState: createWeaponNormalizationState(),
+      polarityNormalizationState: createPolarityNormalizationState(),
+      enemyBuildState: createEnemyBuildState(),
+    })
+    const stats = Object.fromEntries(weapons.map((weapon) => [weapon.name, weapon.stats]))
+    assert.equal(stats.Caustacyst?.stanceless_multiplier, 2)
+    assert.equal(stats.Unlisted?.stanceless_multiplier, undefined)
+  })
 })

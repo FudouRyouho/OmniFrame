@@ -27,6 +27,7 @@ export const WIKI_SHAPES = {
   warframes: { container: 'object', fields: ['energy', 'initialEnergy', 'maxRank', 'playstyle', 'themes'] },
   arcanes: { container: 'object', fields: ['upgradeTypes'] },
   enemies: { container: 'object', fields: ['wikiFaction'] },
+  stances: { container: 'object', fields: ['stancelessMultiplier'] },
 }
 
 export class InputError extends Error {

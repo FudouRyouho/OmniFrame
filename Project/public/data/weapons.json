@@ -280,7 +280,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 17.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ack%26Brunt.png?85472",
@@ -390,7 +391,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 37.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Amanata.png?75649",
@@ -502,7 +504,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 6.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Amphis.png?fb18b",
@@ -614,7 +617,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 16.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Anku.png?6a32d",
@@ -724,7 +728,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 7.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ankyros.png?e40f8",
@@ -838,7 +843,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 12.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AnkyrosPrime.png?3beee",
@@ -949,7 +955,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 21.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ArcaTitron.png?125c4",
@@ -1105,7 +1112,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 33.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Argo%26Vel.png?5fc6d",
@@ -1261,7 +1269,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 29.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ArumSpinosa.png?896a4",
@@ -1371,7 +1380,8 @@
       "range": 2.4963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 14.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Atterax.png?0c706",
@@ -1484,7 +1494,8 @@
       "range": 3.2,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 33.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Azothane.png?129e3",
@@ -1706,7 +1717,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Bo.png?583e5",
@@ -1818,7 +1830,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 13.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/BoPrime.png?0e231",
@@ -1927,7 +1940,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 16.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Boltace.png?debdb",
@@ -2038,7 +2052,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 19.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/BrokenScepter.png?325b2",
@@ -2151,7 +2166,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 18.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/BrokenWar.png?f9cf1",
@@ -2261,7 +2277,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cadus.png?bd981",
@@ -2374,7 +2391,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 22.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cassowar.png?c342d",
@@ -2530,7 +2548,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update: The Index Preview",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Caustacyst.png?71317",
@@ -2684,7 +2703,8 @@
       "range": 1.8,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CeramicDagger.png?063e0",
@@ -2935,7 +2955,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 17.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cerata.png?74108",
@@ -3049,7 +3070,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 27.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CetiLacera.png?55f56",
@@ -3156,7 +3178,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 24.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cobra%26Crane.png?db4e0",
@@ -3267,7 +3290,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 32.2.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cobra%26CranePrime.png?e1c1e",
@@ -3424,7 +3448,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaCaustacyst.png?f76ee",
@@ -3537,7 +3562,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaHirudo.png?f76ee",
@@ -3652,7 +3678,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaMire.png?2ea1f",
@@ -3769,7 +3796,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaMotovore.png?2ea1f",
@@ -4021,7 +4049,8 @@
       "range": 1.3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaPathocyst.png?2ea1f",
@@ -4156,7 +4185,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 65
+      "blocking_angle": 65,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 32.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Corufell.png?5fe41",
@@ -4269,7 +4299,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cronus.png?b7485",
@@ -4485,7 +4516,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 45",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Dabormu.png?aecac",
@@ -4599,7 +4631,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 10.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DakraPrime.png?2c888",
@@ -4709,7 +4742,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DarkDagger.png?7fd23",
@@ -4856,7 +4890,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DarkSword.png?18126",
@@ -5080,7 +5115,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 18.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Destreza.png?52b66",
@@ -5194,7 +5230,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Hotfix 23.0.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DestrezaPrime.png?ad25e",
@@ -5306,7 +5343,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix 16.1.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DexDakra.png?05557",
@@ -5419,7 +5457,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 35.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DexNikana.png?3e3b7",
@@ -5585,7 +5624,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 34.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Dorrclave.png?30250",
@@ -5698,7 +5738,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 13.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DragonNikana.png?20efa",
@@ -5810,7 +5851,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualCleavers.png?547b9",
@@ -5920,7 +5962,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix 7.7.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualEther.png?e911b",
@@ -6032,7 +6075,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 6.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualHeatSwords.png?bd93b",
@@ -6146,7 +6190,8 @@
       "range": 2.3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 10.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualIchor.png?caea1",
@@ -6256,7 +6301,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 11.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualKamas.png?9ed01",
@@ -6369,7 +6415,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 17.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualKamasPrime.png?17c92",
@@ -6478,7 +6525,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 22.18",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualKeres.png?600a2",
@@ -6591,7 +6639,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 31.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualKeresPrime.png?e0ad8",
@@ -6701,7 +6750,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 16.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualRaza.png?3d9af",
@@ -6811,7 +6861,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualSkana.png?96f23",
@@ -6921,7 +6972,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualViciss.png?be8ed",
@@ -7033,7 +7085,8 @@
       "range": 2.3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 6.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualZoren.png?ac109",
@@ -7147,7 +7200,8 @@
       "range": 2.3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix 38.0.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualZorenPrime.png?1d21b",
@@ -7305,7 +7359,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 33.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Edun.png?09a1a",
@@ -7413,7 +7468,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 35.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ekhein.png?4ac5d",
@@ -7705,7 +7761,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 20.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Endura.png?6c6f0",
@@ -7817,7 +7874,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 7.7.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/EtherDaggers.png?70d49",
@@ -7929,7 +7987,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 10.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/EtherReaper.png?145af",
@@ -8038,7 +8097,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/EtherSword.png?76f1e",
@@ -8286,7 +8346,8 @@
       "range": 1.3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 23.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Falcor.png?4acc7",
@@ -8398,7 +8459,8 @@
       "range": 1.65,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 7.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Fang.png?dbd6b",
@@ -8511,7 +8573,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 9.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/FangPrime.png?73eaa",
@@ -8621,7 +8684,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 5.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Fragor.png?36f9b",
@@ -8733,7 +8797,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 18.12",
     "wikia_thumbnail": "https://wiki.warframe.com/images/FragorPrime.png?e97e2",
@@ -8843,7 +8908,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Furax.png?e515a",
@@ -8952,7 +9018,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 18.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/FuraxWraith.png?ec8d7",
@@ -9065,7 +9132,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 41.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GalariakPrime.png?af707",
@@ -9177,7 +9245,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 10.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Galatine.png?ffdee",
@@ -9291,7 +9360,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix: The Silver Grove 3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GalatinePrime.png?3dd53",
@@ -9402,7 +9472,8 @@
       "range": 2.6963859,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 24.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Galvacord.png?43869",
@@ -9514,7 +9585,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: The Vacuum Within",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GazalMachete.png?f75b4",
@@ -9623,7 +9695,8 @@
       "range": 2.1530571,
       "combo_duration": 5,
       "follow_through": 1,
-      "blocking_angle": 90
+      "blocking_angle": 90,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 30.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ghoulsaw.png?0ee00",
@@ -9870,7 +9943,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 7.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Glaive.png?a7f2a",
@@ -10118,7 +10192,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 11.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GlaivePrime.png?fd8a2",
@@ -10228,7 +10303,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 6.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Gram.png?ff14e",
@@ -10341,7 +10417,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 23.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GramPrime.png?89383",
@@ -10454,7 +10531,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 21.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Guandao.png?846dd",
@@ -10568,7 +10646,8 @@
       "range": 3,
       "combo_duration": 6,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 29.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GuandaoPrime.png?2a02e",
@@ -10679,7 +10758,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Gunsen.png?31e8a",
@@ -10792,7 +10872,8 @@
       "range": 1.9,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 33.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/GunsenPrime.png?3d9f9",
@@ -11039,7 +11120,8 @@
       "range": 1.2,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 15.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Halikar.png?99ebd",
@@ -11289,7 +11371,8 @@
       "range": 1.2,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Hotfix 29.10.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/HalikarWraith.png?ada65",
@@ -11400,7 +11483,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 36.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Harmony.png?30099",
@@ -11554,7 +11638,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Hate.png?bbaf9",
@@ -11668,7 +11753,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/HeatDagger.png?179da",
@@ -11780,7 +11866,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/HeatSword.png?4bd81",
@@ -11890,7 +11977,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update: Specters of the Rail 1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Heliocor.png?47879",
@@ -12002,7 +12090,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 65
+      "blocking_angle": 65,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 31.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Hespar.png?d6897",
@@ -12114,7 +12203,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 19.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Hirudo.png?b7b83",
@@ -12251,7 +12341,8 @@
       "range": 1.8,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 31.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Innodem.png?24109",
@@ -12424,7 +12515,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 12.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/JatKittag.png?23945",
@@ -12539,7 +12631,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 21.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/JatKusar.png?69aa5",
@@ -12651,7 +12744,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/JawSword.png?82748",
@@ -12793,7 +12887,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 10.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kama.png?1f972",
@@ -12907,7 +13002,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Karyst.png?02c04",
@@ -13022,7 +13118,8 @@
       "range": 2.2,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 28.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KarystPrime.png?ba1c9",
@@ -13133,7 +13230,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 29.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Keratinos.png?be85c",
@@ -13245,7 +13343,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 19.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kesheg.png?53247",
@@ -13492,7 +13591,8 @@
       "range": 1.2,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 8.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kestrel.png?d398c",
@@ -13740,7 +13840,8 @@
       "range": 1.2,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 41.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KestrelPrime.png?707c8",
@@ -13850,7 +13951,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 8.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kogake.png?d2579",
@@ -13965,7 +14067,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 22.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KogakePrime.png?ad6ea",
@@ -14106,7 +14209,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 24.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Korrudo.png?ab27b",
@@ -14241,7 +14345,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Korumm.png?96fd2",
@@ -14354,7 +14459,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 24.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kreska.png?fb4c9",
@@ -14464,7 +14570,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Krohkur.png?eb7cd",
@@ -14573,7 +14680,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kronen.png?03309",
@@ -14686,7 +14794,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 22.16.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KronenPrime.png?badf1",
@@ -14938,7 +15047,8 @@
       "range": 2.1530571,
       "combo_duration": 5,
       "follow_through": 1,
-      "blocking_angle": 90
+      "blocking_angle": 90,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 42.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaGhoulsaw.png?938a6",
@@ -15051,7 +15161,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 26.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaShildeg.png?4038c",
@@ -15195,7 +15306,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 18.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Lacera.png?2d024",
@@ -15335,7 +15447,8 @@
       "range": 2.4963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 11.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Lecta.png?90873",
@@ -15447,7 +15560,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 18.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Lesion.png?5e555",
@@ -15557,7 +15671,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Machete.png?0b037",
@@ -15671,7 +15786,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 10.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/MacheteWraith.png?1c3b6",
@@ -15781,7 +15897,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 11.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Magistar.png?0fd31",
@@ -15889,7 +16006,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 26.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Masseter.png?8e624",
@@ -16001,7 +16119,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 34.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/MasseterPrime.png?434ac",
@@ -16225,7 +16344,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 17.11",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Mios.png?98255",
@@ -16337,7 +16457,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 7.7.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Mire.png?a4c1e",
@@ -16447,7 +16568,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/MK1-Bo.png?19de3",
@@ -16557,7 +16679,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/MK1-Furax.png?0b91a",
@@ -16667,7 +16790,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 13.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/NamiSkyla.png?63a97",
@@ -16782,7 +16906,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 21.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/NamiSkylaPrime.png?93606",
@@ -16894,7 +17019,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 13.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/NamiSolo.png?9b269",
@@ -17027,7 +17153,8 @@
       "range": 1.9,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Nepheri.png?24dbb",
@@ -17140,7 +17267,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 13.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Nikana.png?b9996",
@@ -17254,7 +17382,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 18.4.12",
     "wikia_thumbnail": "https://wiki.warframe.com/images/NikanaPrime.png?5dadf",
@@ -17362,7 +17491,8 @@
       "range": 2.307992,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 17.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ninkondi.png?4caef",
@@ -17478,7 +17608,8 @@
       "range": 2.307992,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 25.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/NinkondiPrime.png?551b0",
@@ -17588,7 +17719,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 10.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Obex.png?78ef5",
@@ -17697,7 +17829,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 19.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ohma.png?a0d9c",
@@ -17853,7 +17986,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: Specters of the Rail 0.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Okina.png?6bf0d",
@@ -18010,7 +18144,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 35.5.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/OkinaPrime.png?bf801",
@@ -18232,7 +18367,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 8.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Orthos.png?86c84",
@@ -18343,7 +18479,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 9.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/OrthosPrime.png?c2a65",
@@ -18608,7 +18745,8 @@
       "range": 1.3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 19.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Orvius.png?d4116",
@@ -18722,7 +18860,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 27.3.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PangolinPrime.png?51917",
@@ -18834,7 +18973,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PangolinSword.png?a9948",
@@ -18944,7 +19084,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 23.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Paracesis.png?f1231",
@@ -19195,7 +19336,8 @@
       "range": 1.3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Hotfix 25.7.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pathocyst.png?a51a6",
@@ -19305,7 +19447,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 27.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pennant.png?e55f5",
@@ -19738,7 +19881,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PlasmaSword.png?a7944",
@@ -19851,7 +19995,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 31.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Praedos.png?217dc",
@@ -19961,7 +20106,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 65
+      "blocking_angle": 65,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 43.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pride.png?917b2",
@@ -20074,7 +20220,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix 16.11.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PrismaDualCleavers.png?20b93",
@@ -20183,7 +20330,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 30.3.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PrismaMachete.png?02d9d",
@@ -20294,7 +20442,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 20.4.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PrismaObex.png?ff26a",
@@ -20407,7 +20556,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 33.6.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PrismaOhma.png?5eedd",
@@ -20518,7 +20668,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 16.6.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PrismaSkana.png?517e0",
@@ -20625,7 +20776,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Prova.png?1e046",
@@ -20733,7 +20885,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 10.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ProvaVandal.png?8a8cb",
@@ -20844,7 +20997,8 @@
       "range": 2.507992,
       "combo_duration": 9,
       "follow_through": 0.5,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 29.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pulmonars.png?17ee7",
@@ -20956,7 +21110,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 23.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pupacyst.png?dea83",
@@ -21105,7 +21260,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 29.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Quassus.png?c5024",
@@ -21258,7 +21414,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 37.0.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/QuassusPrime.png?a9584",
@@ -21423,7 +21580,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 45",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rain%26Shine.png?aecac",
@@ -21536,7 +21694,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/RaktaDarkDagger.png?3d82b",
@@ -21647,7 +21806,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 8.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ReaperPrime.png?95e53",
@@ -21780,7 +21940,8 @@
       "range": 2,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 15.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Redeemer.png?7a716",
@@ -21917,7 +22078,8 @@
       "range": 2,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 24.2.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/RedeemerPrime.png?aa29f",
@@ -22028,7 +22190,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 16.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ripkas.png?56db5",
@@ -22196,7 +22359,8 @@
       "range": 1.8,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rumblejack.png?867de",
@@ -22305,7 +22469,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 35.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ruvox.png?01731",
@@ -22418,7 +22583,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 33.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sampotes.png?3d0bf",
@@ -22531,7 +22697,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SanctiMagistar.png?7cde2",
@@ -22643,7 +22810,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 32.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sarofang.png?ddb75",
@@ -22755,7 +22923,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Hotfix 42.0.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SarofangPrime.png?a466a",
@@ -22892,7 +23061,8 @@
       "range": 2,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: The Silver Grove",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sarpa.png?5a43c",
@@ -23002,7 +23172,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 5.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Scindo.png?12fd7",
@@ -23115,7 +23286,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 14.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ScindoPrime.png?fefd2",
@@ -23227,7 +23399,8 @@
       "range": 2.4963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 11.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Scoliac.png?857e0",
@@ -23340,7 +23513,8 @@
       "range": 2.4963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SecuraLecta.png?d2e7c",
@@ -23536,7 +23710,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 13.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Serro.png?44619",
@@ -23642,7 +23817,8 @@
       "range": 2.2079918,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 0.5
     },
     "introduced": "Update 18.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Shaku.png?8bb96",
@@ -23754,7 +23930,8 @@
       "range": 1.7,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sheev.png?bd022",
@@ -23898,7 +24075,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 18.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sibear.png?a5886",
@@ -24052,7 +24230,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 22.1.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sigma%26Octantis.png?b2a47",
@@ -24158,7 +24337,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Silva%26Aegis.png?4e7e6",
@@ -24269,7 +24449,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 20.6.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Silva%26AegisPrime.png?4f770",
@@ -24379,7 +24560,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Skana.png?67dfa",
@@ -24494,7 +24676,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SkanaPrime.png?2d1ba",
@@ -24607,7 +24790,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 23.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Skiajati.png?929c5",
@@ -24719,7 +24903,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 32.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Slaytra.png?a775f",
@@ -24826,7 +25011,8 @@
       "range": 2.9963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 39.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Spinnerex.png?7d5c8",
@@ -24959,7 +25145,8 @@
       "range": 2,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 28.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Stropha.png?f8de6",
@@ -25071,7 +25258,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.55000001,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 33.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sun%26Moon.png?58a53",
@@ -25222,7 +25410,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 33.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Syam.png?3e7f0",
@@ -25330,7 +25519,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 18.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sydon.png?f87f3",
@@ -25441,7 +25631,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SynoidHeliocor.png?f02b7",
@@ -25551,7 +25742,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 70
+      "blocking_angle": 70,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 38.5.11",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tak%26Lug.png?bda79",
@@ -25682,7 +25874,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 24.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tatsu.png?f6108",
@@ -25816,7 +26009,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Hotfix 32.0.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TatsuPrime.png?7a830",
@@ -25928,7 +26122,8 @@
       "range": 1.25,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 17.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tekko.png?d6651",
@@ -26041,7 +26236,8 @@
       "range": 1.35,
       "combo_duration": 5,
       "follow_through": 0.89999998,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 25.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TekkoPrime.png?ce007",
@@ -26174,7 +26370,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TelosBoltace.png?edee0",
@@ -26306,7 +26503,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 90
+      "blocking_angle": 90,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetAgendus.png?f0d3b",
@@ -26415,7 +26613,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetExec.png?0ea03",
@@ -26549,7 +26748,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 90
+      "blocking_angle": 90,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetGrigori.png?f7e09",
@@ -26660,7 +26860,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetLivia.png?db146",
@@ -26769,7 +26970,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 65
+      "blocking_angle": 65,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 39.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Thalys.png?5535b",
@@ -26881,7 +27083,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 15.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tipedo.png?3ee6e",
@@ -26995,7 +27198,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 24.5.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TipedoPrime.png?57cc6",
@@ -27107,7 +27311,8 @@
       "range": 3,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update 15.15",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tonbo.png?e141d",
@@ -27216,7 +27421,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 38.5.11",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Tonkkatt.png?363a0",
@@ -27330,7 +27536,8 @@
       "range": 2.4000001,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 17.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinBasolk.png?ad177",
@@ -27440,7 +27647,8 @@
       "range": 2.5,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinKrohkur.png?9e026",
@@ -27755,7 +27963,8 @@
       "range": 1,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 30.5.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vastilok.png?fdf3e",
@@ -27866,7 +28075,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Update: The Silver Grove 2.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VaykorSydon.png?1524e",
@@ -27977,7 +28187,8 @@
       "range": 2.7,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 90
+      "blocking_angle": 90,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Venato.png?56f40",
@@ -28091,7 +28302,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 39.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VenatoPrime.png?eb0e1",
@@ -28200,7 +28412,8 @@
       "range": 1.75,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 13.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Venka.png?03dd1",
@@ -28313,7 +28526,8 @@
       "range": 1.8,
       "combo_duration": 5,
       "follow_through": 0.80000001,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Hotfix 19.0.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VenkaPrime.png?7ea5c",
@@ -28461,7 +28675,8 @@
       "range": 2.9963856,
       "combo_duration": 5,
       "follow_through": 0.5,
-      "blocking_angle": 45
+      "blocking_angle": 45,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 31.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Verdilac.png?6e3c1",
@@ -28573,7 +28788,8 @@
       "range": 1.8,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 1
     },
     "introduced": "Hotfix 31.6.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vericres.png?bcc94",
@@ -28711,7 +28927,8 @@
       "range": 2.9000001,
       "combo_duration": 10,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 29.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vitrica.png?54002",
@@ -28851,7 +29068,8 @@
       "range": 2.9000001,
       "combo_duration": 10,
       "follow_through": 0.60000002,
-      "blocking_angle": 60
+      "blocking_angle": 60,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 45",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VitricaPrime.png?d7853",
@@ -28963,7 +29181,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Volnus.png?18bd9",
@@ -29076,7 +29295,8 @@
       "range": 2.9000001,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 30.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VolnusPrime.png?34775",
@@ -29188,7 +29408,8 @@
       "range": 3.2,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 18.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/War.png?42c4e",
@@ -29301,7 +29522,8 @@
       "range": 3.2,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update 43.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/WarPrime.png?e3f3a",
@@ -29477,7 +29699,8 @@
       "range": 3.0999999,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 50
+      "blocking_angle": 50,
+      "stanceless_multiplier": 4
     },
     "introduced": "Update 24.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/WolfSledge.png?02419",
@@ -29587,7 +29810,8 @@
       "range": 2.8,
       "combo_duration": 5,
       "follow_through": 0.40000001,
-      "blocking_angle": 65
+      "blocking_angle": 65,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 43.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Wrath.png?ff3cf",
@@ -29831,7 +30055,8 @@
       "range": 1.3,
       "combo_duration": 5,
       "follow_through": 0.69999999,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 2
     },
     "introduced": "Update 28.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Xoris.png?5c2e5",
@@ -30029,7 +30254,8 @@
       "range": 2.5999999,
       "combo_duration": 5,
       "follow_through": 0.60000002,
-      "blocking_angle": 55
+      "blocking_angle": 55,
+      "stanceless_multiplier": 3
     },
     "introduced": "Update: Specters of the Rail 1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Zenistar.png?27d70",

@@ -23,6 +23,7 @@ const healthy = () => ({
   },
   'data/arcanes.json': { '/Arcanes': { upgradeTypes: [] } },
   'data/enemies.json': { Enemy: { wikiFaction: 'Grineer' } },
+  'data/stances.json': { Sword: { stancelessMultiplier: 1 } },
   'data/cache/.export.json': {},
 })
 
