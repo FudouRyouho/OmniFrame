@@ -8,7 +8,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Arch-Melee",
-    "type": "Arch-Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 16,
     "polarities": [
       "madurai",
@@ -141,7 +141,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 3,
     "polarities": [],
     "tags": [
@@ -295,7 +295,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 2,
     "polarities": [
       "madurai"
@@ -405,7 +405,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 5,
     "polarities": [
       "naramon"
@@ -517,7 +517,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 3,
     "polarities": [
       "madurai"
@@ -629,7 +629,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -739,7 +739,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 8,
     "polarities": [
       "madurai",
@@ -853,7 +853,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -964,7 +964,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -1120,7 +1120,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 11,
     "polarities": [
       "naramon",
@@ -1276,7 +1276,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 5,
     "polarities": [],
     "tags": [
@@ -1386,7 +1386,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Two-Handed Nikana",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -1611,7 +1611,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 0,
     "polarities": [
       "vazarin"
@@ -1721,7 +1721,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 5,
     "polarities": [
       "vazarin",
@@ -1833,7 +1833,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -1942,7 +1942,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 7,
     "polarities": [
       "naramon"
@@ -2053,7 +2053,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -2166,7 +2166,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 4,
     "polarities": [
       "vazarin"
@@ -2276,7 +2276,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 5,
     "polarities": [
       "madurai",
@@ -2389,7 +2389,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -2545,7 +2545,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 3,
     "polarities": [
       "madurai"
@@ -2699,7 +2699,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 7,
     "polarities": [
       "madurai",
@@ -2950,7 +2950,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Blade and Whip",
     "mastery_req": 12,
     "polarities": [
       "naramon"
@@ -3064,7 +3064,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -3171,7 +3171,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -3282,7 +3282,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 17,
     "polarities": [
       "madurai"
@@ -3439,7 +3439,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 17,
     "polarities": [
       "madurai"
@@ -3552,7 +3552,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 17,
     "polarities": [
       "vazarin"
@@ -3667,7 +3667,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 17,
     "polarities": [
       "naramon"
@@ -3784,7 +3784,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 17,
     "polarities": [
       "madurai",
@@ -4036,7 +4036,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -4171,7 +4171,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 0,
     "polarities": [
       "madurai"
@@ -4395,7 +4395,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Tonfa",
     "mastery_req": 14,
     "polarities": [],
     "tags": [],
@@ -4500,7 +4500,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -4614,7 +4614,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -4761,7 +4761,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -4983,7 +4983,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Rapier",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -5095,7 +5095,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Rapier",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -5209,7 +5209,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 6,
     "polarities": [
       "naramon"
@@ -5321,7 +5321,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 8,
     "polarities": [
       "madurai",
@@ -5491,7 +5491,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Blade and Whip",
     "mastery_req": 8,
     "polarities": [
       "naramon"
@@ -5600,7 +5600,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 8,
     "polarities": [
       "madurai",
@@ -5713,7 +5713,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 5,
     "polarities": [
       "madurai"
@@ -5825,7 +5825,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -5935,7 +5935,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 3,
     "polarities": [
       "naramon"
@@ -6047,7 +6047,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 6,
     "polarities": [
       "vazarin"
@@ -6161,7 +6161,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 1,
     "polarities": [],
     "tags": [
@@ -6271,7 +6271,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -6384,7 +6384,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -6493,7 +6493,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -6606,7 +6606,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 6,
     "polarities": [],
     "tags": [
@@ -6716,7 +6716,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
@@ -6826,7 +6826,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Dual Swords",
     "mastery_req": 14,
     "polarities": [],
     "tags": [
@@ -6936,7 +6936,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 2,
     "polarities": [
       "vazarin"
@@ -7048,7 +7048,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 13,
     "polarities": [
       "vazarin",
@@ -7162,7 +7162,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -7320,7 +7320,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Hammer",
     "mastery_req": 10,
     "polarities": [
       "madurai"
@@ -7608,7 +7608,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Rapier",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -7720,7 +7720,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 6,
     "polarities": [
       "vazarin"
@@ -7832,7 +7832,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 4,
     "polarities": [
       "madurai"
@@ -7944,7 +7944,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -8053,7 +8053,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -8301,7 +8301,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 0,
     "polarities": [
       "vazarin"
@@ -8413,7 +8413,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 10,
     "polarities": [
       "vazarin"
@@ -8526,7 +8526,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -8636,7 +8636,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 12,
     "polarities": [
       "madurai"
@@ -8748,7 +8748,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 5,
     "polarities": [],
     "tags": [
@@ -8858,7 +8858,7 @@
     "kind": "melee",
     "family": "wraith",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -8967,7 +8967,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -9080,7 +9080,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 3,
     "polarities": [
       "naramon"
@@ -9192,7 +9192,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -9306,7 +9306,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 6,
     "polarities": [],
     "tags": [
@@ -9417,7 +9417,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 5,
     "polarities": [
       "madurai"
@@ -9529,7 +9529,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Assault Saw",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -9638,7 +9638,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 1,
     "polarities": [
       "madurai",
@@ -9885,7 +9885,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -10133,7 +10133,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -10243,7 +10243,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -10356,7 +10356,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 4,
     "polarities": [
       "vazarin",
@@ -10469,7 +10469,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 12,
     "polarities": [
       "vazarin",
@@ -10583,7 +10583,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -10694,7 +10694,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -10807,7 +10807,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 7,
     "polarities": [
       "madurai",
@@ -11054,7 +11054,7 @@
     "kind": "melee",
     "family": "wraith",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -11304,7 +11304,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -11415,7 +11415,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -11569,7 +11569,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 3,
     "polarities": [
       "naramon"
@@ -11683,7 +11683,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 3,
     "polarities": [
       "naramon"
@@ -11795,7 +11795,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -11905,7 +11905,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 12,
     "polarities": [
       "madurai"
@@ -12017,7 +12017,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -12129,7 +12129,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -12326,7 +12326,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 5,
     "polarities": [
       "madurai",
@@ -12439,7 +12439,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Blade and Whip",
     "mastery_req": 11,
     "polarities": [
       "madurai",
@@ -12554,7 +12554,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 0,
     "polarities": [
       "madurai"
@@ -12696,7 +12696,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 1,
     "polarities": [
       "madurai",
@@ -12808,7 +12808,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 6,
     "polarities": [
       "naramon"
@@ -12922,7 +12922,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -13037,7 +13037,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Claws",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -13148,7 +13148,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -13260,7 +13260,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -13507,7 +13507,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 11,
     "polarities": [
       "madurai",
@@ -13755,7 +13755,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -13865,7 +13865,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -14010,7 +14010,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 9,
     "polarities": [
       "madurai"
@@ -14121,7 +14121,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 13,
     "polarities": [
       "madurai"
@@ -14256,7 +14256,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 6,
     "polarities": [
       "madurai"
@@ -14369,7 +14369,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -14479,7 +14479,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 3,
     "polarities": [],
     "tags": [
@@ -14588,7 +14588,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -14840,7 +14840,7 @@
     "kind": "melee",
     "family": "kuva",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Assault Saw",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -14953,7 +14953,7 @@
     "kind": "melee",
     "family": "kuva",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 13,
     "polarities": [
       "madurai"
@@ -15096,7 +15096,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Blade and Whip",
     "mastery_req": 7,
     "polarities": [
       "naramon"
@@ -15240,7 +15240,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
@@ -15350,7 +15350,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 9,
     "polarities": [
       "madurai"
@@ -15462,7 +15462,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 1,
     "polarities": [],
     "tags": [
@@ -15572,7 +15572,7 @@
     "kind": "melee",
     "family": "wraith",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 11,
     "polarities": [
       "madurai",
@@ -15686,7 +15686,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 1,
     "polarities": [],
     "tags": [
@@ -15796,7 +15796,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -15904,7 +15904,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -16128,7 +16128,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Blade and Whip",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -16240,7 +16240,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 5,
     "polarities": [],
     "tags": [
@@ -16352,7 +16352,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Staff",
     "mastery_req": 0,
     "polarities": [
       "vazarin"
@@ -16462,7 +16462,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Fist",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
@@ -16572,7 +16572,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -16682,7 +16682,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 11,
     "polarities": [
       "madurai",
@@ -16797,7 +16797,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 6,
     "polarities": [
       "madurai"
@@ -16909,7 +16909,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 13,
     "polarities": [
       "madurai"
@@ -17042,7 +17042,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 4,
     "polarities": [
       "madurai",
@@ -17155,7 +17155,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -17269,7 +17269,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nunchaku",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -17377,7 +17377,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nunchaku",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -17493,7 +17493,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -17603,7 +17603,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -17712,7 +17712,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 5,
     "polarities": [
       "madurai"
@@ -17868,7 +17868,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Daggers",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -18137,7 +18137,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -18247,7 +18247,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 12,
     "polarities": [],
     "tags": [
@@ -18358,7 +18358,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 5,
     "polarities": [
       "naramon",
@@ -18623,7 +18623,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -18737,7 +18737,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 3,
     "polarities": [
       "madurai"
@@ -18849,7 +18849,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Heavy Blade",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -18959,7 +18959,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 9,
     "polarities": [
       "madurai",
@@ -19210,7 +19210,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Two-Handed Nikana",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -19641,7 +19641,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -19753,7 +19753,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -19866,7 +19866,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 14,
     "polarities": [
       "madurai"
@@ -19976,7 +19976,7 @@
     "kind": "melee",
     "family": "prisma",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 9,
     "polarities": [
       "madurai"
@@ -20089,7 +20089,7 @@
     "kind": "melee",
     "family": "prisma",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -20198,7 +20198,7 @@
     "kind": "melee",
     "family": "prisma",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sparring",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -20309,7 +20309,7 @@
     "kind": "melee",
     "family": "prisma",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 12,
     "polarities": [
       "naramon",
@@ -20422,7 +20422,7 @@
     "kind": "melee",
     "family": "prisma",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Sword",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -20533,7 +20533,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Machete",
     "mastery_req": 3,
     "polarities": [],
     "tags": [
@@ -20640,7 +20640,7 @@
     "kind": "melee",
     "family": "vandal",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Machete",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -20748,7 +20748,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nunchaku",
     "mastery_req": 11,
     "polarities": [
       "madurai",
@@ -20859,7 +20859,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -20971,7 +20971,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -21120,7 +21120,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -21329,7 +21329,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Fist",
     "mastery_req": 14,
     "polarities": [
       "madurai"
@@ -21438,7 +21438,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -21551,7 +21551,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -21662,7 +21662,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Gunblade",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -21795,7 +21795,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Gunblade",
     "mastery_req": 10,
     "polarities": [
       "madurai",
@@ -21932,7 +21932,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Claws",
     "mastery_req": 5,
     "polarities": [
       "madurai"
@@ -22103,7 +22103,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 8,
     "polarities": [],
     "tags": [
@@ -22211,7 +22211,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Fist",
     "mastery_req": 14,
     "polarities": [
       "naramon"
@@ -22320,7 +22320,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -22433,7 +22433,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -22546,7 +22546,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -22658,7 +22658,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 16,
     "polarities": [
       "naramon"
@@ -22770,7 +22770,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Gunblade",
     "mastery_req": 8,
     "polarities": [
       "vazarin"
@@ -22907,7 +22907,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 2,
     "polarities": [],
     "tags": [
@@ -23017,7 +23017,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 8,
     "polarities": [
       "madurai"
@@ -23130,7 +23130,7 @@
     "kind": "melee",
     "family": "infested",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 6,
     "polarities": [
       "madurai"
@@ -23242,7 +23242,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 8,
     "polarities": [
       "vazarin"
@@ -23441,7 +23441,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 6,
     "polarities": [
       "madurai"
@@ -23551,7 +23551,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nunchaku",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -23657,7 +23657,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dagger",
     "mastery_req": 5,
     "polarities": [
       "naramon"
@@ -23799,7 +23799,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 6,
     "polarities": [
       "vazarin"
@@ -23913,7 +23913,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -24067,7 +24067,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
@@ -24173,7 +24173,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -24284,7 +24284,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 0,
     "polarities": [],
     "tags": [
@@ -24394,7 +24394,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -24509,7 +24509,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 11,
     "polarities": [
       "umbra",
@@ -24622,7 +24622,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Machete",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -24734,7 +24734,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 12,
     "polarities": [
       "madurai"
@@ -24841,7 +24841,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Gunblade",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -24974,7 +24974,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Nikanas",
     "mastery_req": 0,
     "polarities": [
       "madurai"
@@ -25086,7 +25086,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Nikana",
     "mastery_req": 0,
     "polarities": [
       "madurai",
@@ -25237,7 +25237,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 5,
     "polarities": [],
     "tags": [
@@ -25345,7 +25345,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 11,
     "polarities": [],
     "tags": [
@@ -25456,7 +25456,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 9,
     "polarities": [
       "vazarin"
@@ -25566,7 +25566,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Two-Handed Nikana",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -25697,7 +25697,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Two-Handed Nikana",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -25831,7 +25831,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 6,
     "polarities": [
       "madurai"
@@ -25943,7 +25943,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Fist",
     "mastery_req": 12,
     "polarities": [
       "madurai",
@@ -26056,7 +26056,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 11,
     "polarities": [
       "naramon"
@@ -26189,7 +26189,7 @@
     "kind": "melee",
     "family": "tenet",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Sword and Shield",
     "mastery_req": 14,
     "polarities": [],
     "tags": [
@@ -26321,7 +26321,7 @@
     "kind": "melee",
     "family": "tenet",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 16,
     "polarities": [],
     "tags": [
@@ -26430,7 +26430,7 @@
     "kind": "melee",
     "family": "tenet",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 14,
     "polarities": [
       "madurai"
@@ -26564,7 +26564,7 @@
     "kind": "melee",
     "family": "tenet",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Two-Handed Nikana",
     "mastery_req": 14,
     "polarities": [],
     "tags": [
@@ -26675,7 +26675,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 12,
     "polarities": [],
     "tags": [
@@ -26784,7 +26784,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 3,
     "polarities": [
       "vazarin"
@@ -26896,7 +26896,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Staff",
     "mastery_req": 10,
     "polarities": [
       "vazarin",
@@ -27010,7 +27010,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 3,
     "polarities": [
       "madurai"
@@ -27122,7 +27122,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Tonfa",
     "mastery_req": 9,
     "polarities": [
       "madurai"
@@ -27231,7 +27231,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 7,
     "polarities": [
       "madurai"
@@ -27345,7 +27345,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Dual Swords",
     "mastery_req": 10,
     "polarities": [],
     "tags": [
@@ -27635,7 +27635,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Gunblade",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -27770,7 +27770,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Polearm",
     "mastery_req": 11,
     "polarities": [
       "madurai"
@@ -27881,7 +27881,7 @@
     "kind": "melee",
     "family": "rifle",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Scythe",
     "mastery_req": 9,
     "polarities": [],
     "tags": [
@@ -27992,7 +27992,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Scythe",
     "mastery_req": 14,
     "polarities": [
       "madurai"
@@ -28106,7 +28106,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Claws",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -28215,7 +28215,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Claws",
     "mastery_req": 14,
     "polarities": [
       "naramon",
@@ -28328,7 +28328,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Whip",
     "mastery_req": 13,
     "polarities": [],
     "tags": [
@@ -28476,7 +28476,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Warfan",
     "mastery_req": 8,
     "polarities": [
       "madurai",
@@ -28588,7 +28588,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 13,
     "polarities": [
       "madurai",
@@ -28726,7 +28726,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 17,
     "polarities": [
       "madurai",
@@ -28866,7 +28866,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 9,
     "polarities": [
       "madurai"
@@ -28978,7 +28978,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 14,
     "polarities": [
       "madurai",
@@ -29091,7 +29091,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 10,
     "polarities": [
       "naramon"
@@ -29203,7 +29203,7 @@
     "kind": "melee",
     "family": "prime",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 15,
     "polarities": [
       "naramon"
@@ -29316,7 +29316,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Hammer",
     "mastery_req": 7,
     "polarities": [],
     "tags": [
@@ -29492,7 +29492,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Scythe",
     "mastery_req": 14,
     "polarities": [
       "madurai"
@@ -29602,7 +29602,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Glaive",
     "mastery_req": 4,
     "polarities": [],
     "tags": [
@@ -29846,7 +29846,7 @@
     "kind": "melee",
     "family": "melee",
     "category": "Melee",
-    "type": "Melee",
+    "type": "Heavy Blade",
     "mastery_req": 6,
     "polarities": [
       "madurai"

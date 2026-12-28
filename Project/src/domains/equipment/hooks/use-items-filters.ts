@@ -1,10 +1,35 @@
 import { useState, useMemo } from "react";
-import { isMod, type BaseItem, type ItemKind, type ItemFamily } from "@shared/types";
+import { isMod, type BaseItem, type ItemKind, type ItemFamily, type Mod } from "@shared/types";
 import { companionGroupsOf } from "@shared/compat/mod-compat";
 import { compareItems, type ItemOrder } from "@lib/item-orders";
 
 type CategoryFilter = ItemKind | string;
 type FamilyFilter = ItemFamily | string;
+
+// The game lists scythes apart from staves and polearms, so these groups read the weapon type:
+// the `polearm` tag puts all four together.
+const MELEE_GROUPS: Record<string, string[]> = {
+  polearm: ["Polearm", "Staff"],
+  scythe: ["Scythe", "Heavy Scythe"],
+};
+
+// A mod says what it is in `type`, `compat_name` and its flags; its `tags` are empty.
+const ofType = (...types: string[]) => (mod: Mod) => types.includes(mod.type ?? "");
+const GENERIC_WARFRAME = ["WARFRAME", "AURA", "ANY"];
+const MOD_GROUPS: Record<string, (mod: Mod) => boolean> = {
+  warframe: ofType("Warframe Mod"),
+  aura: (mod) => mod.compat_name === "AURA",
+  augment: (mod) => mod.is_weapon_augment === true
+    || (mod.type === "Warframe Mod" && !!mod.compat_name && !GENERIC_WARFRAME.includes(mod.compat_name)),
+  primary: ofType("Primary Mod", "Shotgun Mod", "Rifle Riven Mod", "Shotgun Riven Mod"),
+  secondary: ofType("Secondary Mod", "Pistol Riven Mod", "Kitgun Riven Mod"),
+  melee: ofType("Melee Mod", "Melee Riven Mod", "Zaw Riven Mod"),
+  stance: ofType("Stance Mod"),
+  exilus: (mod) => mod.is_exilus === true,
+  vehicle: ofType("Archwing Mod", "Necramech Mod", "K-Drive Mod"),
+  archgun: ofType("Arch-Gun Mod", "Arch-Gun Riven Mod"),
+  archmelee: ofType("Arch-Melee Mod"),
+};
 
 interface UseItemsFiltersProps {
   items: BaseItem[];
@@ -42,6 +67,10 @@ export const useItemsFilters = ({
       if (item.family && item.family.toLowerCase() === filterStr) return true;
       if (item.domain && item.domain.toLowerCase() === filterStr) return true;
 
+      if (item.kind === "melee" && filterStr in MELEE_GROUPS) return MELEE_GROUPS[filterStr].includes(item.type);
+
+      if (isMod(item) && filterStr in MOD_GROUPS) return MOD_GROUPS[filterStr](item);
+
       // 2. Match con Playstyle (Warframes)
       if (item.playstyle && Array.isArray(item.playstyle)) {
         if (item.playstyle.some((p: string) => p.toLowerCase() === filterStr)) return true;
@@ -72,8 +101,6 @@ export const useItemsFilters = ({
 
       if (filterStr === "light blade" && (item.tags?.includes("sword") || item.tags?.includes("dagger"))) return true;
       if (filterStr === "2h blade" && item.tags?.includes("sword")) return true;
-      if (filterStr === "scythe" && item.tags?.includes("polearm")) return true;
-      if (filterStr === "polearm" && item.tags?.includes("polearm")) return true;
       if (filterStr === "hammer" && item.tags?.includes("hammer")) return true;
 
       return false;
