@@ -18,6 +18,7 @@
  * archgun, al que sólo le falta que se cargue un `.json` que ya está en `public/data/`. Lo que se
  * declara acá es lo que el motor lee.
  */
+import type { DamageType } from "./index";
 
 // ════════════════════════════════════════════════════════════════════════════════════════
 //  EL CRITERIO QUE PARTE TODO — declarado ⊥ derivado ⊥ preguntado
@@ -226,6 +227,8 @@ export interface WeaponIntent extends Bearer {
   activeProfile?: string;
   /** Incarnon: tier → perk id. */
   evolutionPerks?: SlotMap<string>;
+  /** Adversary weapons: the element of this copy and its value, as a % of the base damage. */
+  valence?: { element: DamageType; percent: number };
 }
 
 /**
