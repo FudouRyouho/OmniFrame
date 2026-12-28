@@ -20,4 +20,33 @@ describe('useItemsFilters', () => {
     const { result } = renderHook(() => useItemsFilters({ items, initial_category: 'melee', initial_family: filter }));
     expect(result.current.filteredItems.map((item) => item.name).sort()).toEqual([...expected].sort());
   });
+
+  it.each([
+    ['warframe', ['Vitality', 'Steel Charge', 'Accumulating Whipclaw']],
+    ['aura', ['Steel Charge']],
+    ['augment', ['Accumulating Whipclaw', 'Damzav-Vati']],
+    ['primary', ['Serration', 'Point Blank', 'Damzav-Vati']],
+    ['secondary', ['Hornet Strike']],
+    ['melee', ['Pressure Point']],
+    ['stance', ['Reaping Spiral']],
+    ['exilus', ['Vigilante Supplies']],
+    ['vehicle', ['Kinetic Friction']],
+  ])('filters %s mods by what the mod says about itself', (filter, expected) => {
+    const items = ([
+      ['Vitality', 'Warframe Mod', 'WARFRAME'],
+      ['Steel Charge', 'Warframe Mod', 'AURA'],
+      ['Accumulating Whipclaw', 'Warframe Mod', 'Khora'],
+      ['Serration', 'Primary Mod', 'Rifle'],
+      ['Point Blank', 'Shotgun Mod', 'Shotgun'],
+      ['Damzav-Vati', 'Primary Mod', 'Grakata', { is_weapon_augment: true }],
+      ['Hornet Strike', 'Secondary Mod', 'Pistol'],
+      ['Pressure Point', 'Melee Mod', 'Melee'],
+      ['Reaping Spiral', 'Stance Mod', 'Scythes'],
+      ['Vigilante Supplies', 'Mod Set Mod', null, { is_exilus: true }],
+      ['Kinetic Friction', 'K-Drive Mod', 'K-Drive'],
+    ] as const).map(([name, type, compat_name, extra]) =>
+      ({ id: name, name, domain: 'mod', kind: 'mod', family: 'mod', type, compat_name, tags: [], ...extra }) as unknown as BaseItem);
+    const { result } = renderHook(() => useItemsFilters({ items, initial_category: filter }));
+    expect(result.current.filteredItems.map((item) => item.name).sort()).toEqual([...expected].sort());
+  });
 });

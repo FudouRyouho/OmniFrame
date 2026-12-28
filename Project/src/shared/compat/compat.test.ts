@@ -76,6 +76,16 @@ describe('acceptsMod', () => {
     }
   });
 
+  it.each([
+    ['Covert Lethality', 'Karyst', 'Nikana Prime'],
+    ["Boreal's Contempt", 'Orthos', 'Anku'],
+    ["Amar's Contempt", 'Fang', 'Karyst'],
+    ["Nira's Contempt", 'Atterax', 'Orthos'],
+  ])('a class mod (%s) fits its melee type and no other', (name, fits, other) => {
+    expect(modNames('melee', fits)).toContain(name);
+    expect(modNames('melee', other)).not.toContain(name);
+  });
+
   it('un mod con nombre de ítem vale para sus variantes y no para un nombre parecido', () => {
     const forItem = (compat: string) => mods.find((mod) => mod.compat_name === compat)!;
     expect(acceptsMod('primary', itemNamed('Latron Prime'), forItem('Latron'))).toBe(true);
