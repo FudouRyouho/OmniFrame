@@ -324,6 +324,10 @@ sigue siendo total-a-máximo; `note` sigue siendo la fuente humana-legible y `ma
 máquina-legible. Ausencia de `max_stacks` = stat normal. No aplica a otras formas de stacking (ej.
 `co_factors` de CO, que vive en el motor, no en el override).
 
+**Excepción: valor por stack.** En los perks Incarnon (#190) y en el Condition Overload de Galvanized
+Aptitude, Savvy y Shot (#191), `base_value` es lo que da **un** stack y `max_stacks` cuántos cuenta el
+modo «todo activo»: el motor no divide. Es el valor que publica el texto del juego para esos efectos.
+
 **3. Duración = irrelevante por ahora.** Los buffs temporales (on_kill: +X% for Ys) no tienen campo `duration`. El `note` puede documentarla si es relevante para implementación futura. El engine aplica el valor como si fuera permanente.
 
 ### Qué NO cambia con esta decisión
