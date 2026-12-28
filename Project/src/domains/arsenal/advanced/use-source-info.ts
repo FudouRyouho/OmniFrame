@@ -4,6 +4,9 @@ import type { Scene } from "@shared/types/scene";
 import { bearerAt } from "@shared/types/scene-compose";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import { useItems } from "@shared/hooks/data/use-items";
+import type { Warframe } from "@shared/types/warframe";
+import { toOverrideAbilityId } from "@shared/data/ability-id";
+import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
 import type { BuildSource } from "@providers/Ensemble/use-build-breakdown";
 import { resolveStatLabel } from "../archon-shards/stat-label";
@@ -19,11 +22,12 @@ interface Catalogs {
   items: Map<string, Mod | Arcane>;
   shards: ArchonShardCatalog | null;
   perks: IncarnorCatalog | null;
+  warframe?: Warframe;
 }
 
 const lastSegment = (uniqueName: string) => uniqueName.split("/").at(-1)!;
 
-function describe({ bearer, kind, slot, uniqueName }: BuildSource, scene: Scene, { items, shards, perks }: Catalogs): SourceInfo {
+function describe({ bearer, kind, slot, uniqueName }: BuildSource, scene: Scene, { items, shards, perks, warframe }: Catalogs): SourceInfo {
   const unknown = { name: lastSegment(uniqueName), lines: [] };
   switch (kind) {
     case "mod": {
@@ -47,8 +51,10 @@ function describe({ bearer, kind, slot, uniqueName }: BuildSource, scene: Scene,
       const perk = entry?.evolutions[slot]?.[uniqueName];
       return entry && perk && weaponId ? { name: perk.name ?? tierName(String(slot)), lines: perkLines(entry, weaponId, perk) } : unknown;
     }
-    case "ability":
-      return unknown;
+    case "ability": {
+      const ability = warframe?.abilities.find((candidate) => toOverrideAbilityId(candidate.unique_name) === uniqueName);
+      return ability ? { name: ability.name, lines: [ability.description] } : unknown;
+    }
   }
 }
 
@@ -59,10 +65,11 @@ export function useSourceInfo(sources: BuildSource[]): Map<string, SourceInfo> {
   const { data: arcanes } = useItems("arcane");
   const shards = useCatalog<ArchonShardCatalog>("archon-shards");
   const perks = useIncarnorCatalog();
+  const warframe = useEquippedItems().warframe as Warframe | undefined;
   const items = useMemo(() => new Map([...mods, ...arcanes].map((item) => [item.unique_name, item as Mod | Arcane])), [mods, arcanes]);
 
   return useMemo(
-    () => new Map(sources.map((source) => [source.id, describe(source, scene, { items, shards, perks })])),
-    [sources, scene, items, shards, perks],
+    () => new Map(sources.map((source) => [source.id, describe(source, scene, { items, shards, perks, warframe })])),
+    [sources, scene, items, shards, perks, warframe],
   );
 }

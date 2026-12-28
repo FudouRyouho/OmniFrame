@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router";
 import { bearerAt, type LoadoutSlot } from "@shared/types/scene-compose";
-import { isWarframe, type BaseItem } from "@shared/types";
-import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
+import { isWarframe, type BaseItem, type Warframe } from "@shared/types";
+import { toOverrideAbilityId } from "@shared/data/ability-id";
+import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
 import { toStatEntries } from "@lib/format/stat-entry";
@@ -29,6 +30,16 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
   const weapon =
     channel === "primary" || channel === "secondary" || channel === "melee" ? bearerAt(scene, channel) : undefined;
 
+  const { setAbilities } = useEnsembleActions();
+  const activeIds = new Set((channel === "warframe" ? bearerAt(scene, "warframe")?.abilities : undefined)?.map((a) => a.uniqueName));
+  /** The engine knows an ability by its override id, and the list keeps the order of the slots. */
+  const idsOf = (warframe: Warframe) => warframe.abilities.map((ability) => toOverrideAbilityId(ability.unique_name));
+  const activeSlots = (warframe: Warframe) => new Set(idsOf(warframe).flatMap((id, index) => (activeIds.has(id) ? [index] : [])));
+  const toggle = (warframe: Warframe, index: number) => {
+    const ids = idsOf(warframe);
+    setAbilities(ids.filter((id, at) => (at === index) !== activeIds.has(id)).map((uniqueName) => ({ uniqueName })));
+  };
+
   return (
     <aside className="wf-arsenal__panel" aria-label={item?.name ?? slot.label}>
       <h2>{item?.name ?? slot.label}</h2>
@@ -38,7 +49,9 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
       </div>
       <div className="wf-arsenal__low">
         {channel === "warframe" && <ShardPreview />}
-        {item && isWarframe(item) && <AbilityBar warframe={item} resolve={abilityValues} />}
+        {item && isWarframe(item) && (
+          <AbilityBar warframe={item} resolve={abilityValues} active={activeSlots(item)} onToggle={(index) => toggle(item, index)} />
+        )}
         {weapon && <EvolutionRing weapon={weapon} onSelect={() => void navigate(`/arsenal/incarnon/${slot.id}`)} />}
         {entity && <StatTable stats={toStatEntries(entity.stats)} />}
       </div>

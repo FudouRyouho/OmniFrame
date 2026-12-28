@@ -113,6 +113,13 @@ describe('EnsembleStore — escribe `Scene`', () => {
     expect(bearerAt(store.getState(), 'primary')?.evolutionPerks).not.toHaveProperty('2');
   });
 
+  it('escribe las habilidades activas del warframe', () => {
+    const store = new EnsembleStore();
+    store.setItem('warframe', VOLT);
+    store.setAbilities([{ uniqueName: 'ability:speed' }]);
+    expect(bearerAt(store.getState(), 'warframe')?.abilities).toEqual([{ uniqueName: 'ability:speed' }]);
+  });
+
   it('cada cambio entrega una escena nueva y deja intacta la anterior', () => {
     const store = new EnsembleStore();
     store.setItem('primary', BRATON);

@@ -342,7 +342,9 @@
   min-width: 0;
 }
 
-.wf-abilities span {
+.wf-abilities :is(span, button) {
+  width: 100%;
+  border: 2px solid transparent;
   display: grid;
   place-content: center;
   height: 100%;
@@ -350,8 +352,13 @@
   line-height: 0;
 }
 
-.wf-abilities span:hover {
+.wf-abilities :is(span:hover, button:hover, button:focus-visible) {
   color: var(--ui-accent);
+}
+
+.wf-abilities button[aria-pressed="true"] {
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
 }
 
 .wf-abilities small {

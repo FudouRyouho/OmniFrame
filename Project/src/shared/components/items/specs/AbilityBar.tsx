@@ -10,10 +10,14 @@ interface AbilityBarProps {
   warframe: Warframe;
   /** Los números de la build. Donde difieren de los base se ven los dos. */
   resolve?: AbilityResolver;
+  /** Which abilities are active, by their index in `warframe.abilities`. */
+  active?: ReadonlySet<number>;
+  /** Makes the abilities clickable. The passive never is. */
+  onToggle?: (index: number) => void;
 }
 
 /** La pasiva y las habilidades, con su descripción y sus números. */
-const AbilityBar = ({ warframe, resolve }: AbilityBarProps) => {
+const AbilityBar = ({ warframe, resolve, active, onToggle }: AbilityBarProps) => {
   const built = resolve && abilityEntries(warframe, resolve);
   return (
     <ul className="wf-abilities" aria-label="Abilities">
@@ -24,7 +28,14 @@ const AbilityBar = ({ warframe, resolve }: AbilityBarProps) => {
               {groups.length > 0 && <div className="wf-stats"><BaseStatTable groups={groups} compared={built?.[index].groups} /></div>}
             </InfoTip>
           )} placement="left" maxWidth="none">
-            <span tabIndex={0} aria-label={name}><IconOrName src={icon} name={name} /></span>
+            {/* The first entry is the passive. */}
+            {onToggle && index > 0 ? (
+              <button type="button" aria-label={name} aria-pressed={active?.has(index - 1) ?? false} onClick={() => onToggle(index - 1)}>
+                <IconOrName src={icon} name={name} />
+              </button>
+            ) : (
+              <span tabIndex={0} aria-label={name}><IconOrName src={icon} name={name} /></span>
+            )}
           </CustomPopover>
         </li>
       ))}

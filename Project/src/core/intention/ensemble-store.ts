@@ -6,7 +6,7 @@
  * La UI lo usa por un adaptador (`@providers/Ensemble/EnsembleProvider`); otro framework escribiría
  * el suyo sobre `getState` y `subscribe`.
  */
-import { EMPTY_SCENE, type Scene, type ModIntent, type ArcaneIntent, type ShardIntent } from '@shared/types/scene';
+import { EMPTY_SCENE, type Scene, type ModIntent, type ArcaneIntent, type ShardIntent, type AbilityIntent } from '@shared/types/scene';
 import {
   bearerAt, writeLoadoutBearer,
   type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot,
@@ -79,6 +79,14 @@ export class EnsembleStore {
       else shards.splice(index, 1);
       return { ...warframe, shards };
     });
+  }
+
+  /**
+   * Las habilidades activas del warframe. Entran en el orden de sus slots, que es el orden en que nacen
+   * sus golpes derivados: quien llama manda la lista entera.
+   */
+  setAbilities(abilities: AbilityIntent[]): void {
+    this.update('warframe', (warframe) => ({ ...warframe, abilities }));
   }
 
   /** Elige el perk de un tier de evolución, o lo quita con `null`. */

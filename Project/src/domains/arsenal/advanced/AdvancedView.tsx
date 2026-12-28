@@ -9,7 +9,6 @@
 import { useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
-import type { Warframe } from "@shared/types/warframe";
 import CustomPopover from "@shared/components/CustomPopover";
 import { InfoTip } from "@shared/components/InfoTip";
 import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -56,9 +55,8 @@ export default function AdvancedView() {
   /** The ability or arcane behind a derived instance, by its `Ability:…` / `Arcane:…` cause. */
   const causeName = (cause: string) => {
     const uniqueName = cause.slice(cause.indexOf(":") + 1);
-    const ability = (equipped.warframe as Warframe | undefined)?.abilities?.find((candidate) => candidate.unique_name === uniqueName)?.name;
     const source = sources.find((candidate) => candidate.uniqueName === uniqueName);
-    return ability ?? (source && sourceName(source)) ?? uniqueName.split("/").at(-1)!;
+    return source ? sourceName(source) : uniqueName.split("/").at(-1)!;
   };
   const landsIn = (source: SourceContribution, entity: EntityBreakdown) => source.landsIn.some((place) => place.entity === entity.id);
 

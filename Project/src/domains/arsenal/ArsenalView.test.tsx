@@ -14,7 +14,7 @@ const build = vi.hoisted(() => ({
 
 vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () => build.equipped }));
 vi.mock('@providers/Ensemble/use-view-model', () => ({ useViewModel: () => ({ entities: build.entities }) }));
-vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => build.scene }));
+vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => build.scene, useEnsembleActions: () => ({ setAbilities: () => {} }) }));
 vi.mock('@shared/types/scene-compose', () => ({
   bearerAt: (scene: Record<string, unknown>, channel: string) => scene[channel],
 }));
@@ -47,7 +47,7 @@ beforeEach(() => {
   build.equipped = {
     warframe: {
       name: 'Valkyr Prime', description: 'A proud fighter.', domain: 'warframe',
-      passive_description: 'Up to |PERCENT|%.', abilities: [{ name: 'Warcry', description: 'Bolsters <ENERGY>Armor.' }],
+      passive_description: 'Up to |PERCENT|%.', abilities: [{ unique_name: '/Lotus/Powersuits/Berserker/Abilities/Warcry', name: 'Warcry', description: 'Bolsters <ENERGY>Armor.' }],
     },
     primary: { name: 'Torid', description: 'Toxin launcher.', domain: 'weapon' },
   };
