@@ -167,6 +167,7 @@ export const UPGRADES = [
   'WEAPON_BASE_DAMAGE',
   'WEAPON_BASE_MAGAZINE_MAX',
   'WEAPON_BASE_CRIT_MULT',
+  'WEAPON_BASE_MULTISHOT',
   // ── MELEE — familia propia (atributos que SOLO existen en armas melee) ────
   // Velocidad de ataque melee. El raw la trae como `attack.speed`; DE la colapsa con fire
   // rate en un único token upstream, pero son stats distintos: fire rate es cadencia de
@@ -368,6 +369,8 @@ export interface CoFactors {
   // Se resuelven en modo estático (declaradas) o dinámico (emergentes del EntityState).
   stacks_var: string;        // activeStacks (dimensión temporal del buff)
   status_count_var: string;  // N tipos de status en el target
+  /** Sources with their own cap (Galvanized): their counter, and what the static mode fills it with. */
+  own_stacks?: { stacks_var: string; cap: number };
 }
 
 export interface MeleeComboFactors {
@@ -392,6 +395,8 @@ export interface SniperComboFactors {
 }
 
 export interface StackDecayFactors {
+  /** The stacks add to the base value (Incarnon perks), not to the percentage of mods. */
+  to_base?: boolean;
   // Familia STACK_DECAY_BUFF (arch-decisions §11). Shape MIXTO, mismo patrón que SniperComboFactors:
   //  - `stacks_var` = NOMBRE de variable de contexto (C1-declarado, mismo escalón que activeStacks de CO).
   //  - `cap`        = VALOR literal por-mod/arcano (`max_stacks` del override), bakeado en hidratación.
@@ -504,6 +509,7 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   WEAPON_BASE_DAMAGE:               { attr: 'WEAPON_ADD_DAMAGE',                op: 'BASE_FLAT' },
   WEAPON_BASE_MAGAZINE_MAX:         { attr: 'WEAPON_ADD_MAGAZINE_MAX',          op: 'BASE_FLAT' },
   WEAPON_BASE_CRIT_MULT:            { attr: 'WEAPON_ADD_CRIT_MULT',             op: 'BASE_FLAT' },
+  WEAPON_BASE_MULTISHOT:            { attr: 'WEAPON_ADD_MULTISHOT',             op: 'BASE_FLAT' },
   WEAPON_BASE_HEAVY_EFFICIENCY:     { attr: 'WEAPON_ADD_HEAVY_EFFICIENCY',      op: 'BASE_FLAT' },
   WEAPON_BASE_COMBO_DURATION:       { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'BASE_FLAT' },
   WEAPON_BASE_COMBO_INITIAL:        { attr: 'WEAPON_ADD_COMBO_INITIAL',         op: 'BASE_FLAT' },

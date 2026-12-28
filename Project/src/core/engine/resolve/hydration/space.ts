@@ -97,6 +97,7 @@ export interface EntityIntent {
   mods: SlotMap<ModIntent>;
   profile_id: string;
   evolutionPerks?: SlotMap<string>;
+  valence?: WeaponIntent['valence'];
   arcanes?: SlotMap<ArcaneIntent>;
   /**
    * Shards y habilidades activas. Viajan en el intent como todo lo demás — antes se leían del
@@ -325,6 +326,7 @@ function weaponIntents(
       ...bearerIntent(weapon, channel, channel === 'melee' ? ['weapon', 'melee'] : ['weapon'], at),
       profile_id: weapon.activeProfile ?? "base",
       ...(weapon.evolutionPerks ? { evolutionPerks: weapon.evolutionPerks } : {}),
+      ...(weapon.valence ? { valence: weapon.valence } : {}),
       ...(owner ? { owner } : {}),
     });
   }

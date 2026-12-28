@@ -90,10 +90,10 @@ describe('Laetum — perk condicional: on_headshot → reload (lógica)', () => 
     expect(n.mods_add_pct).toBeCloseTo(0, 1);
     expect(n.final).toBeCloseTo(100, 1);
   });
-  it('estático: on_headshot activo → mods_add_pct 30, reload 130', () => {
+  it('static: the perk at its three stacks → mods_add_pct 90, reload 190', () => {
     const n = stat().node('WEAPON_ADD_RELOAD_SPEED');
-    expect(n.mods_add_pct).toBeCloseTo(30, 1);
-    expect(n.final).toBeCloseTo(130, 1);
+    expect(n.mods_add_pct).toBeCloseTo(90, 1);
+    expect(n.final).toBeCloseTo(190, 1);
   });
 });
 

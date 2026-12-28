@@ -4,7 +4,7 @@ Rol: "Catálogo de gaps semánticos — 87 armas Incarnon (48 genesis), 727 efec
 Impacto_ID: "data-incarnon-gaps"
 Fidelidad_Fisica: "Project/public/data/incarnon-evolutions.override.json"
 Fecha_de_creacion: "2026-05-27"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-28"
 ---
 
 # Gaps semánticos — Incarnon Genesis / Incarnon nativo
@@ -27,6 +27,7 @@ Todos estos tokens están en `Project/src/shared/types/modifier.ts` (UPGRADES + 
 | `WEAPON_BASE_STATUS_CHANCE` | `BASE_FLAT` | "Increase Status Chance by +N%" | Boltor EVO IV: +20% |
 | `WEAPON_BASE_MAGAZINE_MAX` | `BASE_FLAT` | "Increase [magazine/ammo] capacity by +N" | Boltor EVO III: +20 |
 | `WEAPON_BASE_CRIT_MULT` | `BASE_FLAT` | "Increase **Base** Critical Damage Multiplier by +Nx" | Boar EVO IV: +0.5x |
+| `WEAPON_BASE_MULTISHOT` | `BASE_FLAT` | "+N [Base] Multishot" | Bronco EVO IV: +2 |
 | `WEAPON_ADD_RELOAD_SPEED` | `ADD` | "+N% Reload Speed" | Boltor EVO III: +60% |
 | `WEAPON_ADD_FIRE_RATE` | `ADD` | "+N% Fire Rate / Attack Speed" (incondicional) | Zariman weapons EVO II: +20–25% |
 | `WEAPON_ADD_MULTISHOT` | `ADD` | "+N% Multishot" (incondicional) | munitions_grit: +20% |
@@ -83,7 +84,11 @@ No modelables en snapshot estático — requieren sistema de eventos:
 
 ### 2.3 Buffs dinámicos / stacking
 
-Modificadores que dependen de un contador de runtime:
+Modificadores que dependen de un contador de runtime.
+
+**Desde #190** los que tienen `upgrade_type` se computan: declaran `max_stacks`, `base_value` es el
+valor por stack y el modo «todo activo» los cuenta en su tope
+([`decisions.md` D-15](../../decisions.md)). Siguen fuera los de `upgrade_type: null`.
 
 | Patrón | Afecta (~N perks) | Ejemplo |
 |---|---|---|

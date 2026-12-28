@@ -294,6 +294,7 @@ por mods `ADD` (Serration, Hornet Strike, etc.). Fuente: `incarnon-evolutions.ov
 | `WEAPON_BASE_DAMAGE` | `C1` | Boltor EVO II: +18 daño |
 | `WEAPON_BASE_CRIT_CHANCE` | `C1` | Sibear EVO IV: +25% CC |
 | `WEAPON_BASE_CRIT_MULT` | `C1` | Perk Incarnon: BASE_FLAT de crit damage |
+| `WEAPON_BASE_MULTISHOT` | `C1` | Bronco EVO IV: +2 multishot |
 | `WEAPON_BASE_STATUS_CHANCE` | `C1` | Boltor EVO IV: +20% SC |
 | `WEAPON_BASE_MAGAZINE_MAX` | `C1` | Boltor EVO III: +20 magazine |
 | `WEAPON_BASE_COMBO_DURATION` | `C1` | Perk melee: combo duration base |

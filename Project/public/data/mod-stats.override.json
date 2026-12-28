@@ -5842,6 +5842,7 @@
       },
       {
         "label": "+|val1|% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x.",
+        "max_stacks": 2,
         "values": [
           {
             "base_value": [
@@ -6106,6 +6107,7 @@
       },
       {
         "label": "+|val1|% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x.",
+        "max_stacks": 2,
         "values": [
           {
             "base_value": [
@@ -6214,6 +6216,7 @@
       },
       {
         "label": "+|val1|% Direct Damage per Status Type affecting the target for 14s. Stacks up to 3x.",
+        "max_stacks": 3,
         "values": [
           {
             "base_value": [

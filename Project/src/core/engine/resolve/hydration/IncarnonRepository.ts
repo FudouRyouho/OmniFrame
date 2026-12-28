@@ -9,6 +9,8 @@ import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier"
 type PerkModifierRaw = {
   upgrade_type: string | null;
   base_value?: number | Record<string, number>;
+  /** Stacking perks: `base_value` is what ONE stack gives, up to this many. */
+  max_stacks?: number;
   condition?: ConditionInput;
   note?: string;
 };
@@ -89,6 +91,23 @@ export class IncarnonRepository {
             ? (entry.alias !== null ? (raw[entry.alias] ?? 0) : 0)
             : raw;
         const value = decodeUpgradeValue(upgradeEntry, rawValue);
+
+        if (rawMod.max_stacks) {
+          modifiers.push({
+            id: `incarnon:${uniqueName}:t${tierStr}:${perkId}:${upgradeEntry.attr}`,
+            target_entity: targetId,
+            target_attribute: upgradeEntry.attr,
+            operation: 'STACK_DECAY_BUFF',
+            value,
+            stack_decay_factors: {
+              // One counter per perk: its stats stack together.
+              stacks_var: `stack_decay:incarnon:${uniqueName}:${perkId}`,
+              cap: rawMod.max_stacks,
+              ...(upgradeEntry.op === 'BASE_FLAT' ? { to_base: true } : {}),
+            },
+          });
+          return;
+        }
 
         modifiers.push(makeModifier(
           {

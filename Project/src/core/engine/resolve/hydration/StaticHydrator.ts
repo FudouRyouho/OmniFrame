@@ -20,6 +20,19 @@ import { originId } from "../../contracts/origin";
 import { isStatusDamageToken } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
 
+/** Two primary innate elements pair in this order (`damage-types.wikitext`, "HCET"). */
+const INNATE_ORDER = ['HEAT', 'COLD', 'ELECTRICITY', 'TOXIN'].map((type) => `WEAPON_ADD_${type}_DAMAGE`);
+
+function withValence(
+  innate: Record<string, number>, { element, percent }: NonNullable<MoldedIntent['valence']>,
+): Record<string, number> {
+  const token = `WEAPON_ADD_${element.toUpperCase()}_DAMAGE`;
+  const base = Object.values(innate).reduce((a, b) => a + b, 0);
+  const all = { ...innate, [token]: (innate[token] ?? 0) + (base * percent) / 100 };
+  const rank = (type: string) => INNATE_ORDER.indexOf(type);
+  return Object.fromEntries(Object.entries(all).sort(([a], [b]) => rank(a) - rank(b)));
+}
+
 export class StaticHydrator {
   /**
    * Convierte los participantes del espacio —ya con su molde— en entidades listas para el motor.
@@ -96,7 +109,9 @@ export class StaticHydrator {
          if (isWeaponDamageToken(attr)) innate_damage[attr] = val;
       });
 
-      const combined_damage = DamageCombiner.combine(innate_damage, combination_mods);
+      // The valence bonus is one more innate damage: base for mods and ticks, combined last.
+      const innate = intent.valence ? withValence(innate_damage, intent.valence) : innate_damage;
+      const combined_damage = DamageCombiner.combine(innate, combination_mods);
 
       // 3.b Enriquecimiento C1→C2 para el DoT (contracts §dot_scaling): el combiner descarta el base
       // innato y el % de mods de elemento. El DoT escala con el **base innato** (NO el compuesto — el
@@ -104,7 +119,7 @@ export class StaticHydrator {
       // propio elemento (los físicos NO cuentan → Slash queda en 0).
       // Se computa en la hidratación (no en el seam/deriveInstance): es el último punto donde existen los
       // combination_mods; el seam lo consume como output de C1 (simulation-architecture §2.0.1).
-      const innateBaseTotal = Object.values(innate_damage).reduce((a, b) => a + b, 0);
+      const innateBaseTotal = Object.values(innate).reduce((a, b) => a + b, 0);
       const ownElementBonusPct: Partial<Record<DamageType, number>> = {};
       for (const mod of combination_mods) {
         if (PHYSICAL_TYPES.includes(mod.type)) continue;

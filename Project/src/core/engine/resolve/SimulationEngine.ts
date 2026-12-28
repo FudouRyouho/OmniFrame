@@ -40,8 +40,8 @@ function resolveConditionOverload(
   node: AttributeNode,
   context: SimulationContext,
 ): { value: number; context_value: number } {
-  const { stacks_var, status_count_var } = mod.co_factors;
-  const stacks = context.variables[stacks_var] ?? 1;
+  const { stacks_var, status_count_var, own_stacks } = mod.co_factors;
+  const stacks = context.variables[stacks_var] ?? (own_stacks && context.variables[own_stacks.stacks_var]) ?? 1;
   const n      = context.variables[status_count_var] ?? context.variables[`${status_count_var}:${entity.id}`] ?? 0;
   let value = coBonusPct({ perStatusBonusPct: mod.value, activeStacks: stacks }, n);
 
@@ -132,7 +132,8 @@ function resolveStackDecayBuff(
 ): { value: number; context_value: number } {
   const stacks = context.variables[mod.stack_decay_factors.stacks_var] ?? 0;
   const value = stackDecayBonusPct(mod.value, stacks, mod.stack_decay_factors.cap);
-  node.mods_add_pct += value;
+  if (mod.stack_decay_factors.to_base) node.base_flat += value;
+  else node.mods_add_pct += value;
   return { value, context_value: stacks };
 }
 
