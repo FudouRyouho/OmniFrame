@@ -56,6 +56,11 @@ describe('Galvanized Condition Overload (#191)', () => {
     expect(damage({ status_type_count: 2 })).toBeCloseTo(165 + 40 * 2 * 2, 0);
   });
 
+  it('adds nothing at rest, even with status types on the target', () => {
+    const atRest = consume(cedo(true), { flags: {}, variables: { status_type_count: 2 } });
+    expect(atRest.weapon(CEDO_PRIME).node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165, 0);
+  });
+
   it('keeps the declared stacks', () => {
     expect(damage({ status_type_count: 2, active_stacks: 1 })).toBeCloseTo(165 + 40 * 2, 0);
   });
