@@ -15,13 +15,14 @@ export function useEnsemble(): Scene {
   return useSyncExternalStore(subscribe, getScene);
 }
 
-type StoreAction = 'setItem' | 'setMod' | 'setArcane' | 'setShard' | 'setEvolutionPerk' | 'setActiveProfile' | 'clear';
+type StoreAction = 'setItem' | 'setMod' | 'setArcane' | 'setShard' | 'setAbilities' | 'setEvolutionPerk' | 'setActiveProfile' | 'clear';
 
 const actions: Pick<typeof ensembleStore, StoreAction> = {
   setItem: (...args) => ensembleStore.setItem(...args),
   setMod: (...args) => ensembleStore.setMod(...args),
   setArcane: (...args) => ensembleStore.setArcane(...args),
   setShard: (...args) => ensembleStore.setShard(...args),
+  setAbilities: (...args) => ensembleStore.setAbilities(...args),
   setEvolutionPerk: (...args) => ensembleStore.setEvolutionPerk(...args),
   setActiveProfile: (...args) => ensembleStore.setActiveProfile(...args),
   clear: () => ensembleStore.clear(),
