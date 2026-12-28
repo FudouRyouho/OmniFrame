@@ -23,7 +23,7 @@ await loadEngineData(new NodeAdapter());
 /** Laetum (Normal Attack) + techo declarado, modo estático (on_kill activo). */
 const techo = (stacks: number, n: number) =>
   consume(laetum('base'), { variables: { active_stacks: stacks, status_type_count: n } }).weapon(LAETUM);
-const sinVars = () => consume(laetum('base')).weapon(LAETUM);
+const sinVars = () => consume(laetum('base'), { variables: { status_type_count: 0 } }).weapon(LAETUM);
 
 describe('Galvanized Shot (secondary) — vínculo CO, maxStacks 3', () => {
   it('coefBase 40 (no 120): N=1, stacks=1 → bonus +40% → multiplicative 1.4', () => {
@@ -39,7 +39,7 @@ describe('Galvanized Shot (secondary) — vínculo CO, maxStacks 3', () => {
     expect(techo(3, 3).node('WEAPON_ADD_DAMAGE').multiplicative).toBeCloseTo(4.6, 2);
   });
 
-  it('sin declarar el techo → Shot no aplica (multiplicative 1.0)', () => {
+  it('con cero estados declarados → Shot no aplica (multiplicative 1.0)', () => {
     expect(sinVars().node('WEAPON_ADD_DAMAGE').multiplicative).toBeCloseTo(1.0, 3);
   });
 });

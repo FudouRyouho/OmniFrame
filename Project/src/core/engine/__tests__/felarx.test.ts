@@ -44,7 +44,7 @@ const fullBase   = (profile = 'base') => consume(felarx(profile), { flags: {} })
  * booleano (STACK_DECAY_BUFF, 2026-07-10) — se declara el cap (4) explícito, honesto con el
  * escalón C1 (mismo trato que `activeStacks` de CO: no se auto-asume en techo).
  */
-const fullStatic = (profile = 'base') => consume(felarx(profile), { variables: { [GH_STACKS]: 4 } }).weapon(FELARX);
+const fullStatic = (profile = 'base') => consume(felarx(profile), { variables: { [GH_STACKS]: 4, status_type_count: 0 } }).weapon(FELARX);
 const statusOnly = (mods: Slots)      => consume(felarxStatus(mods), { flags: {} }).weapon(FELARX);
 
 // ─── Estabilidad: Normal Attack base (.final) ────────────────────────────────────

@@ -12,6 +12,7 @@ import { originId, type OriginKind } from '../contracts/origin';
 import { CombatCalculator } from '../simulate/combat/CombatCalculator';
 import { deriveInstance } from '../simulate/combat/damage-instance';
 import { consume } from './consume';
+import { listInstances, possibleStatusTypes } from './build-instances';
 
 /** Una pieza montada en la build. `id` es su coordenada: dos piezas iguales tienen dos. */
 export interface BuildSource {
@@ -123,7 +124,7 @@ const AT_REST: Partial<SimulationContext> = { flags: {} };
 const conditionalsWith = (statusTypes: number): Partial<SimulationContext> => ({ variables: { status_type_count: statusTypes } });
 
 const statusTypesOf = (weapon: SimulationEntity): number =>
-  Object.values(deriveInstance(weapon).damageByType).filter((damage) => damage > 0).length;
+  possibleStatusTypes(listInstances([weapon]), weapon.id).length;
 
 const metricsOf = (weapon: SimulationEntity) =>
   CombatCalculator.project(weapon, { active_profile_id: 'base', flags: {}, variables: {} });

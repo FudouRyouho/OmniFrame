@@ -24,8 +24,8 @@ await loadEngineData(new NodeAdapter());
 /** Soma + Fatal Affliction, N declarado. Sin active_stacks → stacks=1 (perk es 1x). */
 const conPerk = (n: number) =>
   consume(soma({ perks: { 4: 'fatal_affliction' } }), { variables: { status_type_count: n } }).weapon(SOMA_PRIME);
-/** Soma + Fatal Affliction pero sin declarar N → factor ausente → CO no aplica. */
-const sinN = () => consume(soma({ perks: { 4: 'fatal_affliction' } })).weapon(SOMA_PRIME);
+/** Soma + Fatal Affliction con cero estados declarados → CO no aplica. */
+const sinN = () => consume(soma({ perks: { 4: 'fatal_affliction' } }), { variables: { status_type_count: 0 } }).weapon(SOMA_PRIME);
 /** Soma sin el perk → línea base de mods_add_pct (para el delta). */
 const sinPerk = (n: number) =>
   consume(soma({}), { variables: { status_type_count: n } }).weapon(SOMA_PRIME);
@@ -43,7 +43,7 @@ describe('Perk incarnon CO (Soma / Fatal Affliction) — 1x, escala solo con N',
     expect(conPerk(5).node('WEAPON_ADD_DAMAGE').mods_add_pct - base).toBeCloseTo(200, 0);
   });
 
-  it('sin declarar N → el perk no aplica (mods_add_pct = línea base)', () => {
+  it('con cero estados declarados → el perk no aplica (mods_add_pct = línea base)', () => {
     expect(sinN().node('WEAPON_ADD_DAMAGE').mods_add_pct)
       .toBeCloseTo(sinPerk(0).node('WEAPON_ADD_DAMAGE').mods_add_pct, 0);
   });

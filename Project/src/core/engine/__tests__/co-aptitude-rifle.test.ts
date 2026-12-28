@@ -26,8 +26,8 @@ const APTITUDE = '/Lotus/Upgrades/Mods/Rifle/WeaponStatusChanceSPMod';
 const techo = (stacks: number, n: number) =>
   consume(boltor({ mods: { 0: APTITUDE } }), { variables: { active_stacks: stacks, status_type_count: n } })
     .weapon(BOLTOR_PRIME);
-/** Estático sin declarar el techo → factores ausentes → CO no aplica. */
-const sinVars = () => consume(boltor({ mods: { 0: APTITUDE } })).weapon(BOLTOR_PRIME);
+/** Estático con cero estados declarados → CO no aplica. */
+const sinVars = () => consume(boltor({ mods: { 0: APTITUDE } }), { variables: { status_type_count: 0 } }).weapon(BOLTOR_PRIME);
 
 describe('Galvanized Aptitude (rifle) — vínculo CO end-to-end', () => {
   it('coefBase 40 (no 80): N=1, stacks=1 → bonus +40% → multiplicative 1.4', () => {
@@ -43,7 +43,7 @@ describe('Galvanized Aptitude (rifle) — vínculo CO end-to-end', () => {
     expect(n.multiplicative).toBeCloseTo(3.4, 2);
   });
 
-  it('sin declarar el techo → Aptitude no aplica (multiplicative 1.0)', () => {
+  it('con cero estados declarados → Aptitude no aplica (multiplicative 1.0)', () => {
     expect(sinVars().node('WEAPON_ADD_DAMAGE').multiplicative).toBeCloseTo(1.0, 3);
   });
 });

@@ -26,6 +26,7 @@ import { SimulationEngine } from "../engine/resolve/SimulationEngine";
 import { StaticHydrator } from "../engine/resolve/hydration/StaticHydrator";
 import { withHitRules } from "../engine/resolve/hydration/hit-rules";
 import { conditionTokens } from "@shared/types/condition";
+import { listInstances, possibleStatusTypes } from "../engine/output/build-instances";
 
 export interface SimulationResult {
   entities: SimulationEntity[];
@@ -77,7 +78,27 @@ export class MutatorBridge {
       attributes: this.mapCalculatedStats(e, newEngine)
     })));
 
+    const derived = context?.flags ? undefined : this.possibleStatusCounts(modifiers, resolvedEntities, fullContext);
+    if (derived) {
+      return this.simulateFromScene(scene, { ...context, variables: { ...context?.variables, ...derived } }, options);
+    }
+
     return { entities: resolvedEntities, engine: newEngine };
+  }
+
+  /**
+   * How many statuses each weapon can put, for the Condition Overload that nobody declared. It needs the
+   * resolved damage, so it feeds a second pass. `undefined` = nothing left to derive.
+   */
+  private possibleStatusCounts(
+    modifiers: Modifier[], entities: SimulationEntity[], { variables }: SimulationContext,
+  ): Record<string, number> | undefined {
+    const names = new Set(modifiers.flatMap((m) => (m.operation === 'CONDITION_OVERLOAD' ? [m.co_factors.status_count_var] : [])));
+    const instances = listInstances(entities);
+    const counts = [...names].flatMap((name) => entities
+      .filter((e) => variables[name] === undefined && variables[`${name}:${e.id}`] === undefined && e.domain === 'weapon')
+      .map((e) => [`${name}:${e.id}`, possibleStatusTypes(instances, e.id).length] as const));
+    return counts.length > 0 ? Object.fromEntries(counts) : undefined;
   }
 
   // ---------------------------------------------------------------------------
@@ -149,8 +170,7 @@ export class MutatorBridge {
   /**
    * La otra mitad del modo estático: cada buff con stacks, en su propio tope. Lo declarado manda.
    *
-   * Condition Overload queda afuera: pide cuántos tipos de estado tiene el enemigo, y eso no sale del
-   * equipamiento. Hereda de `declared` en vez de copiarlo porque puede contestar claves que no enumera.
+   * Condition Overload se resuelve aparte (`possibleStatusCounts`): pide el daño ya resuelto. Hereda de `declared` en vez de copiarlo porque puede contestar claves que no enumera.
    */
   private fillStaticStacks(modifiers: Modifier[], declared: Record<string, number>): Record<string, number> {
     const variables: Record<string, number> = Object.create(declared);
