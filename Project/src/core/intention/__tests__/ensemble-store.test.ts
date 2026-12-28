@@ -120,6 +120,18 @@ describe('EnsembleStore — escribe `Scene`', () => {
     expect(bearerAt(store.getState(), 'warframe')?.abilities).toEqual([{ uniqueName: 'ability:speed' }]);
   });
 
+  it('loads the valence bonus of a weapon, removes it with null and drops it with the weapon', () => {
+    const store = new EnsembleStore();
+    store.setItem('primary', BRATON);
+    store.setValence('primary', { element: 'toxin', percent: 60 });
+    expect(bearerAt(store.getState(), 'primary')?.valence).toEqual({ element: 'toxin', percent: 60 });
+    store.setValence('primary', null);
+    expect(bearerAt(store.getState(), 'primary')).not.toHaveProperty('valence');
+    store.setValence('primary', { element: 'heat', percent: 25 });
+    store.setItem('primary', 'another-weapon');
+    expect(bearerAt(store.getState(), 'primary')).not.toHaveProperty('valence');
+  });
+
   it('cada cambio entrega una escena nueva y deja intacta la anterior', () => {
     const store = new EnsembleStore();
     store.setItem('primary', BRATON);

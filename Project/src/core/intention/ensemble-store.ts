@@ -6,7 +6,7 @@
  * La UI lo usa por un adaptador (`@providers/Ensemble/EnsembleProvider`); otro framework escribiría
  * el suyo sobre `getState` y `subscribe`.
  */
-import { EMPTY_SCENE, type Scene, type ModIntent, type ArcaneIntent, type ShardIntent, type AbilityIntent } from '@shared/types/scene';
+import { EMPTY_SCENE, type Scene, type ModIntent, type ArcaneIntent, type ShardIntent, type AbilityIntent, type WeaponIntent } from '@shared/types/scene';
 import {
   bearerAt, writeLoadoutBearer,
   type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot,
@@ -92,6 +92,16 @@ export class EnsembleStore {
   /** Elige el perk de un tier de evolución, o lo quita con `null`. */
   setEvolutionPerk(slot: LoadoutWeaponSlot, tier: number, perkId: string | null): void {
     this.update(slot, (weapon) => ({ ...weapon, evolutionPerks: withEntry(weapon.evolutionPerks, tier, perkId) }));
+  }
+
+  /** El bono de valencia de un arma adversaria, o lo quita con `null`. */
+  setValence(slot: LoadoutWeaponSlot, valence: WeaponIntent['valence'] | null): void {
+    this.update(slot, (weapon) => {
+      const next = { ...weapon };
+      if (valence) next.valence = valence;
+      else delete next.valence;
+      return next;
+    });
   }
 
   /** Cambia el perfil de ataque activo: `'base'`, `'incarnon_form'`… */

@@ -330,3 +330,113 @@
   border: 1.5px solid currentColor;
   background: linear-gradient(currentColor, currentColor) center / 3px 3px no-repeat;
 }
+
+/* Actions: the tiles of the game over the dimmed screen */
+.wf-actions-dialog {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: color-mix(in srgb, var(--ui-bg) 90%, transparent);
+}
+
+/* While the valence bonus is chosen, the stats column stays readable. */
+.wf-actions-dialog[data-valence] {
+  --side: calc(min(423px, 24vw) + 48px);
+  padding-left: var(--side);
+  background: linear-gradient(90deg, transparent 0 var(--side), color-mix(in srgb, var(--ui-bg) 90%, transparent) var(--side));
+}
+
+.wf-actions-dialog__tiles {
+  display: flex;
+  gap: 12px;
+}
+
+.wf-actions-dialog__tiles .wf-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(280px, 17vw);
+  aspect-ratio: 1;
+  height: auto;
+  font-size: 22px;
+  color: var(--ui-primary);
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 40%, transparent);
+  cursor: pointer;
+}
+
+.wf-actions-dialog__tiles .wf-action small {
+  color: var(--ui-secondary);
+}
+
+.wf-actions-dialog__tiles .wf-action:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.wf-actions-dialog__tiles .wf-action:not(:disabled):is(:hover, :focus-visible) {
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.wf-actions-dialog__exit {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+}
+
+.wf-valence {
+  width: min(640px, 66vw);
+  padding: 28px;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 40%, transparent);
+  background: var(--ui-bg);
+  font-size: 20px;
+}
+
+.wf-valence h2 {
+  font-size: 28px;
+}
+
+.wf-valence p,
+.wf-valence label {
+  display: block;
+  margin: 16px 0 8px;
+}
+
+.wf-valence input {
+  width: 100%;
+  accent-color: var(--ui-accent);
+}
+
+.wf-valence__elements {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wf-valence__elements button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 40%, transparent);
+  cursor: pointer;
+}
+
+.wf-valence__elements button[aria-pressed="true"],
+.wf-valence__elements button:is(:hover, :focus-visible) {
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.wf-valence__end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
