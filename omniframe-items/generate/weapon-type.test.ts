@@ -1,7 +1,7 @@
 /**
  * @domain Tooling / Weapon type
  *
- * `type` names the weapon type inside its `kind`. DE only says `Melee` (or a wrong `Rifle`) for a
+ * `type` names the weapon type inside its `kind`. The parser inherited from warframe-items only says `Melee` (or a wrong `Rifle`) for a
  * melee, so the wiki class replaces it; other kinds already carry a usable type (#208, #157).
  */
 import assert from 'node:assert/strict'
