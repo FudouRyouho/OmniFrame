@@ -90,11 +90,19 @@ function ticksOf({ instance, dotBase }: Born, weapon: DamageInstance): BuildInst
   });
 }
 
+// The arsenal shows the hit unmultiplied: the class multiplier applies when the hit is dealt. Stances
+// cannot be equipped yet, so every melee hit listed here is a stanceless one.
+function stanceless(weapon: DamageInstance, multiplier = 1): DamageInstance {
+  if (multiplier === 1) return weapon;
+  const scaled = Object.entries(weapon.damageByType).map(([type, value]) => [type, value! * multiplier]);
+  return { ...weapon, damageByType: Object.fromEntries(scaled), dotModdedBase: weapon.dotModdedBase * multiplier };
+}
+
 export function listInstances(entities: readonly SimulationEntity[]): BuildInstance[] {
   return entities
     .filter((entity) => entity.domain === 'weapon')
     .flatMap((entity) => {
-      const weapon = deriveInstance(entity);
+      const weapon = stanceless(deriveInstance(entity), entity.stanceless_multiplier);
       if (weapon.moddedBase <= 0) return [];
       const hits = hitsOf(entity, weapon);
       return [...hits.map((born) => born.instance), ...hits.flatMap((born) => ticksOf(born, weapon))];

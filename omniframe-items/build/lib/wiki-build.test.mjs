@@ -16,8 +16,9 @@ const healthy = {
   Warframe: { '/f': { energy: 100, initialEnergy: 50, maxRank: 30, playstyle: [], themes: 'x' } },
   Arcane: { '/a': { upgradeTypes: [] } },
   Enemy: { Lancer: { wikiFaction: 'Grineer' } },
+  Stance: { Sword: { stancelessMultiplier: 1 } },
 }
-const FILES = ['abilities', 'arcanes', 'enemies', 'mods', 'warframes', 'weapons']
+const FILES = ['abilities', 'arcanes', 'enemies', 'mods', 'stances', 'warframes', 'weapons']
 
 // Runs the real build.mjs against fake scrapers, with a previous harvest already on disk.
 async function build(t, results, failing) {

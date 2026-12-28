@@ -84,6 +84,8 @@ export interface SimulationEntity {
   /** Qué hace nacer cada golpe de esta arma. Ausente = nada (`hit-rules.ts`). */
   hit_rules?: HitRule[];
   innate_dna?: MutatedDNA;
+  /** Melee without a stance: damage per impact of its class's first neutral hit. */
+  stanceless_multiplier?: number;
   /**
    * Enriquecimiento C1→C2 para el escalado de DoT (`simulation-architecture §2.0.1`;
    * `references/wiki/mechanics/status-effects.md §Procs de tipo DoT` + `ingame-tests/dot-scaling.md`).
@@ -127,6 +129,7 @@ export interface MutatedDNA {
   // de profiles (que es cuantitativo). Reemplaza el muerto `behaviors: string[]` (engine v1,
   // prototipo prematuro de CO con la granularidad y el tipo inversos — purgado 2026-07-03).
   co_behavior?: Record<string, CoBehavior>;
+  stanceless_multiplier?: number;
 }
 
 export interface SimulationContext {

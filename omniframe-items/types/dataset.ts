@@ -109,6 +109,8 @@ export interface CombatStats {
   combo_duration?: number;
   follow_through?: number;
   blocking_angle?: number;
+  /** Melee only: damage per impact of the first neutral hit without a stance, set by its weapon class. */
+  stanceless_multiplier?: number;
   
   attacks?: WeaponAttack[];
 }

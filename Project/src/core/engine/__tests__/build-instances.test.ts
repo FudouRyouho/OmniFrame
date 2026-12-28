@@ -11,10 +11,10 @@ const node = (value: number, base = value): AttributeNode => ({
 });
 
 interface WeaponSpec {
-  damage?: Record<string, number>; rules?: HitRule[]; emitter?: number; statusChance?: number; toxinBonus?: number;
+  stanceless?: number; damage?: Record<string, number>; rules?: HitRule[]; emitter?: number; statusChance?: number; toxinBonus?: number;
 }
 
-function weapon({ damage = { WEAPON_ADD_IMPACT_DAMAGE: 100 }, rules, emitter = 1, statusChance = 0, toxinBonus = 0 }: WeaponSpec = {}): SimulationEntity {
+function weapon({ damage = { WEAPON_ADD_IMPACT_DAMAGE: 100 }, rules, emitter = 1, statusChance = 0, toxinBonus = 0, stanceless }: WeaponSpec = {}): SimulationEntity {
   const attributes: Record<string, AttributeNode> = {
     WEAPON_ADD_STATUS_CHANCE: node(statusChance),
     WEAPON_ADD_CRIT_MULT: node(3),
@@ -28,6 +28,7 @@ function weapon({ damage = { WEAPON_ADD_IMPACT_DAMAGE: 100 }, rules, emitter = 1
       ownElementBonusPct: { toxin: toxinBonus },
     },
     hit_rules: rules,
+    stanceless_multiplier: stanceless,
   } as unknown as SimulationEntity;
 }
 
@@ -41,6 +42,18 @@ describe('the weapon hit', () => {
     const [hit] = listInstances([weapon(spec)]);
     expect(hit).toMatchObject({ id: 'w:hit', kind: 'hit', source: 'w', critMultiplier: 3, damage: { slash: 75, heat: 25 } });
     expect(hit.statuses).toEqual([{ type: 'slash', perHit: expect.closeTo(0.6) }, { type: 'heat', perHit: expect.closeTo(0.2) }]);
+  });
+
+  it('multiplies a stanceless melee hit, and what is born from it, by its class multiplier', () => {
+    const spec = { damage: { WEAPON_ADD_SLASH_DAMAGE: 100 }, statusChance: 100, rules: [lash] };
+    const totals = (stanceless?: number) => listInstances([weapon({ ...spec, stanceless })])
+      .map((i) => [i.id, Object.values(i.damage ?? {}).reduce((n, v) => n + v, 0)] as const);
+    const plain = totals();
+    expect(plain.length).toBeGreaterThan(2);
+    totals(2).forEach(([id, total], index) => {
+      expect(id).toBe(plain[index][0]);
+      expect(total).toBeCloseTo(plain[index][1] * 2);
+    });
   });
 
   it('lists nothing for what is not a weapon', () => {

@@ -352,8 +352,10 @@ export class ItemRepository {
       Object.values(profiles).forEach(p => { p.min_combo = minCombo; });
     }
 
-    return this.normalizeEntity(raw, profiles,
-      Object.keys(co_behavior).length > 0 ? { co_behavior } : {});
+    return this.normalizeEntity(raw, profiles, {
+      ...(Object.keys(co_behavior).length > 0 ? { co_behavior } : {}),
+      stanceless_multiplier: raw.stats?.stanceless_multiplier,
+    });
   }
 
   private static mapDamage(damage: any): Record<string, number> {

@@ -581,6 +581,7 @@ function mapWeapon(
     base.stats.combo_duration = raw.comboDuration ?? undefined
     base.stats.follow_through = raw.followThrough ?? undefined
     base.stats.blocking_angle = raw.blockingAngle ?? undefined
+    base.stats.stanceless_multiplier = (raw as { stancelessMultiplier?: number }).stancelessMultiplier
   }
 
   return base

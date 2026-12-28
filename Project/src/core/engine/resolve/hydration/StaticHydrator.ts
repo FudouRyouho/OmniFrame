@@ -546,6 +546,7 @@ export class StaticHydrator {
       tags: dna.tags,
       attributes,
       co_behavior: dna.co_behavior?.[effective_profile],
+      stanceless_multiplier: dna.stanceless_multiplier,
       innate_dna: dna
     };
   }
