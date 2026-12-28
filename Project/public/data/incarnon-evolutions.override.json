@@ -202,7 +202,7 @@
             {
               "label": "With Energy Max Over **700**: Increase Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.5,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "with_energy_max_over_700"
             }
           ]
@@ -262,7 +262,7 @@
             {
               "label": "Increase Critical Damage Multiplier by +|val1|x.",
               "base_value": 0.2,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT"
             }
           ]
         },
@@ -483,7 +483,7 @@
             {
               "label": "With Energy Max over 700: Increase Critical Damage Multiplier by +|val1|x.",
               "base_value": 1.0,
-              "upgrade_type": "WEAPON_ADD_CRIT_MULT",
+              "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "with_energy_max_over_700"
             }
           ]
@@ -1499,7 +1499,7 @@
             {
               "label": "+|val1| Base Multishot.",
               "base_value": 2,
-              "upgrade_type": "WEAPON_ADD_MULTISHOT"
+              "upgrade_type": "WEAPON_BASE_MULTISHOT"
             }
           ]
         }
@@ -3212,7 +3212,7 @@
             {
               "label": "On hitting enemies affected by <DT_ELECTRICITY> Status: +|val1| Multishot for 2s. Stacks up to 3x.",
               "base_value": 0.4,
-              "upgrade_type": "WEAPON_ADD_MULTISHOT",
+              "upgrade_type": "WEAPON_BASE_MULTISHOT",
               "condition": "while_target_affected_by_electricity"
             }
           ],

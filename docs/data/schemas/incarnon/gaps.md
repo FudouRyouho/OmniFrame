@@ -27,6 +27,7 @@ Todos estos tokens están en `Project/src/shared/types/modifier.ts` (UPGRADES + 
 | `WEAPON_BASE_STATUS_CHANCE` | `BASE_FLAT` | "Increase Status Chance by +N%" | Boltor EVO IV: +20% |
 | `WEAPON_BASE_MAGAZINE_MAX` | `BASE_FLAT` | "Increase [magazine/ammo] capacity by +N" | Boltor EVO III: +20 |
 | `WEAPON_BASE_CRIT_MULT` | `BASE_FLAT` | "Increase **Base** Critical Damage Multiplier by +Nx" | Boar EVO IV: +0.5x |
+| `WEAPON_BASE_MULTISHOT` | `BASE_FLAT` | "+N [Base] Multishot" | Bronco EVO IV: +2 |
 | `WEAPON_ADD_RELOAD_SPEED` | `ADD` | "+N% Reload Speed" | Boltor EVO III: +60% |
 | `WEAPON_ADD_FIRE_RATE` | `ADD` | "+N% Fire Rate / Attack Speed" (incondicional) | Zariman weapons EVO II: +20–25% |
 | `WEAPON_ADD_MULTISHOT` | `ADD` | "+N% Multishot" (incondicional) | munitions_grit: +20% |

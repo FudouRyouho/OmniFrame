@@ -7,10 +7,12 @@ import { loadEngineData } from '../bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { describe, it, expect } from 'vitest';
 import { consume } from '../output/consume';
-import { soma, SOMA_PRIME } from '../fixtures/builds';
+import { onfoot, soma, SOMA_PRIME } from '../fixtures/builds';
 import evolutions from '../../../../public/data/incarnon-evolutions.override.json';
 
 await loadEngineData(new NodeAdapter());
+
+const BRONCO = '/Lotus/Weapons/Tenno/Pistol/HandShotGun';
 
 type Stat = { label?: string; upgrade_type?: string | null };
 
@@ -38,5 +40,35 @@ describe('Perks incarnon de crítico base (#189)', () => {
     const withPerk = node({ 4: 'zeroed_in' });
     expect(withPerk.base_flat).toBeCloseTo(0.6, 5);
     expect(withPerk.final).toBeCloseTo(without.final + 0.6, 5);
+  });
+});
+
+// Perks whose text omits "Base" but add units to the base value. Assumption pending measurement (#189).
+const NO_BASE_PERKS: [string, string, string][] = [
+  ['angstrum-incarnon-genesis', 'paladin_virtue', 'WEAPON_BASE_CRIT_MULT'],
+  ['angstrum-incarnon-genesis', 'critical_parallel', 'WEAPON_BASE_CRIT_MULT'],
+  ['atomos-incarnon-genesis', 'paladin_virtue', 'WEAPON_BASE_CRIT_MULT'],
+  ['bronco-incarnon-genesis', 'rain_of_lead', 'WEAPON_BASE_MULTISHOT'],
+  ['furis-incarnon-genesis', 'stormburst', 'WEAPON_BASE_MULTISHOT'],
+];
+
+type Genesis = { evolutions: Record<string, Record<string, { stats?: Stat[] }>> };
+
+describe('Incarnon perks that add units (#189)', () => {
+  it.each(NO_BASE_PERKS)('%s %s uses %s', (genesis, perk, token) => {
+    const tiers = (evolutions as unknown as Record<string, Genesis>)[genesis].evolutions;
+    const stats = Object.values(tiers).flatMap((tier) => tier[perk]?.stats ?? []);
+    const units = stats.filter((s) => /Critical Damage Multiplier|Multishot/.test(s.label ?? ''));
+    expect(units.map((s) => s.upgrade_type)).toEqual([token]);
+  });
+
+  it('Bronco + Rain of Lead: +2 multishot on the base, not +2 %', () => {
+    const node = (perks: Record<number, string>) =>
+      consume(onfoot({ secondary: { uniqueName: BRONCO, rank: 30, evolutionPerks: perks } }, []))
+        .weapon(BRONCO).node('WEAPON_ADD_MULTISHOT');
+    const without = node({});
+    const withPerk = node({ 4: 'rain_of_lead' });
+    expect(withPerk.base_flat).toBeCloseTo(2, 5);
+    expect(withPerk.final).toBeCloseTo(without.final + 2, 5);
   });
 });
