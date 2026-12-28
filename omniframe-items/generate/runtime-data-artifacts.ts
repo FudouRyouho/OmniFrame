@@ -451,7 +451,7 @@ function mapAttacks(
   return attacks
 }
 
-// `type` names the weapon type inside its `kind`. DE only says `Melee` (or a wrong `Rifle`) for a
+// `type` names the weapon type inside its `kind`. The parser inherited from warframe-items only says `Melee` (or a wrong `Rifle`) for a
 // melee, so the wiki class replaces it there. A melee the wiki does not list keeps the source value.
 function resolveType(raw: SourceItem, kind: string): string | null {
   const wikiClass = (raw as { weaponClass?: string }).weaponClass
