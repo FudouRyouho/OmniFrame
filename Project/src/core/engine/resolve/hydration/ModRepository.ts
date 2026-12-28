@@ -93,6 +93,23 @@ export class ModRepository {
             // (NO un nombre genérico compartido, a diferencia de `melee_combo_count`/CO): cada
             // Galvanized es un buff independiente con su propio contador — dos equipados a la vez
             // (slots distintos) no deben colisionar en el mismo `context.variables`.
+            // Condition Overload keeps its family: here `base_value` is already per stack, and the cap
+            // only says how many the static mode counts.
+            if (stat.max_stacks && entry.op === 'CONDITION_OVERLOAD') {
+              modifiers.push(makeModifier(
+                {
+                  id: `override:${unique_name}:${entry.attr}`,
+                  target_entity: target_id,
+                  target_channel: entry.target_channel,
+                  target_attribute: entry.attr,
+                },
+                entry.op,
+                value,
+                { ...entry.co_factors!, own_stacks: { stacks_var: `stack_decay:${unique_name}`, cap: stat.max_stacks } },
+              ));
+              return;
+            }
+
             if (stat.max_stacks) {
               modifiers.push({
                 id: `override:${unique_name}:${entry.attr}`,

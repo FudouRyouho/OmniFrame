@@ -369,6 +369,8 @@ export interface CoFactors {
   // Se resuelven en modo estático (declaradas) o dinámico (emergentes del EntityState).
   stacks_var: string;        // activeStacks (dimensión temporal del buff)
   status_count_var: string;  // N tipos de status en el target
+  /** Sources with their own cap (Galvanized): their counter, and what the static mode fills it with. */
+  own_stacks?: { stacks_var: string; cap: number };
 }
 
 export interface MeleeComboFactors {
@@ -393,6 +395,8 @@ export interface SniperComboFactors {
 }
 
 export interface StackDecayFactors {
+  /** The stacks add to the base value (Incarnon perks), not to the percentage of mods. */
+  to_base?: boolean;
   // Familia STACK_DECAY_BUFF (arch-decisions §11). Shape MIXTO, mismo patrón que SniperComboFactors:
   //  - `stacks_var` = NOMBRE de variable de contexto (C1-declarado, mismo escalón que activeStacks de CO).
   //  - `cap`        = VALOR literal por-mod/arcano (`max_stacks` del override), bakeado en hidratación.

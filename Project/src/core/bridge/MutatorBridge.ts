@@ -175,9 +175,9 @@ export class MutatorBridge {
   private fillStaticStacks(modifiers: Modifier[], declared: Record<string, number>): Record<string, number> {
     const variables: Record<string, number> = Object.create(declared);
     for (const mod of modifiers) {
-      if (mod.operation !== 'STACK_DECAY_BUFF') continue;
-      const { stacks_var, cap } = mod.stack_decay_factors;
-      if (declared[stacks_var] === undefined) variables[stacks_var] = cap;
+      const stacking = mod.operation === 'STACK_DECAY_BUFF' ? mod.stack_decay_factors
+        : mod.operation === 'CONDITION_OVERLOAD' ? mod.co_factors.own_stacks : undefined;
+      if (stacking && declared[stacking.stacks_var] === undefined) variables[stacking.stacks_var] = stacking.cap;
     }
     return variables;
   }

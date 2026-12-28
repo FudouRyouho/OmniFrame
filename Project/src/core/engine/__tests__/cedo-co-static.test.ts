@@ -70,7 +70,7 @@ describe('Cedo — static GunCO: possible statuses', () => {
   it('counts the statuses of the weapon when nobody declares them', () => {
     const n = possible();
     expect(n).toBeGreaterThan(0);
-    expect(staticSinVars().node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165 + 40 * n, 0);
+    expect(staticSinVars().node('WEAPON_ADD_DAMAGE').mods_add_pct).toBeCloseTo(165 + 40 * 2 * n, 0); // Savvy at its two stacks
   });
 
   it('keeps the declared count over the derived one', () => {

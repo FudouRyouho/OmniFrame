@@ -1419,6 +1419,7 @@
             },
             {
               "label": "On 50 Energy Spent: Increase Base Damage by +|val1| for 10s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": {
                 "base": 10,
                 "prime": 9
@@ -1718,6 +1719,7 @@
             },
             {
               "label": "On Primary Kill: +|val1| Initial Combo. Stacks up to 100x.",
+              "max_stacks": 100,
               "base_value": 1,
               "upgrade_type": "WEAPON_BASE_COMBO_INITIAL",
               "condition": "on_primary_weapon_kill"
@@ -1909,12 +1911,14 @@
           "stats": [
             {
               "label": "On Hit: +|val1|% Accuracy for 6s. Stacks up to 10x.",
+              "max_stacks": 10,
               "base_value": 6,
               "upgrade_type": "WEAPON_ADD_ACCURACY",
               "condition": "on_hit"
             },
             {
               "label": "On Hit: -|val1|% Weapon Recoil for 6s. Stacks up to 10x.",
+              "max_stacks": 10,
               "base_value": 6,
               "upgrade_type": "WEAPON_ADD_RECOIL",
               "condition": "on_hit"
@@ -2041,6 +2045,7 @@
             },
             {
               "label": "On Status Effect: +|val1|% Fire Rate for 5s. Stacks up to 6x.",
+              "max_stacks": 6,
               "base_value": 5,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "on_status_effect"
@@ -2354,12 +2359,14 @@
             },
             {
               "label": "With Hate and Despair Equipped: Hits increase Base Damage by +|val1|. Stacks up to 5x.",
+              "max_stacks": 5,
               "base_value": 10,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "while_hate_and_despair_equipped"
             },
             {
               "label": "With Hate and Despair Equipped: Hits increase Fire Rate by +|val1|%. Stacks up to 5x.",
+              "max_stacks": 5,
               "base_value": 10,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "while_hate_and_despair_equipped"
@@ -2672,6 +2679,7 @@
             },
             {
               "label": "On Ability Cast: +|val1|% Multishot. Stacks up to 20x.",
+              "max_stacks": 20,
               "base_value": 5,
               "upgrade_type": "WEAPON_ADD_MULTISHOT",
               "condition": "on_ability_cast"
@@ -3054,6 +3062,7 @@
             },
             {
               "label": "+|val1|% Attack Speed per enemy within 6m. Stacks up to 5x.",
+              "max_stacks": 5,
               "base_value": 10,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "while_enemies_within_6m"
@@ -3211,6 +3220,7 @@
             },
             {
               "label": "On hitting enemies affected by <DT_ELECTRICITY> Status: +|val1| Multishot for 2s. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 0.4,
               "upgrade_type": "WEAPON_BASE_MULTISHOT",
               "condition": "while_target_affected_by_electricity"
@@ -3269,6 +3279,7 @@
           "stats": [
             {
               "label": "On Headshot: +|val1|% Fire Rate for 2s. Stacks up to 10x.",
+              "max_stacks": 10,
               "base_value": 5,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "on_headshot"
@@ -3367,6 +3378,7 @@
             },
             {
               "label": "On 50 Energy Spent: Increase Base Damage by +|val1| for 10s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": 5,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "on_50_energy_spent"
@@ -3588,6 +3600,7 @@
           "stats": [
             {
               "label": "On Reload From Empty: Increase Base Magazine Capacity by +|val1|. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 15,
               "upgrade_type": "WEAPON_BASE_MAGAZINE_MAX",
               "condition": "on_reload_from_empty"
@@ -4166,6 +4179,7 @@
           "stats": [
             {
               "label": "On Fire: +|val1|% Fire Rate for 0.5s. Stacks up to 5x.",
+              "max_stacks": 5,
               "base_value": 20,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "on_firing"
@@ -4266,6 +4280,7 @@
           "stats": [
             {
               "label": "On Headshot: +|val1|% Reload Speed for 12s. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 30,
               "upgrade_type": "WEAPON_ADD_RELOAD_SPEED",
               "condition": "on_headshot"
@@ -4658,6 +4673,7 @@
             },
             {
               "label": "On <DT_PUNCTURE> Status Effect: +|val1|% Multishot for 8s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": 25,
               "upgrade_type": "WEAPON_ADD_MULTISHOT",
               "condition": "while_target_affected_by_puncture"
@@ -4868,12 +4884,14 @@
           "stats": [
             {
               "label": "On Headshot: -|val1|% Weapon Recoil for 4s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": -20,
               "upgrade_type": "WEAPON_ADD_RECOIL",
               "condition": "on_headshot"
             },
             {
               "label": "On Headshot: +|val1|% Accuracy for 4s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": 20,
               "upgrade_type": "WEAPON_ADD_ACCURACY",
               "condition": "on_headshot"
@@ -6032,6 +6050,7 @@
           "stats": [
             {
               "label": "On Hit: Increase Base Damage by +|val1| for 3s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": 15,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "on_hit",
@@ -6514,6 +6533,7 @@
           "stats": [
             {
               "label": "On Kill: +|val1|% Attack Speed for 15s. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 15,
               "upgrade_type": "WEAPON_ADD_FIRE_RATE",
               "condition": "on_kill",
@@ -6783,6 +6803,7 @@
           "stats": [
             {
               "label": "On Killing Enemy With 3+ <DT_COLD> Stacks: +|val1| Initial Combo for 10s. Stacks up to 4x.",
+              "max_stacks": 4,
               "base_value": 15,
               "upgrade_type": "WEAPON_BASE_COMBO_INITIAL",
               "condition": "on_killing_enemies_with_3_cold_stacks",
@@ -7297,6 +7318,7 @@
           "stats": [
             {
               "label": "On Reload From Empty: Increase Base Damage by +|val1|. Stacks up to 2x.",
+              "max_stacks": 2,
               "base_value": 6,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "on_reload_from_empty",
@@ -7597,6 +7619,7 @@
             },
             {
               "label": "On Consecutive Weakpoint Hits: Increase Base Damage by +|val1|. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 5,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "on_consecutive_weakpoint_hits",
@@ -7784,6 +7807,7 @@
           "stats": [
             {
               "label": "On Weapon Status Effect: +|val1| Range for 8s. Stacks 20x.",
+              "max_stacks": 20,
               "base_value": 0.1,
               "upgrade_type": "WEAPON_ADD_RANGE",
               "condition": "on_status_effect",
@@ -8363,6 +8387,7 @@
             },
             {
               "label": "On Burst Headshots: Increase Base Damage by +|val1|. Stacks up to 3x.",
+              "max_stacks": 3,
               "base_value": 20,
               "upgrade_type": "WEAPON_BASE_DAMAGE",
               "condition": "on_burst_headshots",
@@ -8389,6 +8414,7 @@
             },
             {
               "label": "On Reload From Empty: Increase Base Critical Damage Multiplier by +|val1|x. Stacks up to 2x.",
+              "max_stacks": 2,
               "base_value": 1,
               "upgrade_type": "WEAPON_BASE_CRIT_MULT",
               "condition": "on_reload_from_empty",
