@@ -84,6 +84,8 @@ export interface SimulationEntity {
   /** Qué hace nacer cada golpe de esta arma. Ausente = nada (`hit-rules.ts`). */
   hit_rules?: HitRule[];
   innate_dna?: MutatedDNA;
+  /** Melee without a stance: damage per impact of its class's first neutral hit. */
+  stanceless_multiplier?: number;
   /**
    * Enriquecimiento C1→C2 para el escalado de DoT (`simulation-architecture §2.0.1`;
    * `references/wiki/mechanics/status-effects.md §Procs de tipo DoT` + `ingame-tests/dot-scaling.md`).
@@ -91,8 +93,6 @@ export interface SimulationEntity {
    * base-damage-mods**; y el `own_element` sale de los mods del propio elemento. Ambos se pierden al
    * componer (`DamageCombiner` los descarta) — C1 los preserva acá para que C2 no los reconstruya.
    */
-  /** Melee without a stance: damage per impact of its class's first neutral hit. */
-  stanceless_multiplier?: number;
   dot_scaling?: {
     /** Σ del daño innato (pre-combine, pre-Serration). × serrationMult = `modded_base` del DoT. */
     innateBaseTotal: number;
