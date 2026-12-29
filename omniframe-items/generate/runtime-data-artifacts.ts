@@ -582,6 +582,7 @@ function mapWeapon(
     base.stats.follow_through = raw.followThrough ?? undefined
     base.stats.blocking_angle = raw.blockingAngle ?? undefined
     base.stats.stanceless_multiplier = (raw as { stancelessMultiplier?: number }).stancelessMultiplier
+    base.stats.heavy_attack_damage = (raw as { heavyAttackDamage?: number }).heavyAttackDamage
   }
 
   return base

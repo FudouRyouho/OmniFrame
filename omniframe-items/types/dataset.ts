@@ -111,6 +111,8 @@ export interface CombatStats {
   blocking_angle?: number;
   /** Melee only: damage per impact of the first neutral hit without a stance, set by its weapon class. */
   stanceless_multiplier?: number;
+  /** Melee only: total damage of the first heavy attack, before combo. */
+  heavy_attack_damage?: number;
   
   attacks?: WeaponAttack[];
 }
