@@ -27,7 +27,7 @@ const conditionText = (condition: BuildInstance["condition"]) => condition && [c
 export function instanceRows(instances: readonly BuildInstance[], nameOf: (cause: string) => string): InstanceRow[] {
   const rowOf = (instance: BuildInstance, parent?: InstanceRow): InstanceRow => {
     const parts = (Object.entries(instance.damage ?? {}) as [DamageKey, number][]).filter(([, value]) => value > 0);
-    const name = instance.kind === "hit" ? "Hit"
+    const name = instance.kind === "hit" ? instance.attack ?? "Hit"
       : instance.kind === "tick" ? `${title(instance.cause!.split(":")[1])} Status`
       : nameOf(instance.cause!);
     const condition = conditionText(instance.condition) ?? parent?.condition;
