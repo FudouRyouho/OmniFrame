@@ -22,7 +22,7 @@ const UpgradeFooter = () => {
   const arcanes = indexes(bearer?.arcanes);
 
   const equipped = useEquippedItems();
-  // Only the adversary weapons (Kuva, Tenet, Coda) have an action that changes the build.
+  // Sólo las armas adversarias (Kuva, Tenet, Coda) tienen una acción que cambia la build.
   const weaponSlot = channel && channel !== "warframe" && channel !== "companion" ? channel : undefined;
   const hasValence = !!weaponSlot && /\b(Kuva|Tenet|Coda)\b/.test(equipped[weaponSlot]?.name ?? "");
   const [actionsOpen, setActionsOpen] = useState(false);
