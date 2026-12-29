@@ -1,5 +1,5 @@
 /**
- * Mods with a plain stat that had no override entry (#219): mounting one must move its attribute.
+ * Mods con una stat simple que no tenían entrada en el override (#219): montarlos mueve su atributo.
  */
 import { describe, it, expect } from 'vitest';
 import { loadEngineData } from '../bootstrap/engine-data';
@@ -14,7 +14,7 @@ const RHINO = '/Lotus/Powersuits/Rhino/Rhino';
 const BRATON = '/Lotus/Weapons/Tenno/Rifle/Rifle';
 const NUKOR = '/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor';
 
-/** The final value of an attribute, bare and with the mod at the given rank. */
+/** El valor final de un atributo, sin mod o con el mod al rango dado. */
 const read = (bearer: string, token: string, mod?: { uniqueName: string; level: number }) => {
   const intent = { uniqueName: bearer, rank: 30, ...(mod ? { mods: { 0: mod } } : {}) };
   const slot = bearer === RHINO ? 'warframe' : bearer === NUKOR ? 'secondary' : 'primary';
