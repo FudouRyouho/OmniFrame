@@ -5,7 +5,7 @@
  * y el aporte, de simular la misma escena sin la pieza. Un bono nuevo aparece solo.
  */
 import type { Scene, SlotMap } from '@shared/types/scene';
-import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot } from '@shared/types/scene-compose';
+import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot } from '@shared/types/scene-compose';
 import type { AttributeId, EntityId, NodeBucket, SimulationContext, SimulationEntity, TraceStep } from '../contracts';
 import { GLOBAL_DAMAGE_POOLS, isWeaponDamageToken } from '../contracts/damage-logic';
 import { originId, type OriginKind } from '../contracts/origin';
@@ -163,14 +163,14 @@ const MELEE_ATTACKS = {
 
 /** Las instancias de esos ataques: la misma escena resuelta con cada perfil activo. */
 function meleeAttacks(scene: Scene, weapon: SimulationEntity, context: Partial<SimulationContext>): BuildInstance[] {
-  const slot = weapon.channel as LoadoutSlot;
+  const slot = weapon.channel as LoadoutWeaponSlot;
   const bearer = bearerAt(scene, slot);
   if (weapon.kind !== 'melee' || !bearer) return [];
   const profiles = ItemRepository.getDNA(weapon.unique_name)?.profiles ?? {};
 
   return Object.entries(MELEE_ATTACKS).flatMap(([profile, attack]) => {
     if (!profiles[profile]) return [];
-    const target = writeLoadoutBearer(scene, slot, { ...bearer, activeProfile: profile } as never);
+    const target = writeLoadoutBearer(scene, slot, { ...bearer, activeProfile: profile });
     const resolved = consume(target, context).snapshot().find(({ id }) => id === weapon.id)!;
     // El multiplicador sin stance es del golpe normal.
     return listInstances([{ ...resolved, stanceless_multiplier: undefined }]).map((instance) => ({

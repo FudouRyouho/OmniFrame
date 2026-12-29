@@ -9,7 +9,7 @@ import type { ConditionInput } from '@shared/types/condition';
 export interface BuildInstance {
   id: string;
   kind: 'hit' | 'derived' | 'tick' | 'ability';
-  /** Which attack of the weapon it belongs to. Absent = the normal one. */
+  /** A qué ataque del arma pertenece. Ausente = el normal. */
   attack?: string;
   /** Coordinate of the participant that deals it. */
   source: string;
