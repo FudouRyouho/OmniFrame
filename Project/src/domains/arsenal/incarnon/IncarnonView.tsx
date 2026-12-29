@@ -10,7 +10,7 @@ import { SLOT_TO_ENSEMBLE_CHANNEL } from "@shared/slot-channel";
 import StatTable from "@shared/components/items/specs/StatTable";
 import CustomPopover from "@shared/components/CustomPopover";
 import { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { toStatEntries } from "@lib/format/stat-entry";
+import { toArsenalEntries } from "@lib/format/stat-entry";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
@@ -29,7 +29,7 @@ const CONDITIONAL_HINT = "Condicional: su bono no se suma en el arsenal";
 /** Las stats del arma en una de sus formas, con los perks que se le pasen. */
 const statsIn = (scene: Scene, channel: LoadoutWeaponSlot, weapon: WeaponIntent) => {
   const { entities } = resolveScene(writeLoadoutBearer(scene, channel, weapon));
-  return toStatEntries(entities.find((entity) => entity.channel === channel)?.stats ?? []);
+  return toArsenalEntries(entities.find((entity) => entity.channel === channel)?.stats ?? []);
 };
 
 interface IncarnonBoardProps {

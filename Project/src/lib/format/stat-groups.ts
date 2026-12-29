@@ -1,4 +1,4 @@
-import type { StatEntry } from "./stat-entry";
+import { TOTAL_DAMAGE_KEY, type StatEntry } from "./stat-entry";
 import { getPresentationMeta } from "./stat-presentation";
 
 export interface StatGroup {
@@ -8,6 +8,7 @@ export interface StatGroup {
 
 const titleOf = ({ key }: StatEntry): StatGroup["title"] => {
   if (key.startsWith("AVATAR_ADD_ABILITY_")) return "Ability";
+  if (key === TOTAL_DAMAGE_KEY) return "Damage";
   const { category } = getPresentationMeta(key);
   return key.startsWith("WEAPON_") && (category === "primary" || category === "elemental") ? "Damage" : undefined;
 };
