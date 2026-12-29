@@ -18540,5 +18540,608 @@
         ]
       }
     ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod": {
+    "name": "Caustic Barillet",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Ammo Maximum",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_AMMO_MAX"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod": {
+    "name": "Caustic Bloodlust",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Attack Speed",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10
+            ],
+            "upgrade_type": "MELEE_ADD_ATTACK_SPEED"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod": {
+    "name": "Caustic Fortuity",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Critical Chance",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod": {
+    "name": "Caustic Induction",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Fire Rate",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_FIRE_RATE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod": {
+    "name": "Caustic Ruinate",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Critical Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod": {
+    "name": "Caustic Severity",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod": {
+    "name": "Caustic Span",
+    "stats": [
+      {
+        "label": "+|val1|% Corrosive",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_CORROSIVE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1| Range",
+        "values": [
+          {
+            "base_value": [
+              0.3,
+              0.5,
+              0.8,
+              1
+            ],
+            "upgrade_type": "WEAPON_ADD_RANGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod": {
+    "name": "Crack Shot",
+    "stats": [
+      {
+        "label": "+|val1|% Cold",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_COLD_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod": {
+    "name": "Focus Fire",
+    "stats": [
+      {
+        "label": "+|val1|% Electricity",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_ELECTRICITY_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/DualStat/MagneticClipRifleMod": {
+    "name": "Magnetic Capacity",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Magazine Capacity",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGAZINE_MAX"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowMagneticEventMeleeMod": {
+    "name": "Magnetic Claws",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Duration",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_DURATION"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/MagneticAttackSpeedMeleeMod": {
+    "name": "Magnetic Rush",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Attack Speed",
+        "values": [
+          {
+            "base_value": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "upgrade_type": "MELEE_ADD_ATTACK_SPEED"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/DualStat/MagneticFireRateShotgunMod": {
+    "name": "Magnetic Strafe",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Fire Rate",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_FIRE_RATE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventMagneticCritDamageMeleeMod": {
+    "name": "Magnetized Core",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Critical Damage",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventMagneticFireRateRifleMod": {
+    "name": "Magnetized Cycle",
+    "stats": [
+      {
+        "label": "+|val1|% Magnetic",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Fire Rate",
+        "values": [
+          {
+            "base_value": [
+              7.5,
+              15,
+              22.5,
+              30
+            ],
+            "upgrade_type": "WEAPON_ADD_FIRE_RATE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod": {
+    "name": "Overkill",
+    "stats": [
+      {
+        "label": "+|val1|% Toxin",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_TOXIN_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponFireDamageModExpert": {
+    "name": "Primed Combustion Rounds",
+    "stats": [
+      {
+        "label": "+|val1|% Heat",
+        "values": [
+          {
+            "base_value": [
+              17,
+              34,
+              51,
+              68,
+              85,
+              102,
+              119,
+              136,
+              153,
+              170,
+              187
+            ],
+            "upgrade_type": "WEAPON_ADD_HEAT_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert": {
+    "name": "Primed Electrified Barrel",
+    "stats": [
+      {
+        "label": "+|val1|% Electricity",
+        "values": [
+          {
+            "base_value": [
+              17,
+              34,
+              51,
+              68,
+              85,
+              102,
+              119,
+              136,
+              153,
+              170,
+              187
+            ],
+            "upgrade_type": "WEAPON_ADD_ELECTRICITY_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponFreezeDamageModExpert": {
+    "name": "Primed Polar Magazine",
+    "stats": [
+      {
+        "label": "+|val1|% Cold",
+        "values": [
+          {
+            "base_value": [
+              17,
+              34,
+              51,
+              68,
+              85,
+              102,
+              119,
+              136,
+              153,
+              170,
+              187
+            ],
+            "upgrade_type": "WEAPON_ADD_COLD_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowRadiationEventMeleeMod": {
+    "name": "Radon Claws",
+    "stats": [
+      {
+        "label": "+|val1|% Radiation",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "WEAPON_ADD_RADIATION_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Critical Damage",
+        "values": [
+          {
+            "base_value": [
+              20,
+              40,
+              60,
+              80
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+          }
+        ]
+      }
+    ]
   }
 }
