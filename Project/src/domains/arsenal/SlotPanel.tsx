@@ -5,7 +5,7 @@ import { toOverrideAbilityId } from "@shared/data/ability-id";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
-import { toStatEntries } from "@lib/format/stat-entry";
+import { toArsenalEntries } from "@lib/format/stat-entry";
 import { FormattedText } from "@lib/presentation/FormattedText";
 import StatTable from "@shared/components/items/specs/StatTable";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -53,7 +53,7 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
           <AbilityBar warframe={item} resolve={abilityValues} active={activeSlots(item)} onToggle={(index) => toggle(item, index)} />
         )}
         {weapon && <EvolutionRing weapon={weapon} onSelect={() => void navigate(`/arsenal/incarnon/${slot.id}`)} />}
-        {entity && <StatTable stats={toStatEntries(entity.stats)} />}
+        {entity && <StatTable stats={toArsenalEntries(entity.stats)} />}
       </div>
     </aside>
   );

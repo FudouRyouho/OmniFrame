@@ -1,5 +1,5 @@
 /**
- * Mods that add a damage type on their own, plus a second stat (#219).
+ * Mods que suman un tipo de daño propio, más una segunda stat (#219).
  */
 import { describe, it, expect } from 'vitest';
 import { loadEngineData } from '../bootstrap/engine-data';
@@ -19,14 +19,14 @@ const attributes = (uniqueName: string, mod: string, level: number, extra: Parti
     .snapshot().find((e) => e.unique_name === uniqueName)!.attributes;
 
 describe('Direct damage mods', () => {
-  // Arsenal reading (2026-12-28): Magnetic 39.6 becomes 109.5 and Fire Rate 2.5 becomes 3.5.
+  // Lectura del arsenal (2026-12-28): Magnetic pasa de 39,6 a 109,5 y Fire Rate de 2,5 a 3,5.
   it('Magnetic Strafe on a Kuva Sobek matches the arsenal', () => {
     const got = attributes(SOBEK, 'Shotgun/DualStat/MagneticFireRateShotgunMod', 3, { valence: { element: 'magnetic', percent: 51.4 } });
     expect(Math.abs(got.WEAPON_ADD_MAGNETIC_DAMAGE.final - 109.5)).toBeLessThan(0.6);
     expect(got.WEAPON_ADD_FIRE_RATE.final).toBeCloseTo(3.5, 1);
   });
 
-  // Each one mounted at max rank on the same weapon: the share of the base damage its card says.
+  // Cada uno a rango máximo en la misma arma: la parte del daño base que dice su carta.
   it.each([
     ['Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod', 3, 'CORROSIVE', 60],
     ['Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod', 3, 'CORROSIVE', 60],
@@ -48,9 +48,9 @@ describe('Direct damage mods', () => {
     ['Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert', 10, 'ELECTRICITY', 187],
     ['Archwing/Rifle/Expert/ArchwingWeaponFreezeDamageModExpert', 10, 'COLD', 187],
   ])('%s', (mod, level, type, percent) => {
-    // Kuva Nukor: 21 innate Radiation.
+    // Kuva Nukor: 21 de Radiation innata.
     const innate = type === 'RADIATION' ? 21 : 0;
-    // Caustic Severity also adds 40% Melee Damage, which scales the element it brings.
+    // Caustic Severity suma además 40% de Melee Damage, que escala el elemento que trae.
     const damage = mod.includes('CorrosiveMeleeDamage') ? 1.4 : 1;
     expect(attributes(NUKOR, mod, level)[`WEAPON_ADD_${type}_DAMAGE`]?.final).toBeCloseTo(innate + (21 * damage * percent) / 100, 1);
   });

@@ -12,7 +12,7 @@ import SearchField from "@shared/components/controls/SearchField";
 import Select from "@shared/components/controls/Select";
 import FilterGroup from "@shared/components/filters/FilterGroup";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { toStatEntries } from "@lib/format/stat-entry";
+import { toArsenalEntries } from "@lib/format/stat-entry";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
@@ -125,7 +125,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const targetFor = (item: BaseItem) => slotFor(slots, item, selected, (slot) => !mountedIn(slot));
 
   const statsOf = (source: typeof entities) =>
-    toStatEntries(source.find((entity) => entity.channel === channel)?.stats ?? []);
+    toArsenalEntries(source.find((entity) => entity.channel === channel)?.stats ?? []);
   const preview = useMemo(() => {
     const target = pointed && slotFor(slots, pointed, selected, (slot) => slot.kind === "mod"
       ? !bearer.mods?.[slot.index]

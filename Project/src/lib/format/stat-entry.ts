@@ -83,3 +83,23 @@ export function toStatEntries(stats: StatViewModel[]): StatEntry[] {
     };
   });
 }
+
+/** La fila que cierra el grupo de daño en el arsenal. */
+export const TOTAL_DAMAGE_KEY = "WEAPON_TOTAL_DAMAGE";
+
+/**
+ * Las filas de la columna de stats del arsenal. Como en el juego, un arma no muestra su daño base:
+ * cierra con el total, la suma de los tipos por proyectil multiplicada por el multishot.
+ */
+export function toArsenalEntries(stats: StatViewModel[]): StatEntry[] {
+  const perType = stats.filter(({ id }) => damageTypeOf(id));
+  const isWeapon = perType.length > 0 && stats.some(({ id }) => id === "WEAPON_ADD_DAMAGE");
+  if (!isWeapon) return toStatEntries(stats);
+
+  const shots = stats.find(({ id }) => id === "WEAPON_ADD_MULTISHOT")?.value ?? 1;
+  const total = perType.reduce((sum, { value }) => sum + value, 0) * shots;
+  return [
+    ...toStatEntries(stats.filter(({ id }) => id !== "WEAPON_ADD_DAMAGE")),
+    { key: TOTAL_DAMAGE_KEY, label: "TOTAL", value: formatStatValue(total, "") },
+  ];
+}

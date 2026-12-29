@@ -6,7 +6,7 @@ import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/Unavailable
 import { useMenu } from "@providers/Menu/menu-context";
 import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
 
-/** The elements an adversary weapon can carry. */
+/** Los elementos que puede traer un arma adversaria. */
 const ELEMENTS: DamageType[] = ["impact", "heat", "cold", "electricity", "toxin", "magnetic", "radiation"];
 const MIN_PERCENT = 25;
 const MAX_PERCENT = 60;
@@ -17,7 +17,7 @@ interface ActionsDialogProps {
   onClose: () => void;
 }
 
-/** The Actions of the game over the dimmed screen. The stats column stays in sight. */
+/** El Actions del juego sobre la pantalla atenuada. La columna de stats queda a la vista. */
 const ActionsDialog = ({ slot, onClose }: ActionsDialogProps) => {
   const { registerDialog, unregisterDialog } = useMenu();
   const { setValence } = useEnsembleActions();

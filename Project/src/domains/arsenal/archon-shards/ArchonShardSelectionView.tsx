@@ -15,7 +15,7 @@ import { bearerAt } from "@shared/types/scene-compose";
 import StatTable from "@shared/components/items/specs/StatTable";
 import CustomPopover from "@shared/components/CustomPopover";
 import UnavailableHint, { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
-import { toStatEntries } from "@lib/format/stat-entry";
+import { toArsenalEntries } from "@lib/format/stat-entry";
 import { archonShardImageUrl } from "@lib/image-url";
 import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import SocketFrame from "./SocketFrame";
@@ -149,7 +149,7 @@ export default function ArchonShardSelectionView() {
 
       <div className="wf-shardview__stats">
         {frame && isWarframe(frame) && <AbilityBar warframe={frame} resolve={abilityValues} />}
-        {entity && <StatTable stats={toStatEntries(entity.stats)} />}
+        {entity && <StatTable stats={toArsenalEntries(entity.stats)} />}
       </div>
       <p className="wf-shardview__say" role="status">{message}</p>
     </div>
