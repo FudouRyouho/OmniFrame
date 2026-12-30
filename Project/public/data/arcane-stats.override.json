@@ -3303,7 +3303,7 @@
         ],
         "condition": "on_headshot_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 3
       },
@@ -3398,7 +3398,7 @@
         ],
         "condition": "on_melee_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 6
       },
@@ -3512,7 +3512,7 @@
         ],
         "condition": "on_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 12
       },
@@ -3743,7 +3743,7 @@
         ],
         "condition": "on_precision_headshot_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 3
       },
@@ -3812,7 +3812,7 @@
         ],
         "condition": "on_melee_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 6
       },
@@ -4009,7 +4009,7 @@
         ],
         "condition": "on_kill",
         "notes": [
-          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Assumed additive with base damage mods, pending measurement."
+          "engine:note — values[0]: damage per stack by rank; values[1]: total at max stacks (#225). Additive with base damage mods (confirmed by the user)."
         ],
         "max_stacks": 12
       },

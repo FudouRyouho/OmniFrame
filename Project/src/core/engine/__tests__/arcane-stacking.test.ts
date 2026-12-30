@@ -2,7 +2,7 @@
  * Arcanos de los acólitos: Deadhead, Merciless y Dexterity (#225).
  *
  * A rango 5 los seis llegan a +360 % de daño con los stacks al tope, sumado con los mods de daño base
- * (supuesto pendiente de medir). La segunda línea de cada uno sólo aparece a rango 5.
+ * (confirmado por el usuario). La segunda línea de cada uno sólo aparece a rango 5.
  */
 import { loadEngineData } from '../bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
@@ -72,12 +72,14 @@ describe('Segunda línea de los arcanos de acólito: sólo a rango 5', () => {
   it.each([
     ['primary', 'PrimaryDamageOnKill', 'WEAPON_ADD_RELOAD_SPEED', 30],
     ['secondary', 'SecondaryDamageOnKill', 'WEAPON_ADD_RELOAD_SPEED', 30],
+    ['primary', 'PrimaryDamageOnNoMelee', 'WEAPON_ADD_RECOIL', -50],
+    ['secondary', 'SecondaryDamageOnNoMelee', 'WEAPON_ADD_RECOIL', -50],
   ] as const)('%s %s on %s', (slot, suffix, node, value) => {
     expect(added(slot, suffix, 4, node, { flags: {} })).toBeCloseTo(0, 5);
     expect(added(slot, suffix, 5, node, { flags: {} })).toBeCloseTo(value, 5);
   });
 
-  // Headshot, recoil y combo duration todavía no tienen nodo en el arma: sólo se puede comprobar el dato.
+  // Headshot y combo duration todavía no tienen nodo en el arma: sólo se puede comprobar el dato.
   it.each(ARCANES)('%s declara su segunda línea sólo a rango 5', (_name, _slot, suffix) => {
     const [, ...extra] = (arcaneStats as unknown as Record<string, ArcaneEntry>)[BASE + suffix].stats;
     for (const stat of extra) {
