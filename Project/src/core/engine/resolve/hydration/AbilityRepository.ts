@@ -352,6 +352,10 @@ export class AbilityRepository {
       ? calculateGyreCrit({ passiveBaseCritPct: 10, cathodeGraceCritPct: 0, hasCathodeGrace: false })
       : null;
 
+    // Ability Damage (shards, #228) multiplica a Strength y es del lanzador, no del peer. No aplica a
+    // armas exaltadas, que el motor todavía no distingue (`OQ-ENGINE-11`).
+    const abilityDamageFactor = globalDamageBucketFactor(caster?.attributes['AVATAR_ADD_ABILITY_DAMAGE']);
+
     const emissions: AbilityEmission[] = [];
 
     for (const group of entry.groups) {
@@ -383,7 +387,7 @@ export class AbilityRepository {
         // por declaración de la carta, no por falta de información. El factor de pool (Roar) sí alcanza
         // a los dos casos por igual — es un bono incondicional sobre "cualquier daño que el portador
         // haga", no un escalado del propio dato de la habilidad.
-        const value = (stat.upgrade_by ? base * strength : base) * poolFactor;
+        const value = (stat.upgrade_by ? base * strength : base) * poolFactor * abilityDamageFactor;
 
         // ─── STATUS: 100% SALVO QUE SE DIGA LO CONTRARIO ─────────────────────────────────────────
         //

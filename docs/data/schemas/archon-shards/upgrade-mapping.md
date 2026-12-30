@@ -4,7 +4,7 @@ Rol: "Mapeo de upgrade_type por stat de Archon Shard — catálogo de tokens D-6
 Impacto_ID: "data-archon-mapping"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-25"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # Archon Shards — Mapeo upgrade_type
@@ -27,11 +27,11 @@ Entry point operativo: `docs/data/status.md`.
 | Crimson | `crimson-melee-critical-damage` | `WEAPON_MELEE_ADD_CRIT_MULT` | ADD |
 | Crimson | `crimson-primary-status-chance` | `WEAPON_PRIMARY_ADD_STATUS_CHANCE` | ADD |
 | Crimson | `crimson-secondary-critical-chance` | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | ADD |
-| Topaz | `topaz-secondary-crit-on-heat-kill` | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | ADD | `on_heat_status_kill` |
-| Topaz | `topaz-radiation-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `null` — condition token pendiente |
-| Violet | `violet-electricity-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `null` — condition token pendiente |
+| Topaz | `topaz-secondary-crit-on-heat-kill` | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | ADD | `on_heat_status_kill` · por stack, `max_stacks` 50 |
+| Topaz | `topaz-radiation-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_radiation` |
+| Violet | `violet-electricity-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_electricity` |
 | Violet | `violet-melee-critical-damage-on-energy` | `WEAPON_MELEE_ADD_CRIT_MULT` | ADD | `with_energy_max_over_500` |
-| Emerald | `emerald-ability-damage-on-corrosive` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `null` — condition token pendiente |
+| Emerald | `emerald-ability-damage-on-corrosive` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_corrosive` |
 | Emerald | `emerald-toxin-status-damage` | `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | ADD | — |
 | Amber | `amber-health-orb-effectiveness` | `AVATAR_ADD_HEALTH_ORB_EFFICIENCY` | ADD |
 | Amber | `amber-energy-orb-effectiveness` | `AVATAR_ADD_ENERGY_ORB_EFFICIENCY` | ADD |

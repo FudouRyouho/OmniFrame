@@ -141,7 +141,8 @@
         "label": "+|val1|% Secondary Critical Chance on Heat-status kill",
         "value": [1, 1.5],
         "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_CHANCE",
-        "condition": "on_heat_status_kill"
+        "condition": "on_heat_status_kill",
+        "max_stacks": 50
       }
     ]
   },
