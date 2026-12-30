@@ -30,6 +30,15 @@ const ownNodes = (scene: Scene): string =>
 const allNodes = (scene: Scene): string =>
   serialize(consume(scene, EVERYTHING_ACTIVE, { assumeThresholds: true }).snapshot());
 
+/** Los nodos que lo montado cambia, con todo activo. */
+export function changedAttributes(base: Scene, mounted: Scene): Set<string> {
+  const snapshot = (scene: Scene) => consume(scene, EVERYTHING_ACTIVE, { assumeThresholds: true }).snapshot();
+  const before = new Map(snapshot(base).map(({ id, attributes }) => [id, attributes]));
+  return new Set(snapshot(mounted).flatMap(({ id, attributes }) => Object.entries(attributes)
+    .filter(([attr, node]) => JSON.stringify(before.get(id)?.[attr]) !== JSON.stringify(node))
+    .map(([attr]) => attr)));
+}
+
 /** Prepara la comparación contra `base`, que se simula una sola vez. */
 export function createEffectProbe(base: Scene): (mounted: Scene) => EffectSupport {
   const atRest = ownNodes(base);

@@ -18,7 +18,7 @@ import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { useViewModel } from "@providers/Ensemble/use-view-model";
 import { useAbilityValues } from "@providers/Ensemble/use-ability-values";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
-import { mountSupport } from "@providers/Ensemble/mount-support";
+import { missingEffects, mountSupport } from "@providers/Ensemble/mount-support";
 import AbilityBar from "@shared/components/items/specs/AbilityBar";
 import SlotPlace from "./SlotPlace";
 import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
@@ -108,10 +108,14 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
         (item) => mountSupport(bearerItem.unique_name, { kind: "arcane", slot: channel, uniqueName: item.unique_name, rank: (item as Arcane).max_rank ?? 0 }),
       );
     }
+    const asMount = (item: Mod | Arcane) =>
+      ({ kind: "mod", slot: channel, uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 }) as const;
     return offersOf(
       (mods as Mod[]).filter((mod) => acceptsMod(channel, bearerItem, mod)),
-      (item) => mountSupport(bearerItem.unique_name, { kind: "mod", slot: channel, uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 }),
-    );
+      (item) => mountSupport(bearerItem.unique_name, asMount(item)),
+    ).map((offer) => offer.support === "none"
+      ? offer
+      : { ...offer, missing: missingEffects(bearerItem.unique_name, asMount(offer.item)) });
   }, [channel, bearerItem, showsArcanes, arcanes, mods]);
 
   const mounted = new Set(slots.map((slot) => mountedIn(slot)?.uniqueName));
@@ -194,11 +198,13 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
     );
   };
 
-  const renderOffer = ({ item, support }: Offer) => {
+  const renderOffer = ({ item, support, missing }: Offer) => {
     const isUnsupported = support === "none";
+    const partial = missing?.length ? `Parcial: no computa ${missing.join("; ")}` : undefined;
+    const caveats = [partial, support === "conditional" ? CONDITIONAL_HINT : undefined].filter(Boolean).join(". ");
     const common = {
       isDisabled: isUnsupported,
-      hint: isUnsupported ? NOT_IMPLEMENTED : support === "conditional" ? CONDITIONAL_HINT : undefined,
+      hint: isUnsupported ? NOT_IMPLEMENTED : caveats || undefined,
       onClick: () => mount(item),
     };
     const point = isUnsupported ? undefined : () => setPointed(item);
@@ -214,7 +220,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
       >
         {item.domain === "arcane"
           ? <ArcaneCard item={item as Arcane} {...common} />
-          : <ModCard item={item as Mod} isNotImplemented={isUnsupported} {...common} />}
+          : <ModCard item={item as Mod} isNotImplemented={isUnsupported} isPartial={!!partial} {...common} />}
       </div>
     );
   };

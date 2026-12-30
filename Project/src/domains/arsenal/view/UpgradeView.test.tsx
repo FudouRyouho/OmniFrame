@@ -43,6 +43,7 @@ vi.mock('@providers/Ensemble/use-view-model', () => ({ useViewModel: () => entit
 vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => entitiesWith(600) }));
 vi.mock('@providers/Ensemble/mount-support', () => ({
   mountSupport: (_: string, { uniqueName }: { uniqueName: string }) => (uniqueName === 'Unknown' ? 'none' : 'full'),
+  missingEffects: (_: string, { uniqueName }: { uniqueName: string }) => (uniqueName === 'Rush' ? ['+30% Sprint Speed'] : []),
 }));
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
@@ -81,6 +82,13 @@ describe('Upgrade', () => {
   it('ofrece lo que acepta el ítem, por costo y con lo no implementado al final', () => {
     expect(offered()).toEqual(['Redirection', 'Growing Power', 'Rush', 'Seeking Shuriken', 'Vitality', 'Unknown']);
     expect(offer('Unknown')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('un mod a medias se marca como parcial y dice qué falta', () => {
+    expect(offer('Rush')).toHaveAttribute('aria-label', 'Rush. Parcial: no computa +30% Sprint Speed');
+    expect(offer('Rush')).toHaveTextContent('Parcial');
+    expect(offer('Rush')).not.toHaveAttribute('aria-disabled');
+    expect(offer('Vitality')).not.toHaveTextContent('Parcial');
   });
 
   it('un clic monta cada mod en el primer slot que le corresponde y lo saca de la lista', async () => {

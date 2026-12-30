@@ -3,7 +3,9 @@
  * deshabilitar lo que no movería ningún número, en vez de ofrecerlo como si funcionara.
  */
 import { EnsembleStore } from '@core/intention/ensemble-store';
-import { createEffectProbe, type EffectSupport } from '@core/engine/output/effect-support';
+import { changedAttributes, createEffectProbe, type EffectSupport } from '@core/engine/output/effect-support';
+import { ModRepository } from '@core/engine/resolve/hydration/ModRepository';
+import { resolveUpgradeEntry } from '@shared/types/modifier';
 import type { Scene, ShardIntent } from '@shared/types/scene';
 import type { LoadoutSlot, LoadoutWeaponSlot } from '@shared/types/scene-compose';
 
@@ -77,6 +79,34 @@ export function createMountSupport(): (bearer: string, item: Mountable) => Effec
     answers.set(key, answer);
     return answer;
   };
+}
+
+const missing = new Map<string, string[]>();
+
+/** Las líneas de un mod que no mueven ningún número, con el valor de su rango. */
+export function missingEffects(bearer: string, item: Extract<Mountable, { kind: 'mod' }>): string[] {
+  const declared = ModRepository.getDeclaredStats(item.uniqueName);
+  // Con un solo efecto no hay parte que falte: o se computa o el mod sale como no implementado.
+  if (declared.length < 2) return [];
+  const key = `${bearer}|${JSON.stringify(item)}`;
+  const known = missing.get(key);
+  if (known) return known;
+
+  const store = referenceStore(item.slot, bearer);
+  const base = sceneOf(store);
+  mount(store, item);
+  const changed = changedAttributes(base, sceneOf(store));
+  const answer = declared
+    .filter(({ values }) => !values.some(({ upgrade_type }) => {
+      const entry = resolveUpgradeEntry(upgrade_type);
+      return entry && changed.has(entry.attr);
+    }))
+    .map(({ label, values }) => label.replace(/\|val(\d+)\|/g, (_, n) => {
+      const value = values[Number(n) - 1]?.base_value;
+      return String(Math.abs(Number(Array.isArray(value) ? value[item.level] ?? value.at(-1) : value)));
+    }));
+  missing.set(key, answer);
+  return answer;
 }
 
 /** La consulta de la app: comparte las respuestas entre pantallas. */
