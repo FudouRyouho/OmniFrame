@@ -2916,19 +2916,19 @@
           "stats": [
             {
               "label": "**+20%** Status Chance",
-              "base_value": 5,
-              "upgrade_type": "WEAPON_FLAT_STATUS_CHANCE"
+              "base_value": 20,
+              "upgrade_type": "WEAPON_FLAT_STATUS_CHANCE",
+              "per_multishot": true
             },
             {
               "label": "-|val1|% Critical Chance",
               "base_value": -10,
-              "upgrade_type": "WEAPON_BASE_CRIT_CHANCE"
+              "upgrade_type": "WEAPON_FLAT_CRIT_CHANCE"
             }
           ],
           "notes": [
             "engine:note — Bonuses se añaden post-mods como valor flat — no multiplicados por mods de SC.",
-            "engine:note — SC bonus se divide entre base multishot (4) — valor efectivo por pellet = base_value / 4.",
-            "engine:note — Bonus total 20% / base_multishot(4) = 5% per pellet. Incarnon (base_multi=1) requiere OQ-ENGINE-2."
+            "engine:note — El 20% de status es el total: se divide por el multishot base del perfil (per_multishot). 4 pellets = 5% cada uno; Incarnon = 20%."
           ]
         }
       },
