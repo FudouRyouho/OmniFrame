@@ -4,7 +4,7 @@ Rol: "Contrato + catálogo de cobertura de arcane-stats.override.json — defini
 Impacto_ID: "data-arcane"
 Fidelidad_Fisica: "Project/public/data/arcane-stats.override.json"
 Fecha_de_creacion: "2026-05-28"
-Fecha_de_actualizacion: "2026-12-26"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # Arcane Stats Override — Schema y mapa semántico
@@ -29,6 +29,7 @@ interface ArcaneStat {
   values:     ArcaneValue[];   // uno por valor escalable en el label
   condition?: string | null;   // ausente = sin condición · null = condición sin token · token = condicional (D-18)
   repeats_hit?: { crit_tier: number };  // el arcano repite el golpe en ese nivel de crítico; la chance es values[0]
+  max_stacks?: number;         // tope de stacks; ver «Arcanos por stacks»
   notes?:     string[];        // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 interface ArcaneValue {
@@ -39,6 +40,17 @@ interface ArcaneValue {
 
 Ver [D-14](../../decisions.md) y [D-15](../../decisions.md) para la semántica completa de `condition?:` y `note?:`, modelo de runtime Fase 0, y regla de stacking.  
 Vocabulario canónico: `docs/semantic/conditions.md`.
+
+### Arcanos por stacks
+
+Con `max_stacks`, el motor resuelve el stat como buff por stacks: `values[0]` es el valor por stack de
+cada rango (`upgrade_type: null`) y `values[1]` el total al tope, con su token. El valor por stack se
+deriva de `total / max_stacks`. Sin stacks declarados no suma; con las condicionales encendidas suma el
+tope.
+
+Los seis arcanos de los acólitos (Primary y Secondary Deadhead, Merciless y Dexterity) usan este molde:
+a rango 5 llegan a +360 % de daño, sumado con los mods de daño base. Su segunda línea se desbloquea a
+rango 5, así que la serie vale 0 en los rangos anteriores.
 
 ### Diferencias vs mod-stats.override.json
 
@@ -101,9 +113,9 @@ tabla**, no re-contarla a mano.
 | `WEAPON_ADD_STATUS_CHANCE` | 2 | Primary Crux, Virtuos Ghost | ✅ |
 | `WEAPON_ADD_ACCURACY` | 1 | Pax Soar | ⚠ vocab gap — ver `docs/semantic/upgrade-tokens.md` |
 | `WEAPON_ADD_COMBO_COUNT_CHANCE` | 2 | Exodia Triumph, Exodia Valor | ✅ |
-| `WEAPON_ADD_COMBO_DURATION` | 2 | Primary Dexterity, Secondary Dexterity | ✅ valores fijos |
-| `WEAPON_ADD_RECOIL` | 3 | Primary Deadhead, Secondary Deadhead, Pax Soar | ✅ valores negativos = reducción |
-| `WEAPON_ADD_RELOAD_SPEED` | 2 | Primary Merciless, Secondary Merciless | ✅ valores fijos |
+| `WEAPON_ADD_COMBO_DURATION` | 2 | Primary Dexterity, Secondary Dexterity | ✅ sólo a rango 5 · sin nodo en el arma |
+| `WEAPON_ADD_RECOIL` | 3 | Primary Deadhead, Secondary Deadhead, Pax Soar | ✅ valores negativos = reducción · en Deadhead sólo a rango 5 |
+| `WEAPON_ADD_RELOAD_SPEED` | 2 | Primary Merciless, Secondary Merciless | ✅ sólo a rango 5 |
 | `WEAPON_ADD_HEADSHOT_MULT` | 2 | Primary Deadhead, Secondary Deadhead | ⚠ vocab gap — ver `docs/semantic/upgrade-tokens.md` |
 | `WEAPON_BASE_COMBO_INITIAL` | 1 | Melee Crescendo | ✅ |
 
@@ -186,9 +198,9 @@ Valores que escalan pero el efecto final requiere una fórmula en runtime:
 
 Toda la familia `Magus` (transference, void sling, operator mode) y `Virtuos` (conversión Void→elemental), `Exodia` (melee exodia excepto Triumph/Valor), `Emergence`, y Residuals — fuera del scope del weapon simulator actual.
 
-### 3.9 Primary / Secondary arcanes — mecánicas específicas (~14 entries)
+### 3.9 Primary / Secondary arcanes — mecánicas específicas (~8 entries)
 
-`Primary/Secondary Merciless, Deadhead, Dexterity, Plated Round, Debilitate, Obstruct, Irradiate, Exhilarate, Encumber, Fortifier, Shiver, Surge`
+`Plated Round, Debilitate, Obstruct, Irradiate, Exhilarate, Encumber, Fortifier, Shiver, Surge`
 
 On-kill stacking, threshold effects, proccer chains — requieren runtime state. Los tokens de arma existen (`WEAPON_ADD_DAMAGE`, etc.) pero el valor escalado representa un incremento por stack o contador, no un stat estático.
 

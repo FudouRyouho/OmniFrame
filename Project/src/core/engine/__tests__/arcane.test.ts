@@ -27,14 +27,7 @@ describe('Arcano v0 — Primary Merciless sobre Lanka (flujo A→B→C)', () => 
     expect(rl.final).toBeCloseTo(130, 0);       // 100 × 1.30
   });
 
-  it('clamp de rank: rank 5 sobre serie [30] (length 1) → idx 0, valor 30 (no explota)', () => {
-    // Prueba que el rank de la intención se acota a la longitud real de base_value.
-    // Si no se clampara, base_value[5] sería undefined → NaN/crash.
-    expect(w().node('WEAPON_ADD_RELOAD_SPEED').mods_add_pct).toBeCloseTo(30, 0);
-  });
-
-  it('guarda de null: la parte On Kill (base_value:null, upgrade_type:null) se omite → daño intacto', () => {
-    // El arcano NO inyecta ningún modifier de daño: Electricity base de Lanka queda en 525 (charged).
+  it('la parte On Kill es daño, no un elemento: la electricidad queda en su base', () => {
     expect(w().node('WEAPON_ADD_ELECTRICITY_DAMAGE').final).toBeCloseTo(525, 0);
   });
 });
@@ -42,7 +35,6 @@ describe('Arcano v0 — Primary Merciless sobre Lanka (flujo A→B→C)', () => 
 // ─── Borde — lo que el arcano NO modela en v0 (it.todo) ───────────────────────────
 
 describe('Arcano v0 — borde (preguntas abiertas)', () => {
-  it.todo('stacking on_kill: +5%/stack, cap 12×, 4s — requiere contexto de stack-count [OQ-DATA-4 / D-20]');
   it.todo('weapon-type gate: Merciless es Primary-only; v0 no valida compatibilidad de slot [OQ-DATA-5]');
   // Servido: el ruteo por canal existe y está cubierto en `channel-routing.test.ts` (Arcane Rage
   // directo + Arcane Blade Charger cruzado). Lo que sigue abierto de este borde es el `{cuándo}`

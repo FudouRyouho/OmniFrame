@@ -252,15 +252,14 @@ export function nikana(
   }, NO_HOSTILE);;
 }
 
-// ─── Arcano v0: Primary Merciless sobre Lanka (siempre-activo + guarda de null + clamp) ─
+// ─── Arcano v0: Primary Merciless sobre Lanka ────────────────────────────────
 
 export const PRIMARY_MERCILESS = '/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill';
 
 /**
- * Lanka + Primary Merciless (1 arcano) — primer fixture con arcano. Verifica el flujo A→B→C:
- *   - parte siempre-activa `+30% Reload Speed` → nodo WEAPON_ADD_RELOAD_SPEED (base 100) → 130;
- *   - parte `On Kill +5% Damage` con base_value:null + upgrade_type:null → OMITIDA (stacking, OQ-DATA-4);
- *   - rank:5 sobre serie de 1 valor → clampado a idx 0 (los arcanos no son todos 0-5).
+ * Lanka + Primary Merciless (1 arcano), el primer fixture con arcano:
+ *   - `+30% Reload Speed` (sólo a rango 5) aterriza en WEAPON_ADD_RELOAD_SPEED (base 100) → 130;
+ *   - los stacks de daño On Kill (`STACK_DECAY_BUFF`, #225) suman a WEAPON_ADD_DAMAGE.
  */
 export function lankaArcane(profile = 'charged_shot'): Scene {
   return scene(withArcanes(player(lanka(profile)), 'primary', arcaneSlots({ 0: { itemId: PRIMARY_MERCILESS, rank: 5 } })));
