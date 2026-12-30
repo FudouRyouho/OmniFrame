@@ -4,7 +4,7 @@ Rol: "Contrato del archivo archon-shards.json — catálogo de tipos de shard y 
 Impacto_ID: "data-archon-schema"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-20"
-Fecha_de_actualizacion: "2026-07-24"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # Archon Shards — Schema
@@ -35,6 +35,7 @@ interface ArchonShardStat {
   value: [number, number]; // [normal, tauforged]
   upgrade_type: string | null; // Token D-6. null si el efecto no tiene mapping aún
   condition?: string | null;   // Taxonomía D-18 — ver tabla. Ausente = pasivo · null = hueco · token canónico
+  doubled_when?: string;       // Con esta condición el shard suma su valor una vez más
   notes?: string[];            // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 ```
@@ -74,9 +75,19 @@ de tres estados, alineado con [D-18](../../decisions.md). Migrado (antes todo er
 | `null` | Condición real sin token canónico todavía (hueco de mapeo). | label condicional + sin token |
 | `"<token>"` | Condicional, mapeada. Token de `docs/semantic/conditions.md`. | label con trigger + token |
 
-Cobertura: **9** token · **1** null (Violet Equilibrium) · **17** ausente (27 stats).
+Cobertura: **8** token · **1** null (Violet Equilibrium) · **18** ausente (27 stats).
 Tokens condition usados: `on_hitting_enemies_affected_by_{radiation,electricity,corrosive}`,
-`on_heat_status_kill`, `with_energy_max_over_500`, `on_blast_kill`, `on_spawn`, `on_toxin_status_damage`.
+`on_heat_status_kill`, `on_blast_kill`, `on_spawn`, `on_toxin_status_damage`.
+
+### `doubled_when`
+
+Para un efecto que vale siempre y se duplica con una condición: el shard suma `value` sin condición y
+otra vez cuando se cumple `doubled_when`. No se expresa con `condition`, que apagaría también la parte
+fija. El token sale del mismo vocabulario.
+
+Único caso: `violet-melee-critical-damage-on-energy` (`with_energy_max_over_500`; la wiki pide más de
+500, así que con 500 exactos no alcanza). Los umbrales `with_<stat>_over|below_N` se contestan desde
+las stats de la build.
 
 ### `notes` (ejemplos archon)
 
