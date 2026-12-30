@@ -29,15 +29,14 @@ Drain: <ENERGY> 75 $EFFICIENCY
 Radius: 20m $RANGE
 Duration: 30s $DURATION
 #### SAVAGE SILENCE
-// Sin confirmar: con 199% de Strength la pantalla marca 697% y no 796% (parece escalar al 75%).
+// Escala al 75% del bono de Strength, que la ficha no expresa: 199% marca 697% y 243% marca 828%.
 Finisher Damage: 400% $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/SonicEarthQuakeAbility
 // 4 - SOUND QUAKE
-// Capturada con Gaseous Quake puesto: falta ver el panel sin el augment.
-Drain: <ENERGY> 100 $EFFICIENCY
-// Sin confirmar qué la escala: con 215% de Duration y 45% de Efficiency marca 13,44s.
-Duration: 25s
+// Sin augment. Gaseous Quake sube el Drain base a 100 y divide la Duration por 4 (25 → 13,44 con 215%).
+Drain: <ENERGY> 75 $EFFICIENCY
+Duration: 25s $DURATION
 Radius: 20m $RANGE
 Damage / Second: <DT_BLAST> 200 $STRENGTH
 #### GASEOUS QUAKE

@@ -8353,12 +8353,13 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 100,
+            "base_value": 75,
             "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Radius: |val1|m",
