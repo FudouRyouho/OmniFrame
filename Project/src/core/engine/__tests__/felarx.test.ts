@@ -159,6 +159,28 @@ describe('Felarx — Racking Wrath (#117)', () => {
   });
 });
 
+// Brutal Edge, arsenal del 2026-12-30: sin mods 30% de crítico y 30% de estado en Incarnon; con mods de
+// estado 15,7% en la forma base y 58% en Incarnon.
+
+describe('Felarx — Brutal Edge (#117)', () => {
+  const stat = (profile: string, attribute: string, mods: Slots = {}) =>
+    consume(onfoot({
+      primary: { uniqueName: FELARX, rank: 30, activeProfile: profile, evolutionPerks: { ...FELARX_PERKS, 4: 'brutal_edge' }, mods: modSlots(mods) },
+    }), { flags: {} }).weapon(FELARX).node(attribute).final;
+
+  it('adds status after mods, shared between the pellets of the profile', () => {
+    const mods = { 0: { itemId: TOXIC_BARRAGE, level: 3 }, 1: { itemId: GALVANIZED_SAVVY, level: 10 } };
+    expect(stat('base', 'WEAPON_ADD_STATUS_CHANCE', mods)).toBeCloseTo(15.7, 1);
+    expect(stat('incarnon_form', 'WEAPON_ADD_STATUS_CHANCE', mods)).toBeCloseTo(58, 1);
+  });
+
+  it('adds critical chance after mods, whole on every pellet', () => {
+    const mods = { 0: { itemId: '/Lotus/Upgrades/Mods/Shotgun/WeaponCritChanceMod', level: 5 } };
+    expect(stat('base', 'WEAPON_ADD_CRIT_CHANCE', mods)).toBeCloseTo(20 * 1.9 + 10, 2);
+    expect(stat('incarnon_form', 'WEAPON_ADD_CRIT_CHANCE')).toBeCloseTo(30, 2);
+  });
+});
+
 // ─── Estabilidad: Normal Attack estático ─────────────────────────────────────────
 
 describe('Felarx — Normal Attack estático (on_kill activo)', () => {

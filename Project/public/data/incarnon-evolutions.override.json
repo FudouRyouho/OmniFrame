@@ -2887,12 +2887,13 @@
             {
               "label": "+|val1|% Critical Chance",
               "base_value": 10,
-              "upgrade_type": "WEAPON_BASE_CRIT_CHANCE"
+              "upgrade_type": "WEAPON_FLAT_CRIT_CHANCE"
             },
             {
               "label": "+|val1|% Status Chance",
               "base_value": 10,
-              "upgrade_type": "WEAPON_BASE_STATUS_CHANCE"
+              "upgrade_type": "WEAPON_FLAT_STATUS_CHANCE",
+              "per_multishot": true
             }
           ],
           "notes": [
