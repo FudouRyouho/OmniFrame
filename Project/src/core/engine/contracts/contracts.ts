@@ -5,6 +5,7 @@
  * intención A2, salida C y salida C→D.
  */
 
+import type { ShotTiming } from "../formulas/weapon/dps";
 import type { ItemDomain, ItemKind, ItemFamily } from '@shared/types/base';
 import type { CoBehavior } from '@shared/types/modifier';
 import type { DamageType } from '@shared/types';
@@ -51,6 +52,8 @@ export interface SimulationEntity {
    */
   unit_class?: string;
 
+  /** Carga y espera entre disparos del ataque hidratado. Sólo en armas de fuego. */
+  shot_timing?: ShotTiming;
   persistence: 'PE' | 'TE'; // Pure Entity | Transient Entity
   tags: string[];
   /**

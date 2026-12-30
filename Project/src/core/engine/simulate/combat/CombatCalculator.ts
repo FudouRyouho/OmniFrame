@@ -6,7 +6,7 @@ import { AtomicSimulator } from "./AtomicSimulator";
 import type { SimulationEntity, SimulationContext } from "../../contracts";
 import { deriveInstance } from "./damage-instance";
 import { expectedProcEvents } from "../../formulas/status/proc-population";
-import { averageShot, weaponDps, finalReloadTime } from "../../formulas/weapon/dps";
+import { averageShot, weaponDps, finalReloadTime, effectiveCadence } from "../../formulas/weapon/dps";
 import type { TargetAgnosticMetrics } from "../../output/combat-metrics";
 
 export class CombatCalculator {
@@ -63,8 +63,13 @@ export class CombatCalculator {
 
     // DPS del Arsenal (primitivas `formulas/weapon/dps.ts`, P4).
     const damage_per_shot = averageShot(total_base_damage, avg_crit_mult, multishot);
+    const cadence = effectiveCadence(
+      fire_rate, attrs["WEAPON_ADD_FIRE_RATE"]?.base || fire_rate, final_reload_time, entity.shot_timing,
+    );
     const { burst: burst_dps, sustained: sustained_dps } = weaponDps({
-      damagePerShot: damage_per_shot, fireRate: fire_rate, magSize: mag_size, multishot, reloadTime: final_reload_time,
+      damagePerShot: damage_per_shot, fireRate: cadence.shotsPerSecond, magSize: mag_size, multishot,
+      // Un arco ya cuenta la recarga entre disparo y disparo.
+      reloadTime: cadence.wait === 'reload' ? 0 : final_reload_time,
     });
 
     return {
@@ -73,6 +78,7 @@ export class CombatCalculator {
       burst_dps,
       sustained_dps,
       reload_time: final_reload_time,
+      cadence,
       status_map,
       crit_distribution,
       pellet_count: multishot,

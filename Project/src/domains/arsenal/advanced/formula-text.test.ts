@@ -64,7 +64,7 @@ describe('sectionsOf: el trayecto', () => {
     stat('WEAPON_ADD_MAGAZINE_MAX', { base: 8, value: 8 }), stat('WEAPON_ADD_HEAT_DAMAGE', { base: 10, value: 10, scaledBy: ['WEAPON_ADD_DAMAGE'] }),
     stat('WEAPON_ADD_DAMAGE', { base: 10, value: 10 }),
   ];
-  const gun = weapon(stats, { total: 10, averageCrit: 2, averageShot: 40, gun: { burst: 160, sustained: 80, reloadTime: 2 } });
+  const gun = weapon(stats, { total: 10, averageCrit: 2, averageShot: 40, gun: { burst: 160, sustained: 80, reloadTime: 2, cadence: { shotsPerSecond: 4, chargeTime: 0, wait: "fire-rate" } } });
   const melee = weapon(stats, { total: 10, averageCrit: 2, averageShot: 20 });
   const path = (entity: EntityBreakdown) => Object.fromEntries(sectionsOf(entity).find(({ title }) => title === 'DPS')!.rows.map(({ label, value, expression: e }) => [label, `${value} = ${written(e)}`]));
 
@@ -74,6 +74,22 @@ describe('sectionsOf: el trayecto', () => {
       'average shot': '40 = 10 × 2x × 2',
       'burst DPS': '160 = 40 × 4',
       'sustained DPS': '80 = 40 × 8 / (8 / 4 + 2s reload)',
+    });
+  });
+
+  it('shows the shots per second behind a charged shot and a bow', () => {
+    const dps = { burst: 100, sustained: 50, reloadTime: 2 };
+    const gunWith = (cadence: { shotsPerSecond: number; chargeTime: number; wait: 'fire-rate' | 'reload' }) =>
+      path(weapon(stats, { total: 10, averageCrit: 2, averageShot: 40, gun: { ...dps, cadence } }));
+
+    expect(gunWith({ shotsPerSecond: 2.5, chargeTime: 0.15, wait: 'fire-rate' })).toMatchObject({
+      'shots per second': '2.5 = 1 / (0.15s charge + 1 / 4)',
+      'burst DPS': '100 = 40 × 2.5',
+      'sustained DPS': '50 = 40 × 8 / (8 / 2.5 + 2s reload)',
+    });
+    expect(gunWith({ shotsPerSecond: 0.4, chargeTime: 0.5, wait: 'reload' })).toMatchObject({
+      'shots per second': '0.4 = 1 / (0.5s charge + 2s reload)',
+      'sustained DPS': '50 = 40 × 0.4',
     });
   });
 

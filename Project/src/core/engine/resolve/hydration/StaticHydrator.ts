@@ -562,6 +562,13 @@ export class StaticHydrator {
       attributes,
       co_behavior: dna.co_behavior?.[effective_profile],
       stanceless_multiplier: dna.stanceless_multiplier,
+      ...(dna.kind === 'melee' ? {} : {
+        shot_timing: {
+          chargeTime: base_attributes.charge_time ?? 0,
+          reloadsEachShot: Boolean(base_attributes.reloads_each_shot),
+          ignoresFireRate: Boolean(base_attributes.ignores_fire_rate),
+        },
+      }),
       innate_dna: dna
     };
   }

@@ -4,6 +4,7 @@
  * Ninguna de las dos cosas se calcula con una fórmula propia. Los términos salen del trace del motor,
  * y el aporte, de simular la misma escena sin la pieza. Un bono nuevo aparece solo.
  */
+import type { EffectiveCadence } from "../formulas/weapon/dps";
 import type { Scene, SlotMap } from '@shared/types/scene';
 import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot } from '@shared/types/scene-compose';
 import type { AttributeId, EntityId, NodeBucket, SimulationContext, SimulationEntity, TraceStep } from '../contracts';
@@ -53,7 +54,7 @@ export interface DamagePath {
   /** `total × averageCrit × multishot` */
   averageShot: number;
   /** Un arma de fuego. La melee no lo lleva: faltan los tiempos de cada golpe del combo. */
-  gun?: { burst: number; sustained: number; reloadTime: number };
+  gun?: { burst: number; sustained: number; reloadTime: number; cadence: EffectiveCadence };
 }
 
 export interface EntityBreakdown {
@@ -146,7 +147,10 @@ function pathOf(weapon: SimulationEntity): DamagePath {
     averageCrit: metrics.average_crit_multiplier,
     averageShot: metrics.average_shot,
     ...(weapon.kind === 'melee' ? {} : {
-      gun: { burst: metrics.burst_dps, sustained: metrics.sustained_dps, reloadTime: metrics.reload_time },
+      gun: {
+        burst: metrics.burst_dps, sustained: metrics.sustained_dps, reloadTime: metrics.reload_time,
+        cadence: metrics.cadence,
+      },
     }),
   };
 }

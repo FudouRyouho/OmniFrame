@@ -146,7 +146,7 @@ const parseAttack = (Attack: AttackData): WikiaAttack => {
     crit_chance: Attack.CritChance != null ? Number((Attack.CritChance * 100).toFixed(2)) : undefined,
     crit_mult: Attack.CritMultiplier != null ? Number(Attack.CritMultiplier.toFixed(1)) : undefined,
     status_chance: Attack.StatusChance != null ? Number((Attack.StatusChance * 100).toFixed(2)) : undefined,
-    charge_time: Attack.ChargeTime != null ? Number(Attack.ChargeTime.toFixed(1)) : undefined,
+    charge_time: Attack.ChargeTime != null ? Number(Attack.ChargeTime.toFixed(3)) : undefined,
     shot_type: Attack.ShotType,
     shot_speed: Attack.ShotSpeed && Number(Attack.ShotSpeed.toFixed(1)),
     ...(Attack.ShotSpeed && {

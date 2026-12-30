@@ -119,12 +119,26 @@ export function sectionsOf({ stats, path }: EntityBreakdown): FormulaSection[] {
     },
   ];
   if (path.gun) {
-    const { burst, sustained, reloadTime } = path.gun;
+    const { burst, sustained, reloadTime, cadence } = path.gun;
+    // Con carga o recarga entre disparos, lo que multiplica no es la cadencia del arsenal.
+    const charged = cadence.chargeTime > 0 || cadence.wait === "reload";
+    const rate = (): Piece => (charged ? { text: write(cadence.shotsPerSecond), row: "shot-rate" } : refTo(FIRE_RATE));
+    if (charged) {
+      const charge = cadence.chargeTime ? [`${write(cadence.chargeTime, "s")} charge`] : [];
+      travel.push({
+        id: "shot-rate", label: "shots per second", value: write(cadence.shotsPerSecond),
+        expression: cadence.wait === "fire-rate"
+          ? [text(`1 / (${charge.join("")} + 1 / `), refTo(FIRE_RATE), text(")")]
+          : [text(`1 / (${[...charge, ...(cadence.wait === "reload" ? [`${write(reloadTime, "s")} reload`] : [])].join(" + ")})`)],
+      });
+    }
     travel.push(
-      { id: "burst", label: "burst DPS", value: write(burst), expression: [shot, text(" × "), refTo(FIRE_RATE)] },
+      { id: "burst", label: "burst DPS", value: write(burst), expression: [shot, text(" × "), rate()] },
       {
         id: "sustained", label: "sustained DPS", value: write(sustained),
-        expression: [shot, text(" × "), refTo(MAGAZINE), text(" / ("), refTo(MAGAZINE), text(" / "), refTo(FIRE_RATE), text(` + ${write(reloadTime, "s")} reload)`)],
+        expression: cadence.wait === "reload"
+          ? [shot, text(" × "), rate()]
+          : [shot, text(" × "), refTo(MAGAZINE), text(" / ("), refTo(MAGAZINE), text(" / "), rate(), text(` + ${write(reloadTime, "s")} reload)`)],
       },
     );
   }

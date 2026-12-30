@@ -1,6 +1,7 @@
 /**
  * @domain Simulation-v2 / Logic / Simulator
  */
+import { effectiveCadence, finalReloadTime } from "../../formulas/weapon/dps";
 import type { SimulationEntity, SimulationContext } from "../../contracts";
 import type { Layer } from "../../contracts/layers";
 import { CombatSimulator, type EmittedHit } from "./CombatSimulator";
@@ -83,7 +84,12 @@ export class TimelineSimulator {
     // estática sin loop, nunca como `weapon` de `TimelineSimulator`. El día que una habilidad entre acá,
     // este `|| 1` le da una cadencia de 1/s inventada en vez de sonar.
     const fireRate = weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.final || 1;
-    const timeStep = 1 / fireRate;
+    const reloadTime = finalReloadTime(
+      weapon.innate_dna?.profiles?.['base']?.['reload_time'] ?? 1,
+      weapon.attributes["WEAPON_ADD_RELOAD_SPEED"]?.final ?? 100,
+    );
+    const baseFireRate = weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.base || fireRate;
+    const timeStep = 1 / effectiveCadence(fireRate, baseFireRate, reloadTime, weapon.shot_timing).shotsPerSecond;
     let currentTime = 0;
     const ledger = new DamageLedger();
     let hitCount = 0;

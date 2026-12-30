@@ -16,6 +16,7 @@
  * El contrato vive acá, separado del productor: `CombatCalculator` lo IMPORTA y produce su parte,
  * no lo posee.
  */
+import type { EffectiveCadence } from "../formulas/weapon/dps";
 import type { SimulationEntity, SimulationContext } from '../contracts';
 import type { DamageShare } from '../contracts/damage-ledger';
 import { RngProvider } from '../simulate/combat/RngProvider';
@@ -30,6 +31,7 @@ export interface TargetAgnosticMetrics {
   burst_dps: number;
   sustained_dps: number;
   reload_time: number;
+  cadence: EffectiveCadence;
   status_map: Record<string, number>;
   crit_distribution: Record<number, number>;
   pellet_count: number;

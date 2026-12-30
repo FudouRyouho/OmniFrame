@@ -18,6 +18,38 @@ export function finalReloadTime(baseReload: number, reloadBonusPct: number): num
   return baseReload / (reloadBonusPct / 100);
 }
 
+/** Lo que, además de la cadencia, decide cada cuánto sale un disparo. */
+export interface ShotTiming {
+  /** Tiempo de carga sin mods, en segundos. */
+  chargeTime: number;
+  /** Arcos: recargan después de cada disparo. */
+  reloadsEachShot: boolean;
+  /** La cadencia del arsenal no separa los disparos (Lanka). */
+  ignoresFireRate: boolean;
+}
+
+export interface EffectiveCadence {
+  shotsPerSecond: number;
+  /** Tiempo de carga ya modificado por la cadencia. */
+  chargeTime: number;
+  /** Qué separa un disparo del siguiente, además de la carga. */
+  wait: 'fire-rate' | 'reload' | 'none';
+}
+
+/**
+ * `1 / (carga + espera)`, como `Module:Weapons` (`InterShotTime`, `EffectiveFireRate`) de la wiki.
+ * Los mods de cadencia acortan la carga en la misma proporción en que suben la cadencia.
+ * @SSoT references/wiki/mechanics/damage-calculation.md §Effective Fire Rate
+ */
+export function effectiveCadence(
+  fireRate: number, baseFireRate: number, reloadTime: number, timing?: ShotTiming,
+): EffectiveCadence {
+  const chargeTime = timing?.chargeTime ? timing.chargeTime * (baseFireRate / fireRate) : 0;
+  const wait = timing?.reloadsEachShot ? 'reload' : timing?.ignoresFireRate && chargeTime ? 'none' : 'fire-rate';
+  const interval = wait === 'reload' ? reloadTime : wait === 'none' ? 0 : 1 / fireRate;
+  return { shotsPerSecond: 1 / (chargeTime + interval), chargeTime, wait };
+}
+
 export interface DpsInputs {
   /** Average Shot (ya con crit + multishot). */
   damagePerShot: number;
