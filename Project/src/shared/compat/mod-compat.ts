@@ -65,10 +65,25 @@ function modClasses(slot: LoadoutSlot, item: BaseItem): string[] {
 /** `Latron` vale para `Latron Prime`; `Bronco` no vale para `Akbronco`. */
 export const namesItem = (compat: string, item: BaseItem): boolean => ` ${item.name} `.includes(` ${compat.trim()} `);
 
+// The wiki marks these Conclave mods as usable in PvE too, page by page; no dataset field says it.
+const PVE_CONCLAVE_MODS = new Set([
+  'Agile Aim', 'Air Recon', 'Ambush Optics', 'Brain Storm', 'Broad Eye', 'Deceptive Bond',
+  'Directed Convergence', 'Double Tap', 'Double-Barrel Drift', 'Eject Magazine', 'Focused Acceleration',
+  'Gun Glide', 'Lock And Load', "Mesa's Waltz", 'Overview', 'Power Of Three', 'Prism Guard', 'Purging Slash',
+  'Purifying Flames', 'Recharge Barrier', 'Reflex Draw', 'Rumbled', 'Shrapnel Rounds', 'Singularity',
+  'Skull Shots', 'Snap Shot', 'Soft Hands', 'Spring-Loaded Broadhead', 'Spry Sights', 'Strafing Slide',
+  'Tactical Reload', 'Twitch',
+]);
+
+const isConclaveOnly = (mod: Mod): boolean => mod.unique_name.includes('PvP') && !PVE_CONCLAVE_MODS.has(mod.name);
+
 export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean {
   const compat = mod.compat_name;
   if (!compat || mod.type === 'Stance Mod') return false;
+  if (isConclaveOnly(mod)) return false;
   if (slot === 'companion_weapon' && mod.incompatibility_tags?.includes('SENTINEL_WEAPON')) return false;
+  const weaponTags = (item as Weapon).compatibility_tags;
+  if (weaponTags && mod.incompatibility_tags?.some((tag) => weaponTags.includes(tag))) return false;
   return modClasses(slot, item).includes(compat) || namesItem(compat, item);
 }
 

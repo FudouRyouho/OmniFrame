@@ -17,5 +17,7 @@ export interface Weapon extends BaseItem {
   introduced?: string;
   wikia_thumbnail?: string;
   wikia_url?: string;
+  /** Weapon marks a mod can veto through its `incompatibility_tags`. */
+  compatibility_tags?: string[];
 }
 

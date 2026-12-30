@@ -1,7 +1,8 @@
 // WeaponScraper — recupera de Module:Weapons/data lo que Project consume y la cadena
 // Public Export → warframe-items no entrega. Keyed por InternalName (= uniqueName).
 //
-// Dos campos, por dos razones distintas:
+// Tres campos, por razones distintas:
+//   - `compatibilityTags`: las marcas del arma que un mod puede vetar (`AOE`, `SINGLESHOT`…).
 //   - `weaponClass` (= raw.Class): pristino dejó de cosecharlo. Resuelve la Restricción 3
 //     (weaponClass → tags). Ver OQ-DATA-16.
 //   - `attackSpread`: el export NUNCA lo tuvo. Publica `Accuracy` (un escalar derivado)
@@ -53,6 +54,7 @@ function extractFields(raw) {
   const fields = {}
   const weaponClass = raw.Class || raw.Type
   if (weaponClass) fields.weaponClass = weaponClass
+  if (raw.CompatibilityTags?.length) fields.compatibilityTags = raw.CompatibilityTags
   const attackSpread = extractSpread(raw.Attacks)
   if (attackSpread) fields.attackSpread = attackSpread
   return fields

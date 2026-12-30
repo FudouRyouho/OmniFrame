@@ -222,6 +222,7 @@ interface GeneratedWeapon extends GeneratedBaseFields {
   introduced: string | null
   wikia_thumbnail: string | null
   wikia_url: string | null
+  compatibility_tags?: string[]
 }
 
 interface GeneratedMod extends GeneratedBaseFields {
@@ -451,11 +452,15 @@ function mapAttacks(
   return attacks
 }
 
+// Wiki classes that name a mod class. A gun the source files under another one takes the wiki's (#157).
+const GUN_CLASS_TYPES: Record<string, string> = { Rifle: 'Rifle', Shotgun: 'Shotgun', Bow: 'Bow', 'Sniper Rifle': 'Sniper' }
+
 // `type` names the weapon type inside its `kind`. The parser inherited from warframe-items only says `Melee` (or a wrong `Rifle`) for a
 // melee, so the wiki class replaces it there. A melee the wiki does not list keeps the source value.
 function resolveType(raw: SourceItem, kind: string): string | null {
   const wikiClass = (raw as { weaponClass?: string }).weaponClass
   if (kind === 'melee' && wikiClass) return wikiClass
+  if (kind === 'primary' && (raw.type === 'Rifle' || raw.type === 'Sniper') && wikiClass && GUN_CLASS_TYPES[wikiClass]) return GUN_CLASS_TYPES[wikiClass]
   return raw.type ?? null
 }
 
@@ -574,6 +579,9 @@ function mapWeapon(
     wikia_thumbnail: raw.wikiaThumbnail ?? null,
     wikia_url: raw.wikiaUrl ?? null,
   }
+
+  const { compatibilityTags } = raw as { compatibilityTags?: string[] }
+  if (compatibilityTags) base.compatibility_tags = compatibilityTags
 
   if (raw.category === 'Melee') {
     base.stats.range = raw.range ?? undefined
