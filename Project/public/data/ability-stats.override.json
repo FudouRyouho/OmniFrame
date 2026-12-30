@@ -6399,7 +6399,7 @@
   },
   "/Lotus/Powersuits/PowersuitAbilities/PushAbility": {
     "name": "Sonic Boom",
-    "description": "Banshee emits a sonic shockwave that pushes targets in range with enough force to incapacitate or kill attackers.",
+    "description": "Banshee emits a sonic shockwave that pushes targets in range with enough force to incapacitate attackers and reduce their Armor.",
     "image_name": "SonicBoom130xWhite.png",
     "groups": [
       {
@@ -6416,24 +6416,38 @@
           },
           {
             "label": "Damage: <DT_IMPACT> |val1|",
-            "base_value": 50,
+            "base_value": 250,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Strength: |val1|",
-            "base_value": 60,
+            "label": "Push Force: |val1|",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Armor Reduction: |val1|%",
+            "base_value": 70,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       },
       {
-        "id": "sonic-fracture",
-        "label": "SONIC FRACTURE",
+        "id": "sonic-siphon",
+        "label": "SONIC SIPHON",
         "stats": [
           {
-            "label": "Armor Reduction: |val1|%",
-            "base_value": 70,
+            "label": "Duration: |val1|s",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Armor / Enemy: |val1|",
+            "base_value": 50,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Max Armor: |val1|",
+            "base_value": 1500
           }
         ]
       }
@@ -8125,7 +8139,7 @@
   },
   "/Lotus/Powersuits/PowersuitAbilities/SilenceAbility": {
     "name": "Silence",
-    "description": "Using Silence surrounds Banshee in an aura that stuns enemies and will limit their perceptions and tactical response to gunfire and Warframe attacks.",
+    "description": "Using Silence surrounds Banshee in an aura that stuns enemies, limits their perception and tactical response to gunfire and Warframe attacks, and renders them unable to activate their abilities.",
     "image_name": "Silence130xWhite.png",
     "groups": [
       {
@@ -8291,7 +8305,7 @@
   },
   "/Lotus/Powersuits/PowersuitAbilities/SonarAbility": {
     "name": "Sonar",
-    "description": "Using acoustic location, Banshee's Sonar power finds and tracks enemies, and exposes critical weak spots to everyone in your squad.",
+    "description": "Using acoustic location, Banshee's Sonar power finds and tracks enemies, and exposes critical weak points to everyone in your squad.",
     "image_name": "Sonar130xWhite.png",
     "groups": [
       {
@@ -8332,20 +8346,20 @@
   },
   "/Lotus/Powersuits/PowersuitAbilities/SonicEarthQuakeAbility": {
     "name": "Sound Quake",
-    "description": "Channeling all of her acoustic energy into the environment, Banshee uses ultrasonic reverberations to violently shake the ground.",
+    "description": "Channeling all of her acoustic energy into the environment, Banshee uses ultrasonic reverberations to violently shake the ground in a targeted area.",
     "image_name": "SoundQuake130xWhite.png",
     "groups": [
       {
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 100,
+            "base_value": 75,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Drain / Second: <ENERGY> |val1|",
-            "base_value": 12,
-            "upgrade_by": "ENERGY_DRAIN"
+            "label": "Duration: |val1|s",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Radius: |val1|m",
@@ -8360,16 +8374,25 @@
         ]
       },
       {
-        "id": "resonating-quake",
-        "label": "RESONATING QUAKE",
+        "id": "gaseous-quake",
+        "label": "GASEOUS QUAKE",
         "stats": [
           {
-            "label": "Damage: |val1|x",
-            "base_value": 20
+            "label": "Drain / Second: <ENERGY> |val1|",
+            "base_value": 16,
+            "upgrade_by": "ENERGY_DRAIN"
           },
           {
-            "label": "Radius: |val1|x",
-            "base_value": 1.75
+            "label": "Drain Increase / Second: <ENERGY> |val1|x",
+            "base_value": 1.2
+          },
+          {
+            "label": "Damage Increase / Second: |val1|x",
+            "base_value": 2.75
+          },
+          {
+            "label": "Max Damage Iterations: |val1|",
+            "base_value": 10
           }
         ]
       }
