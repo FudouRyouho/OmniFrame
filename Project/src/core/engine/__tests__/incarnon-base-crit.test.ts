@@ -72,3 +72,18 @@ describe('Incarnon perks that add units (#189)', () => {
     expect(withPerk.final).toBeCloseTo(without.final + 2, 5);
   });
 });
+
+// Last-shot bonuses: the engine has no condition for them, so they must not apply permanently.
+const LAST_SHOT_PERKS: [string, string][] = [
+  ['burston-incarnon-genesis', 'forceful_finality'],
+  ['torid-incarnon-genesis', 'final_fusillade'],
+];
+
+describe('Incarnon last-shot multishot (#189)', () => {
+  it.each(LAST_SHOT_PERKS)('%s %s declares no token for it', (genesis, perk) => {
+    const tiers = (evolutions as unknown as Record<string, Genesis>)[genesis].evolutions;
+    const stats = Object.values(tiers).flatMap((tier) => tier[perk]?.stats ?? []);
+    const multishot = stats.filter((s) => /Multishot/.test(s.label ?? ''));
+    expect(multishot.map((s) => s.upgrade_type)).toEqual([null]);
+  });
+});

@@ -1552,13 +1552,13 @@
             {
               "label": "+|val1| Base Multishot on final magazine burst.",
               "base_value": 5,
-              "upgrade_type": "WEAPON_ADD_MULTISHOT"
+              "upgrade_type": null
             }
           ],
           "notes": [
             "engine:note — El bonus de Multishot se añade antes de los mods — es multiplicado por bonuses de multishot (inserción pre-mod).",
             "engine:note — Scope: normal form only — no aplica en Incarnon Form. Deuda: form-scoped exclusions no modeladas.",
-            "engine:note — Stat 2: condición 'final magazine burst' no capturada como token — token candidato 'while_last_burst' no existe en vocabulary. El engine aplicaría multishot incondicionalmente. Deuda de condición semántica."
+            "engine:note — Stat 2: condición 'final magazine burst' no capturada como token — token candidato 'while_last_burst' no existe en vocabulary. Va sin upgrade_type para no sumarlo de forma permanente (#189)."
           ]
         },
         "fortress_salvo": {
@@ -8039,7 +8039,7 @@
             {
               "label": "+|val1| Multishot on last shot in magazine.",
               "base_value": 3,
-              "upgrade_type": "WEAPON_ADD_MULTISHOT"
+              "upgrade_type": null
             }
           ]
         },
