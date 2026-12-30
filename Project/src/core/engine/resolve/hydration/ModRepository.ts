@@ -64,6 +64,8 @@ export class ModRepository {
 
       (override.stats as ModStatRaw[]).forEach((stat: ModStatRaw) => {
         stat.values.forEach((val: ModStatValueRaw) => {
+          // Sin token: el efecto está declarado para avisar que falta, no hay qué computar.
+          if (val.upgrade_type === null) return;
           const entry = resolveUpgradeEntry(val.upgrade_type);
 
           if (entry) {
