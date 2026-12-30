@@ -29,8 +29,8 @@ Max Targets: 8 $STRENGTH
 ### GAZE
 Range: 25m $RANGE
 Radius: 12m $RANGE
-//! Defense Reduction is capped at 100% (50% shows 100% at 204% Strength); the cap annotation is not parsed yet.
-Defense Reduction: 50% $STRENGTH
+//! Defense Reduction is capped at 100% (50% shows 100% at 204% Strength).
+Defense Reduction: 50% $STRENGTH <cap:100/>
 Duration: 14s $DURATION
 ### DENY
 Range: 40m $RANGE
@@ -47,7 +47,7 @@ Range: 25m $RANGE
 Damage: <DT_VOID> 1.200 $STRENGTH
 Duration: 25s $DURATION
 Damage Vulnerability: <DT_VOID> 50%
-Slow: 25% $STRENGTH
+Slow: 25% $STRENGTH <cap:100/>
 Dodge Chance: 75%
 #### UNTIME RIFT
 Range: 15m $RANGE

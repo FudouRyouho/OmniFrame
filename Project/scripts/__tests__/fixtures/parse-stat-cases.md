@@ -40,3 +40,7 @@ Damage: <DT_SLASH> <DT_IMPACT> 1.000 $STRENGTH <split:slash=1/4,impact=3/4/> <st
 ## /Lotus/Powersuits/PowersuitAbilities/FixtureExtraHitAbility
 Extra Damage: <DT_TOXIN> 30% $STRENGTH <extra-hit:guaranteed,melee=2/>
 Extra Damage: <DT_VOID> 26% <extra-hit:weapon/>
+
+## /Lotus/Powersuits/PowersuitAbilities/FixtureCapAbility
+Slow: 25% $STRENGTH <cap:100/>
+Range: 5 - 18m $RANGE <cap:12-30/>
