@@ -3,6 +3,7 @@
  * @status en-desarrollo
  */
 
+import type { ConditionInput } from "@shared/types/condition";
 import { makeModifier, type MutatedDNA, type SimulationEntity, type AttributeNode, type Modifier } from "../../contracts";
 import { ModRepository } from "./ModRepository";
 import { ShardRepository } from "./ShardRepository";
@@ -231,18 +232,21 @@ export class StaticHydrator {
         const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged);
         if (!resolved) continue;
 
-        modifiers.push(makeModifier(
+        const push = (suffix: string, condition: ConditionInput | undefined) => modifiers.push(makeModifier(
           {
-            id: `shard:${shard.uniqueName}:${shard.effectId}`,
+            id: `shard:${shard.uniqueName}:${shard.effectId}${suffix}`,
             source_id: `Shard:${shard.uniqueName}`,
             origin: originId({ bearer: intent.entity_id, kind: 'shard', slot }),
             target_entity: intent.entity_id,
             target_channel: resolved.target_channel,
             target_attribute: resolved.attr,
+            ...(condition ? { condition } : {}),
           },
           resolved.op,
           resolved.value,
         ));
+        push('', resolved.condition);
+        if (resolved.doubledWhen) push(':doubled', resolved.doubledWhen);
       }
     }
 

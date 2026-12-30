@@ -11,6 +11,8 @@ export interface ArchonShardStat {
   value: [number, number]; // [normal, tauforged]
   upgrade_type: string | null;
   condition: ConditionInput | null;
+  /** Con esta condición el shard suma su valor una vez más. */
+  doubled_when?: ConditionInput;
 }
 
 export interface ArchonShardEntry {

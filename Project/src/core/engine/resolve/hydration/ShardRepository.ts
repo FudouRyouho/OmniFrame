@@ -4,12 +4,16 @@
  */
 import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier";
 import type { ModifierOperation } from "@shared/types/modifier";
+import type { ConditionInput } from "@shared/types/condition";
 
 export interface ShardResolution {
   attr: string;
   op: ModifierOperation;
   target_channel?: string;
   value: number;
+  condition?: ConditionInput;
+  /** Con esta condición el shard suma su valor una vez más. */
+  doubledWhen?: ConditionInput;
 }
 
 /**
@@ -40,6 +44,10 @@ export class ShardRepository {
     const rawValue = Array.isArray(stat.value) ? stat.value[isTau ? 1 : 0] : stat.value;
     const value = decodeUpgradeValue(entry, rawValue);
 
-    return { attr: entry.attr, op: entry.op, target_channel: entry.target_channel, value };
+    return {
+      attr: entry.attr, op: entry.op, target_channel: entry.target_channel, value,
+      condition: stat.condition ?? undefined,
+      doubledWhen: stat.doubled_when,
+    };
   }
 }

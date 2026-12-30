@@ -26,6 +26,7 @@ import { SimulationEngine } from "../engine/resolve/SimulationEngine";
 import { StaticHydrator } from "../engine/resolve/hydration/StaticHydrator";
 import { withHitRules } from "../engine/resolve/hydration/hit-rules";
 import { conditionTokens } from "@shared/types/condition";
+import { applyThresholds, meetThresholds } from "../engine/resolve/thresholds";
 import { listInstances, possibleStatusTypes } from "../engine/output/build-instances";
 
 export interface SimulationResult {
@@ -36,6 +37,8 @@ export interface SimulationResult {
 export interface SimulateOptions {
   /** Activa la acumulación de trace de procedencia (Fase 3: opt-in, apagado por default — ver SimulationEngine.enableTrace). */
   trace?: boolean;
+  /** Da por cumplidos los umbrales de build: para preguntar qué PODRÍA computar una pieza. */
+  assumeThresholds?: boolean;
 }
 
 export class MutatorBridge {
@@ -44,7 +47,8 @@ export class MutatorBridge {
   public simulateFromScene(
     scene: Scene,
     context?: Partial<SimulationContext>,
-    options?: SimulateOptions
+    options?: SimulateOptions,
+    thresholds?: Map<string, boolean>,
   ): SimulationResult {
     // Una sola pasada sobre el espacio. El molde viaja SOBRE el intent hasta el hidratador; antes se
     // recorría dos veces —acá y adentro de `StaticHydrator.hydrate`— y un `Record<string, MutatedDNA>`
@@ -52,7 +56,11 @@ export class MutatorBridge {
     const intents = this.attachMolds(scene);
 
     const newEngine = new SimulationEngine();
-    const { entities, modifiers } = StaticHydrator.hydrate(intents);
+    const { entities, modifiers: declared } = StaticHydrator.hydrate(intents);
+    // Un umbral que el llamador declaró en `flags` manda; el resto lo contesta la build. La primera
+    // pasada los da por incumplidos para medir las stats sin ellos.
+    const modifiers = applyThresholds(declared, (key, token) => context?.flags?.[token] !== undefined
+      ? undefined : options?.assumeThresholds || (thresholds?.get(key) ?? false));
 
     entities.forEach(e => newEngine.addEntity(e));
     modifiers.forEach(m => newEngine.addModifier(m));
@@ -78,9 +86,16 @@ export class MutatorBridge {
       attributes: this.mapCalculatedStats(e, newEngine)
     })));
 
+    if (!thresholds && !options?.assumeThresholds) {
+      const answers = meetThresholds(declared, resolvedEntities);
+      if ([...answers.values()].some(Boolean)) return this.simulateFromScene(scene, context, options, answers);
+    }
+
     const derived = context?.flags ? undefined : this.possibleStatusCounts(modifiers, resolvedEntities, fullContext);
     if (derived) {
-      return this.simulateFromScene(scene, { ...context, variables: { ...context?.variables, ...derived } }, options);
+      return this.simulateFromScene(
+        scene, { ...context, variables: { ...context?.variables, ...derived } }, options, thresholds,
+      );
     }
 
     return { entities: resolvedEntities, engine: newEngine };
