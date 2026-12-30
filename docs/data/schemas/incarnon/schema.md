@@ -4,7 +4,7 @@ Rol: "Contrato del override JSON de Incarnon Genesis / Incarnon nativo"
 Impacto_ID: "data-incarnon"
 Fidelidad_Fisica: "Project/public/data/incarnon-evolutions.override.json"
 Fecha_de_creacion: "2026-05-27"
-Fecha_de_actualizacion: "2026-08-15"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # Schema: incarnon-evolutions.override.json
@@ -55,6 +55,7 @@ interface StatEntry {
   base_value?:   number | Record<alias, number>; // Escalar, o dict por variante. Ausente = display-only.
   upgrade_type?: string;                        // Token D-6 del atributo. Ausente = no modelable (gap).
   condition?:    string | null;                 // Token canónico | null | ausente — ver tabla
+  per_multishot?: boolean;                      // `base_value` es el total por disparo — ver §per_multishot
 }
 ```
 
@@ -81,14 +82,27 @@ Cobertura: **175** token · **0** null · **539** ausente (714 stats). 69 tokens
 | `WEAPON_BASE_CRIT_CHANCE` | `WEAPON_ADD_CRIT_CHANCE` | `BASE_FLAT` |
 | `WEAPON_BASE_STATUS_CHANCE` | `WEAPON_ADD_STATUS_CHANCE` | `BASE_FLAT` |
 | `WEAPON_BASE_MAGAZINE_MAX` | `WEAPON_ADD_MAGAZINE_MAX` | `BASE_FLAT` |
+| `WEAPON_FLAT_CRIT_CHANCE` | `WEAPON_ADD_CRIT_CHANCE` | `ADD_FLAT` |
+| `WEAPON_FLAT_STATUS_CHANCE` | `WEAPON_ADD_STATUS_CHANCE` | `ADD_FLAT` |
 | (otros `WEAPON_ADD_*`, `WEAPON_BASE_HEAVY_EFFICIENCY`, …) | vocabulario D-6 | según token |
 
 `BASE_FLAT` se suma al `base` del atributo antes de mods porcentuales — se amplifica por Serration/Hornet Strike/etc.
+`ADD_FLAT` se suma después de los mods, que no lo multiplican.
+
+Cuál de los dos corresponde a un perk **lo decide la medición en el arsenal con mods puestos**: sin mods
+dan el mismo número, y el texto del perk no los distingue ("Increase Base Critical Chance" y
+"+10% Critical Chance" se leen igual).
+
+### per_multishot
+
+Con `per_multishot: true`, `base_value` es el total por disparo y cada pellet recibe
+`base_value / multishot base del perfil`. Los mods de multishot no cambian el divisor. Felarx, `racking_wrath`:
+20 de estado son 5 en cada uno de los 4 pellets de la forma base y 20 en el único de la forma Incarnon.
 
 ## Semántica de valores
 
 - `WEAPON_BASE_DAMAGE`: unidades absolutas de daño.
-- `WEAPON_BASE_CRIT_CHANCE` / `WEAPON_BASE_STATUS_CHANCE`: puntos porcentuales.
+- `WEAPON_{BASE,FLAT}_CRIT_CHANCE` / `WEAPON_{BASE,FLAT}_STATUS_CHANCE`: puntos porcentuales.
 - `WEAPON_ADD_RELOAD_SPEED` / `WEAPON_ADD_PROJECTILE_SPEED`: porcentaje.
 
 ## Gaps conocidos
@@ -98,7 +112,8 @@ Cobertura: **175** token · **0** null · **539** ausente (714 stats). 69 tokens
 
 ## Consumer
 
-`IncarnonRepository.getModifiers(uniqueName, evolutionPerks, targetId)` → `Modifier[]`.
+`IncarnonRepository.getModifiers(uniqueName, evolutionPerks, targetId, multishot)` → `Modifier[]`.
+`multishot` es el base del perfil activo y sólo lo usan los stats con `per_multishot`.
 
 El repository lee `stats[]` y omite los stats cuyo `upgrade_type` está ausente o es `null`.
 Para tokens reconocidos genera modificadores y les transmite `condition`. Esto por sí solo no
