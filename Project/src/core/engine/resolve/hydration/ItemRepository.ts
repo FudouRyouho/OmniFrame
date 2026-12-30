@@ -5,7 +5,7 @@
 
 import type { MutatedDNA, CoBehavior } from "../../contracts";
 import { normalizeDamageType } from "@shared/types";
-import { damageTokenFromType } from "../../contracts/damage-logic";
+import { damageTokenFromType, isWeaponDamageToken } from "../../contracts/damage-logic";
 import { scaleHealth, scaleArmor, scaleShields, scaleOverguard } from "../../formulas/enemy/enemy-scaling";
 
 /**
@@ -348,6 +348,8 @@ export class ItemRepository {
       if (accuracy != null) profiles['base'].WEAPON_ADD_ACCURACY = accuracy;
     }
 
+    if (isMelee) this.addMeleeAttacks(raw, profiles, co_behavior);
+
     if (minCombo !== undefined) {
       Object.values(profiles).forEach(p => { p.min_combo = minCombo; });
     }
@@ -356,6 +358,23 @@ export class ItemRepository {
       ...(Object.keys(co_behavior).length > 0 ? { co_behavior } : {}),
       stanceless_multiplier: raw.stats?.stanceless_multiplier,
     });
+  }
+
+  /**
+   * El slide y el ataque pesado no vienen como ataques: el dato trae sólo su daño total. Cada uno es el
+   * golpe normal escalado a ese total, así los mods y la valencia lo alcanzan como a cualquier perfil.
+   */
+  private static addMeleeAttacks(raw: any, profiles: Record<string, Record<string, number>>, co_behavior: Record<string, CoBehavior>): void {
+    const normal = profiles.normal_attack;
+    if (!normal) return;
+    const totals = { slide_attack: Number(raw.stats.attacks[0].slide), heavy_attack: Number(raw.stats.heavy_attack_damage) };
+    for (const [name, total] of Object.entries(totals)) {
+      if (!(total > 0)) continue;
+      const scale = total / normal.WEAPON_ADD_DAMAGE;
+      profiles[name] = Object.fromEntries(Object.entries(normal)
+        .map(([token, value]) => [token, token === 'WEAPON_ADD_DAMAGE' || isWeaponDamageToken(token) ? value * scale : value]));
+      if (co_behavior.normal_attack !== undefined) co_behavior[name] = co_behavior.normal_attack;
+    }
   }
 
   private static mapDamage(damage: any): Record<string, number> {

@@ -9,6 +9,8 @@ import type { ConditionInput } from '@shared/types/condition';
 export interface BuildInstance {
   id: string;
   kind: 'hit' | 'derived' | 'tick' | 'ability';
+  /** A qué ataque del arma pertenece. Ausente = el normal. */
+  attack?: string;
   /** Coordinate of the participant that deals it. */
   source: string;
   /** What makes it happen: a hit rule (`Ability:…`, `Arcane:…`) or `Status:<type>`. */

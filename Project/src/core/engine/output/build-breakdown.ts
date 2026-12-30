@@ -5,7 +5,7 @@
  * y el aporte, de simular la misma escena sin la pieza. Un bono nuevo aparece solo.
  */
 import type { Scene, SlotMap } from '@shared/types/scene';
-import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot } from '@shared/types/scene-compose';
+import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot } from '@shared/types/scene-compose';
 import type { AttributeId, EntityId, NodeBucket, SimulationContext, SimulationEntity, TraceStep } from '../contracts';
 import { GLOBAL_DAMAGE_POOLS, isWeaponDamageToken } from '../contracts/damage-logic';
 import { originId, type OriginKind } from '../contracts/origin';
@@ -14,6 +14,7 @@ import { deriveInstance } from '../simulate/combat/damage-instance';
 import { consume } from './consume';
 import { listInstances, possibleStatusTypes } from './build-instances';
 import type { BuildInstance } from '../contracts/build-instance';
+import { ItemRepository } from '../resolve/hydration/ItemRepository';
 
 /** Una pieza montada en la build. `id` es su coordenada: dos piezas iguales tienen dos. */
 export interface BuildSource {
@@ -152,6 +153,35 @@ function pathOf(weapon: SimulationEntity): DamagePath {
 
 const isWeapon = (entity: SimulationEntity): boolean => entity.domain === 'weapon';
 
+/** Los ataques de una melee que se listan junto al normal, por el nombre de su perfil. */
+const MELEE_ATTACKS = {
+  slide_attack: 'Slide Attack',
+  slam_attack: 'Slam Attack',
+  heavy_attack: 'Heavy Attack',
+  heavy_slam_attack: 'Heavy Slam Attack',
+} as const;
+
+/** Las instancias de esos ataques: la misma escena resuelta con cada perfil activo. */
+function meleeAttacks(scene: Scene, weapon: SimulationEntity, context: Partial<SimulationContext>): BuildInstance[] {
+  const slot = weapon.channel as LoadoutWeaponSlot;
+  const bearer = bearerAt(scene, slot);
+  if (weapon.kind !== 'melee' || !bearer) return [];
+  const profiles = ItemRepository.getDNA(weapon.unique_name)?.profiles ?? {};
+
+  return Object.entries(MELEE_ATTACKS).flatMap(([profile, attack]) => {
+    if (!profiles[profile]) return [];
+    const target = writeLoadoutBearer(scene, slot, { ...bearer, activeProfile: profile });
+    const resolved = consume(target, context).snapshot().find(({ id }) => id === weapon.id)!;
+    // El multiplicador sin stance es del golpe normal.
+    return listInstances([{ ...resolved, stanceless_multiplier: undefined }]).map((instance) => ({
+      ...instance,
+      attack,
+      id: `${instance.id}@${profile}`,
+      ...(instance.parent ? { parent: `${instance.parent}@${profile}` } : {}),
+    }));
+  });
+}
+
 export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions): BuildBreakdown {
   // Condition Overload cuenta los tipos de estado del objetivo, y cada arma aplica los suyos. Se fijan
   // una vez con la build entera: sacar un mod de Heat no le quita Heat al objetivo que se supone.
@@ -176,7 +206,13 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
     slot: entity.channel as LoadoutSlot,
     uniqueName: entity.unique_name,
     stats: Object.keys(entity.attributes).map((attribute) => formulaOf(entity, attribute, probe.trace(attribute))),
-    ...(isWeapon(entity) ? { path: pathOf(entity), instances: listInstances([entity]) } : {}),
+    ...(isWeapon(entity) ? {
+      path: pathOf(entity),
+      instances: [
+        ...listInstances([entity]),
+        ...meleeAttacks(scene, entity, conditionals ? conditionalsWith(assumed.get(entity.id)!) : AT_REST),
+      ],
+    } : {}),
     ...(assumed.get(entity.id) ? { assumedStatusTypes: assumed.get(entity.id) } : {}),
   }));
 
