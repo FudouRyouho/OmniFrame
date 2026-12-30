@@ -232,8 +232,8 @@ export class StaticHydrator {
         const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged);
         if (!resolved) continue;
 
-        const push = (suffix: string, condition: ConditionInput | undefined) => modifiers.push(makeModifier(
-          {
+        const push = (suffix: string, condition: ConditionInput | undefined) => {
+          const base = {
             id: `shard:${shard.uniqueName}:${shard.effectId}${suffix}`,
             source_id: `Shard:${shard.uniqueName}`,
             origin: originId({ bearer: intent.entity_id, kind: 'shard', slot }),
@@ -241,10 +241,17 @@ export class StaticHydrator {
             target_channel: resolved.target_channel,
             target_attribute: resolved.attr,
             ...(condition ? { condition } : {}),
-          },
-          resolved.op,
-          resolved.value,
-        ));
+          };
+          // Las muertes cuentan para todos los shards del mismo efecto: comparten la variable.
+          modifiers.push(resolved.maxStacks
+            ? {
+              ...base,
+              operation: 'STACK_DECAY_BUFF',
+              value: resolved.value,
+              stack_decay_factors: { stacks_var: `stack_decay:shard:${shard.effectId}`, cap: resolved.maxStacks },
+            }
+            : makeModifier(base, resolved.op, resolved.value));
+        };
         push('', resolved.condition);
         if (resolved.doubledWhen) push(':doubled', resolved.doubledWhen);
       }

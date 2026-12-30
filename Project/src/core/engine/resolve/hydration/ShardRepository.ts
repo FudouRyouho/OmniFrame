@@ -14,6 +14,8 @@ export interface ShardResolution {
   condition?: ConditionInput;
   /** Con esta condición el shard suma su valor una vez más. */
   doubledWhen?: ConditionInput;
+  /** `value` es por stack, hasta este tope. */
+  maxStacks?: number;
 }
 
 /**
@@ -48,6 +50,7 @@ export class ShardRepository {
       attr: entry.attr, op: entry.op, target_channel: entry.target_channel, value,
       condition: stat.condition ?? undefined,
       doubledWhen: stat.doubled_when,
+      maxStacks: stat.max_stacks,
     };
   }
 }

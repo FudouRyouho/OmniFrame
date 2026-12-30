@@ -13,6 +13,8 @@ export interface ArchonShardStat {
   condition: ConditionInput | null;
   /** Con esta condición el shard suma su valor una vez más. */
   doubled_when?: ConditionInput;
+  /** `value` es por stack y suma hasta esta cantidad. */
+  max_stacks?: number;
 }
 
 export interface ArchonShardEntry {

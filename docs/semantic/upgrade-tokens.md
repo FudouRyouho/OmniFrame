@@ -4,7 +4,7 @@ Rol: "Taxonomía de UpgradeType — vocabulario canónico OmniFrame D-6"
 Impacto_ID: "semantic-upgrade-tokens"
 Fidelidad_Fisica: "Project/src/shared/types/modifier.ts"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-26"
+Fecha_de_actualizacion: "2026-12-30"
 Dependencias:
   - "Project/src/shared/types/damage.ts"
   - "docs/data/schemas/mods/mods-schema.md"
@@ -399,7 +399,7 @@ escrita en el propio dato normalizado.
 | `AVATAR_ADD_ABILITY_RANGE` | `[empirical]` | `C1` | Stretch, Overextended |
 | `AVATAR_ADD_ABILITY_DURATION` | `[empirical]` | `C1` | Continuity, Narrow Minded |
 | `AVATAR_ADD_ABILITY_EFFICIENCY` | `[empirical]` | `C1` | Streamline, Fleeting Expertise |
-| `AVATAR_ADD_ABILITY_DAMAGE` | `[empirical]` ⚠ | `C2·F` | Archon Shards Topaz/Violet/Emerald — multiplicador directo sobre output de daño, condicional por status. ⚠ interacción con ABILITY_STRENGTH en engine sin definir |
+| `AVATAR_ADD_ABILITY_DAMAGE` | `[empirical]` ⚠ | `C2·F` | Archon Shards Topaz/Violet/Emerald — multiplica el daño de las habilidades del portador, condicional por status; suma entre shards y es multiplicativo con `ABILITY_STRENGTH`. ⚠ El engine no excluye las armas exaltadas (`OQ-ENGINE-11`) |
 
 ### AVATAR — stats base
 
@@ -578,7 +578,6 @@ hasta resolver** (regla anti "trust-me-bro", `docs/governance/deuda-taxonomy.md`
 | `WEAPON_ADD_HEADSHOT_MULT` | ✅ **Cerrado** — Op ADD confirmada y semántica resuelta **al revés de lo que asumía el gate**: "headshot" **no** es legacy de "weak point", es estrictamente **la cabeza**. Ley y composición en `references/wiki/mechanics/enemy-body-parts.md` | — |
 | `WEAPON_FLAT_STATUS_CHANCE` | Sin resolver — modelado multi-pellet complejo | Investigación propia |
 | `WEAPON_ADD_ACCURACY` | ✅ **Cerrado** — `WEAPON_SPREAD` era el mismo stat con nombre de DE, no una semántica distinta: sus 17 mods ya declaraban `% Accuracy` con el signo correcto. Unificados bajo este token; nodo materializado con base por ataque. El efecto (cono → impacto) queda en C2 | — |
-| `AVATAR_ADD_ABILITY_DAMAGE` | Pending — engine de habilidades no diseñado aún | Defer hasta diseño de engine de habilidades |
 | `AVATAR_ADD_HEALTH_REGEN` | Hipótesis usuario: toda regen en WF es plana (HP/s); si confirma, los 2 emisores del token `%` (Arcane Grace, Arcane Victory) estarían mal clasificados frente a los 4 del token plano. **No confundir con `L-9`:** ahí lo descartado es la fusión **mecánica** de los segmentos `ADD`/`FLAT` en `resolveToken` — ciega y sin evidencia. Esto es lo contrario: una pregunta **empírica** sobre 2 fuentes concretas. Si el juego dice que son la misma cosa, se re-clasifica el dato; el mecanismo sigue sin fusionarse. | Verificar valor real de Arcane Grace rank 5 en juego |
 | `AVATAR_FLAT_ENERGY_REGEN` | Sin resolver — Energy Nexus puede tener ramp-up temporal | Investigación propia |
 | `GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE` | Medido con armas. Con habilidades y compañeros, sin sujeto de prueba | Pendiente más pruebas; el engine sólo lo aplica a las armas |
