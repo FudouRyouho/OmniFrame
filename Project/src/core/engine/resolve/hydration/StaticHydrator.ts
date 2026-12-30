@@ -432,7 +432,7 @@ export class StaticHydrator {
     // `add` (0 es neutro); el día que un portador declare un `replace` o un techo por nodo, sembrar
     // de más cambia el resultado.
     //
-    // Tres predicados hoy — mismo mecanismo, distinto molde de origen:
+    // Cuatro predicados hoy — mismo mecanismo, distinto molde de origen:
     //   - `lawParamOf` — el atributo NUNCA es identidad del portador; sólo lo externo lo declara.
     //   - `isCombinedDamageToken` — el atributo SÍ puede ser identidad del portador (el arma lo
     //     compone por sus propios mods, vía `DamageCombiner`, arriba en este mismo método) — pero
@@ -440,13 +440,17 @@ export class StaticHydrator {
     //     Nourish/Melee Exposure) necesita el mismo neutro para poder aterrizar. Es el mismo Molde 3
     //     con un segundo productor que los parámetros de ley no tienen — #30.
     //   - `isStatusDamageToken` — un pool que sólo lee el tick: el arma no trae Status Damage propio.
-    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken];
+    //   - `AVATAR_ADD_ABILITY_DAMAGE` — multiplicador que sólo traen los shards (#228). Su neutro es
+    //     base 100, como el resto de los stats de habilidad, no 0.
+    const isAbilityDamageToken = (attr: string) => attr === 'AVATAR_ADD_ABILITY_DAMAGE';
+    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isAbilityDamageToken];
     for (const m of routed) {
       if (!LAZY_SEED_PREDICATES.some(p => p(m.target_attribute))) continue;
       const target = entityById.get(m.target_entity);
       if (!target || target.attributes[m.target_attribute]) continue;
+      const base = isAbilityDamageToken(m.target_attribute) ? 100 : 0;
       target.attributes[m.target_attribute] = {
-        base: 0, base_flat: 0, mods_add_pct: 0, total_flat: 0, multiplicative: 1.0, final: 0,
+        base, base_flat: 0, mods_add_pct: 0, total_flat: 0, multiplicative: 1.0, final: 0,
       };
     }
 
