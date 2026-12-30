@@ -36,6 +36,7 @@ interface ArchonShardStat {
   upgrade_type: string | null; // Token D-6. null si el efecto no tiene mapping aún
   condition?: string | null;   // Taxonomía D-18 — ver tabla. Ausente = pasivo · null = hueco · token canónico
   doubled_when?: string;       // Con esta condición el shard suma su valor una vez más
+  max_stacks?: number;         // `value` es por stack y suma hasta esta cantidad
   notes?: string[];            // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 ```
@@ -88,6 +89,15 @@ fija. El token sale del mismo vocabulario.
 Único caso: `violet-melee-critical-damage-on-energy` (`with_energy_max_over_500`; la wiki pide más de
 500, así que con 500 exactos no alcanza). Los umbrales `with_<stat>_over|below_N` se contestan desde
 las stats de la build.
+
+### `max_stacks`
+
+Para un efecto que se acumula: `value` es **por stack** y el total llega a `value × max_stacks` por
+shard. Cada shard suma por separado. En modo estático se lee con el tope lleno; con condiciones
+declaradas cuenta los stacks declarados (`stack_decay:shard:<id>`, compartido entre shards del mismo
+efecto). A diferencia de mods y arcanos, el dato no es el total al máximo.
+
+Único caso: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged, según la wiki).
 
 ### `notes` (ejemplos archon)
 
