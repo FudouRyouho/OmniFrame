@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { loadEngineData } from '@core/engine/bootstrap/engine-data';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
-import { missingEffects } from './mount-support';
+import { createMountSupport, missingEffects } from './mount-support';
 
 await loadEngineData(new NodeAdapter());
 
@@ -33,5 +33,16 @@ describe('mods con una línea que no estaba declarada (#219)', () => {
     const mod = mods.find((m) => m.name === name)!;
     const [slot, bearer] = RIFLE_SLOTS[name];
     expect(missingEffects(bearer, { kind: 'mod', slot, uniqueName: mod.unique_name, level: mod.stats.rank })).toEqual([line]);
+  });
+});
+
+describe('Spectral Serration (#219)', () => {
+  const RIFLE = '/Lotus/Weapons/Tenno/Rifle/Rifle';
+  const mod = mods.find((m) => m.name === 'Spectral Serration')!;
+  const item = { kind: 'mod', slot: 'primary', uniqueName: mod.unique_name, level: mod.stats.rank } as const;
+
+  it('es un bono condicional y completo', () => {
+    expect(createMountSupport()(RIFLE, item)).toBe('conditional');
+    expect(missingEffects(RIFLE, item)).toEqual([]);
   });
 });
