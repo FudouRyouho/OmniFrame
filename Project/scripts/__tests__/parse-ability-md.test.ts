@@ -168,3 +168,12 @@ describe('parseStat — extra hit annotation (#199)', () => {
     ])
   })
 })
+
+describe('parseStat — cap annotation', () => {
+  it('reads a single cap and a per-rank pair and keeps them out of the label', () => {
+    expect(baseStats('/Lotus/Powersuits/PowersuitAbilities/FixtureCapAbility')).toEqual([
+      { label: 'Slow: |val1|%', base_value: 25, upgrade_by: 'AVATAR_ABILITY_STRENGTH', cap: 100 },
+      { label: 'Range: |val1| - |val2|m', base_value: [5, 18], upgrade_by: 'AVATAR_ABILITY_RANGE', cap: [12, 30] },
+    ])
+  })
+})

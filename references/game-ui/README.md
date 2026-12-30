@@ -128,6 +128,7 @@ Citar la fuente en un `//`.
 | `<split:tipo=parte,…/>` | `damage_split` | `<split:slash=1/3,impact=1/3,puncture=1/3/>` |
 | `<status:N/>` | `status_chance` (0 a 1) | `<status:0.1/>` |
 | `<extra-hit:estado,melee=N/>` | `extra_hit`: el stat es una parte de cada golpe del arma y pega como un golpe nuevo. `estado` es `guaranteed` o `weapon` (la chance del arma); `melee` es opcional | `<extra-hit:guaranteed,melee=2/>` |
+| `<cap:N/>` o `<cap:N-M/>` | `cap`: el valor escalado no pasa de ahí; la pantalla no lo muestra | `Slow: 25% $STRENGTH <cap:100/>` |
 
 ---
 
@@ -137,8 +138,6 @@ Los siguientes campos tienen **sintaxis `<key:value/>` acordada** pero el parser
 
 | Anotación | Campo output | Ejemplo |
 |---|---|---|
-| `<cap:N/>` | `cap: N` | `Damage: 750 $STRENGTH <cap:1500/>` |
-| `<cap:N-M/>` | `cap: [N, M]` | `Range: 5 - 18m $RANGE <cap:12-30/>` |
 | `<floor:N/>` | `floor: N` | `Energy Cost: 25 $ENERGY_COST <floor:6.25/>` |
 | `<floor:N-M/>` | `floor: [N, M]` | `Range: 5 - 18m $RANGE <floor:2-5/>` |
 | `<inv/>` | `inverse: true` | `Cooldown: 10s <inv/>` |
