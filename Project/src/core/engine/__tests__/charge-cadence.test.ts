@@ -10,6 +10,7 @@ await loadEngineData(new NodeAdapter());
 const OPTICOR = '/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG';
 const LANKA = '/Lotus/Weapons/ClanTech/Energy/Railgun';
 const DREAD = '/Lotus/Weapons/Tenno/Bows/StalkerBow';
+const OPTICOR_VANDAL = '/Lotus/Weapons/Corpus/LongGuns/CrpBFG/Vandal/VandalCrpBFG';
 const SPEED_TRIGGER = '/Lotus/Upgrades/Mods/Rifle/WeaponFireRateMod';
 
 const gun = (uniqueName: string, activeProfile: string, mods = {}) => {
@@ -26,6 +27,11 @@ const rate = (...args: Parameters<typeof gun>) => {
 describe('charge weapon cadence', () => {
   it('adds the charge time to the shot interval', () => {
     expect(rate(OPTICOR, 'charged_shot')).toBeCloseTo(1 / 3, 4);
+  });
+
+  // Medido en el Simulacrum el 2026-12-30: 7 disparos sin soltar el botón, 1,13 s entre uno y otro.
+  it('matches the interval measured in game for the Opticor Vandal', () => {
+    expect(rate(OPTICOR_VANDAL, 'charged_shot')).toBeCloseTo(1 / 1.1, 4);
   });
 
   it('gives a radial attack the cadence of the shot that fires it', () => {
