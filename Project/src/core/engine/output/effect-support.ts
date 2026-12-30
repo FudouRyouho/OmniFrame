@@ -27,7 +27,8 @@ const serialize = (entities: Entities): string => JSON.stringify(entities.map(({
 const ownNodes = (scene: Scene): string =>
   serialize(consume(scene, AT_REST).snapshot().filter((entity) => entity.domain !== undefined));
 
-const allNodes = (scene: Scene): string => serialize(consume(scene, EVERYTHING_ACTIVE).snapshot());
+const allNodes = (scene: Scene): string =>
+  serialize(consume(scene, EVERYTHING_ACTIVE, { assumeThresholds: true }).snapshot());
 
 /** Prepara la comparación contra `base`, que se simula una sola vez. */
 export function createEffectProbe(base: Scene): (mounted: Scene) => EffectSupport {

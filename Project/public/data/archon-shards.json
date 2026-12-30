@@ -167,7 +167,8 @@
         "label": "+|val1|% Melee Critical Damage while high energy",
         "value": [25, 37.5],
         "upgrade_type": "WEAPON_MELEE_ADD_CRIT_MULT",
-        "condition": "with_energy_max_over_500"
+        "condition": null,
+        "doubled_when": "with_energy_max_over_500"
       },
       {
         "id": "violet-pickup-health-energy-conversion",
