@@ -289,7 +289,18 @@ export class ItemRepository {
         const cob = this.resolveCoBehavior(raw, attack.name ?? '', attack.shot_type);
         if (cob !== undefined) co_behavior[profile_name] = cob;
 
+        // Datos puros de cadencia (como reload_time): no son tokens, no acumulan modificadores.
+        const timing: Record<string, number> = {};
+        if (!isMelee) {
+          const charge = attack.charge_time ?? this.radialParent(raw.stats.attacks, attack.name)?.charge_time;
+          if (charge) timing.charge_time = charge;
+          // La forma Incarnon de un arco dispara de un cargador.
+          if (raw.type === 'Bow' && !attack.name?.startsWith('Incarnon Form')) timing.reloads_each_shot = 1;
+          if (this.weaponAttackOverrides.get(raw.unique_name)?.ignores_fire_rate) timing.ignores_fire_rate = 1;
+        }
+
         profiles[profile_name] = {
+          ...timing,
           WEAPON_ADD_CRIT_CHANCE:  (attack.crit_chance ?? raw.stats.crit_chance ?? 0) * 100,
           WEAPON_ADD_CRIT_MULT:    attack.crit_mult ?? raw.stats.crit_mult ?? 0,
           WEAPON_ADD_STATUS_CHANCE:(attack.status_chance ?? raw.stats.status_chance ?? 0) * 100,
@@ -358,6 +369,13 @@ export class ItemRepository {
       ...(Object.keys(co_behavior).length > 0 ? { co_behavior } : {}),
       stanceless_multiplier: raw.stats?.stanceless_multiplier,
     });
+  }
+
+  /** El disparo que provoca un ataque radial: la wiki no le anota su carga, pero salen juntos. */
+  private static radialParent(attacks: Array<{ name: string; charge_time?: number | null }>, name?: string) {
+    const parent = name?.replace(/ (AoE|Explosion|Radial Attack)$/, '');
+    if (!parent || parent === name) return undefined;
+    return attacks.find((a) => a.name === parent || a.name === `${parent} Impact`);
   }
 
   /**

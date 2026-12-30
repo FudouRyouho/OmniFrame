@@ -30,7 +30,7 @@ const breakdown: BuildBreakdown = {
     },
     {
       id: PRIMARY, slot: 'primary', uniqueName: 'sobek', assumedStatusTypes: 2,
-      path: { total: 10, averageCrit: 1, averageShot: 33, gun: { burst: 33, sustained: 20, reloadTime: 2 } },
+      path: { total: 10, averageCrit: 1, averageShot: 33, gun: { burst: 33, sustained: 20, reloadTime: 2, cadence: { shotsPerSecond: 1, chargeTime: 0, wait: "fire-rate" } } },
       stats: [
         { attribute: 'WEAPON_ADD_MULTISHOT', base: 1, scaledBy: [], value: 3.3, terms: [{ bucket: 'mods_add_pct', amount: 230, source: 'squad.0.primary:mod:1' }] },
         { attribute: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', base: 0, scaledBy: [], value: 45, terms: [{ bucket: 'total_flat', amount: 45, source: 'squad.0.warframe:mod:1' }] },
