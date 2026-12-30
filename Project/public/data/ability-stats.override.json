@@ -1361,14 +1361,28 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 100,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Void Damage: |val1|",
+            "label": "Range: |val1|m",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_VOID> |val1|",
             "base_value": 1200,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Damage Vulnerability: <DT_VOID> |val1|%",
+            "base_value": 50
           },
           {
             "label": "Slow: |val1|%",
@@ -1377,34 +1391,19 @@
             "cap": 100
           },
           {
-            "label": "Range: |val1|m",
-            "base_value": 25,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Duration: |val1|s",
-            "base_value": 25,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
-          },
-          {
-            "label": "Void Damage Vulnerability: -|val1|%",
-            "base_value": 50
-          },
-          {
-            "label": "Slow Cap: |val1|%",
-            "base_value": 100
-          },
-          {
-            "label": "Dodge Chance And Area Damage Reduction: |val1|%",
+            "label": "Dodge Chance: |val1|%",
             "base_value": 75
-          },
+          }
+        ]
+      },
+      {
+        "id": "untime-rift",
+        "label": "UNTIME RIFT",
+        "stats": [
           {
-            "label": "Move Speed Bonus: +|val1|%",
-            "base_value": 20
-          },
-          {
-            "label": "Ability Duration Pause: |val1|%",
-            "base_value": 100
+            "label": "Range: |val1|m",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -1418,14 +1417,21 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 75,
             "upgrade_by": "ENERGY_COST"
-          },
+          }
+        ]
+      },
+      {
+        "id": "accuse",
+        "label": "ACCUSE",
+        "exclusive": true,
+        "stats": [
           {
-            "label": "Max Targets: |val1|",
-            "base_value": 8,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "label": "Radius: |val1|m",
+            "base_value": 11,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Duration: |val1|s",
@@ -1433,8 +1439,25 @@
             "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
+            "label": "Max Targets: |val1|",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "gaze",
+        "label": "GAZE",
+        "exclusive": true,
+        "stats": [
+          {
             "label": "Range: |val1|m",
-            "base_value": 11,
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 12,
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
@@ -1447,27 +1470,21 @@
             "label": "Duration: |val1|s",
             "base_value": 14,
             "upgrade_by": "AVATAR_ABILITY_DURATION"
-          },
+          }
+        ]
+      },
+      {
+        "id": "deny",
+        "label": "DENY",
+        "exclusive": true,
+        "stats": [
           {
-            "label": "Cast Range: |val1|m",
-            "base_value": 25,
+            "label": "Range: |val1|m",
+            "base_value": 40,
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
-            "label": "Aura Radius: |val1|m",
-            "base_value": 8,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Max Targets: |val1|",
-            "base_value": 2
-          },
-          {
-            "label": "Defense Reduction Cap: |val1|%",
-            "base_value": 100
-          },
-          {
-            "label": "Void Damage: |val1|",
+            "label": "Damage: <DT_VOID> |val1|",
             "base_value": 4000,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
@@ -1475,19 +1492,20 @@
             "label": "Duration: |val1|s",
             "base_value": 14,
             "upgrade_by": "AVATAR_ABILITY_DURATION"
+          }
+        ]
+      },
+      {
+        "id": "the-relentless-lost",
+        "label": "THE RELENTLESS LOST",
+        "stats": [
+          {
+            "label": "Strength: |val1|%",
+            "base_value": 35
           },
           {
-            "label": "Range: |val1|m",
-            "base_value": 25,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Beam Radius: |val1|m",
-            "base_value": 1.5
-          },
-          {
-            "label": "Sentient Resistance Reset On Hit: |val1|%",
-            "base_value": 100
+            "label": "Efficiency: |val1|%",
+            "base_value": 15
           }
         ]
       }
@@ -1501,28 +1519,13 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 50,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Void Scaling Damage: |val1|",
-            "base_value": 50,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
-          },
-          {
             "label": "Grab Range: |val1|m",
             "base_value": 15,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Firing Range: |val1|m",
-            "base_value": 8,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Max Targets: |val1|",
-            "base_value": 6,
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
@@ -1531,12 +1534,30 @@
             "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
-            "label": "Fire Rate: |val1|/s",
-            "base_value": 1
+            "label": "Max Targets: |val1|",
+            "base_value": 6,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
-            "label": "Damage Multiplier Per Enemy Level: |val1|x",
-            "base_value": 1
+            "label": "Range: |val1|m",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_VOID> |val1|",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "vampiric-grasp",
+        "label": "VAMPIRIC GRASP",
+        "stats": [
+          {
+            "label": "Health: |val1|",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -5174,14 +5195,14 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Health / Meter: |val1|%",
-            "base_value": 1,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "label": "Duration: |val1|s",
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Stun Radius: |val1|m",
@@ -5189,21 +5210,9 @@
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
-            "label": "Cloud Duration: |val1|s",
-            "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
-          },
-          {
-            "label": "Cloud Movement Speed: |val1|m/s",
-            "base_value": 30
-          },
-          {
-            "label": "Status Cleanse On Cast: |val1|%",
-            "base_value": 100
-          },
-          {
-            "label": "Stun Duration: |val1|s",
-            "base_value": 2
+            "label": "Health / Meter: |val1|%",
+            "base_value": 1,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -5217,9 +5226,14 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 50,
             "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Time Invulnerable: |val1|s",
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Damage Multiplier: |val1|x",
@@ -5227,19 +5241,9 @@
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Armor Multiplier: |val1|x",
-            "base_value": 1.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
-          },
-          {
-            "label": "Staff Swing Radius: |val1|m",
+            "label": "Radius: |val1|m",
             "base_value": 12,
             "upgrade_by": "AVATAR_ABILITY_RANGE"
-          },
-          {
-            "label": "Invulnerability Duration: |val1|s",
-            "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Armor Duration: |val1|s",
@@ -5247,20 +5251,9 @@
             "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
-            "label": "Move Speed Penalty: -|val1|%",
-            "base_value": 50
-          },
-          {
-            "label": "Status Cleanse On Spin: |val1|%",
-            "base_value": 100
-          },
-          {
-            "label": "Min. Armor Bonus: |val1|AP",
-            "base_value": 50
-          },
-          {
-            "label": "Armor Bonus Cap: |val1|AP",
-            "base_value": 1500
+            "label": "Armor Multiplier: |val1|x",
+            "base_value": 1.5,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -5274,7 +5267,7 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
           },
@@ -5284,8 +5277,24 @@
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Damage Multiplier: |val1|x",
-            "base_value": 2
+            "label": "Boosted Damage: |val1|x",
+            "base_value": 3
+          }
+        ]
+      },
+      {
+        "id": "celestial-stomp",
+        "label": "CELESTIAL STOMP",
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Stun Range: |val1|m",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -5299,19 +5308,34 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 10,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Energy Drain: |val1|",
+            "label": "Energy / Second: <ENERGY> |val1|",
             "base_value": 5,
             "upgrade_by": "ENERGY_DRAIN"
           },
           {
-            "label": "Damage: |val1|",
-            "base_value": 250,
+            "label": "Damage: <DT_IMPACT> <DT_PUNCTURE> |val1|",
+            "base_value": 300,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "primal-rage",
+        "label": "PRIMAL RAGE",
+        "stats": [
+          {
+            "label": "Critical Chance: |val1|%",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Decay Rate: |val1|%",
+            "base_value": 1
           }
         ]
       }
@@ -9771,38 +9795,57 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Health Pool: |val1| HP",
+            "label": "Health: |val1|",
             "base_value": 7500,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Invulnerability Time: |val1|s",
-            "base_value": 1.5
+            "label": "Damage Reduction: |val1|%",
+            "base_value": 90
           },
           {
-            "label": "Damage Redirection: |val1|%",
-            "base_value": 75
+            "label": "Time Invulnerable: |val1|s",
+            "base_value": 4
+          }
+        ]
+      },
+      {
+        "id": "loyal-merulina",
+        "label": "LOYAL MERULINA",
+        "stats": [
+          {
+            "label": "Cooldown: <TIMER> |val1|s",
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          }
+        ]
+      },
+      {
+        "id": "merulina-guardian",
+        "label": "MERULINA GUARDIAN",
+        "stats": [
+          {
+            "label": "Heal Rate: |val1|%",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Movement Speed: |val1|m/s",
-            "base_value": 13
+            "label": "Reload Speed: |val1|%",
+            "base_value": 200
           },
           {
-            "label": "Boost Speed: |val1|",
-            "base_value": 16
+            "label": "Fire Rate: |val1|%",
+            "base_value": 200
           },
           {
-            "label": "Impact Damage On Landing: |val1|",
-            "base_value": 1000
-          },
-          {
-            "label": "Slam Shockwave Radius: |val1|m",
-            "base_value": 2
+            "label": "Buff Duration: |val1|s",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -9816,53 +9859,33 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Cold Damage: |val1|/s",
-            "base_value": 250,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "label": "Range: |val1|m",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
-            "label": "Cold Damage Increase: |val1|/s",
-            "base_value": 125,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
-          },
-          {
-            "label": "Ensnare Duration: |val1|s",
+            "label": "Duration: |val1|s",
             "base_value": 12,
             "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
-            "label": "Seek Range: |val1|m",
-            "base_value": 30,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
+            "label": "Damage / Second: <DT_COLD> |val1|",
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Globules Per Cast: |val1|",
-            "base_value": 5
+            "label": "Damage Increase / Second: <DT_COLD> |val1|",
+            "base_value": 125,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Placement Distance: |val1|m",
-            "base_value": 5
-          },
-          {
-            "label": "Globule Speed: |val1|m/s",
-            "base_value": 12.8
-          },
-          {
-            "label": "Active Globules Cap: |val1|",
-            "base_value": 15
-          },
-          {
-            "label": "Globule Lifetime: |val1|s",
-            "base_value": 20
-          },
-          {
-            "label": "Globule Target Radius: |val1|m",
-            "base_value": 3.5
+            "label": "Damage Vulnerability: |val1|%",
+            "base_value": 200
           }
         ]
       }
@@ -9876,14 +9899,9 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 75,
             "upgrade_by": "ENERGY_COST"
-          },
-          {
-            "label": "Slash Damage: |val1|",
-            "base_value": 75,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Duration: |val1|s",
@@ -9891,24 +9909,24 @@
             "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
-            "label": "Number of Blades: |val1|",
-            "base_value": 3
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "surging-blades",
+        "label": "SURGING BLADES",
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 15,
+            "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Radius: |val1|m",
-            "base_value": 5
-          },
-          {
-            "label": "Cooldown: |val1|s",
-            "base_value": 0.5
-          },
-          {
-            "label": "Slash Status Chance: |val1|%",
-            "base_value": 100
-          },
-          {
-            "label": "Stagger Chance: |val1|%",
-            "base_value": 100
+            "label": "Damage Increase: |val1|%",
+            "base_value": 10
           }
         ]
       }
@@ -9922,24 +9940,19 @@
       {
         "stats": [
           {
-            "label": "Drain: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 100,
             "upgrade_by": "ENERGY_COST"
           },
           {
-            "label": "Cold Damage Per Tick: |val1|",
-            "base_value": 500,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
-          },
-          {
-            "label": "Cold Damage On Burst: |val1|",
-            "base_value": 2500,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
-          },
-          {
-            "label": "Cast Range: |val1|m",
-            "base_value": 40,
+            "label": "Range: |val1|m",
+            "base_value": 15,
             "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Radius: |val1|m",
@@ -9947,16 +9960,18 @@
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
-            "label": "Cast Time: |val1|s",
-            "base_value": 1.75
+            "label": "Damage: <DT_COLD> |val1|",
+            "base_value": 2500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
-            "label": "Damage Ticks: |val1|",
-            "base_value": 4
-          },
-          {
-            "label": "Damage Added Per Enemy: +|val1|%",
+            "label": "Damage Increase / Enemy: |val1|%",
             "base_value": 50
+          },
+          {
+            "label": "Damage / Second: <DT_COLD> |val1|",
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -10977,8 +10992,60 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 5,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Drain / Shot: <ENERGY> |val1|",
+            "base_value": 2,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Primary Fire: <DT_SLASH> |val1|",
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Number Of Fragments: |val1|",
+            "base_value": 4
+          },
+          {
+            "label": "Fragment Seek Angle: |val1|°",
+            "base_value": 60
+          },
+          {
+            "label": "Fragment Seek Distance: |val1|m",
+            "base_value": 20
+          },
+          {
+            "label": "Alternate Fire: <DT_RADIATION> |val1|",
+            "base_value": 2750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "noctua-swarm",
+        "label": "NOCTUA SWARM",
+        "stats": [
+          {
+            "label": "Duration: |val1|",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Energy Per Enemy: |val1|",
+            "base_value": 2
+          },
+          {
+            "label": "Ally Range: |val1|m",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Area Damage: <DT_SLASH> |val1|",
+            "base_value": 500,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
@@ -10993,9 +11060,29 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Health: |val1|%",
+            "base_value": 20,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Overguard: |val1|",
+            "base_value": 350,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Overguard Cap: |val1|",
+            "base_value": 15000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -11009,9 +11096,23 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 1250,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Angle: |val1|°",
+            "base_value": 50
           }
         ]
       }
@@ -11025,9 +11126,104 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|",
+            "base_value": 45,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      },
+      {
+        "id": "triumph",
+        "label": "TRIUMPH",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Overguard: |val1|",
+            "base_value": 3000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Overguard Cap: |val1|",
+            "base_value": 15000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Overguard / Second: |val1|",
             "base_value": 100,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Regeneration Duration: |val1|",
+            "base_value": 2
+          }
+        ]
+      },
+      {
+        "id": "tragedy",
+        "label": "TRAGEDY",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 6500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage Multiplier: |val1|x",
+            "base_value": 3,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "wordwarden",
+        "label": "WORDWARDEN",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Damage: |val1|%",
+            "base_value": 50
+          }
+        ]
+      },
+      {
+        "id": "pageflight",
+        "label": "PAGEFLIGHT",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Paragrimms: |val1|",
+            "base_value": 3
+          },
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 300,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Status Damage Increase: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Status Vulnerability: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Vulnerability Duration: |val1|s",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -11945,15 +12141,18 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 25
+            "base_value": 40,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage: <DT_TOXIN> |val1|",
-            "base_value": 1000
+            "base_value": 4000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Instant Kill Threshold: |val1|%",
@@ -11961,11 +12160,13 @@
           },
           {
             "label": "Health Orb Drop: |val1|%",
-            "base_value": 200
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Energy Orb Drop: |val1|%",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -11980,23 +12181,28 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 5
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage: <DT_TOXIN> |val1|",
-            "base_value": 100
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 10
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Damage Vulnerability: |val1|%",
-            "base_value": 35
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Max Webs: |val1|",
@@ -12014,9 +12220,63 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_TOXIN> |val1|",
+            "base_value": 750,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Angle: |val1|°",
+            "base_value": 35
+          },
+          {
+            "label": "Scuttlers Duration: |val1|s",
+            "base_value": 45,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Max Scuttlers: |val1|",
+            "base_value": 10
+          }
+        ]
+      },
+      {
+        "id": "broods-oversurge",
+        "label": "BROOD'S OVERSURGE",
+        "stats": [
+          {
+            "label": "Pulse Damage: <DT_ELECTRICITY> |val1|",
+            "base_value": 2000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage: <DT_ELECTRICITY> |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Energy Drain: <ENERGY> |val1|",
+            "base_value": 10,
+            "upgrade_by": "ENERGY_COST"
           }
         ]
       }
@@ -12031,35 +12291,42 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Drain / Second: <ENERGY> |val1|",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "ENERGY_DRAIN"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 75
+            "base_value": 75,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Max Health: |val1|x",
-            "base_value": 1.25
+            "base_value": 2
           },
           {
             "label": "Extra Damage: <DT_TOXIN> |val1|%",
-            "base_value": 10
+            "base_value": 40,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Wall Latch Extra Damage: <DT_TOXIN> |val1|%",
-            "base_value": 20
+            "base_value": 80,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Explosion Damage: <DT_TOXIN> |val1|",
-            "base_value": 200
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Explosion Radius: |val1|m",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -12338,15 +12605,18 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Damage: <DT_HEAT> |val1|",
-            "base_value": 550
+            "base_value": 1000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Radius: |val1|m",
@@ -12354,7 +12624,8 @@
           },
           {
             "label": "Max Pillars: |val1|",
-            "base_value": 3
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Pyrotechnics Bonus: |val1|x",
@@ -12362,7 +12633,8 @@
           },
           {
             "label": "Ripper's Wail Bonus: |val1|s",
-            "base_value": 3
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -12377,23 +12649,28 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Damage: <DT_HEAT> |val1|",
-            "base_value": 300
+            "base_value": 750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 14
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 8
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Critical Chance: |val1|%",
-            "base_value": 10
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Angle: |val1|°",
@@ -12405,7 +12682,8 @@
           },
           {
             "label": "Ripper's Wail Bonus: |val1|s",
-            "base_value": 3
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -12420,11 +12698,13 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 15
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Max Duration: |val1|s",
@@ -12432,11 +12712,13 @@
           },
           {
             "label": "Heat Damage: <DT_HEAT> |val1|%",
-            "base_value": 30
+            "base_value": 75,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Backbeat Bonus: <DT_HEAT> |val1|%",
-            "base_value": 2
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Heat Damage Cap: <DT_HEAT> |val1|%",
@@ -12444,7 +12726,8 @@
           },
           {
             "label": "Health / Second: |val1|%",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Invulnerability Bonus: |val1|s",
@@ -12463,11 +12746,13 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 75
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 1
+            "base_value": 1.25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Wave Status Bonus: |val1|",
@@ -12485,9 +12770,67 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 35,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 1500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage / Second: <DT_HEAT> |val1|",
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "catenach",
+        "label": "CATENACH",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Damage / Second: |val1|",
             "base_value": 100,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Slow: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "infernum",
+        "label": "INFERNUM",
+        "stats": [
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 1500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Volley Duration: |val1|s",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -12501,7 +12844,54 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Heal: <HEALTH> <SHIELD> |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "gulphagor",
+        "label": "GULPHAGOR",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Latch Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Effect Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: |val1|",
+            "base_value": 750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage / Second: <DT_HEAT> |val1|",
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Health Orb Drop: <HEALTH> |val1|%",
+            "base_value": 300,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Energy Orb Drop: <ENERGY> |val1|%",
             "base_value": 100,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
@@ -12517,9 +12907,55 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 250,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Explosion Radius: |val1|m",
+            "base_value": 6,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage Vulnerability: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Demon Health Drain: |val1|%",
+            "base_value": 10
+          }
+        ]
+      },
+      {
+        "id": "vythelas",
+        "label": "VYTHELAS",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Fire Rate: |val1|%",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Extra Damage: <DT_HEAT> |val1|%",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Buff Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -12533,9 +12969,28 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage / Second: <DT_HEAT> |val1|",
+            "base_value": 1500,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Brimstone Multiplier Cap: |val1|x",
+            "base_value": 10
           }
         ]
       }
@@ -12549,8 +13004,56 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 14,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Speed: |val1|%",
+            "base_value": 200
+          },
+          {
+            "label": "Critical Damage: |val1|x",
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Status Chance: |val1|%",
+            "base_value": 100
+          },
+          {
+            "label": "Critical Chance: |val1|%",
+            "base_value": 100
+          },
+          {
+            "label": "Buff Duration: |val1| - |val2|s",
+            "base_value": [
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prey-of-dynar",
+        "label": "PREY OF DYNAR",
+        "stats": [
+          {
+            "label": "Range: |val1|m",
+            "base_value": 25
+          },
+          {
+            "label": "Spread Radius: |val1|%",
+            "base_value": 150
+          },
+          {
+            "label": "Damage Vulnerability: |val1|%",
+            "base_value": 50,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
@@ -12565,9 +13068,24 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 250,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Spread Radius: |val1|m",
+            "base_value": 7,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -12581,9 +13099,19 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
-            "base_value": 100,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Duration / Kill: |val1|s",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           }
         ]
       }
@@ -12597,9 +13125,45 @@
       {
         "stats": [
           {
-            "label": "TEMPLATE STAT: |val1|",
+            "label": "Drain: <ENERGY> |val1|",
             "base_value": 100,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 5000,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage / Second: <DT_SLASH> |val1|",
+            "base_value": 1000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      },
+      {
+        "id": "ulfruns-endurance",
+        "label": "ULFRUN'S ENDURANCE",
+        "stats": [
+          {
+            "label": "Range: |val1|m",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }
@@ -12609,114 +13173,761 @@
     "name": "Deadman’s Hand",
     "description": "Throw a volley of kinetic Portau cards, inflicting high <DT_ELECTRICITY_COLOR>Electricity Damage and Status Effect on nearby foes.",
     "image_name": "DeadmansHand130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 15,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Cards: |val1|",
+            "base_value": 7
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_ELECTRICITY> |val1|",
+            "base_value": 800,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Status Chance: <DT_ELECTRICITY> |val1|%",
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Explosion Damage: <DT_ELECTRICITY> |val1|",
+            "base_value": 1750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/BryskoHoundAbility": {
     "name": "Takedown",
     "description": "Command Brysko’s trusty hound Laika to round up nearby enemies, slowly drawing them in. Damage to any ensnared foe is distributed to all those afflicted.",
     "image_name": "Takedown130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Damage Redirection: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/BryskoGritAbility": {
     "name": "Blood Gambit",
     "description": "Finish the fight at any cost. With Blood Gambit active, upfront damage is reduced and the remainder is distributed as <DT_SLASH_COLOR>Slash Status Effect over time. Ability Attacks gain Life Steal and a large Multishot bonus. Kills have a chance to clear the <DT_SLASH_COLOR>Slash Status Effect.",
     "image_name": "BloodGambit130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Life Steal / Attack: |val1|",
+            "base_value": 175,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Multishot: |val1|%",
+            "base_value": 75,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Corecracker Multishot: |val1|%",
+            "base_value": 150,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage Distribution: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Status Duration On Self: |val1|s",
+            "base_value": 6,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Clear Chance: |val1|%",
+            "base_value": 10
+          },
+          {
+            "label": "Eximus Clear Chance: |val1|%",
+            "base_value": 100
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/BryskoRevolverAbility": {
     "name": "Corecracker",
     "description": "Brandish the Corecracker, Brysko’s devastating Exalted revolver. Kill shots spawn an oversphere that targets nearby enemies with precision blasts of <DT_SENTIENT_COLOR>Tau Damage and Status Effect.",
     "image_name": "Corecracker130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 5,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Drain / Shot: <ENERGY> |val1|",
+            "base_value": 5,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Alternate Fire Drain / Shot: <ENERGY> |val1|",
+            "base_value": 3,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage Multiplier: |val1|x",
+            "base_value": 1.25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Beams / Sphere: |val1|",
+            "base_value": 3
+          },
+          {
+            "label": "Beam Damage: <DT_TAU> |val1|",
+            "base_value": 7500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Beam Range: |val1|",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/InkFieldAbility": {
     "name": "Forced Perspective",
     "description": "Drop through an inky frame and emerge invulnerable at the aimed location in a splash of ink that inflicts Inkblot on nearby enemies.",
     "image_name": "ForcedPerspective130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 15,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_CORROSIVE> |val1|",
+            "base_value": 750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/InkSketchAbility": {
     "name": "Shadowgraph",
     "description": "Bring shadowgraphs from Follie's sketchbook to life as items that can be used for tactical advantage. Shadowgraphs splash Inkblot onto nearby enemies when created.\n\nHOLD to open the Shadowgraph gear wheel.",
     "image_name": "Shadowgraph130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_CORROSIVE> |val1|",
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/InkCloneAbility": {
     "name": "Self Portrait",
     "description": "Draw an ink effigy to absorb the damage dealt to Follie and allies. Below, a pool of ink spreads Inkblot. Kill enemies inside the pool to grow Follie's effigy and its ink puddle.",
     "image_name": "SelfPortrait130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_CORROSIVE> |val1|",
+            "base_value": 550,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1| - |val2|m",
+            "base_value": [
+              8,
+              20
+            ],
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage Reduction: |val1| - |val2|%",
+            "base_value": [
+              10,
+              50
+            ]
+          },
+          {
+            "label": "Duration / Kill: |val1|s",
+            "base_value": 3,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/InkBalloonAbility": {
     "name": "Plein Air",
     "description": "Tie nearby enemies to floating balloons that douse them with Inkblot. Pop the balloons to send them crashing to the ground, splashing damage on nearby enemies.",
     "image_name": "PleinAir130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_CORROSIVE> |val1| - |val2|",
+            "base_value": [
+              250,
+              25000
+            ],
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 18,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Splash Radius: |val1|m",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Defense Reduction: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/DuelistThrustAbility": {
     "name": "Neote",
     "description": "Lunge with Narin's ice rapier Neote, inflicting <DT_FREEZE_COLOR> Cold Damage and <DT_FREEZE_COLOR> Cold and <DT_PUNCTURE_COLOR> Puncture Status Effect on foes directly ahead of her.\n\nGain Ice for each enemy hit.",
     "image_name": "Neote130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_COLD> |val1|",
+            "base_value": 400,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Total Damage: <DT_COLD> |val1|",
+            "base_value": 2000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Range: |val1|m",
+            "base_value": 12,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/DuelistRiposteAbility": {
     "name": "Naraemagi",
     "description": "Recover Shields by absorbing <DT_FREEZE_COLOR> Cold Status Effect from nearby enemies. Gain <OVERGUARD_GAIN> Overguard if at full Shields.\n\nGain Ice for each enemy hit.",
     "image_name": "Naraemagi130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 14,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Shield Per Cold Status: <SHIELD> |val1|",
+            "base_value": 75,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Overguard Cap: <OVERGUARD_GAIN> |val1|",
+            "base_value": 15000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/DuelistLeapAbility": {
     "name": "Hakchum",
     "description": "Tap to leap into the air, tap again to land at target location. Applies <DT_FREEZE_COLOR> Cold Damage Vulnerability and Status Effect in a large radius upon landing.\n\nGain Ice for each enemy hit.",
     "image_name": "Hakchum130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_COLD> |val1|",
+            "base_value": 1000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage / Second: <DT_COLD> |val1|",
+            "base_value": 100,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 15,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Damage Vulnerability: <DT_COLD> |val1|%",
+            "base_value": 150,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/DuelistBladeDanceAbility": {
     "name": "Nurinarim",
     "description": "Requires full Ice to cast. An ancestral spirit descends upon Narin and she begins sword dancing for continuous nearby damage. Press Attack to launch shattering icy slashes that deplete Armor and Shields. Hitting Frozen enemies causes them to explode, dealing massive radial <DT_FREEZE_COLOR> Cold Damage. Attacks on Marked Targets cost no Ice and do more damage.",
     "image_name": "Nurinarim130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Maximum Duration: |val1|s",
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radial Damage: <DT_COLD> |val1|",
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Damage: <DT_COLD> |val1|",
+            "base_value": 20000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Marked Target Bonus: |val1|x",
+            "base_value": 2
+          },
+          {
+            "label": "Defense Reduction: |val1|%",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Explosion Damage: <DT_COLD> |val1|",
+            "base_value": 10000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Explosion Range: |val1|m",
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/OrionScytheAbility": {
     "name": "Gravitic Slash",
     "description": "Repel enemies with Orion's sinister scythe, dealing <DT_SLASH_COLOR>Slash Damage and Status Effect while reducing shields and armor.\n\n(HOLD) Swap to Sirius and use Coronal Ejection.",
     "image_name": "GraviticSlash130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 15,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 2000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Angle: |val1|°",
+            "base_value": 67.5
+          },
+          {
+            "label": "Defense Reduction: |val1|%",
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Status Chance: |val1|%",
+            "base_value": 100,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/OrionBuffAbility": {
     "name": "Astral Shell",
     "description": "Envelop Orion in an Astral Shell. Upon taking damage the shell becomes a decoy that draws fire until it's destroyed.\n\n(HOLD) Swap to Sirius and use Jade Stars.",
     "image_name": "AstralShell130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_BLAST> |val1|",
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 35,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Clone Duration: |val1|s",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Clone Cooldown: <TIMER> |val1|s",
+            "base_value": 5
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/OrionVortexAbility": {
     "name": "Event Horizon",
     "description": "Orion forms a drifting black hole, trapping enemies within its gravity. Hitting the black hole with Gravitic Slash or Coronal Ejection will extend its duration and change its trajectory: Gravitic Slash will direct it away from Orion, and Coronal Ejection will pull it towards Sirius.\n\n(HOLD) Swap to Sirius and use Light's Sanctuary.",
     "image_name": "EventHorizon130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 18,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 750,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Duration Bonus: |val1|s",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Explosion Radius: |val1|m",
+            "base_value": 12,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/SiriusScytheAbility": {
     "name": "Coronal Ejection",
     "description": "Hurl Sirius' Jade Light infused scythe, dealing <DT_FIRE_COLOR>Heat Damage while collecting any pickups in its path.\n\n(HOLD) Swap to Orion and use Gravitic Slash.",
     "image_name": "CoronalEjection130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 15,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 1500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Status Chance: |val1|%",
+            "base_value": 100,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/SiriusBuffAbility": {
     "name": "Jade Stars",
     "description": "Sirius conjures Jade Light motes that slowly regenerate over time. Attacking enemies launches the motes, dealing <DT_FIRE_COLOR>Heat Damage and Status Effect.\n\n(HOLD) Swap to Orion and use Astral Shell.",
     "image_name": "JadeStars130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 35,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 4,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Status Chance: |val1|%",
+            "base_value": 100,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/SiriusFieldAbility": {
     "name": "Light's Sanctuary",
     "description": "Sirius creates a well of light that heals and revives allies, while reducing incoming damage. The well slowly grows in size and power.\n\n(HOLD) Swap to Orion and use Event Horizon.",
     "image_name": "LightsSanctuary130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Duration: |val1|s",
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Radius: |val1| - |val2|m",
+            "base_value": [
+              5,
+              10
+            ],
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Heal Rate: <HEALTH> |val1| - |val2|",
+            "base_value": [
+              25,
+              55
+            ],
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Damage Reduction: |val1| - |val2|%",
+            "base_value": [
+              15,
+              45
+            ],
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Revive Cooldown: <TIMER> |val1|s",
+            "base_value": 60
+          }
+        ]
+      }
+    ]
   },
   "/Lotus/Powersuits/PowersuitAbilities/SiriusOrionUltimateAbility": {
     "name": "Celestial Clash",
     "description": "Sirius & Orion take to the skies in a cosmic duel. Each attack consumes a Constellation Star to inflict colossal collateral |DAMAGE_TYPE| damage. Match the star's color to the Warframes color to gain increased Critical Chance.\n\n|LEFT_ATTACK| Sirius attacks\n|RIGHT_ATTACK| Orion attacks\n\nGenerate Constellation Stars by using abilities. No more than two stars of the same color can be added in a row.",
     "image_name": "CelestialClash130xWhite.png",
-    "groups": []
+    "groups": [
+      {
+        "stats": [
+          {
+            "label": "Drain: <ENERGY> |val1|",
+            "base_value": 100,
+            "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Radius: |val1|m",
+            "base_value": 26,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
+          },
+          {
+            "label": "Critical Chance / Clashes: |val1|%",
+            "base_value": 50
+          }
+        ]
+      },
+      {
+        "id": "sirius",
+        "label": "SIRIUS",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Damage: <DT_HEAT> |val1|",
+            "base_value": 10000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      },
+      {
+        "id": "orion",
+        "label": "ORION",
+        "exclusive": true,
+        "stats": [
+          {
+            "label": "Damage: <DT_SLASH> |val1|",
+            "base_value": 10000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
   }
 }

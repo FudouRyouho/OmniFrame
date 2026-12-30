@@ -107,9 +107,9 @@ describe('emite-instancia — la habilidad como fuente, desde el catálogo', () 
     const conStr = emitShuriken({ strength: true })[0];
     expect(conStr.instance.damageByType.slash).toBe(1492.5);   // 750 × 1.99 (Blind Rage), `upgrade_by` presente
 
-    // Pyrotechnics no declara `upgrade_by`: es plano por la carta, no por falta de dato — censo puro.
-    const plano = emit('/Lotus/Powersuits/PowersuitAbilities/TempleShredAbility')[0];
-    expect(plano.instance.damageByType.heat).toBe(550);
+    // Sol Gate declares no `upgrade_by`: its magnitude is the sheet's own.
+    const flat = emit('/Lotus/Powersuits/PowersuitAbilities/WispSunAbility')[0];
+    expect(flat.instance.damageByType.heat).toBe(5000);
   });
 
   /**
@@ -189,11 +189,11 @@ describe('los cuatro gates — se omite y se avisa, nunca se aproxima', () => {
     expect(motivos.some((m) => m.includes('declara daño sin tipo'))).toBe(true);
   });
 
-  it('el censo completo: 20 emisiones sobre las 29 marcadas', () => {
+  it('el censo completo: 28 emisiones sobre las 29 marcadas', () => {
     const total = quiet(() =>
       WEAPON_DAMAGE_ABILITIES.reduce((n, id) => n + emit(id).length, 0),
     );
-    expect(total).toBe(20);
+    expect(total).toBe(28);
   });
 });
 
