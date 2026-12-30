@@ -11,6 +11,8 @@ type PerkModifierRaw = {
   base_value?: number | Record<string, number>;
   /** Stacking perks: `base_value` is what ONE stack gives, up to this many. */
   max_stacks?: number;
+  /** `base_value` is the total per shot: each pellet of the active profile gets its share. */
+  per_multishot?: boolean;
   condition?: ConditionInput;
   note?: string;
 };
@@ -60,7 +62,8 @@ export class IncarnonRepository {
   public static getModifiers(
     uniqueName: string,
     evolutionPerks: Record<number, string>,
-    targetId: EntityId
+    targetId: EntityId,
+    multishot = 1
   ): Modifier[] {
     const entry = this.index.get(uniqueName);
     if (!entry) return [];
@@ -90,7 +93,8 @@ export class IncarnonRepository {
           typeof raw === "object"
             ? (entry.alias !== null ? (raw[entry.alias] ?? 0) : 0)
             : raw;
-        const value = decodeUpgradeValue(upgradeEntry, rawValue);
+        const total = decodeUpgradeValue(upgradeEntry, rawValue);
+        const value = rawMod.per_multishot ? total / multishot : total;
 
         if (rawMod.max_stacks) {
           modifiers.push({

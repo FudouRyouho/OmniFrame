@@ -155,7 +155,7 @@ export class StaticHydrator {
       if (intent.evolutionPerks) {
         for (const [tier, perkId] of Object.entries(intent.evolutionPerks)) {
           const origin = originId({ bearer: intent.entity_id, kind: 'perk', slot: Number(tier) });
-          modifiers.push(...IncarnonRepository.getModifiers(intent.unique_name, { [tier]: perkId }, intent.entity_id)
+          modifiers.push(...IncarnonRepository.getModifiers(intent.unique_name, { [tier]: perkId }, intent.entity_id, base_attributes.WEAPON_ADD_MULTISHOT || 1)
             .map(m => ({ ...m, origin })));
         }
       }

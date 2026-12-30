@@ -5,15 +5,13 @@
  * Racking Wrath aporta status como ADD_FLAT, pero el valor está pre-dividido por el base_multishot
  * del perfil: 20% total / 4 pellets = +5 por pellet en Normal Attack. Ese +5 aterriza en `total_flat`.
  *
- * OQ-ENGINE-2 (vivo): en Incarnon Form el base_multishot pasa a 1, así que el flat debería re-dividirse
- * a +20, no +5. El motor sigue aplicando +5. Verificado 2026-06-09: con GS +80% el status queda en 41%
- * (20×1.8 + 5), no 25% como decía el comentario viejo — el motor cambió. El bucket localiza la causa:
- * `total_flat = 5` cuando debería ser 20. El target in-game exacto no está verificado.
+ * El 20% es el total: se divide por los pellets del perfil que dispara, así que la forma Incarnon
+ * (1 pellet) recibe +20 (#117). El −10 de crítico también se suma después de los mods.
  *
  * Build verificada en partida:
  *   Primed Chilling (0), Contagious Spread (1), Galvanized Hell (2), Galvanized Savvy (3),
  *   Primed Charged Shell (4), Primed Cleanse Orokin (5), Primed Ammo Stock (6), Primed Point Blank (7).
- *   Evolutions: Racking Wrath (status +20 ADD_FLAT, CC −10 BASE_FLAT); resto sin efecto en engine.
+ *   Evolutions: Racking Wrath (status +20 ADD_FLAT, CC −10 ADD_FLAT); resto sin efecto en engine.
  *
  * Fórmula status per-pellet:  base × (1 + Σ mods_add_pct) + flat_per_pellet
  *   Ref: https://wiki.warframe.com/w/Felarx — "divided by the base multishot of 4"
@@ -61,7 +59,7 @@ describe('Felarx — Normal Attack base (estabilidad)', () => {
     expect(w.node('WEAPON_ADD_VIRAL_DAMAGE').final).toBeCloseTo(1283.9, 1);
     expect(w.node('WEAPON_ADD_ELECTRICITY_DAMAGE').final).toBeCloseTo(830.8, 1);
   });
-  it('CC 10% (RW −10 base_flat), CM 2x, FR 3, Magazine ~12.6', () => {
+  it('CC 10% (RW −10 flat), CM 2x, FR 3, Magazine ~12.6', () => {
     const w = fullBase();
     expect(w.node('WEAPON_ADD_CRIT_CHANCE').final).toBeCloseTo(10, 1);
     expect(w.node('WEAPON_ADD_CRIT_MULT').final).toBeCloseTo(2, 1);
@@ -135,23 +133,51 @@ describe('Felarx — Incarnon Form base (estabilidad)', () => {
   });
 });
 
-// ─── OQ-ENGINE-2: el flat NO se re-divide para el perfil incarnon ────────────────
-//
-// base_multishot incarnon = 1 → el flat debería re-dividirse a +20 (no +5). El bucket
-// localiza la causa exacta sin depender del número in-game (no verificado).
-// Nota (2026-06-09): el motor cambió desde el comentario viejo — Galvanized Savvy +80%
-// AHORA aplica en incarnon (mods_add_pct=80), así que el final es 41 (= 20×1.8 + 5), no 25.
+// ─── Racking Wrath: flat después de los mods, dividido por los pellets del perfil ───
+// Arsenal del 2026-12-30: 10,5% base y 40% en Incarnon sin mods; con Toxic Barrage y Galvanized
+// Savvy, 18,2% en la forma base.
 
-describe('Felarx — Incarnon status, OQ-ENGINE-2', () => {
-  it('[realidad] base 20, GS +80% en mods_add_pct, flat sin re-dividir → 41', () => {
-    const n = fullBase('incarnon_form').node('WEAPON_ADD_STATUS_CHANCE');
-    expect(n.base).toBeCloseTo(20, 0);
-    expect(n.mods_add_pct).toBeCloseTo(80, 0);   // Galvanized Savvy SÍ aplica en incarnon
-    expect(n.total_flat).toBeCloseTo(5, 1);      // BUG OQ-ENGINE-2: +5, no re-dividido a 20
-    expect(n.final).toBeCloseTo(41, 0);
+describe('Felarx — Racking Wrath (#117)', () => {
+  const stat = (profile: string, attribute: string, mods: Slots = {}) =>
+    consume(onfoot({
+      primary: { uniqueName: FELARX, rank: 30, activeProfile: profile, evolutionPerks: FELARX_PERKS, mods: modSlots(mods) },
+    }), { flags: {} }).weapon(FELARX).node(attribute).final;
+
+  it('adds 20 status per shot: 5 on each of 4 pellets, 20 on the single Incarnon one', () => {
+    expect(stat('base', 'WEAPON_ADD_STATUS_CHANCE')).toBeCloseTo(10.5, 2);
+    expect(stat('incarnon_form', 'WEAPON_ADD_STATUS_CHANCE')).toBeCloseTo(40, 2);
   });
-  it.fails('[target] el flat debería re-dividirse a 20 (base_multi=1) — rojo hasta OQ-ENGINE-2', () => {
-    expect(fullBase('incarnon_form').node('WEAPON_ADD_STATUS_CHANCE').total_flat).toBeCloseTo(20, 1);
+
+  it('adds status after mods', () => {
+    const mods = { 0: { itemId: TOXIC_BARRAGE, level: 3 }, 1: { itemId: GALVANIZED_SAVVY, level: 10 } };
+    expect(stat('base', 'WEAPON_ADD_STATUS_CHANCE', mods)).toBeCloseTo(18.2, 2);
+  });
+
+  it('subtracts critical chance after mods', () => {
+    const mods = { 0: { itemId: '/Lotus/Upgrades/Mods/Shotgun/WeaponCritChanceMod', level: 5 } };
+    expect(stat('base', 'WEAPON_ADD_CRIT_CHANCE', mods)).toBeCloseTo(20 * 1.9 - 10, 2);
+  });
+});
+
+// Brutal Edge, arsenal del 2026-12-30: sin mods 30% de crítico y 30% de estado en Incarnon; con mods de
+// estado 15,7% en la forma base y 58% en Incarnon.
+
+describe('Felarx — Brutal Edge (#117)', () => {
+  const stat = (profile: string, attribute: string, mods: Slots = {}) =>
+    consume(onfoot({
+      primary: { uniqueName: FELARX, rank: 30, activeProfile: profile, evolutionPerks: { ...FELARX_PERKS, 4: 'brutal_edge' }, mods: modSlots(mods) },
+    }), { flags: {} }).weapon(FELARX).node(attribute).final;
+
+  it('adds status after mods, shared between the pellets of the profile', () => {
+    const mods = { 0: { itemId: TOXIC_BARRAGE, level: 3 }, 1: { itemId: GALVANIZED_SAVVY, level: 10 } };
+    expect(stat('base', 'WEAPON_ADD_STATUS_CHANCE', mods)).toBeCloseTo(15.7, 1);
+    expect(stat('incarnon_form', 'WEAPON_ADD_STATUS_CHANCE', mods)).toBeCloseTo(58, 1);
+  });
+
+  it('adds critical chance after mods, whole on every pellet', () => {
+    const mods = { 0: { itemId: '/Lotus/Upgrades/Mods/Shotgun/WeaponCritChanceMod', level: 5 } };
+    expect(stat('base', 'WEAPON_ADD_CRIT_CHANCE', mods)).toBeCloseTo(20 * 1.9 + 10, 2);
+    expect(stat('incarnon_form', 'WEAPON_ADD_CRIT_CHANCE')).toBeCloseTo(30, 2);
   });
 });
 
@@ -165,7 +191,7 @@ describe('Felarx — Normal Attack estático (on_kill activo)', () => {
 });
 
 // ─── Borde de C1 — preguntas abiertas (it.todo) ──────────────────────────────────
-// Felarx = shotgun multi-pellet + incarnon. OQ-ENGINE-2 (flat no re-dividido) ya está como it.fails arriba.
+// Felarx = shotgun multi-pellet + incarnon.
 
 describe('Felarx — borde de C1 (preguntas abiertas)', () => {
   it.todo('C2: daño÷pellet y distribución de crit tier por pellet — AtomicSimulator [hit-mechanic.md:57,110]');
