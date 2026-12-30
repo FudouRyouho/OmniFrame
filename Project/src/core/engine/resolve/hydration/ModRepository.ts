@@ -43,6 +43,11 @@ export class ModRepository {
     });
   }
 
+  /** Los efectos que el override declara para un mod, se computen o no. */
+  public static getDeclaredStats(unique_name: string): ModStatRaw[] {
+    return (this.overrides.get(unique_name)?.stats as ModStatRaw[] | undefined) ?? [];
+  }
+
   /**
    * Obtiene los modificadores para un mod.
    * Prioridad: Registro manual (Leyes complejas) > Overrides deterministas.

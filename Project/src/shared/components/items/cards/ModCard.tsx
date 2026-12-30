@@ -12,13 +12,15 @@ type ModCardFaceProps = {
   isExpanded?: boolean;
   /** El motor no lo modela: pierde el color y lleva el sello. */
   isNotImplemented?: boolean;
+  /** El motor computa sólo parte de sus efectos. */
+  isPartial?: boolean;
   /** Montada en un slot: lleva el sello de abajo y su costo depende de la polaridad del slot. */
   isMounted?: boolean;
   slotPolarity?: string | null;
 };
 
 /** La carta tal como la dibuja el juego, contraída o expandida. No maneja eventos. */
-export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false, isMounted = false, slotPolarity }: ModCardFaceProps) => {
+export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false, isPartial = false, isMounted = false, slotPolarity }: ModCardFaceProps) => {
   const set = modSet(mod);
   const emblem = modEmblem(mod);
   const glyph = polarityGlyph(mod.polarity);
@@ -52,8 +54,8 @@ export const ModCardFace = ({ mod, isExpanded = false, isNotImplemented = false,
         {modDrain(mod, slotPolarity)}
         {glyph && <i className="omni-mod__polarity">{glyph}</i>}
       </p>
-      {isNotImplemented
-        ? <p className="omni-mod__seal">{NOT_IMPLEMENTED}</p>
+      {isNotImplemented || isPartial
+        ? <p className="omni-mod__seal">{isNotImplemented ? NOT_IMPLEMENTED : "Parcial"}</p>
         : <div className="omni-mod__rank">{Array.from({ length: rank }, (_, index) => <i key={index} />)}</div>}
       {isMounted && (
         <svg className="omni-mod__stud" viewBox="0 0 26 28" aria-hidden>
@@ -71,6 +73,7 @@ type ModCardProps = {
   /** Se ve y se expande, pero no se puede elegir. */
   isDisabled?: boolean;
   isNotImplemented?: boolean;
+  isPartial?: boolean;
   isMounted?: boolean;
   slotPolarity?: string | null;
   /** Aclaración que acompaña a la carta expandida. */
@@ -87,7 +90,7 @@ const OVER_CARD = {
 };
 
 /** Carta de mod: contraída ocupa el ancho de su contenedor; al pasar el mouse o enfocarla, se expande. */
-const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, isMounted, slotPolarity, hint, onClick }: ModCardProps) => (
+const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, isPartial, isMounted, slotPolarity, hint, onClick }: ModCardProps) => (
   <CustomPopover
     placement="top"
     maxWidth="none"
@@ -108,7 +111,7 @@ const ModCard = ({ item, isSelected, isDisabled, isNotImplemented, isMounted, sl
       aria-pressed={isSelected}
       onClick={isDisabled ? undefined : () => onClick?.(item)}
     >
-      <ModCardFace mod={item} isNotImplemented={isNotImplemented} isMounted={isMounted} slotPolarity={slotPolarity} />
+      <ModCardFace mod={item} isNotImplemented={isNotImplemented} isPartial={isPartial} isMounted={isMounted} slotPolarity={slotPolarity} />
     </button>
   </CustomPopover>
 );

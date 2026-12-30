@@ -12,6 +12,8 @@ import { modEmblem, polarityGlyph, statLines } from "@lib/mod-card";
 export interface Offer {
   item: Mod | Arcane;
   support: EffectSupport;
+  /** Líneas del mod que el motor no computa, aunque compute otras. */
+  missing?: string[];
 }
 
 /** Mods y arcanos se listan por separado, cada uno con lo que le aplica. */
