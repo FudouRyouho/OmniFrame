@@ -50,6 +50,22 @@
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
           }
         ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -1189,6 +1205,22 @@
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "Increase max stacks of Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -1388,6 +1420,20 @@
               30,
               40,
               50
+            ],
+            "upgrade_type": "WEAPON_SYNDICATE_POWER"
+          }
+        ]
+      },
+      {
+        "label": "+|val1| 'Truth'",
+        "values": [
+          {
+            "base_value": [
+              0.3,
+              0.5,
+              0.8,
+              1
             ],
             "upgrade_type": "WEAPON_SYNDICATE_POWER"
           }
@@ -1993,6 +2039,22 @@
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "Increase max stacks of Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -2146,6 +2208,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "Increase max stacks of Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -3974,6 +4052,20 @@
             "upgrade_type": "WEAPON_SYNDICATE_POWER"
           }
         ]
+      },
+      {
+        "label": "+|val1| 'Purity'",
+        "values": [
+          {
+            "base_value": [
+              0.3,
+              0.5,
+              0.8,
+              1
+            ],
+            "upgrade_type": "WEAPON_SYNDICATE_POWER"
+          }
+        ]
       }
     ]
   },
@@ -5017,6 +5109,22 @@
               90
             ],
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
+          }
+        ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -6646,6 +6754,22 @@
               90
             ],
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
+          }
+        ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -9869,6 +9993,22 @@
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
           }
         ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -10617,6 +10757,22 @@
             "upgrade_type": "AVATAR_SENTINEL_PACK_LEADER"
           }
         ]
+      },
+      {
+        "label": "+|val1| Overguard Max",
+        "values": [
+          {
+            "base_value": [
+              200,
+              400,
+              600,
+              800,
+              1000,
+              1200
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -10806,6 +10962,22 @@
               180
             ],
             "upgrade_type": "WEAPON_ADD_PUNCTURE_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "Increase max stacks of Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -12248,6 +12420,27 @@
               183
             ],
             "upgrade_type": "AVATAR_SENTINEL_PACK_LEADER"
+          }
+        ]
+      },
+      {
+        "label": "+|val1| Overguard Max",
+        "values": [
+          {
+            "base_value": [
+              200,
+              400,
+              600,
+              800,
+              1000,
+              1200,
+              1400,
+              1600,
+              1800,
+              2000,
+              2200
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -16188,6 +16381,20 @@
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
           }
         ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -12.5,
+              -25,
+              -37.5,
+              -50
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -17517,6 +17724,22 @@
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
           }
         ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -5,
+              -10,
+              -15,
+              -20,
+              -25,
+              -30
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -17821,6 +18044,20 @@
               4,
               6,
               8
+            ],
+            "upgrade_type": "WEAPON_SYNDICATE_POWER"
+          }
+        ]
+      },
+      {
+        "label": "+|val1| 'Sequence'",
+        "values": [
+          {
+            "base_value": [
+              0.3,
+              0.5,
+              0.8,
+              1
             ],
             "upgrade_type": "WEAPON_SYNDICATE_POWER"
           }
@@ -18538,6 +18775,20 @@
             "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
           }
         ]
+      },
+      {
+        "label": "+|val1| 'Purity'",
+        "values": [
+          {
+            "base_value": [
+              0.3,
+              0.5,
+              0.8,
+              1
+            ],
+            "upgrade_type": "WEAPON_SYNDICATE_POWER"
+          }
+        ]
       }
     ]
   },
@@ -18790,6 +19041,22 @@
             "upgrade_type": "WEAPON_ADD_COLD_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "+|val1|% Weak Point Damage",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -18809,6 +19076,22 @@
               60
             ],
             "upgrade_type": "WEAPON_ADD_ELECTRICITY_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Weak Point Damage",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -19030,6 +19313,22 @@
             "upgrade_type": "WEAPON_ADD_TOXIN_DAMAGE"
           }
         ]
+      },
+      {
+        "label": "+|val1|% Weak Point Damage",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -19160,6 +19459,22 @@
               110
             ],
             "upgrade_type": "WEAPON_FIRE_ITERATIONS"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Dodge Speed",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": null
           }
         ]
       }
@@ -19355,6 +19670,27 @@
             "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
           }
         ]
+      },
+      {
+        "label": "-|val1|% Shield Recharge Delay",
+        "values": [
+          {
+            "base_value": [
+              -5,
+              -10,
+              -15,
+              -20,
+              -25,
+              -30,
+              -35,
+              -40,
+              -45,
+              -50,
+              -55
+            ],
+            "upgrade_type": null
+          }
+        ]
       }
     ]
   },
@@ -19457,6 +19793,27 @@
               75
             ],
             "upgrade_type": "AVATAR_ADD_HEALTH_MAX"
+          }
+        ]
+      },
+      {
+        "label": "+|val1| Health Regen/s",
+        "values": [
+          {
+            "base_value": [
+              2.3,
+              4.5,
+              6.8,
+              9.1,
+              11.4,
+              13.6,
+              15.9,
+              18.2,
+              20.4,
+              22.7,
+              25
+            ],
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
           }
         ]
       }

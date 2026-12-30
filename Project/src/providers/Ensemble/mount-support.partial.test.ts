@@ -23,3 +23,15 @@ describe('efectos que un mod declara y el motor no computa', () => {
     expect(missingOf('Pressure Point')).toEqual([]);
   });
 });
+
+describe('mods con una línea que no estaba declarada (#219)', () => {
+  const RIFLE_SLOTS = { 'Crack Shot': ['secondary', '/Lotus/Weapons/Tenno/Pistol/HeavyPistol'], 'Auger Strike': ['melee', SKANA] } as const;
+  it.each([
+    ['Crack Shot', '+180% Weak Point Damage'],
+    ['Auger Strike', 'Increase max stacks of Puncture Status by +1'],
+  ] as const)('%s avisa que no computa %s', (name, line) => {
+    const mod = mods.find((m) => m.name === name)!;
+    const [slot, bearer] = RIFLE_SLOTS[name];
+    expect(missingEffects(bearer, { kind: 'mod', slot, uniqueName: mod.unique_name, level: mod.stats.rank })).toEqual([line]);
+  });
+});
