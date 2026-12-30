@@ -82,6 +82,8 @@ export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean
   if (!compat || mod.type === 'Stance Mod') return false;
   if (isConclaveOnly(mod)) return false;
   if (slot === 'companion_weapon' && mod.incompatibility_tags?.includes('SENTINEL_WEAPON')) return false;
+  const weaponTags = (item as Weapon).compatibility_tags;
+  if (weaponTags && mod.incompatibility_tags?.some((tag) => weaponTags.includes(tag))) return false;
   return modClasses(slot, item).includes(compat) || namesItem(compat, item);
 }
 

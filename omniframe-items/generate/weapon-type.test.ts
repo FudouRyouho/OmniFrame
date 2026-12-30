@@ -44,6 +44,22 @@ describe('weapon type', () => {
     assert.equal(typesOf([melee('Unlisted', 'Melee')]).Unlisted.type, 'Melee')
   })
 
+  it('takes the wiki class for a gun the source files under another type, and its compatibility tags', () => {
+    const gun = (name: string, type: string, weaponClass: string): SourceItem => ({
+      uniqueName: `/${name}`, name, category: 'Primary', productCategory: 'LongGuns', type, attacks: [],
+      weaponClass, compatibilityTags: ['PROJECTILE'],
+    }) as SourceItem
+    const { weapons } = buildRuntimeDataArtifacts({
+      sourceItems: [gun('Buzlok', 'Sniper', 'Rifle'), gun('Perigale Prime', 'Rifle', 'Sniper Rifle'), gun('Zhuge', 'Rifle', 'Crossbow')],
+      arcaneNormalizationState: createArcaneNormalizationState(),
+      weaponNormalizationState: createWeaponNormalizationState(),
+      polarityNormalizationState: createPolarityNormalizationState(),
+      enemyBuildState: createEnemyBuildState(),
+    })
+    assert.deepEqual(weapons.map((weapon) => weapon.type), ['Rifle', 'Sniper', 'Rifle'])
+    assert.deepEqual(weapons[0].compatibility_tags, ['PROJECTILE'])
+  })
+
   it('keeps the source type of an arch-melee, where the wiki only repeats the slot', () => {
     const blade = {
       uniqueName: '/Centaur', name: 'Centaur', category: 'Arch-Melee', productCategory: 'SpaceMelee',
