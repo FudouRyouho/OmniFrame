@@ -13,6 +13,9 @@ const DREAD = '/Lotus/Weapons/Tenno/Bows/StalkerBow';
 const OPTICOR_VANDAL = '/Lotus/Weapons/Corpus/LongGuns/CrpBFG/Vandal/VandalCrpBFG';
 const SPEED_TRIGGER = '/Lotus/Upgrades/Mods/Rifle/WeaponFireRateMod';
 
+const CRITICAL_DELAY = '/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedCritRateFireRateRifle';
+const MUTALIST_CERNOS = '/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos';
+
 const gun = (uniqueName: string, activeProfile: string, mods = {}) => {
   const scene = onfoot({ primary: { uniqueName, rank: 30, mods, activeProfile } }, []);
   return breakDownBuild(scene, { conditionals: false }).entities[0].path!;
@@ -56,5 +59,26 @@ describe('charge weapon cadence', () => {
 
   it('treats the incarnon form of a bow as a magazine weapon', () => {
     expect(rate(DREAD, 'incarnon_form_charged_shot')).toBeCloseTo(1 / (0.6 + 1 / 1.5), 4);
+  });
+
+  // La tarjeta dice «(x2 for Bows)». Arsenal del 2026-12-30: Dread con Critical Delay, carga 0,83 s.
+  describe('fire rate mods marked "x2 for Bows"', () => {
+    const delay = { 0: { uniqueName: CRITICAL_DELAY, level: 5 } };
+
+    it('counts a penalty twice on a bow', () => {
+      expect(rate(DREAD, 'charged_shot', delay)).toBeCloseTo(1 / (0.5 / 0.6 + 0.7), 4);
+    });
+
+    it('counts a bonus twice on a bow', () => {
+      expect(rate(DREAD, 'charged_shot', { 0: { uniqueName: SPEED_TRIGGER, level: 5 } })).toBeCloseTo(1 / (0.5 / 2.2 + 0.7), 4);
+    });
+
+    it('counts it once on any other weapon', () => {
+      expect(rate(OPTICOR, 'charged_shot', delay)).toBeCloseTo(0.8 / 3, 4);
+    });
+  });
+
+  it('treats a bow that the dataset lists as a rifle as a bow', () => {
+    expect(rate(MUTALIST_CERNOS, 'charged_shot')).toBeCloseTo(1 / (0.5 + 0.6), 4);
   });
 });

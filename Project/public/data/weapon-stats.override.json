@@ -42,6 +42,12 @@
       "Semi-Auto Mode": { "punch_through": 99999 }
     }
   },
+  "/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos": {
+    "_name": "Mutalist Cernos",
+    "_note": "Clase Bow en la wiki; el dataset lo trae como Rifle.",
+    "is_bow": true,
+    "attacks": {}
+  },
   "/Lotus/Weapons/ClanTech/Energy/Railgun": {
     "_name": "Lanka",
     "_note": "punch nato solo a carga completa; Partially Charged Shot = 0m (sin override). min_combo=2 y combo_duration=6s: dato sniper que NO está en @wfcd (ver references/wiki/mechanics/sniper-combo.md).",

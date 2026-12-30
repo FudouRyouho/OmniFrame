@@ -104,12 +104,12 @@ describe('weapon-stats.override.json — integridad del archivo', () => {
     }
   });
 
-  it('todas las entradas activas tienen al menos un ataque en attacks{}', () => {
+  it('todas las entradas activas corrigen un ataque o el arma entera', () => {
     const activeEntries = Object.entries(override).filter(([k]) => !k.startsWith('_'));
     for (const [key, val] of activeEntries) {
       expect(
-        val.attacks && Object.keys(val.attacks).length > 0,
-        `entrada sin attacks{}: ${key}`
+        val.attacks && (Object.keys(val.attacks).length > 0 || val.is_bow === true),
+        `entrada que no corrige nada: ${key}`
       ).toBe(true);
     }
   });

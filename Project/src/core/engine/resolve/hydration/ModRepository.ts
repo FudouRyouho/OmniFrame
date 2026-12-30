@@ -15,6 +15,9 @@ import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier"
 // `targetFaction`. **Borrar este set al normalizar la semántica.**
 const C2F_FACTION_TOKENS_DEFERRED = new Set(['GAMEPLAY_MULT_FACTION_DAMAGE']);
 
+// La tarjeta lo dice: en un arco el bono de cadencia, positivo o negativo, cuenta doble.
+const BOW_DOUBLE_MARK = '(x2 for Bows)';
+
 export interface ModBlueprint {
   unique_name: string;
   compatible_tags: string[];
@@ -44,7 +47,7 @@ export class ModRepository {
    * Obtiene los modificadores para un mod.
    * Prioridad: Registro manual (Leyes complejas) > Overrides deterministas.
    */
-  public static getModifiers(unique_name: string, target_id: EntityId, rank: number): Modifier[] {
+  public static getModifiers(unique_name: string, target_id: EntityId, rank: number, isBow = false): Modifier[] {
     // 1. Registro manual (Stubs)
     const blueprint = this.registry.get(unique_name);
     if (blueprint) return blueprint.getModifiers(target_id, rank);
@@ -64,7 +67,8 @@ export class ModRepository {
             const rawValue = Array.isArray(val.base_value)
               ? (val.base_value[rank] ?? val.base_value[val.base_value.length - 1])
               : val.base_value;
-            const value = decodeUpgradeValue(entry, rawValue);
+            const bowFactor = isBow && entry.attr === 'WEAPON_ADD_FIRE_RATE' && stat.label.includes(BOW_DOUBLE_MARK) ? 2 : 1;
+            const value = decodeUpgradeValue(entry, rawValue) * bowFactor;
 
             // Blood Rush / Weeping Wounds: `condition: 'per_melee_combo_multiplier'` NO es un gate
             // booleano — es escala disfrazada de condición (misma trampa que `per_status_type_on_target`

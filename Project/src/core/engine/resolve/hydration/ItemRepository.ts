@@ -294,8 +294,10 @@ export class ItemRepository {
         if (!isMelee) {
           const charge = attack.charge_time ?? this.radialParent(raw.stats.attacks, attack.name)?.charge_time;
           if (charge) timing.charge_time = charge;
+          const isBow = raw.type === 'Bow' || Boolean(this.weaponAttackOverrides.get(raw.unique_name)?.is_bow);
+          if (isBow) timing.is_bow = 1;
           // La forma Incarnon de un arco dispara de un cargador.
-          if (raw.type === 'Bow' && !attack.name?.startsWith('Incarnon Form')) timing.reloads_each_shot = 1;
+          if (isBow && !attack.name?.startsWith('Incarnon Form')) timing.reloads_each_shot = 1;
           if (this.weaponAttackOverrides.get(raw.unique_name)?.ignores_fire_rate) timing.ignores_fire_rate = 1;
         }
 

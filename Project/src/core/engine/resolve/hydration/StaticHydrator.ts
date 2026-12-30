@@ -73,6 +73,7 @@ export class StaticHydrator {
       entity.routes = [...intent.routes];
       if (intent.owner) entity.owner = intent.owner;
       const combination_mods: ElementalMod[] = [];
+      const base_attributes = dna.profiles ? (dna.profiles[intent.profile_id] || dna.profiles["base"] || {}) : {};
       
       // La clave del slot ordena la combinación elemental (ver `index` abajo). Que sea un índice
       // entero lo garantiza `assertSlotKeys` en el poblador; acá se lee, no se valida.
@@ -80,7 +81,7 @@ export class StaticHydrator {
         if (!slot.uniqueName) return;
         const index = parseInt(index_str);
         const origin = originId({ bearer: intent.entity_id, kind: 'mod', slot: index });
-        const mod_modifiers = ModRepository.getModifiers(slot.uniqueName, intent.entity_id, slot.level || 0);
+        const mod_modifiers = ModRepository.getModifiers(slot.uniqueName, intent.entity_id, slot.level || 0, Boolean(base_attributes.is_bow));
 
         mod_modifiers.forEach(m => {
           // Add source info for Audit Trace
@@ -104,7 +105,6 @@ export class StaticHydrator {
       });
 
       // 3. Integrar DamageCombiner
-      const base_attributes = dna.profiles ? (dna.profiles[intent.profile_id] || dna.profiles["base"] || {}) : {};
       const innate_damage: Record<string, number> = {};
       Object.entries(base_attributes).forEach(([attr, val]) => {
          if (isWeaponDamageToken(attr)) innate_damage[attr] = val;
