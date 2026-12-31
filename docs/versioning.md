@@ -4,7 +4,7 @@ Rol: "Definir el versionado, los milestones y el alcance de v1.0.0"
 Impacto_ID: "G-VERSION"
 Fidelidad_Fisica: "docs/"
 Fecha_de_creacion: "2026-12-30"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Versionado y milestones
@@ -60,6 +60,18 @@ Se cierra cuando:
 2. El catálogo de primitivas está definido.
 3. Las que entran muestran sus números y cambian con la build.
 4. Las que no, están diferidas en una issue y la app las marca «No implementado».
+
+## v0.7.0 — Archon Shards
+
+Que todo shard cambie el cálculo o diga por qué no. Reutiliza las primitivas de v0.6.0 sobre el dominio
+más chico de los que las esperan.
+
+Se cierra cuando:
+
+1. Cada uno de los 27 efectos está clasificado: **entra en una primitiva** o **necesita una función
+   propia**, con el motivo.
+2. Los que entran cambian el cálculo con su valor normal y Tauforged, respetando su tope.
+3. Los que no, están diferidos en una issue abierta y la app los marca «No implementado».
 
 ## Cierre de un milestone
 
