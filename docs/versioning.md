@@ -85,12 +85,12 @@ De v0.8.0 en adelante, cada versión cumple tres criterios comunes además de lo
 
 | Versión | Frase | Criterios propios |
 |---|---|---|
-| v0.8.0 Mods | Todo mod cambia el cálculo o dice por qué no | La clasificación de la wiki está cosechada en `references/`; los mods se trabajan por grupos (clásicos, aumentos, preceptos, galvanizados, mecánica propia), empezando por los clásicos de stats simples |
+| v0.8.0 Mods | Todo mod cambia el cálculo o dice por qué no | La clasificación de la wiki está cosechada en `references/`; los mods se trabajan por grupos (clásicos, aumentos, galvanizados, mecánica propia), empezando por los clásicos de stats simples. Los preceptos van en v0.13.0 y el daño por facción en v0.12.0 |
 | v0.9.0 Arcanos | Todo arcano cambia el cálculo o dice por qué no | Se agrupan por complejidad; los que son casi una habilidad van aparte |
 | v0.10.0 Armas e Incarnon | Toda arma y todo perk pegan lo que dice el juego o dicen por qué no | Los rasgos únicos de cada arma están registrados, aunque todavía no se capturen |
 | v0.11.0 Exaltadas | Las armas exaltadas existen en la build y reciben lo que les toca | Los shards y mods que las alcanzan se aplican |
-| v0.12.0 Enemigos y Simulacrum | Se elige un enemigo y se ve cuánto tarda en morir | El reloj del combate está corregido |
-| v0.13.0 Compañeros | Los compañeros funcionan con el criterio de las habilidades | Venari y Laika están al menos capturados; las invocaciones están clasificadas en `references/` |
+| v0.12.0 Enemigos y Simulacrum | Se elige un enemigo y se ve cuánto tarda en morir | El reloj del combate está corregido; los mods de daño por facción se aplican según el enemigo elegido |
+| v0.13.0 Compañeros | Los compañeros funcionan con el criterio de las habilidades | Los preceptos entran acá; Venari y Laika están al menos capturados; las invocaciones están clasificadas en `references/` |
 | v0.14.0 Rivens | Se carga un Riven en la build y suma | La pantalla de entrada sale de capturas del juego |
 | v0.15.0 Escuelas de enfoque | La escuela elegida cambia el cálculo o dice por qué no | Primero se mide si los datos se pueden cosechar |
 
