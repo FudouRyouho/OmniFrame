@@ -56,7 +56,7 @@ export class ShardRepository {
       attr: entry.attr, op: entry.op, target_channel: entry.target_channel, value,
       condition: stat.condition ?? undefined,
       doubledWhen: stat.doubled_when,
-      maxStacks: stat.max_stacks,
+      maxStacks: Array.isArray(stat.max_stacks) ? stat.max_stacks[isTau ? 1 : 0] : stat.max_stacks,
     };
   }
 }

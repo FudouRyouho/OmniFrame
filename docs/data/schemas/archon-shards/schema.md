@@ -36,7 +36,7 @@ interface ArchonShardStat {
   upgrade_type: string | null; // Token D-6. null si el efecto no tiene mapping aún
   condition?: string | null;   // Taxonomía D-18 — ver tabla. Ausente = pasivo · null = hueco · token canónico
   doubled_when?: string;       // Con esta condición el shard suma su valor una vez más
-  max_stacks?: number;         // `value` es por stack y suma hasta esta cantidad
+  max_stacks?: number | [number, number]; // `value` es por stack; un tope, o [normal, tauforged]
   per_shard?: { value: [number, number]; shards: string[] }; // suma por cada shard equipado de esos tipos
   notes?: string[];            // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
@@ -98,7 +98,11 @@ shard. Cada shard suma por separado. En modo estático se lee con el tope lleno;
 declaradas cuenta los stacks declarados (`stack_decay:shard:<id>`, compartido entre shards del mismo
 efecto). A diferencia de mods y arcanos, el dato no es el total al máximo.
 
-Único caso: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged, según la wiki).
+Si el tope cambia entre variantes se declara como `[normal, tauforged]`. Con un token `FLAT` los stacks
+suman un valor plano después de todos los bonos; con los demás, al porcentaje de los mods.
+
+Casos, según la wiki: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged) y
+`topaz-health-on-blast-kill` (salud 1 / 2 por muerte, hasta 300 / 450: 300 / 225 stacks).
 
 ### `per_shard`
 

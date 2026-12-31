@@ -399,6 +399,8 @@ export interface SniperComboFactors {
 export interface StackDecayFactors {
   /** The stacks add to the base value (Incarnon perks), not to the percentage of mods. */
   to_base?: boolean;
+  /** The stacks are a flat amount added after all bonuses (Topaz shard health). */
+  to_flat?: boolean;
   // Familia STACK_DECAY_BUFF (arch-decisions §11). Shape MIXTO, mismo patrón que SniperComboFactors:
   //  - `stacks_var` = NOMBRE de variable de contexto (C1-declarado, mismo escalón que activeStacks de CO).
   //  - `cap`        = VALOR literal por-mod/arcano (`max_stacks` del override), bakeado en hidratación.

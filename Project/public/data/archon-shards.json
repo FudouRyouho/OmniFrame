@@ -126,8 +126,9 @@
         "id": "topaz-health-on-blast-kill",
         "label": "+|val1| Health per enemy killed with Blast",
         "value": [1, 2],
-        "upgrade_type": null,
-        "condition": "on_blast_kill"
+        "upgrade_type": "AVATAR_FLAT_HEALTH_MAX",
+        "condition": "on_blast_kill",
+        "max_stacks": [300, 225]
       },
       {
         "id": "topaz-shields-on-blast-kill",

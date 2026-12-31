@@ -259,7 +259,7 @@ export class StaticHydrator {
               ...base,
               operation: 'STACK_DECAY_BUFF',
               value: resolved.value,
-              stack_decay_factors: { stacks_var: `stack_decay:shard:${shard.effectId}`, cap: resolved.maxStacks },
+              stack_decay_factors: { stacks_var: `stack_decay:shard:${shard.effectId}`, cap: resolved.maxStacks, ...(resolved.op === 'ADD_FLAT' ? { to_flat: true } : {}) },
             }
             : makeModifier(base, resolved.op, resolved.value));
         };
