@@ -1,0 +1,499 @@
+{{Infobox
+|Box title=Set Mods
+|image=AugurMessageMod.png
+}}
+'''Set Mods''' are a unique class of [[Mods]] that offer increasing bonuses when one or more mods in a set are equipped on the player's Warframe and weapons.
+
+Each Set consists of up to '''6''' Mods, with individual mods providing standard stat increases and bonuses, but also providing a second '''Set Bonus''' stat that is shared between all the mods in the set. Set Bonuses are improved through the number of mods in the Set equipped - the more mods in the set are used, the stronger the Set Bonus.
+
+Set Bonus effects are not improved by upgrading the mod through regular fusion. Only the number of equipped mods within the set dictates the Set Bonus strength.
+{{Toclimit|3}}
+==Sets==
+===Aero Set===
+{{Main|Aero Set}}
+{{#lsth:Aero Set}}
+
+====Set Bonus====
+{{#lsth:Aero Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Aero Set|Acquisition}}
+
+===Amar's Set===
+{{Main|Amar's Set}}
+{{#lsth:Amar's Set}}
+
+====Set Bonus====
+{{#lsth:Amar's Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Amar's Set|Acquisition}}
+
+===Augur Set===
+{{Main|Augur Set}}
+{{#lsth:Augur Set}}
+
+====Set Bonus====
+{{#lsth:Augur Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Augur Set|Acquisition}}
+
+===Boreal's Set===
+{{Main|Boreal's Set}}
+{{#lsth:Boreal's Set}}
+
+====Set Bonus====
+{{#lsth:Boreal's Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Boreal's Set|Acquisition}}
+
+===Carnis Set===
+{{Main|Carnis Set}}
+{{#lsth:Carnis Set}}
+
+====Set Bonus====
+{{#lsth:Carnis Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Carnis Set|Acquisition}}
+
+===Gladiator Set===
+{{Main|Gladiator Set}}
+{{#lsth:Gladiator Set}}
+
+====Set Bonus====
+{{#lsth:Gladiator Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Gladiator Set|Acquisition}}
+
+===Hunter Set===
+{{Main|Hunter Set}}
+{{#lsth:Hunter Set}}
+
+====Set Bonus====
+{{#lsth:Hunter Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Hunter Set|Acquisition}}
+
+===Jugulus Set===
+{{Main|Jugulus Set}}
+{{#lsth:Jugulus Set}}
+
+====Set Bonus====
+{{#lsth:Jugulus Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Jugulus Set|Acquisition}}
+
+===Kinbound Set===
+{{Main|Kinbound Set}}
+{{#lsth:Kinbound Set}}
+
+====Set Bonus====
+{{#lsth:Kinbound Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Kinbound Set|Acquisition}}
+
+===Mecha Set===
+{{Main|Mecha Set}}
+{{#lsth:Mecha Set}}
+
+====Set Bonus====
+{{#lsth:Mecha Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Mecha Set|Acquisition}}
+
+===Motus Set===
+{{Main|Motus Set}}
+{{#lsth:Motus Set}}
+
+====Set Bonus====
+{{#lsth:Motus Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Motus Set|Acquisition}}
+
+===Nira's Set===
+{{Main|Nira's Set}}
+{{#lsth:Nira's Set}}
+
+====Set Bonus====
+{{#lsth:Nira's Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Nira's Set|Acquisition}}
+
+===Proton Set===
+{{Main|Proton Set}}
+{{#lsth:Proton Set}}
+
+====Set Bonus====
+{{#lsth:Proton Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Proton Set|Acquisition}}
+
+===Sacrificial Set===
+{{Main|Sacrificial Set}}
+{{#lsth:Sacrificial Set}}
+
+====Set Bonus====
+{{#lsth:Sacrificial Set|Set Bonus}}
+
+=====Sacrificial Steel=====
+{{#lsth:Sacrificial Steel|Stats}}
+
+=====Sacrificial Pressure=====
+{{#lsth:Sacrificial Pressure|Stats}}
+
+====Acquisition====
+{{#lsth:Sacrificial Set|Acquisition}}
+
+===Saxum Set===
+{{Main|Saxum Set}}
+{{#lsth:Saxum Set}}
+
+====Set Bonus====
+{{#lsth:Saxum Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Saxum Set|Acquisition}}
+
+===Strain Set===
+{{Main|Strain Set}}
+{{#lsth:Strain Set}}
+
+====Set Bonus====
+{{#lsth:Strain Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Strain Set|Acquisition}}
+
+===Synth Set===
+{{Main|Synth Set}}
+{{#lsth:Synth Set}}
+
+====Set Bonus====
+{{#lsth:Synth Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Synth Set|Acquisition}}
+
+===Tek Set===
+{{Main|Tek Set}}
+{{#lsth:Tek Set}}
+
+====Set Bonus====
+{{#lsth:Tek Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Tek Set|Acquisition}}
+
+===Umbral Set===
+{{Main|Umbral Set}}
+{{#lsth:Umbral Set}}
+
+====Set Bonus====
+{{#lsth:Umbral Set|Set Bonus}}
+
+=====Umbral Vitality=====
+{{#lsth:Umbral Vitality|Stats}}
+
+=====Umbral Intensify=====
+{{#lsth:Umbral Intensify|Stats}}
+
+=====Umbral Fiber=====
+{{#lsth:Umbral Fiber|Stats}}
+
+====Acquisition====
+{{#lsth:Umbral Set|Acquisition}}
+
+===Vigilante Set===
+{{Main|Vigilante Set}}
+{{#lsth:Vigilante Set}}
+
+====Set Bonus====
+{{#lsth:Vigilante Set|Set Bonus}}
+
+====Acquisition====
+{{#lsth:Vigilante Set|Acquisition}}
+
+==Notes==
+*The Augur Set can replenish shields even after life support has run out in a survival mission.
+*The Vigilante Set's "Enhance Critical Hits" bonus refers to the ability to upgrade the Critical Damage level of the weapon by one rank, i.e. if the weapon deals a "yellow" critical, there is a 30% chance that it will deal an "orange" critical instead, dealing more critical damage. Another way to think of this is X% chance for +100% additive crit chance.
+*Set mods equipped on [[Sentinel]] or [[MOA (Companion)|MOA]]'s [[Sentinel#Robotic Weapons|Robotic Weapons]] will apply set effects.
+**However, duplicate set mods equipped on both the Warframe's and Sentinel/MOA's weapons will '''not''' contribute to the set bonus. For example, equipping {{M|Vigilante Armaments}} on {{Weapon|Braton}} and {{Weapon|Artax}} will only provide one count for the Vigilante Set.
+**Melee Robotic Weapons ({{Weapon|Deconstructor}} ({{Weapon|Deconstructor Prime|Prime}}), {{Weapon|Akaten}}, {{Weapon|Batoten}}, and {{Weapon|Lacerten}}) cannot equip set mods.
+*The ability to get set bonuses with even a single mod from a set should not be overlooked. This allows players to take the best mods from each set to further optimize their builds.
+*Hunter Companion mods cannot be used on Sentinels.
+
+==See Also==
+*[[Mods]]
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45}}
+*Fixed Mecha Empowered not counting toward the Mecha Set Bonus.
+**Also fixed the Mark icon staying longer than the effect duration.
+*Fixed script issues in the Arsenal due to the Synth Mod Set.
+
+{{ver|41}}
+*Fixed the Gladiator, Vigilante, Carnis, Mecha, Nira, Saxum, Synth and Tek Mod Set bonuses not applying.
+
+{{ver|39.1.2}}
+*Fixed a script error related to the Heavy Attack teleport from the Amar set mod bonus on Exalted Weapons.
+
+{{ver|39.1}}
+*Fixed Companion Damage not being increased by the Hunter Mod set bonus when attacking enemies that are inflicted with Slash.
+*Fixed the Amar Mod set bonus not triggering from Exalted Melee Weapons.
+**Now, Heavy Attacks will properly teleport players if performed with an Exalted Melee Weapon.
+*Fixed a combination of the Marauder's Nerve Decree and Boreal set mods causing Warframes becoming invulnerable while airborne.
+**Now, Marauder's Nerve's damage reduction applies multiplicatively, instead of additively.
+*Fixed Set Mods not correctly displaying the set bonuses in Teshin's Cave in Duviri. (This was a UI-only issue!)
+
+{{ver|39}}
+*Fixed how the Nira’s Mod set effect interacts with Slam for damage calculations.
+**This buff used to be incorrectly applied twice, once for Slam attacks and once for Melee attacks, and it applied to itself multiplicatively — meaning +100% took 500 damage to 2,000 damage!
+***Nira’s Mod set now only apply its bonus to Melee Slam Attacks.
+***We have changed it to be +150% (per Mod, there are 3 Mods so it can go to +450%), up from +100% per Mod (+300% max)
+
+{{ver|38.5.5}}
+*Fixed Umbral Mods' set bonuses not updating on-hover in the Upgrade Screen.
+
+{{ver|38.5.3}}
+*Fixed Sacrificial Set Mod values breaking if the Numeric Separator setting is set to "1.000,00".
+
+{{ver|38.5}}
+*Removed the restriction preventing Set Mods equipped on Exalted weapons from contributing to or benefiting from Set Bonuses.
+**With this change, Set Bonuses are now calculated based on the '''Active Weapon'''. This means that if you have three Set Mods equipped on your Warframe, three on your Melee weapon, and none on your Exalted Melee, then you will only benefit from the three Set mods on your Warframe while your Exalted Melee weapon is active.
+
+{{ver|37.0.7}}
+*Fixed crash caused by Mecha Mods.
+
+{{ver|37.0.4}}
+*Fixed a crash caused by Strain Set mods.
+*Fixed script error caused by Maggots spawned from the Strain Set Mods.
+
+{{ver|37.0.2}}
+*Fixed script error with Strain mod set.
+
+{{ver|37}}
+*Strain set effect: Maggots are now created with their AI fully aware, which removes a pause they needed to wake up.
+
+{{ver|35.1}}
+*Fixed the Aero Set Mods unintentionally increasing the duration of Double Tap’s “20% Bonus Damage on next Shot for 2s” buff.
+
+{{ver|34.0.7}}
+*Fixed a script error with the Mecha Mod set.
+
+{{ver|32.3}}
+*Fixed the Augur Mod Set bonus (Energy spent on abilities is converted to Shields) giving you Overshields when your current max Shield is 0 after activating the Helminth Parasitic Armor ability (Sacrifice Shields to reinforce Armor for a period of time).
+*Fixed the Gladiator Mods equipped on Garuda Prime not applying its set Critical Chance bonus to her Prime Talons.
+**''Gladiator Mods apply to Garuda Prime Talons because they are not an exalted weapon, and don’t interact with other melee mods on their regular melee weapon. The Garuda Prime Talons are similar to Titania’s Diwata in this case, which is why the Gladiator set bonus doesn’t apply to Excalibur’s Exalted Blade and Valkyr’s Talons.''
+*Fixed the Gladiator Mods equipped on Garuda Prime not applying its set Critical Chance bonus to her Prime Talons.
+**''Gladiator Mods apply to Garuda Prime Talons because they are not an exalted weapon, and don’t interact with other melee mods on their regular melee weapon. The Garuda Prime Talons are similar to Titania’s Diwata in this case, which is why the Gladiator set bonus doesn’t apply to Excalibur’s Exalted Blade and Valkyr’s Talons.''
+
+{{ver|31.5.8}}
+*Fixed the Aero mod set bonus putting to sleep ability immune enemies (Eximus with Overguard, Demolysts, certain bosses, etc.).
+
+{{ver|31.5.5}}
+*Fixed script error related to the Kavat Tek Mod set bonus effects.
+
+{{ver|31.2}}
+*Fixed Nira's Mod Set bonus also applying to normal melee damage instead of just Slam Attacks.
+
+{{ver|31.1.5}}
+*Updated the description of a set mod from the post-New War Bounties to from “Increase damage from Slam Attacks by +100%” to “100% Slam Attack Damage”.
+
+{{ver|31.0.8}}
+*Fixed post-New War ‘Anguish’ Set Mods having only 1 effect applied as opposed to the 2 listed.
+*Fixed a post-New War Set Mod bonus of “reduced damage while airborne” not being applied.
+
+{{ver|31.0.3}}
+*Fixed a script error that occurred if you equip any of a certain Set Mod but had no Melee weapon equipped.
+
+{{ver|30.7}}
+*Made the following changes to the Saxum Mod set:
+**The cooldown will now appear in the HUD.
+**Removed fall-off damage and increased the range to 4/8/12 metres. 
+**Increased the knockback to enemies caught closer to the impact while heavily staggering enemies within range but further away from the explosion.
+**Also fixed issues with the Saxum mod set bonus not matching the in-game description: Lifted enemies explode on death and deal up to 30% of their max health as Impact damage.
+*Fixed multiple issues with the Saxum Mod set: 
+**Fixed the “Lifted enemies explode on death” effect not working when the full set is equipped.
+**Fixed non-melee attacks to proc the effect.
+**Fixed the effect from triggering on non-lifted enemies. 
+**Fixed the damage type to correctly deal Impact damage. 
+**Fixed a “buff” icon appearing in the HUD on activation. 
+**Miscellaneous fixes for proc inconsistencies and stacking issues with other mods.
+
+{{ver|30.5.3}}
+*Fixed the Synth Mod Set bonus not functioning while on a K-Drive/Merulina.
+
+{{ver|30.5}}
+{{ver|30.5}}
+;DECONSTRUCTOR MELEE MODDING CHANGES&#58;
+
+The Sisters of Parvos update will bring three new Modular Hound Companions, each with a unique Melee weapon. While reviewing these Companion Weapons, we noticed the Helios-old problem that there’s a lot of Melee Mods that you can equip, but don’t really function on companion Melee. There’s also some ‘invisible gear hopping’ where if you put Mods on your Deconstructor (or Prime), they carry over to your Melee which is a many-year-old oversight we’ve lived with, but are approaching changes more thoroughly with this Update and as a result we’re patching up this behaviour. 
+
+These are mostly Mods that deal with combos or heavy attacks, since Companions do not have these features as well as other certain outliers. As a result the following Mods will be incompatible with the upcoming three Hound weapons and retroactively will no longer work with the Deconstructor and Deconstructor Prime:
+
+*Gladiator Might
+*Gladiator Rush
+*Gladiator Vice
+*Carnis Mandible
+*Jugulus Barbs
+*Saxum Thorax
+*Motus Impact
+*Proton Snap
+*Tek Gravity
+*Strain Infection
+
+;FIXES&#58;
+*Fixed Synth Set mods reverting to a single mod bonus after death.
+
+{{ver|29.10.2}}
+*Fixed that the Gladiator Set Mod bonus had inadvertently returned to the old additive method. Changed back to the intended stacking multiplier.
+
+{{ver|29.5}}
+*Fixed losing Gladiator Mod Set buff after performing a Void Blast as the Operator.
+*Fixed the Critical Chance from the Gladiator Set bonus not resetting for Clients if the combo counter runs out while being in Operator, as reported here: https://www.reddit.com/r/Warframe/comments/iwmk9d/unlimited_critical_chance_on_any_melee_by/
+*Fixed the Carnis, Jugulus, and Saxum Mod Sets not being equippable on Exalted Melee.
+
+{{ver|29.2}}
+*Fixed Jugulus Mod Set cooldown not being present in the HUD buff section.
+
+{{ver|29.1.1}}
+*Fixed the Jugulus Mod Set description not explaining the stun mechanic.
+**''For example, Jugulus Carapace now reads: Slam attacks manifest Tendrils to lash enemies within 3m '''stunning them for 3s''' and dealing 25 Puncture damage. Cooldown 12s".''
+
+{{ver|29.1}}
+*Fixed Carnis Set Mods not functioning for both Host or Client players.
+
+{{ver|29.0.8}}
+*Fixed Carnis Mod Set bonus modifying evasion incorrectly, and instead acting as a debuff as opposed to the proper buff.
+
+{{ver|29.0.5}}
+*Fixed a script error related to Kubrow’s Marking an enemy with the Mecha Mod set, the Kubrow dying, then somebody else killing the enemy while they are still marked.
+*Fixed Carnis set bonus not functioning.
+
+{{ver|29}}
+;NEW INFESTED ENEMY MOD SETS: 
+
+Three new Mod Sets are here! The Saxum, Jugulus, and Carnis Mod Sets can be acquired from the Cambion Drift Bounty Rewards or from respective Infested enemies in the Cambion Drift. 
+
+;Saxum Mod Set:
+*'''Saxum Carapace (Warframe):''' +60 Armor, +90% Health. 
+*'''Saxum Splittle (Pistol):''' +90% Impact, +60% Status Chance.
+*'''Saxum Thorax (Melee):''' +90% Impact, +60% Status Chance.
+*'''Set Bonus (when all equipped):''' Lifted enemies explode on death dealing 30% Enemy Max Health as Impact Damage in a 6m radius. 
+
+;Jugulus Mod Set: 
+*'''Jugulus Carapace (Warframe):''' +90% Armor, +60 Health. 
+*'''Jugulus Spines (Pistol):''' +90% Puncture, +60% Status Chance.
+*'''Jugulus Barbs (Melee):''' +90% Puncture, +60% Status Chance.
+*'''Set Bonus (when all equipped):''' Heavy Slam attacks manifest tendrils that skewer enemies within 10m, dealing 75 Puncture Damage and stunning them for 3s. Cooldown: 6s.
+
+;Carnis Mod Set: 
+*'''Carnis Carapace (Warframe):''' +60% Armor, +90% Health. 
+*'''Carnis Stinger (Pistol):''' +90% Slash, +60% Status Chance.
+*'''Carnis Mandible (Melee):''' +90% Slash, +60% Status Chance.
+*'''Set Bonus (when all equipped):''' Killing an enemy with a Heavy Attack grants 30% Evasion and immunity to Status Effects for 6s. 
+
+;General Changes:
+*The Aero, Motus, and Proton Mod Sets now have unique Set Icons.
+
+{{ver|27.5.4}}
+*Fixed Gladiator Mod Set bonuses not resetting if you’re the Operator when the Combo expires.
+
+{{ver|27.3.15}}
+*Fixed a script error that could occur when joining a squad where someone using the Mecha Mod set kills the marked target right at the same time.
+
+{{ver|25.7.5}}
+*Augur Mod Set Bonus will now continue to grant more Overshields up to the maximum amount of Overshield.
+
+{{ver|25.2}}
+*Fixed ability to gain Set Mod bonus by using multiple copies of the same Mod if you have a Sentinel or Moa. Set Mod bonuses require different Mods from the Set to gain the bonus.
+
+{{ver|25}}
+;NEW MODS AND MOD SETS
+Give your Warframe, Weapons and more a boost with new Mods and Mod Sets. A Set Bonus is applied if equipped with Mods from the same set. These Mods are available as potential rewards from killing Amalgams and completing new content in the remastered Gas City. (All stats shown are at Max Rank and are subject to change.)
+
+;﻿AERO MOD SET
+Set Bonus: Damage enemies while Aim Gliding and put up to 5 of them to Sleep for 9s on landing.
+
+*Aero Vantage - Warframe: +100% Reduced Gravity during Aim Glide
+*Aero Agility - Sniper Rifle: +100% Reload Speed during Aim Glide
+*Aero Periphery - Primary: -50% Zoom during Aim Glide﻿
+
+(All stats shown are at Max Rank and are subject to change.)
+
+;MOTUS MOD SET
+Set Bonus: +100% chance to become immune to Knockdown effects while airborne.
+
+*Motus Signal - Warframe: Increase Double Jump strength by +200%
+*Motus Setup - Shotgun: +100% Critical and Status Chance for 4 secs after landing from a Double or Bullet Jump
+*Motus Impact - Melee: Increase range of aerial melee attacks by +2m
+
+(All stats shown are at Max Rank and are subject to change.)
+
+;PROTON MOD SET
+Set Bonus: During a Wall Latch gain +50% Damage Reduction.
+
+*Proton Pulse - Warframe: Wall Dashing grants + 100% Bullet Jump Speed
+*Proton Jet - Rifle: During a Wall Latch gain +120% Status Chance and Critical Chance
+*Proton Snap - Melee: Hold a Wall Latch for 2s to gain +100% Toxic Damage and +50% Status Chance for 20s.
+
+(All stats shown are at Max Rank and are subject to change.)
+
+{{ver|24.2}}
+*New Helminth Strain Mods
+**Strain Fever (Helminth): Helminth Charger gains +30% Damage per Cyst.
+**Strain Eruption (Helminth): Maggots explode on death, dealing 4% of an enemy’s current Health as Corrosive Damage to any enemy within 8m.
+**Strain Consume (Warframe): Dead maggots within 5m are consumed, restoring 4% Missing Health.
+**Strain Infection (Melee): Melee Attacks gain +20% Critical Damage per Cyst.
+
+{{ver|24}}
+*New Mod Sets (*final stats available in game):
+**Mecha
+***Mecha Overdrive (Kubrow): Increased Status Link/ Status Duration
+***Mecha Recharge (Kubrow): Increased Shield Recharge
+***Mecha Empowered (Aura): Increased Damage against a Marked Enemy
+***Mecha Pulse (Warframe): Killing a Marked Enemy grants Armor for limited time for each enemy within an area
+**Tek
+***Tek Assault (Kavat): Kavat has Increased chance to ignore Lethal Damage and be immune for a limited time
+***Tek Enhance (Kavat): Increased Kavat Ability Duration
+***Tek Gravity (Melee): Slam Attacks pull all enemies within an area
+***Tek Collateral (Warframe): Increased Critical Damage when inside the Marked Zone
+**Synth
+***Synth Deconstruct (Sentinel): Enemies killed by the Sentinel have Increased chance to drop a Health Orb
+***Synth Fiber (Sentinel): Health Orbs increase Armor for Sentinel for a limited time
+***Synth Charge (Pistol): Increased Bonus Damage on the final shot in Magazine
+***Synth Reflex (Warframe): Increased Holster Speed
+
+{{ver|23.10}}
+*Updated the header art and simplified the description for Hunter Set Mods!
+
+{{ver|23}}
+*(Undocumented) Introduced Umbral and Sacrificial Mod Sets.
+
+{{ver|22.3}}
+*(Undocumened) Introduced Hunter Mod Set.
+
+{{ver|22}}
+*Introduced.
+}}
+{{SetModsNav}}
+{{ModNav}}
+[[de:Set Mods]]
+[[es:Mod de conjunto]]
+[[ru:Комплекты Модов]]
+[[Category:Update 22]]
+[[Category:Set Mods]]
+[[Category:Mods]]
+[[Category:Outline Pages]]

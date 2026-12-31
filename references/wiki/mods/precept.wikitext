@@ -1,0 +1,23 @@
+{{Infobox
+|Box title=Precept
+|image=GhostMod.png
+}}
+'''Precepts''' (or '''Penjaga Mods''') are [[mods]] which alter the behavior of a [[Companion]] and are effectively the companion's "abilities". Every companion has their own specific precepts. However, there are precepts that are universal within a class of companions. Upon acquiring a companion, the user is automatically granted some or all of the respective specific precept mods. 
+
+==Characteristics==
+[[File:Precept System Priority.png|right|frame|Priority for precept usage (1 is highest priority and 10 is lowest).]]
+
+Precepts have "informally" designated slots by virtue of having the {{Pol|Penjaga}} Penjaga [[polarity]], exclusive to them, and there being four matching-polarity slots on every companion. Since these are still general mod slots, the player can alter this setup in any number of ways, and precepts can be installed in other slots as well. Companions will use their precepts in a prioritized order, where the top left slot is the highest priority and the bottom right slot is the lowest. 
+
+Players may not trade away/sell/dissolve a precept if it is their only copy of the mod. 
+
+Visually, Precepts do not have a clearly distinguishing mark but can be identified in a glance by their polarity.
+
+==List of Precepts==
+{{Main|:Category:Penjaga Mods}}
+
+{{ModNav}}
+
+[[Category:Mods]]
+[[Category:Penjaga Mods]]
+[[Category:Update 7]]

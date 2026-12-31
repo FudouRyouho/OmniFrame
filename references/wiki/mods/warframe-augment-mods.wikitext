@@ -1,0 +1,93 @@
+{{Infobox
+| Box title=Warframe Augment Mods
+| image=IconAugment.png
+| caption=Augment icon
+}}<choose>
+<option>[[File:RisingStormMod.png|thumb|{{M|Rising Storm}}, a Warframe Augment Mod for {{WF|Ash}}.]]</option>
+<option>[[File:ImmolatedRadianceMod.png|thumb|{{M|Immolated Radiance}}, a Warframe Augment Mod for {{WF|Ember}}.]]</option>
+<option>[[File:FuriousJavelinMod.png|thumb|{{M|Furious Javelin}}, a Warframe Augment Mod for {{WF|Excalibur}}.]]</option>
+<option>[[File:SaviorDecoyMod.png|thumb|{{M|Savior Decoy}}, a Warframe Augment Mod for {{WF|Loki}}.]]</option>
+<option>[[File:FracturingCrushMod.png|thumb|{{M|Fracturing Crush}}, a Warframe Augment Mod for {{WF|Mag}}.]]</option>
+<option>[[File:IroncladChargeMod.png|thumb|{{M|Ironclad Charge}}, a Warframe Augment Mod for {{WF|Rhino}}.]]</option>
+<option>[[File:AbatingLinkMod.png|thumb|{{M|Abating Link}}, a Warframe Augment Mod for {{WF|Trinity}}.]]</option>
+<option>[[File:ShockingSpeedMod.png|thumb|{{M|Shocking Speed}}, a Warframe Augment Mod for {{WF|Volt}}.]]</option>
+</choose>'''Warframe Augment Mods''' are special category of [[mods]]. When installed, Warframe Augments alter a Warframe's abilities or passives to perform additional effects, enhancing or modifying that power's utility. Each Warframe Augment modifies a single specific Warframe power, and can only be equipped on the Warframe that possesses that power.
+
+==Acquisition==
+Each Syndicate offers its own set of Warframe Augment Mods, conforming to their list of favored Warframes. Each Warframe is favored by two Syndicates, who may be allied, neutral, or even opposed. In addition, the [[Conclave]] offers any Warframe Augment Mod that is allowed in [[PvP]], regardless of Warframe. Some of these Warframe Augment Mods can only be equipped in PvP, other Conclave Augments can be used in PvE (might have tweaked effects) and can also be bought with {{Nc|Creds}} in {{Faction|Nightwave}}. Like [[Weapon Augment Mods]], Warframe Augments can be freely traded between players after purchase, regardless of Syndicate affiliation.
+
+Warframe Augment Mods can be acquired by reaching the highest rank with a particular syndicate, with each mod costing {{sc|25,000}} to purchase.
+
+==Lists of Warframe Augments==
+
+===Augment Mods By Warframe===
+{{Transclude|Warframe Augment Mods/PvE}}
+
+===Conclave Augments===
+{{PrettyCollapsible|PvP/PvE Augments from Conclave Offerings and Nightwave|PvP}}
+{{Transclude|Warframe Augment Mods/PvP}}
+{{PrettyCollapsible/End}}
+
+===All Augment Mods===
+{{PrettyCollapsible|All Warframe Augment Mods|All}}
+{{WarframeAugmentModsTable}}
+{{PrettyCollapsible/End}}
+
+==Notes==
+*Warframe Augment Mods can be used on [[Prime]] and [[Excalibur/Umbra|Umbra]] versions of the Warframes where applicable.
+*All Warframe Augment Mods are of the Zenurik polarity.
+*Only '''one''' augment of an ability can be equipped at a time. For example, {{WF|Loki}}'s {{A|Decoy}} can only equip one of the following: {{M|Damage Decoy}}, {{M|Deceptive Bond}}, or {{M|Savior Decoy}}. 
+*[[Helminth]] abilities that possess an augment can be equipped when infused onto another Warframe. Likewise, augments related to the replaced ability can no longer be equipped. For example, {{A|Shuriken}} is infused onto {{WF|Excalibur}}'s {{A|Slash Dash}}; Excalibur can now equip {{M|Seeking Shuriken}}, but can no longer equip {{M|Purging Slash}} or {{M|Surging Dash}}.
+<!-- The below is copied over from [[Syndicate]] page -->
+*There are 3 groups of syndicates that each consist of syndicates that are all non-hostile towards each other, which means you can be boosting relations with all syndicates within a group in parallel without losing standing with any other syndicate within the group:
+**{{Faction|Arbiters of Hexis}}, {{Faction|Cephalon Suda}}, {{Faction|Steel Meridian}} are all non-hostile towards each other.
+***If you choose this group of syndicates you cannot get Rank 5 Warframe augment mods for {{WF|Dagath}}, {{WF|Lavos}}, {{WF|Mag}}, {{WF|Nekros}}, {{WF|Nokko}}, {{WF|Titania}}, {{WF|Trinity}}, {{WF|Valkyr}} and {{WF|Zephyr}}.
+**{{Faction|New Loka}}, {{Faction|The Perrin Sequence}}, {{Faction|Red Veil}} are all non-hostile towards each other.
+***If you choose this group of syndicates you cannot get Rank 5 Warframe augment mods for {{WF|Dante}}, {{WF|Excalibur}}, {{WF|Frost}}, {{WF|Limbo}}, {{WF|Mirage}}, {{WF|Nezha}}, {{WF|Nova}} , {{WF|Qorvex}} and {{WF|Xaku}}.
+**{{Faction|Red Veil}}, {{Faction|Steel Meridian}} is the smallest group, as each member is hostile to 2 different other syndicates.
+***If you choose this group of syndicates you '''cannot''' get Rank 5 Warframe augment mods for {{WF|Banshee}}, {{WF|Baruuk}}, {{WF|Caliban}}, {{WF|Chroma}}, {{WF|Dante}}, {{WF|Equinox}}, {{WF|Gara}}, {{WF|Gauss}}, {{WF|Gyre}}, {{WF|Hildryn}}, {{WF|Hydroid}}, {{WF|Inaros}}, {{WF|Ivara}}, {{WF|Koumei}}, {{WF|Limbo}}, {{WF|Mag}}, {{WF|Mirage}}, {{WF|Nyx}}, {{WF|Octavia}}, {{WF|Protea}}, {{WF|Revenant}},  {{WF|Sevagoth}},  {{WF|Styanax}},  {{WF|Trinity}}, {{WF|Valkyr}}, {{WF|Vauban}}, {{WF|Wisp}}, {{WF|Wukong}} and {{WF|Yareli}}.
+*Further, each of the 2 bigger groups can be expanded by one additional syndicate that while cannot be farmed directly and will be hampered by 2 of the 3 core group members, nevertheless can be slowly farmed as an ally of 1 of the 3 core group members:
+**{{Faction|New Loka}}, {{Faction|The Perrin Sequence}}, {{Faction|Red Veil}} adds {{Faction|Steel Meridian}} as a catching-up syndicate (indirectly farmable via {{Faction|Red Veil}}).
+***If you choose this group of syndicates you cannot get Rank 5 Warframe augment mods for {{WF|Dante}}, {{WF|Limbo}} and {{WF|Mirage}}.
+***You can however get Rank 5 Warframe augments for {{WF|Excalibur}}, {{WF|Frost}}, {{WF|Nezha}}, {{WF|Nova}}, {{WF|Qorvex}} and {{WF|Xaku}} from {{Faction|Steel Meridian}}, the catching up syndicate.
+**{{Faction|Arbiters of Hexis}}, {{Faction|Cephalon Suda}}, {{Faction|Steel Meridian}} adds {{Faction|Red Veil}} as a catching-up syndicate (indirectly farmable via {{Faction|Steel Meridian}}).
+***If you choose this group of syndicates you cannot get Rank 5 Warframe augment mods for {{WF|Mag}}, {{WF|Trinity}}, and {{WF|Valkyr}}.
+***You can however get Rank 5 Warframe augments for {{WF|Dagath}}, {{WF|Lavos}}, {{WF|Nekros}}, {{WF|Zephyr}} and {{WF|Titania}} from {{Faction|Red Veil}}, the catching up syndicate.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|27.4}}
+;Conclave Mods Converted to PVE
+The following Conclave Mods have been converted/balanced to PvE Mods! If you already own these Mods they will automatically be available in your Arsenal. You can still obtain these Mods via Conclave, but will also be added to Nightwave Series 3: Glassmaker Cred Offerings.
+
+'''''Warframe PVP to PVE Mods (listed at max Rank):'''''
+*'''Rumbled (Atlas, Rumblers Augment):''' Atlas becomes a Rumbler with Rock Armor that can absorb up to 300% of max Health worth of Damage.
+**''Please note that this Augment did not convert correctly and we will be fixing it in a near Hotfix!''
+*'''Prism Guard (Mirage, Prism Augment):''' Prism follows above Mirage. Duration changed to 4s.
+*'''Purifying Flames (Ember, Fire Blast Augment):''' Allies hit by the expanding ring of fire will be granted 4s of Status immunity.
+*'''Power of Three (Ivara, Quiver Augment):''' Quiver fires three arrows and consumes 20 more Energy.
+*'''Deceptive Bond (Loki, Decoy Augment):''' 50% of damage Loki takes is transferred to Decoy, and vice versa.
+*'''Singularity (Nyx, Absorb Augment):''' Create a ring every 3s that drags in enemies at 15m/s.
+*'''Recharge Barrier (Volt, Electric Shield Augment):''' Allies that pass through have 35% Shields restored.
+*'''Purging Slash (Excalibur, Slash Dash Augment):''' Allies in the path of Slash Dash have 4 debuffs removed and 100% Shields restored.
+
+{{ver|15}}
+*Introduced.
+}}{{ver/Lu|29.0.5}}
+
+==See also==
+*[[Mods]]
+*[[Syndicates]]
+
+{{AugmentNav}}
+[[es:Mod de aumento de warframe]]
+[[fr:Mod d'Augmentation de Warframe]]
+[[ru:Моды-аугменты]]
+[[it:Mod Potenziamento Warframe]]
+[[Category:Warframe Abilities]]
+[[Category:Augment Mods]]
+[[Category:Rare Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Update 15]]
+[[Category:Mechanics]]
+[[Category:Outline Pages]]
