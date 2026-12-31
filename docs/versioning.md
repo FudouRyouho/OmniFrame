@@ -46,7 +46,7 @@ datos a la vista. `pnpm run measure:data` (desde `Project/`) da el estado por do
 | Enemigos | Mínimo; los necesarios se completan a mano con capturas del codex |
 | Simulacrum | Mínimo |
 
-Fuera de v1.0.0: Operador, Amps y sus subsistemas, vehículos y armas de archwing.
+Fuera de v1.0.0: Operador, Amps y sus subsistemas, vehículos, armas de archwing y todo lo de Conclave.
 
 ## v0.6.0 — Primitivas de habilidad
 
