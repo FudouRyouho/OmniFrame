@@ -1,0 +1,69 @@
+{{ModBox}}
+'''True Punishment''' gives a chance for an additional [[combo]] point while decreasing combo duration.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Additional Combo Count Chance
+! Combo Duration
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +25% || -12.5% || 4
+|-
+| 1 || +50% || -25% || 5
+|-
+| 2 || +75% || -37.5% || 6
+|-
+| 3 || +100% || -50% || 7
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*The additional Combo Count Chance seems to universally affect all sources of combo count generation.
+*The Combo Duration penalty is calculated from the melee weapon's base value. Meaning it always subtracts exactly 2.5 seconds and therefore is easily counteracted by Combo Duration mods (e.g. {{M|Body Count}}, {{M|Swift Momentum}}, {{M|Rising Storm}}).
+*Pairs well with stances that have high damage multipliers in their combos and each pellet from Gunblade shots.
+**{{M|Crushing Ruin}}'s Winding Temper combo is one attack consisting of 3 hits for 300%, 200%, and 400% damage, respectively, totaling +9 hit combo if the target survives the first two hits.
+**The {{Weapon|Redeemer}} shoots 10 pellets with each shot, resulting in +10 hit combo if they all hit a target.
+
+==Trivia==
+*Unlike most mods, the picture shows an {{WF|Excalibur}} wearing the [[Pendragon Excalibur Helmet|Pendragon]] helmet, his [[Warframe Cosmetics|Immortal Skin]], as well as a different color scheme. This is a rare instance of a mod depicting a non-default character loadout. Other examples are {{M|Life Strike}}, [[Second Wind]], {{M|Enduring Strike}}, [[Warrior's Grip]], {{M|Quickening}} and {{M|Corrupt Charge}}, all of which are Heavy Attack/Combo related mods.
+*This is currently one of two non-stance weapon mods that use the {{Pol|Zenurik}} Zenurik Polarity. The other mod is {{M|Enduring Strike}}.
+*Prior to {{ver|26}}, this mod grants additional critical chance upon [[Channeling]] while reducing Channeling efficiency.
+
+==Gallery==
+<gallery>
+TruePunishmentModOld.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|26.1}}
+*True Punishment changed to 100% Additional Combo Count Chance, -50% Combo Duration (previously +40% Critical Chance, -10% Combo Counter Chance).
+
+{{ver|26}}
+*Add 40% Critical Chance, but reduces the chance to add to the Combo Counter by -10% (previously +40% Critical Chance, -60% Channeling Efficiency)
+
+{{ver|23.9.1}}
+*Fixed the True Punishment﻿ Mod missing its description.
+
+{{ver|13}}
+*Introduced
+}}
+{{Ver/Lu|26}}
+
+{{MeleeMods}}
+
+[[de:Wahre Bestrafung]]
+[[es:Castigo verdadero]]
+[[ru:Истинное Наказание]]
+[[Category:Mods]]
+[[Category:Melee Mods]]
+[[Category:Channeling Mods]]
+[[Category:Common Mods]]
+[[Category:Update 13]]
+[[Category:Zenurik Mods]]
+[[Category:Damage Mods]]
+[[uk:Справжнє покарання]]

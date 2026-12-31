@@ -1,0 +1,84 @@
+{{ModBox}}
+'''Corrupt Charge''' is a [[Corrupted Mod]] that increases the initial [[Melee#Combo|Combo Counter]] of [[:Category:Melee Weapons|melee weapons]] while reducing the reset timer.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Initial Combo
+! Combo Duration
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +7.5 || -12.5% || 4
+|-
+| 1 || +15 || -25% || 5
+|-
+| 2 || +22.5 || -37.5% || 6
+|-
+| 3 || +30 || -50% || 7
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+* Combo counter starts with 8/15/'''23'''/30 as base value, which at rank 2 is enough to start with a 2x combo multiplier.
+** Combines well with {{M|Killing Blow}}.
+* Decreases combo counter reset time by 12.5% / 25% / 37.5% / 50%.
+* Using a Heavy Attack on a melee weapon with this equipped will deplete the Combo Counter like usual, but it will then rapidly regenerate to full within 2 seconds.
+* The Combo Duration penalty is calculated from the melee weapon's base value. Meaning it always subtracts exactly 2.5 seconds and therefore is easily counteracted by {{M|Body Count}} and/or {{M|Drifting Contact}}.
+* It is possible to make a weapon's constant heavy attack speed faster than the regeneration rate, such as with a combination of {{M|Killing Blow}}, {{M|Amalgam Organ Shatter}} and one of {{M|Fury}} or {{M|Berserker Fury}}, or simply have a naturally very fast weapon. 
+*Pairs extremely well with the {{Weapon|Xoris}}, due to its innate infinite Combo Duration.
+
+==Trivia==
+*When this mod was released, only a fully ranked version could be acquired. It was patched in {{ver|10.3.1|fix}}.
+*As of {{ver|13}}, this is the only Corrupted mod that does not feature any sort of [[Prime]] equipment on its portrait.
+**Prior to Update 13, the mod depicted a [[Frost/Prime|Frost Prime]] brandishing {{Weapon|Fang Prime}}.
+*Due to a bug introduced around {{ver|13}}, Corrupt Charge could be obtained through [[Transmutation]] up until late 2014. This made it one of two Corrupted Mods that could (unintentionally) be obtained outside of [[Orokin Vault]]s (a similar bug occurred with {{M|Anemic Agility}}, which was a potential drop from [[Ballista]] from {{ver|13}} to {{ver|15.7.2}}).
+*Unlike most mods, the picture shows an {{WF|Excalibur}} wearing the [[Pendragon Excalibur Helmet|Pendragon]] helmet, his [[Warframe Cosmetics|Immortal Skin]], as well as a different color scheme. This is a rare instance of a mod depicting a non-default character loadout. The other examples are {{M|Life Strike}}, [[Second Wind]], {{M|True Punishment}}, {{M|Enduring Strike}}, [[Warrior's Grip]] and {{M|Quickening}}, all of which were channeling mods.
+*Prior to {{ver|26}}, this mod increases [[Channeling]] damage while reducing Channeling efficiency.
+
+==Media==
+<gallery>
+ModCorruptCharge.png|Corrupt Charge Card image pre-Update 13
+CorruptChargeModOld.png
+Corrupt_Charge.png|Corrupt Charge pre-Update 14.5
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|26.0}}
+*Adds a large amount to the Combo Counter, but significantly reduces the time it takes for the Combo Counter to drain (previously +100% Channeling Damage, -40% Channeling Efficiency).
+
+{{ver|24.1.5}}
+*Updated Life Strike, Focused Defense, and Corrupt Charge Mod descriptions to read better.
+
+{{ver|13.0}}
+*Changed Killing Blow with the removal of Charge Attacks for Combos.
+
+{{ver|10.3}}
+*Introduced along with Orokin Vaults.}}
+{{ver/Lu|26}}
+
+==See Also==
+*{{M|Focus Energy}}
+*{{M|Reflex Coil}}
+*{{M|Killing Blow}}
+
+{{CorruptedMods}}
+{{MeleeMods}}
+
+[[de:Korrupte Aufladung]]
+[[es:Ataque corrupto]]
+[[ru:Разлагающий Заряд]]
+[[Category:Mods]]
+[[Category:Melee Mods]]
+[[Category:Channeling Mods]]
+[[Category:Corrupted Mods]]
+[[Category:Dual Stat Mods]]
+[[Category:Rare Mods]]
+[[Category:Update 10]]
+[[Category:Damage Mods]]
+[[Category:Madurai Mods]]
+[[uk:Спотворене накопичення]]
+[[fr:Charge Corrompue]]

@@ -1,0 +1,86 @@
+{{ModBox}}
+'''Reflex Coil''' is a [[mod]] that increases your [[:Category:Melee Weapons|melee weapon's]] [[Heavy Attack Efficiency]] by 10% per rank, at a maximum of 60% at rank 5.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +10% || 2
+|-
+| 1 || +20% || 3
+|-
+| 2 || +30% || 4
+|-
+| 3 || +40% || 5
+|-
+| 4 || +50% || 6
+|-
+| 5 || +60% || 7
+|}
+<br/>
+{| class="emodtable"
+|+ [[Flawed Mods|Flawed]]
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || - || -
+|-
+| 1 || - || -
+|-
+| 2 || - || -
+|-
+| 3 || +40% || 5
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+* Heavy Attack Efficiency determines the percentage of combo used up whenever the player performs a Heavy Attack.
+
+==Trivia==
+* The mod still shows a [[Lancer]] armed with a {{Weapon|Braton}}, as opposed to the {{Weapon|Grakata}} that [[Lancer]]s currently use. This is because the {{Weapon|Grakata}} was not introduced to the game until {{ver|7.8}} and the {{Weapon|Braton}} was used as a placeholder until then.
+* Prior to {{ver|26}}, this mod increased [[Channeling]] efficiency.
+** At maximum rank, Reflex Coil can reduce Melee Channel's energy cost per strike to just 2 Energy.
+** While Reflex Coil and {{M|Focus Energy}} combined will total 100% channeling efficiency, {{M|Energy Channel}} has a minimum energy cost of 1 Energy per strike, translating to an 80% Power Efficiency cap.
+*** This combination, however, can be still fully utilized to offset any channeling efficiency penalties such as those caused by {{M|Life Strike}}.
+
+==Gallery==
+<gallery>
+ReflexCoilModOld.png|Old Reflex Coil image card pre-Update 13.
+ReflexCoilNew.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|26}}
+*Increased Combo Point Efficiency when using Heavy Attacks (previously +60% Channeling Efficiency).
+
+<!-- Last Updated: 21.3.0 -->
+{{ver|13.0}}
+*Changed Reflex Coil with the removal of Charge Attacks for Combos <!-- patch notes does not dictate what exactly changed -->
+
+{{ver|0}}
+*Introduced
+}}
+{{Ver/Lu|26}}
+
+==See Also==
+*{{M|Focus Energy}}
+
+{{MeleeMods}}
+
+[[de:Spannungsspule]]
+[[es:Espiral de reflejo]]
+[[ru:Спираль Рефлекса]]
+[[Category:Mods]]
+[[Category:Melee Mods]]
+[[Category:Channeling Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Naramon Mods]]
+[[uk:Рефлекторна спіраль]]

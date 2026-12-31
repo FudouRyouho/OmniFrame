@@ -1,0 +1,57 @@
+{{UpdateMe}}
+{{ModBox}}
+'''Sensate Shell''' increases {{D|Tau}} damage for Shotgun by 15% per rank for a maximum of 90% at Rank 5.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{D|Tau}} Damage
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +15% || 6
+|-
+| 1 || +30% || 7
+|-
+| 2 || +45% || 8
+|-
+| 3 || +60% || 9
+|-
+| 4 || +75% || 10
+|-
+| 5 || +90% || 11
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+== Notes ==
+* The enemies that drop this mod are most common in the tile immediately outside [[Manifold 90-BF]].
+
+== Patch History ==
+{{Scrollbox/Article|
+{{ver|45.0.4}}
+* Fornax Uncommon and Rare Mods:
+** Increased the drop chance of the following Mods from Hub-specific enemies. Our main aim was to increase the rate of Weak Point mods, but Sensate Mods have also received a lift as a bonus.
+*** Sensate Shell
+
+{{ver|45}}
+* Introduced.
+}}
+
+== See Also ==
+
+* {{M|Sensate Barrel}}, the Archgun Tau mod.
+* {{M|Sensate Claws}}, the Beast Claws Tau mod.
+* {{M|Sensate Edge}}, the Archmelee Tau mod.
+* {{M|Sensate Rounds}}, the Rifle Tau mod.
+* {{M|Sensate Shot}}, the Pistol Tau mod.
+* {{M|Sensate Strike}}, the Melee Tau mod.
+{{ElementMods}}
+[[Category:Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Tau Damage]]
+[[Category:Shotgun Mods]]
+[[Category:Update 45]]
+<references />
+[[Category:Naramon Mods]]
