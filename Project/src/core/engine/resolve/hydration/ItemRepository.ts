@@ -271,6 +271,9 @@ export class ItemRepository {
       firearmNodes.WEAPON_ADD_RELOAD_SPEED = 100;
     }
     if (!isMelee) firearmNodes.WEAPON_ADD_RECOIL = 100;
+    // El alcance es del dominio melee y lo publica el raw en metros (gate por presencia, ausencia ≠ 0).
+    const meleeNodes: Record<string, number> = {};
+    if (isMelee && raw.stats?.range != null) meleeNodes.WEAPON_ADD_RANGE = raw.stats.range;
     // Metadata cualitativa por perfil (agnóstica al modo estático/dinámico): a qué bucket
     // compone un bonus CO/GunCO en este ataque. Ausencia de entrada = gap (no se asume).
     const co_behavior: Record<string, CoBehavior> = {};
@@ -310,6 +313,7 @@ export class ItemRepository {
           WEAPON_ADD_MULTISHOT:    this.resolveMultishot(raw, attack.name ?? '', index),
           WEAPON_FLAT_PUNCH_THROUGH: this.resolvePunchThrough(raw, attack.name ?? '', attack.punch_through),
           ...firearmNodes,
+          ...meleeNodes,
           WEAPON_ADD_DAMAGE:       damage_sum || 100,
           ...damage_map
         };
@@ -353,6 +357,7 @@ export class ItemRepository {
         WEAPON_ADD_MULTISHOT:    raw.stats.multishot ?? 1,
         WEAPON_FLAT_PUNCH_THROUGH: 0,
         ...firearmNodes,
+        ...meleeNodes,
         WEAPON_ADD_DAMAGE:       damage_sum_fallback || 100,
         ...damage_map_fallback
       };
