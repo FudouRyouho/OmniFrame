@@ -20036,5 +20036,197 @@
         "condition": "while_invisible"
       }
     ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarKnockdownRecoveryMod": {
+    "name": "Handspring",
+    "stats": [
+      {
+        "label": "+|val1|% Faster Knockdown Recovery",
+        "values": [
+          {
+            "base_value": [
+              40,
+              80,
+              120,
+              160
+            ],
+            "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownRecoveryModExpert": {
+    "name": "Handspring",
+    "stats": [
+      {
+        "label": "+|val1|% Faster Knockdown Recovery",
+        "values": [
+          {
+            "base_value": [
+              40,
+              80,
+              120,
+              160,
+              200,
+              240,
+              280,
+              320,
+              360,
+              400,
+              440
+            ],
+            "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownRecoveryModIntermediate": {
+    "name": "Handspring",
+    "stats": [
+      {
+        "label": "+|val1|% Faster Knockdown Recovery",
+        "values": [
+          {
+            "base_value": [
+              40,
+              80,
+              120,
+              160,
+              200,
+              240
+            ],
+            "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/ChargerFinisherMod": {
+    "name": "Helminth Ferocity",
+    "stats": [
+      {
+        "label": "+|val1|% Finisher Damage",
+        "values": [
+          {
+            "base_value": [
+              20,
+              40,
+              60,
+              80,
+              100,
+              120
+            ],
+            "upgrade_type": "WEAPON_ADD_FINISHER_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod": {
+    "name": "Sensate Claws",
+    "stats": [
+      {
+        "label": "+|val1|% Tau Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_TAU_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod": {
+    "name": "Sensate Rounds",
+    "stats": [
+      {
+        "label": "+|val1|% Tau Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_TAU_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod": {
+    "name": "Sensate Shell",
+    "stats": [
+      {
+        "label": "+|val1|% Tau Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_TAU_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod": {
+    "name": "Sensate Shot",
+    "stats": [
+      {
+        "label": "+|val1|% Tau Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_TAU_DAMAGE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod": {
+    "name": "Sensate Strike",
+    "stats": [
+      {
+        "label": "+|val1|% Tau Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_TAU_DAMAGE"
+          }
+        ]
+      }
+    ]
   }
 }
