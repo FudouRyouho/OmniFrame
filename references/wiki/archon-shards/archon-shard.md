@@ -4,10 +4,10 @@
 > Rol: los 6 tipos de Archon Shard, sus buffs por slot y cómo se derivan unos de otros
 > Fuente de verdad de: los 27 buffs con su valor normal y Tauforged, sus notas de stacking, y las reglas de fusión (Coalescent / Ascent)
 > No usar para: adquisición y drops (está en el raw) · el modelado de estos buffs hacia el motor
-> Última actualización: 2026-11-27
-> Fuente: https://wiki.warframe.com/w/Archon_Shard
+> Última actualización: 2026-12-31
+> Fuente: https://wiki.warframe.com/w/Archon_Shard · .../Crimson_Archon_Shard · .../Amber_Archon_Shard · .../Azure_Archon_Shard · .../Topaz_Archon_Shard · .../Violet_Archon_Shard · .../Emerald_Archon_Shard · .../Exalted_Weapon · .../Dex_Pixia
 > Fuente actualizada: 2026-08-13
-> Raw: archon-shard.wikitext
+> Raw: archon-shard.wikitext · crimson-archon-shard.wikitext · amber-archon-shard.wikitext · azure-archon-shard.wikitext · topaz-archon-shard.wikitext · violet-archon-shard.wikitext · emerald-archon-shard.wikitext · ../mechanics/exalted-weapon.wikitext · ../weapons/dex-pixia.wikitext
 
 Los valores **entre paréntesis** son los de la variante **Tauforged**.
 

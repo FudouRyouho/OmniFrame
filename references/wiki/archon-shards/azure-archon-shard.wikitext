@@ -1,0 +1,63 @@
+{{ResourceInfobox}}
+The '''Azure Archon Shard''' is an [[Archon Shard]] that buffs one of these stats:
+*[[Health]]
+*[[Shield Capacity]]
+*[[Energy Max]]
+*[[Armor]]
+*[[Health Regen]]
+
+'''Tauforged Azure Archon Shards''' are a rarer variant of the Azure Archon Shard that provide a larger bonus to the same stats.
+
+==Shard Buffs==
+{| class="wikitable sortable" width="100%"
+|-
+! width="20%" class="unsortable" | Shard
+! class="unsortable" | Buff
+! class="unsortable" | Notes
+|-
+{{#lst:Archon Shard|azure_archon_shard_buffs}}
+|}
+
+==Acquisition==
+{{Transclude|Archon Shard#Acquisition}}
+
+==Tips and Interactions==
+{{Stub}}
+=== Health ===
+* Can be used in place of Health mods like {{M|Vitality}} in order to save on mod slots.
+* Warframes with high Armor or a Damage Reduction ability can get the most value out of each point of Health.
+
+=== Shield Capacity ===
+* Can be used in place of Shield mods like {{M|Redirection}} in order to save on mod slots.
+* Can help reach the 1150 Shield threshold for getting the maximum [[Shield#Shield Gating|Shield Gate]] time of 2.5 seconds.
+* {{WF|Harrow}}'s {{A|Penance}} duration scales with his current Shield value on cast.
+* {{WF|Styanax}}'s Passive Critical Chance scales with his current Shield value.
+* {{WF|Hildryn}}'s {{M|Aegis Gale}} bonus damage scales with her max Shield value.
+* {{Arcane|Melee Retaliation}} will give an extra 22.5% Melee Damage (33.75% for Tauforged) per shard used to increase Shields.
+* {{A|Parasitic Armor}} can convert the Shields into a significant amount of extra armor.
+
+=== Energy Max ===
+* Good for frames that need a small amount of extra Energy in order to be played comfortably, but not enough to require {{M|Primed Flow}}.
+* Can help reach the 500 Energy threshold to double the Melee Critical Damage bonus from [[Violet Archon Shard]]s.
+* {{WF|Trinity}} can turn the extra Energy into additional Max Health for allies in affinity range.
+* When using a maxed {{Arcane|Arcane Battery}}, choosing armor over energy will only make you lose out on 5 energy (7.5 for Tauforged) per shard, while adding a significant boost in EHP for most frames.
+
+=== Armor ===
+* Great for health-based frames with low base armor, such as {{WF|Citrine}}, {{WF|Inaros}}, and {{WF|Oraxia}}.
+* {{WF|Frost}} has relatively low base armor, and his {{A|Snow Globe}} and {{M|Icy Avalanche}} both scale with armor, making armor shards more useful for him.
+* {{WF|Rhino}}'s {{A|Iron Skin}} and {{WF|Nezha}}'s {{A|Warding Halo}} also make good use of the armor bonus, although in high level content they rely more on the absorbed damage from enemies.
+* {{WF|Yareli}}'s {{A|Merulina}} benefits from the armor bonus from Azure shards, unlike other armor bonuses. A few shards can give Merulina a massive increase to its EHP.
+* Can help reach the 450 Armor threshold for the Fortress Salvo Incarnon perk on weapons such as the {{Weapon|Boar}}.
+
+=== Health Regen ===
+* Like Health, it is most valuable on frames with high Armor or a Damage Reduction ability, as each point of healing becomes more valuable.
+* {{WF|Garuda}} can use the healing to passively regen her health in order to use {{A|Bloodletting}}, rather than needing to actively use her {{A|Blood Altar}} or other sources of healing.
+** Since Bloodletting uses 50% of her Max Health, she should avoid any Max Health bonuses in order to keep the ability cost low (and health regen time shorter).
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32}}
+*Introduced.
+}}
+
+{{ResourceNav}}

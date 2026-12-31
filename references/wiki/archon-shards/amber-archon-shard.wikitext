@@ -1,0 +1,53 @@
+{{ResourceInfobox}}
+The '''Amber Archon Shard''' is an [[Archon Shard]] that buffs one of these stats:
+*[[Starting Energy]]
+*[[Effectiveness on Health Orbs]]
+*[[Effectiveness on Energy Orbs]]
+*[[Casting Speed]]
+*[[Parkour Velocity]]
+
+'''Tauforged Amber Archon Shards''' are a rarer variant of the Amber Archon Shard that provide a larger bonus to the same stats.
+
+==Shard Buffs==
+{| class="wikitable sortable" width="100%"
+|-
+! width="20%" class="unsortable" | Shard
+! class="unsortable" | Buff
+! class="unsortable" | Notes
+|-
+{{#lst:Archon Shard|amber_archon_shard_buffs}}
+|}
+
+==Acquisition==
+{{Transclude|Archon Shard#Acquisition}}
+
+==Tips and Interactions==
+{{Stub}}
+=== Starting Energy ===
+*Most useful on short missions to immediately allow full use of abilities, rather than finding energy orbs or waiting for energy regeneration effects.
+**Fast frames like {{WF|Gauss}}, {{WF|Titania}}, and {{WF|Volt}} make good use of the energy to set up their abilities so they can speed through a mission.
+
+=== Effectiveness on Health Orbs ===
+*Best used in combination with abilities that generate health orbs, such as {{A|Desecrate}} and {{A|Fractured Blast}}.
+*Does '''not''' increase the energy gained from health orbs when combined with {{M|Equilibrium}} effects.
+
+=== Effectiveness on Energy Orbs ===
+*Best used in combination with abilities that generate energy orbs, such as {{A|Dispensary}} and {{M|Spectrosiphon}}.
+*The bonus takes effect even while [[Channeled Abilities]] are active, making it helpful for maintaining energy reserves.
+
+=== Casting Speed ===
+*Powerful on many different caster frames, such as {{WF|Dante}} and {{WF|Uriel}}, as it allows them to cast more frequently and spend less time locked into animations.
+*Very helpful on abilities with long cast animations, such as {{A|Avalanche}} and {{A|Shadows of the Dead}}.
+
+=== Parkour Velocity ===
+*Valuable on nearly every frame, as the faster movement allows for shorter mission times and an easier time dodging enemy fire.
+**Frames like {{WF|Titania}} and {{WF|Volt}} that rely on increasing their base movement speed are the exception to this.
+*Particularly helpful on a number of frames with movement handicapping abilities, such as {{A|Aegis Storm}}, {{M|Assimilate}}, and {{A|Prowl}}.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32}}
+*Introduced.
+}}
+
+{{ResourceNav}}

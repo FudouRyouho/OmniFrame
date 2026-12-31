@@ -38,7 +38,9 @@ See [[Archon Shard#Fusion]] for more details:
 === Ability Damage bonus on enemies affected by Corrosion Status (Corrosive) ===
 
 === Increase max stacks of Corrosion Status ===
-*Does not increase the stack limit for bosses that cap status stacks at 4.
+{{UpdateMe}}
+*Bosses which cap Status Effect stacks at 4 can have their cap raised by +# to max Status.
+**This allows you to use +# max {{D|Corrosive}} Status to reach 13 total (+9 max) to reach 98% Armor reduction, or 14 total (+10 max) to reach 100% Armor reduction.
 
 ==Patch History==
 {{Scrollbox/Article|

@@ -1,0 +1,63 @@
+{{ResourceInfobox}}
+The '''Crimson Archon Shard''' is an [[Archon Shard]] that buffs one of these stats:
+*[[Melee]] [[Critical Damage]]
+*[[Primary]] [[Status Chance]]
+*[[Secondary]] [[Critical Chance]]
+*[[Ability Strength]]
+*[[Ability Duration]]
+
+'''Tauforged Crimson Archon Shards''' are a rarer variant of the Crimson Archon Shard that provide a larger bonus to the same stats.
+
+==Shard Buffs==
+{| class="wikitable sortable" width="100%"
+|-
+! width="20%" class="unsortable" | Shard
+! class="unsortable" | Buff
+! class="unsortable" | Notes
+|-
+{{#lst:Archon Shard|crimson_archon_shard_buffs}}
+|}
+
+==Acquisition==
+{{Transclude|Archon Shard#Acquisition}}
+
+==Tips and Interactions==
+=== Melee Critical Damage ===
+* Useful for Warframes that have a melee focused playstyle, such as {{WF|Kullervo}} and {{WF|Valkyr}}.
+* Can be used to replace a normal melee critical damage mod, freeing up a mod slot for other useful effects.
+** Alternatively, shards can be used in conjunction with a critical damage mod to further increase a weapon's critical damage.
+* [[Violet Archon Shard]]s can offer double the critical damage bonus of a crimson shard, but only if the Warframe being used has over 500 Max Energy.
+** Crimson shards can therefore be used on frames that struggle to reach this energy value, or simply as a cheaper alternative to Violet Shards.
+
+=== Primary Status Chance ===
+* Particularly useful on weapons that rely on a high output of status effects to deal damage, such as {{Weapon|Ignis Wraith}}. Similarly, it improves the reliability of Snipers and other slow firing weapons, which may rely on landing at least one viral, blast, or other proc per trigger pull in order to be effective. 
+* Can be used with {{M|Mecha Overdrive}} in order to further increase a [[Kubrow]] companion's status chance. High base status chance weapons, such as {{Weapon|Paris Prime}} with the Elemental Balance Incarnon Perk, get the most benefit from this effect.
+
+=== Secondary Critical Chance ===
+* Useful for Warframes with Secondary [[Exalted Weapon]]s, such as {{WF|Dante}} and {{WF|Mesa}}, or Warframes with a Secondary Weapon focused playstyle, such as {{WF|Yareli}} with {{M|Merulina Guardian}}.
+* [[Topaz Archon Shard]]s can offer double the critical chance bonus of a Crimson Shard, but the bonus must be built up at the start of each mission by killing enemies affected by {{D|Heat}} status, making Crimson Shards more valuable for builds that only use other statuses or as a cheaper alternative.
+
+=== Ability Strength ===
+* Useful on a large variety of Warframes, allowing them to reach even higher strength values for buffing and damaging purposes, or to allow them to free up mod slots that would otherwise be required for strength mods.
+* Especially useful for Warframes with abilities that must reach a threshold amount of Ability Strength in order to achieve their maximum effectiveness. For example, {{WF|Frost}}'s {{A|Avalanche}} armor strip, {{WF|Sevagoth}}'s {{A|Gloom}} slow, or {{WF|Trinity}}'s {{A|Blessing}} damage reduction.
+
+=== Ability Duration ===
+* Useful on a large variety of Warframes, allowing them to reach even higher duration values for buffing and debuffing purposes, or to allow them to free up mod slots that would otherwise be required for duration mods.
+* Can be used to maximize duration, allowing powerful, short duration effects to last a more useful amount of time. For example, [[Helminth]]'s {{A|Energized Munitions}} ammo efficiency,  {{WF|Harrow}}'s {{A|Covenant}} invulnerability, or {{M|Jade's Judgment}} light beams.
+* For channeled abilities and abilities with average duration, the duration boost can help with energy economy, as well as having the added QoL boost of less frequent recasting. 
+* Certain abilities have duration scaling beyond just the time the ability lasts. For example, duration is incredibly valuable on {{WF|Gauss}}, whose {{A|Redline}} buffs scale with duration rather than strength.
+** See [[Ability Duration#Unique Forms of Duration Scaling|Unique Forms of Duration Scaling]] for other abilities with unusual scaling.
+
+==Patch History==
+{{Scrollbox/Article|
+
+{{ver|32.1.4}}
+*Fixed the following Crimson Archon Shard upgrades applying to all weapons instead of the intended listed Primary or Secondary weapons:  
+**+25% (+37.5%) Primary Status Chance
+**+25% (+37.5%) Secondary Critical Chance
+
+{{ver|32}}
+*Introduced.
+}}
+
+{{ResourceNav}}
