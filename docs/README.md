@@ -4,7 +4,7 @@ Rol: "Punto de entrada y mapa de navegación del SSoT de OmniFrame"
 Impacto_ID: "N/A"
 Fidelidad_Fisica: "docs/"
 Fecha_de_creacion: "2026-04-15"
-Fecha_de_actualizacion: "2026-07-03"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # OmniFrame — Documentation Suite
@@ -17,6 +17,7 @@ Documentación orientada a consumo de agentes IA. Refleja la realidad física y 
 
 | Intención | Leer primero |
 |---|---|
+| ¿Qué entra en cada versión? | [`versioning.md`](versioning.md) |
 | ¿Qué hay que hacer hoy? | [`governance/open-questions.md`](governance/open-questions.md) |
 | ¿Cuál es el estado real del código? | [`governance/current-state.md`](governance/current-state.md) |
 | ¿Qué preguntas están abiertas sin respuesta? | [`governance/open-questions.md`](governance/open-questions.md) |

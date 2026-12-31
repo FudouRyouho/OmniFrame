@@ -80,7 +80,7 @@ el único consumidor. `omniframe-items` tendría versión propia si lo consume o
 salir a otro ritmo; eso no exige separarlo en otro repositorio.
 
 - **Cada versión es un milestone de GitHub**, con su criterio de cierre en la descripción. Los milestones son
-  el roadmap: no hay otro documento que mantener.
+  el roadmap; sus reglas y el alcance de v1.0.0 están en `docs/versioning.md`.
 - **Un issue nuevo no entra al milestone en curso**, salvo que rompa su criterio de cierre.
 - **Mientras sea `0.x`:** cerrar un milestone sube el segundo número; un arreglo sobre una versión ya
   etiquetada sube el tercero.
