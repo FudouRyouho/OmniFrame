@@ -236,6 +236,17 @@
   cursor: not-allowed;
 }
 
+.wf-effects button[data-unsupported] {
+  border-style: dashed;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/* Equipped and unsupported: the label says which, the socket only dims. */
+.wf-socket[data-unsupported] img {
+  filter: grayscale(0.8);
+}
+
 .wf-shardview__stats {
   position: absolute;
   right: 37px;

@@ -12,6 +12,7 @@ import { mountSupport } from "@providers/Ensemble/mount-support";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import { isWarframe, type ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
+import type { ShardIntent } from "@shared/types/scene";
 import StatTable from "@shared/components/items/specs/StatTable";
 import CustomPopover from "@shared/components/CustomPopover";
 import UnavailableHint, { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -53,6 +54,10 @@ export default function ArchonShardSelectionView() {
   const kind = picked ?? current ?? { uniqueName: Object.keys(catalog)[0], isTauforged: false };
   const entry = catalog[kind.uniqueName];
   const entity = entities.find(({ channel }) => channel === "warframe");
+
+  /** An effect the engine does not compute is marked and can still be equipped. */
+  const unsupported = (shard: ShardIntent) =>
+    mountSupport(warframe.uniqueName, { kind: "shard", slot: "warframe", shard }) === "none";
 
   const select = (index: number) => {
     selectArchonShardSlot(index);
@@ -107,12 +112,15 @@ export default function ArchonShardSelectionView() {
           const shardEntry = shard && catalog[shard.uniqueName];
           const effect = shardEntry?.stats.find(({ id }) => id === shard.effectId);
           const label = effect && resolveStatLabel(effect.label, effect.value, shard.isTauforged);
+          const marked = shard && effect && unsupported(shard);
           return (
             <button
               key={index}
               type="button"
               className="wf-socket"
               data-empty={!shard || undefined}
+              data-unsupported={marked || undefined}
+              aria-description={marked ? NOT_IMPLEMENTED : undefined}
               aria-pressed={index === selected}
               aria-label={`Slot ${index + 1}: ${label ? `${label}. Clic derecho o Supr: quitar` : "vacío"}`}
               onClick={() => select(index)}
@@ -133,17 +141,23 @@ export default function ArchonShardSelectionView() {
       <section className="wf-effects" aria-label="Efectos">
         <h2>{kind.isTauforged && "Tauforged "}{entry.name}</h2>
         {entry.stats.map(({ id, label, value }) => {
-          const support = mountSupport(warframe.uniqueName, {
-            kind: "shard", slot: "warframe", shard: { uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id },
-          });
+          const marked = unsupported({ uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id });
           const isOn = current?.effectId === id && current.isTauforged === kind.isTauforged;
-          return (
-            <UnavailableHint key={id} hint={support === "none" ? NOT_IMPLEMENTED : undefined}>
-              <button type="button" disabled={support === "none"} aria-pressed={isOn} onClick={() => equip(id)}>
-                {resolveStatLabel(label, value, kind.isTauforged)}
-              </button>
-            </UnavailableHint>
+          const button = (
+            <button
+              key={id}
+              type="button"
+              data-unsupported={marked || undefined}
+              aria-description={marked ? NOT_IMPLEMENTED : undefined}
+              aria-pressed={isOn}
+              onClick={() => equip(id)}
+            >
+              {resolveStatLabel(label, value, kind.isTauforged)}
+            </button>
           );
+          return marked
+            ? <CustomPopover key={id} popover={<HintText>{NOT_IMPLEMENTED}</HintText>} placement="right">{button}</CustomPopover>
+            : button;
         })}
       </section>
 

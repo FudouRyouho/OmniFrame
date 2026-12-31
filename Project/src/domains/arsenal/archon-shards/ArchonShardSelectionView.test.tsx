@@ -69,9 +69,18 @@ describe('Archon Shards', () => {
     expect(shards()).toEqual([]);
   });
 
-  it('lo que el motor no computa está apagado, igual que Helminth', async () => {
+  it('lo que el motor no computa se marca y se puede equipar igual', async () => {
     await press('Amber Archon Shard');
-    expect(effect('+30% Energy on Spawn')).toBeDisabled();
+    const spawn = effect('+30% Energy on Spawn');
+    expect(spawn).toBeEnabled();
+    expect(spawn).toHaveAttribute('aria-description', 'No implementado');
+    await userEvent.click(spawn);
+    expect(shards()).toEqual(['spawn']);
+    expect(socket(1)).toHaveAttribute('aria-description', 'No implementado');
+  });
+
+  it('lo que sí computa no lleva marca; Helminth sigue apagado', async () => {
+    expect(effect('+10% Ability Strength')).not.toHaveAttribute('aria-description');
     expect(screen.getByRole('button', { name: 'Helminth' })).toBeDisabled();
   });
 
