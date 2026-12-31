@@ -36,13 +36,18 @@ function combineElementTokens(tokenA: string, tokenB: string): string | null {
   return result ? damageTokenFromType(result) : null;
 }
 
+/** Innate elements, and whatever combines like them, pair in this order (`damage-types.wikitext`, "HCET"). */
+export const INNATE_ORDER = ['HEAT', 'COLD', 'ELECTRICITY', 'TOXIN'].map((type) => `WEAPON_ADD_${type}_DAMAGE`);
+
 export class DamageCombiner {
   /**
    * Combina elementos primarios basándose en la jerarquía de slots de Warframe.
    */
   public static combine(
     innateDamage: Record<string, number>,
-    mods: ElementalMod[]
+    mods: ElementalMod[],
+    /** Elements that add to the base like a mod and combine like an innate one. */
+    innateLike: ElementalMod[] = [],
   ): Record<string, DamageShare> {
     const finalDamage: Record<string, DamageShare> = {};
     const add = (type: string, value: number, innate: number, from: ElementalMod[]) => {
@@ -102,13 +107,24 @@ export class DamageCombiner {
     }
 
     // Añadir el daño innato al final si no fue absorbido
+    const tail: typeof primaryQueue = [];
     Object.entries(innateCopy).forEach(([type, value]) => {
       if (isPrimaryElement(type)) {
-        consolidatedQueue.push({ type, value, innate: value, mods: [] });
+        tail.push({ type, value, innate: value, mods: [] });
       } else {
         add(type, value, value, []);
       }
     });
+    for (const element of innateLike) {
+      const value = (totalBaseDamage * element.percentage) / 100;
+      const same = consolidatedQueue.find(q => q.type === element.type) ?? tail.find(q => q.type === element.type);
+      if (!same) { tail.push({ type: element.type, value, innate: 0, mods: [element] }); continue; }
+      same.value += value;
+      same.mods = [...same.mods, element];
+    }
+    // Only what joins the innate ones needs the order imposed: the item data already lists its own.
+    if (innateLike.length > 0) tail.sort((a, b) => INNATE_ORDER.indexOf(a.type) - INNATE_ORDER.indexOf(b.type));
+    consolidatedQueue.push(...tail);
 
     // 4. Algoritmo de Combinación de Pares
     let i = 0;

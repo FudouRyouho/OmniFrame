@@ -47,21 +47,14 @@ export function lawParamOf(token: string): LawParam | undefined {
 }
 
 /**
- * **DÓNDE NACE EL NODO — resuelto por peer-read, no por duplicación.**
+ * **DÓNDE NACE EL NODO — en el arma y en quien lo declara.**
  *
  * El nodo se siembra en la entidad que el ruteo eligió, y para la familia `GAMEPLAY_` eso es **el
  * arma** (`FAMILY_ROUTE`) — sesgo preexistente del ruteo, no de este índice: `roar.wikitext` declara
  * *"bonus damage to all weapons and abilities"* y el motor aterriza el nodo sólo en las armas.
  *
- * Una habilidad no tiene nodo `GAMEPLAY_*` propio, y no se le duplica uno: `AbilityRepository.
- * getEmissions` lee el desvío de su **peer** — la primera entidad que `resolveFamilyEntities('GAMEPLAY',
- * entities)` resuelve (channel-routing.ts), el mismo fan-out que ya usa Roar — vía `emitterLawDeviations`
- * (abajo), y lo declara en la instancia que emite. El desvío rinde igual venga la instancia de un arma o
- * de una habilidad porque las dos leen el mismo nodo.
- *
- * ⚠️ Límite conocido y aceptado: asume que el nodo `GAMEPLAY_*` fanea idéntico a cada arma del jugador
- * (cierto por construcción hoy — Roar aterriza el mismo valor en cada una). Si algún día un pool
- * diferenciara el desvío por arma, este peer-read deja de alcanzar y hay que revisarlo — sin caso hoy.
+ * Una habilidad no tiene nodo propio: `AbilityRepository.getEmissions` lee el desvío del **lanzador**, que
+ * lo conserva además de bajarlo a sus armas, así que no depende de que haya una equipada.
  */
 
 /**

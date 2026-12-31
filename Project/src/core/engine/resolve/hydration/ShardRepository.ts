@@ -35,7 +35,10 @@ export class ShardRepository {
    * Devuelve null si el upgrade_type no está en el vocabulario D-6 o si el shard
    * no tiene upgrade_type definido (efectos no modelados aún, ej. energy on spawn).
    */
-  public static resolve(shardType: string, statId: string, isTau: boolean): ShardResolution | null {
+  public static resolve(
+    shardType: string, statId: string, isTau: boolean,
+    equipped: readonly { uniqueName: string; isTauforged: boolean }[] = [],
+  ): ShardResolution | null {
     const shardEntry = this.catalog[shardType];
     if (!shardEntry) return null;
 
@@ -44,13 +47,16 @@ export class ShardRepository {
     if (!entry) return null;
 
     const rawValue = Array.isArray(stat.value) ? stat.value[isTau ? 1 : 0] : stat.value;
-    const value = decodeUpgradeValue(entry, rawValue);
+    const perShard: number = equipped
+      .filter((other) => stat.per_shard?.shards.includes(other.uniqueName))
+      .length * (stat.per_shard?.value[isTau ? 1 : 0] ?? 0);
+    const value = decodeUpgradeValue(entry, rawValue + perShard);
 
     return {
       attr: entry.attr, op: entry.op, target_channel: entry.target_channel, value,
       condition: stat.condition ?? undefined,
       doubledWhen: stat.doubled_when,
-      maxStacks: stat.max_stacks,
+      maxStacks: Array.isArray(stat.max_stacks) ? stat.max_stacks[isTau ? 1 : 0] : stat.max_stacks,
     };
   }
 }

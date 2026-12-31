@@ -133,6 +133,7 @@ function resolveStackDecayBuff(
   const stacks = context.variables[mod.stack_decay_factors.stacks_var] ?? 0;
   const value = stackDecayBonusPct(mod.value, stacks, mod.stack_decay_factors.cap);
   if (mod.stack_decay_factors.to_base) node.base_flat += value;
+  else if (mod.stack_decay_factors.to_flat) node.total_flat += value;
   else node.mods_add_pct += value;
   return { value, context_value: stacks };
 }

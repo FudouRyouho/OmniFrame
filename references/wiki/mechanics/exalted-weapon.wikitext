@@ -5,7 +5,7 @@
 }}
 '''Exalted Weapons''' are special weapons exclusive to certain Warframes that can only be summoned and used upon activating their corresponding Warframe's ability. Exalted Weapons will take the place of the weapon in the corresponding weapon slot when activated (e.g. {{WF|Excalibur}}'s {{A|Exalted Blade}} replacing his melee, {{WF|Hildryn}}'s {{A|Balefire}} replacing her secondary), with the exception of {{WF|Jade}}'s {{A|Glory on High}}, {{WF|Mesa}}'s {{A|Peacemaker}}, {{WF|Titania}}'s {{A|Razorwing}}, and {{WF|Voidrig}}'s {{A|Guard Mode}} which disables all other weapons.
 
-The stats and performances of these weapons are affected by [[mods]] equipped on the weapons themselves and also by certain mods equipped on the Warframe, such as {{Stat|Ability Duration}} mods, depending on the weapon. Certain mods, such as [[Weapon Augments]], cannot be equipped on Exalted Weapons and [[Riven Mods]] are not generated for them. These weapons do not utilize ammunition and instead consume energy (with the exception of {{WF|Cyte-09}}'s {{A|Neutralize}} which uses both), either per shot or continuously, while active. To see which specific mods affect which weapon, visit their ability pages.
+The stats and performances of these weapons are affected by [[mods]] equipped on the weapons themselves and also by certain mods equipped on the Warframe, such as {{Stat|Ability Duration}} mods, depending on the weapon. Certain mods, such as [[Weapon Augments]], cannot be equipped on Exalted Weapons and [[Riven Mods]] are not generated for them. These weapons do not utilize ammunition and instead consume energy (with the exception of {{WF|Cyte-09}}'s {{A|Neutralize}} and {{WF|Brysko}}'s {{A|Corecracker}} which use both), either per shot or continuously, while active. To see which specific mods affect which weapon, visit their ability pages.
 
 All Exalted Weapons come pre-built with an {{Resource|Orokin Catalyst}}, regardless of whether the Warframe has an equipped {{Resource|Orokin Reactor}} or not, and can be [[Polarization|Polarized]] with {{Resource|Forma}}.
 
@@ -28,6 +28,8 @@ All Exalted Weapons come pre-built with an {{Resource|Orokin Catalyst}}, regardl
 {| class="wikitable sortable" data-tableid="Warframe Exalted Secondary"
 |-
 ! Warframe !! Ability !! Weapon
+|-
+| {{WF|Brysko}} || {{A|Corecracker}} || {{Weapon|Corecracker}}
 |-
 | {{WF|Dante}} || {{A|Noctua}} || {{Weapon|Noctua}}
 |-
@@ -106,7 +108,7 @@ Note that '''Slash Dash''' does use an actual exalted weapon, but is separate fr
 *[[Riven Mods]] are not generated for Exalted Weapons.
 **This is also true for Garuda Talons, as an exception to their non-exalted status.
 *Though not explicitly weapons, some Warframes have their own "Exalted" equipment, which may or may not be separately moddable.
-**{{WF|Khora}}/{{WF|Khora Prime}}'s {{Companion|Venari}}/{{Companion|Venari Prime}} functions as an active "Exalted" [[Companion]] that is separately moddable.
+**{{WF|Khora}}/{{WF|Khora Prime}}'s {{Companion|Venari}}/{{Companion|Venari Prime}} and {{WF|Brysko}}'s {{Companion|Laika}} functions as an active "Exalted" [[Companion]] that is separately moddable.
 **{{WF|Sevagoth}}/{{WF|Sevagoth Prime}}'s {{A|Exalted Shadow}} doubles as an Exalted Weapon in {{Weapon|Shadow Claws}}/{{Weapon|Shadow Claws Prime}} and an "Exalted" Warframe in {{WF|Sevagoth's Shadow}}/{{WF|Sevagoth Prime's Shadow}} both of which are separately moddable.
 **{{WF|Sirius}} and {{WF|Orion}} functions as an "Exalted" Warframe of each other that is separately moddable.
 **{{WF|Titania}}/{{WF|Titania Prime}}'s {{A|Razorwing}} functions as an "Exalted" [[Archwing]], however it cannot be modded and does not provide any seperate abilities from Titania. Razorwings's [[Archgun]] {{Weapon|Dex Pixia}}/{{Weapon|Dex Pixia Prime}} and [[Archmelee]] {{Weapon|Diwata}}/{{Weapon|Diwata Prime}} act like normal Exalted Weapons on the other hand.
@@ -117,6 +119,12 @@ Note that '''Slash Dash''' does use an actual exalted weapon, but is separate fr
 
 ==Patch History==
 {{Scrollbox/Article|
+{{ver|44.0.3}}
+*Fixed overlapping Arcane and Exilus Slots when linking a Mod Config for an Exalted Primary or Secondary weapon.
+
+{{ver|43.5}}
+*Fixed Incarnon Challenge progress being reset upon swapping to a channeled Exalted Weapon.
+
 {{ver|43.0.7}}
 *Fixed swapping to Sirius & Orion from a Warframe with an Exalted weapon resulting in that Exalted Weapon's icon appearing next to the Secondary Son's name in the Arsenal.
 

@@ -1,0 +1,63 @@
+{{ResourceInfobox}}
+The '''Violet Archon Shard''' is an [[Archon Shard]] that adds one of these effects:
+* Gain [[Ability Damage]] bonus on enemies affected by {{D|Electricity}} proc
+* Gain [[Primary]] {{D|Electricity}} Damage. Gain an additional Primary {{D|Electricity}} Damage bonus per {{Resource|Crimson Archon Shard|Crimson}}, {{Resource|Azure Archon Shard|Azure}}, or {{Resource|Violet Archon Shard}} equipped
+* Gain [[Melee]] [[Critical Damage]] bonus. When max [[Energy]] is over 500, the damage boost doubles.
+* [[Health Orb]]s give Energy. [[Energy Orb]]s give [[Health]].
+
+'''Tauforged Violet Archon Shards''' are a rarer variant of the Violet Archon Shard that provide a larger bonus to the same stats.
+
+==Acquisition==
+See [[Archon Shard#Fusion]] for more details:
+*Combining {{Resource|Crimson Archon Shard|Crimson}} and {{Resource|Azure Archon Shard|Azure}} creates a {{Resource|Violet Archon Shard}}.
+**Combining {{Resource|Tauforged Crimson Archon Shard|Tauforged Crimson}} and {{Resource|Tauforged Azure Archon Shard|Tauforged Azure}} creates a {{Resource|Tauforged Violet Archon Shard}}.
+*Combining three {{Resource|Violet Archon Shard|Violets}} creates a {{Resource|Tauforged Violet Archon Shard}}.
+
+{{Transclude|Archon Shard#Acquisition}}
+
+==Shard Buffs==
+{| class="wikitable sortable" width="100%"
+|-
+! width="20%" class="unsortable" | Shard
+! class="unsortable" | Buff
+! class="unsortable" | Notes
+|-
+{{#lst:Archon Shard|violet_archon_shard_buffs}}
+|}
+
+==Tips and Interactions==
+{{Stub}}
+=== Ability Damage bonus on enemies affected by Electricity status ===
+* It should be noted that {{WF|Volt}}'s {{A|Discharge}} only creates pseudo-Electricity procs, and thus it cannot benefit from this buff by itself. If usage on Volt is desired, {{A|Shock}} and {{A|Electric Shield}} are capable of generating true Electricity procs.
+
+=== Primary Electricity Damage ===
+
+* The additional {{D|Electricity}} damage per crimson, azure, or violet shard includes ALL equipped shards, including the shard from which the electricity damage originates. 
+** 1 electricity shard on its own gives '''60%''' electricity damage (45% + 15%).
+** 2 electricity shards give a total of '''150%''' electricity damage (2 * (45% + 15% * 2)).
+** 2 electricity shards and 3 crimson shards would give '''240%''' electricity damage (2 * (45% + 15% * 5)).
+** 5 electricity shards give '''600%''' electricity damage (5 * (45% + 15% * 5)).
+* The electricity damage '''combines''' with other elements present on the weapon.
+** The order of element combining works the same as if the electricity damage was innate to the weapon. In other words, modded elements are combined first, then the electricity combines with any remaining single elements afterwards (if any), or otherwise stays as electricity damage.
+** If the weapon already has an innate single element other than electricity, the element merging works identically to how it works with [[Adversary System#Notes|Adversary Weapons]]. Briefly, the weapon's modded elements combine first. Then, the weapon's innate element, valence element (for adversary weapons), and violet shard's electricity element are all added/combined in "[[Damage#Modding|HCET]]" (Heat->Cold->Electricity->Toxin) order.
+*** For example, take a {{Weapon|Tenet Glaxion}} (innate {{D|Cold}}) with {{D|Heat}} valence element, modded {{D|Toxin}}, and {{D|Electricity}} from violet shards. The Toxin is used first because it's a modded element. The other 3 elements are applied in HCET order, so the Toxin combines with Heat first to give {{D|Gas}}. Then Cold is applied, and finally Electric, which combine to make {{D|Magnetic}}.
+
+=== Melee Critical Damage ===
+**[[Crimson Archon Shard#Melee Critical Damage]]
+
+=== Health Orbs give Energy. Energy Orbs give Health ===
+*Best used when the pickup of orbs provides some secondary benefit, such as with {{Arcane|Arcane Blessing}} or {{m|Energy Conversion}}, irresespective if already at maximum energy or health.
+**[[Pickups#Health_Orb|Interactions with Health & Energy orbs]]
+**[[Amber Archon Shard#Effectiveness on Health Orbs]]
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|42}}
+*Fixed Arcane Battery not interacting with the Melee Critical Damage bonus from Violet Archon Shards.
+*Fixed max energy increase from Arcane Battery’s not counting towards the energy needed for Violet Archon Shard’s damage boost.
+
+{{ver|35}}
+*Introduced.
+}}
+
+{{ResourceNav}}

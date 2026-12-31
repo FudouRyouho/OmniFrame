@@ -181,9 +181,9 @@ describe('El desvío del emisor, extremo a extremo', () => {
    * Fijar dónde **no** debe estar es lo que devuelve esa señal: si el modifier se quedara en el
    * warframe (contención en vez de baja por familia), este caso lo dice.
    */
-  it('el desvío NO se queda en el warframe — la baja por familia ocurrió', () => {
+  it('el lanzador también lo declara: sus habilidades no dependen de un arma', () => {
     const wf = consume(conShards(3), { flags: {} }).snapshot().find((e) => e.domain === 'warframe')!;
-    expect(wf.attributes['GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS']).toBeUndefined();
+    expect(wf.attributes['GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS'].final).toBe(9);
   });
 
   it('⭐ el cap efectivo de la instancia es 19, y el contador llega hasta ahí', () => {
@@ -272,23 +272,22 @@ describe('El desvío del emisor, extremo a extremo', () => {
     expect(acolito.getEffectiveArmor(0)).toBeCloseTo(560, 6);
   });
 
-  /**
-   * EL DESVÍO ES DEL JUGADOR, PERO EL NODO VIVE EN EL ARMA — y eso alcanza sólo mientras el arma sea
-   * el único emisor de instancias.
-   *
-   * La fuente no acota el shard a las armas, y el precedente por el que este token bajó al arma tiene
-   * el mismo sesgo: [`roar.wikitext`](../../../../../references/wiki/warframes/rhino/roar.wikitext)
-   * declara *"bonus damage to all **weapons and abilities**"* y *"increases the damage any ally deals
-   * from **any source**"*, mientras `FAMILY_ROUTE.GAMEPLAY = 'weapon'` lo aterriza sólo en las armas.
-   * O sea el límite **es preexistente**, no lo introdujo este canal.
-   *
-   * ✅ **Resuelto — F3 (`.working/refactor-engine-2-recomposicion.md`).** La decisión que este bloque
-   * dejaba pendiente (duplicar el nodo en cada destino ⊥ leerlo subiendo por el árbol de propiedad) se
-   * resolvió por la segunda vía, sin duplicar nada: `AbilityRepository.getEmissions` lee el desvío del
-   * PEER que `resolveFamilyEntities('GAMEPLAY', entities)` resuelve — el mismo arma que ya lo lleva por
-   * `FAMILY_ROUTE.GAMEPLAY = 'weapon'` — en vez de declararlo a mano en un banco sintético.
-   */
-  it('el desvío de una habilidad se lee del PEER, sin nodo propio — mismo +9 que el arma', () => {
+  /** La fuente no acota el shard a las armas: el lanzador lo conserva y la habilidad lo lee de él. */
+  it.each([true, false])('una habilidad lee del lanzador el tope y el daño de Toxin (con arma: %s)', (armed) => {
+    const toxin = { ...EMERALD_CORROSIVE_TAU, effectId: 'emerald-toxin-status-damage' };
+    const loadout = onfoot({
+      warframe: { uniqueName: RHINO, rank: 30, shards: [EMERALD_CORROSIVE_TAU, toxin] },
+      ...(armed && { primary: { uniqueName: TIBERON_PRIME, rank: 30, activeProfile: 'base' } }),
+    });
+    const entities = consume(scene(withAbilities(player(loadout), [{ uniqueName: ASH_SHURIKEN }])), { flags: {} }).snapshot();
+    const caster = entities.find((e) => e.domain === 'warframe')!;
+    const [emission] = AbilityRepository.getEmissions(ASH_SHURIKEN, caster.id, entities);
+
+    expect(emission.instance.lawDeviations).toEqual({ 'corrosive.maxStacks': [{ verb: 'modifies', op: 'add', value: 3 }] });
+    expect(emission.instance.typedStatusDamagePct).toEqual({ toxin: 45 });
+  });
+
+  it('el desvío de una habilidad es el mismo +9 que el del arma', () => {
     const entities = consume(scene(withAbilities(player(conShards(3)), [{ uniqueName: ASH_SHURIKEN }])), { flags: {} }).snapshot();
     const caster = entities.find((e) => e.domain === 'warframe')!;
     const [emission] = AbilityRepository.getEmissions(ASH_SHURIKEN, caster.id, entities);

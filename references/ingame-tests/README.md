@@ -47,6 +47,8 @@ un DoT elemental es armor-affected (el número observado ya está mitigado), un 
   anule el Impact**; el tick propagado **nace del golpe propagado**, y la parte del cuerpo le entra dos veces; los
   estados que el enemigo **ya tenía no se propagan**. **Acota** `P-11`: el doble contra Scaldra aparece también acá.
   **No cierra:** Roar en el tick propagado y Tau (`P-12`).
+- [`archon-shards.md`](archon-shards.md) — electricidad de Violet según los shards equipados. **Cierra:** el
+  extra por shard lo fija el tier del Violet que lo da. **Destapó:** con ranuras vacías el juego cuenta cinco.
 - [`pending.md`](pending.md) — **preguntas que sólo se cierran midiendo**, cada una con el diseño del test.
   No son resultados: son huecos formulados para no volver a descubrirlos. Una entrada sale de ahí cuando
   se mide, y pasa a tener su propio `.md` en este directorio.

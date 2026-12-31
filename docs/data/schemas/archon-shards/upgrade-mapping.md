@@ -4,7 +4,7 @@ Rol: "Mapeo de upgrade_type por stat de Archon Shard — catálogo de tokens D-6
 Impacto_ID: "data-archon-mapping"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-25"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Archon Shards — Mapeo upgrade_type
@@ -14,11 +14,11 @@ Entry point operativo: `docs/data/status.md`.
 
 **Archivo:** `Project/public/data/archon-shards.json` ✅ — 6 entradas, 27 stats totales
 **Schema:** `docs/data/schemas/archon-shards/schema.md`
-**Estado:** 20 mapeados / 7 nulos (auditado Gate 2b contra JSON real)
+**Estado:** 23 mapeados / 4 nulos (contado sobre el JSON)
 
 ---
 
-## upgrade_type mapeados ✅ — 14 / 27
+## upgrade_type mapeados ✅ — 23 / 27
 
 | Shard | Stat | Token D-6 | Op |
 |---|---|---|---|
@@ -29,6 +29,9 @@ Entry point operativo: `docs/data/status.md`.
 | Crimson | `crimson-secondary-critical-chance` | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | ADD |
 | Topaz | `topaz-secondary-crit-on-heat-kill` | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | ADD | `on_heat_status_kill` · por stack, `max_stacks` 50 |
 | Topaz | `topaz-radiation-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_radiation` |
+| Topaz | `topaz-health-on-blast-kill` | `AVATAR_FLAT_HEALTH_MAX` | ADD_FLAT | `on_blast_kill` · por stack, `max_stacks` [300, 225] |
+| Violet | `violet-primary-electricity-damage` | `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | ADD | `per_shard` |
+| Emerald | `emerald-corrosive-stacks` | `GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS` | ADD_FLAT | — |
 | Violet | `violet-electricity-ability-damage` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_electricity` |
 | Violet | `violet-melee-critical-damage-on-energy` | `WEAPON_MELEE_ADD_CRIT_MULT` | ADD | `with_energy_max_over_500` |
 | Emerald | `emerald-ability-damage-on-corrosive` | `AVATAR_ADD_ABILITY_DAMAGE` | ADD | `on_hitting_enemies_affected_by_corrosive` |
@@ -48,7 +51,7 @@ Entry point operativo: `docs/data/status.md`.
 
 ---
 
-## upgrade_type nulos — 7 / 27
+## upgrade_type nulos — 4 / 27
 
 
 ### Bloqueo: fuera del modelo upgrade_type
@@ -57,28 +60,15 @@ Efectos que no encajan en el modelo de atributos continuo:
 
 | Stat | Razón |
 |---|---|
-| `topaz-health-on-blast-kill` | Recovery de HP por evento de kill — sin bucket en el modelo actual |
 | `topaz-shields-on-blast-kill` | Recovery de Shields por evento de kill — ídem |
 | `emerald-health-on-toxin-status-damage` | Recovery de HP al tickear un DoT — evento sub-tick |
-| `emerald-corrosive-stacks` | Modifica regla de juego (`corrosive_max_stacks`) — candidato `GAMEPLAY_*` futuro |
 
 ### Bloqueo: token D-6 faltante
 
 | Stat | Razón | Nota |
 |---|---|---|
 | `amber-energy-filled-on-spawn` | Inicialización de energía al spawn — no es atributo continuo | Out of scope |
-| `violet-primary-electricity-damage` | Necesita `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` (no en UPGRADES[]) | Deuda existente — añadir junto con gap §2 Incarnon |
 | `violet-pickup-health-energy-conversion` | Conversión pickup — mecánica de orbs, sin token ni semántica definida | Out of scope |
-
----
-
-## Deuda conocida
-
-| Deuda | Descripción |
-|---|---|
-| Violet stacking bonus | `violet-primary-electricity-damage` tiene bonus adicional de `+10%`/`+15%` por cada shard Crimson/Azure/Violet equipado. Necesita escalado por conteo en `Modifier` — no hay `context_variable` genérico (el único escalado-por-contexto es `CONDITION_OVERLOAD`/`co_factors`, específico de CO). Mecanismo propio pendiente. |
-| `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | Token sub-familia de daño elemental — no en UPGRADES[]. Añadir cuando se trabaje gap §2 de Incarnon o se necesite para shards. |
-| Valores tauforged sin verificar | La mayoría usa estimación 1.5x. `topaz-health-on-blast-kill: [1, 2]` único confirmado. |
 
 ---
 

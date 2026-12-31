@@ -37,6 +37,7 @@ import type { HitRule } from "../../contracts/hit-rules";
 import { isMultiplierLabel } from "../../formulas/ability/ability-scaling";
 import { hasAbilityCritException, calculateGyreCrit } from "../../formulas/ability/ability-crit";
 import { emitterLawDeviations } from "../../contracts/law-params";
+import { typedStatusDamage } from "../../contracts/status-damage";
 import { ABILITY_ELIGIBLE_POOLS, isCombinedDamageToken } from "../../contracts/damage-logic";
 import { globalDamageBucketFactor } from "../../formulas/weapon/stat-accumulator";
 
@@ -303,7 +304,7 @@ export class AbilityRepository {
    * lo calculaba a mano, duplicando la fórmula del grafo fuera del grafo. Ya no — F3 (`.working/
    * refactor-engine-2-recomposicion.md`).
    *
-   * **`lawDeviations` y el pool de facción se leen del PEER**, no de un nodo propio de la habilidad.
+   * **Los desvíos de ley y el Status Damage se leen del LANZADOR; el pool de facción, del PEER.**
    * Una habilidad no tiene nodo `GAMEPLAY_*` — el peer es la primera entidad que
    * `resolveFamilyEntities('GAMEPLAY', entities)` resuelve (mismo fan-out que ya alcanza a Roar). Ver
    * `contracts/law-params.ts` §DÓNDE NACE EL NODO. Sin peer (build sólo-warframe), ambos caen a su
@@ -335,7 +336,6 @@ export class AbilityRepository {
     // habilidad no tiene dónde declarar por sí misma — mismo fan-out que ya alcanza a Roar.
     const peerId = resolveFamilyEntities('GAMEPLAY', entities)[0];
     const peer = peerId ? entities.find(e => e.id === peerId) : undefined;
-    const lawDeviations = peer ? emitterLawDeviations(peer.attributes) : {};
     const poolFactor = ABILITY_ELIGIBLE_POOLS.reduce(
       (factor, pool) => factor * globalDamageBucketFactor(peer?.attributes[pool]),
       1,
@@ -348,6 +348,9 @@ export class AbilityRepository {
     // `resolveAbilityStrength` ya aplica acá arriba para el mismo caso (factor 1, sin warn) — no es
     // un gap nuevo, es agnóstico-a-caster por diseño (`emit()` de ability-emission.test.ts lo ejerce).
     const caster = entities.find(e => e.id === sourceId);
+    // Los desvíos de ley y el Status Damage tipado los declara quien lanza (Emerald).
+    const lawDeviations = caster ? emitterLawDeviations(caster.attributes) : {};
+    const typedStatusDamagePct = caster ? typedStatusDamage(caster.attributes) : {};
     const critResult = hasAbilityCritException(caster?.unique_name ?? '')
       ? calculateGyreCrit({ passiveBaseCritPct: 10, cathodeGraceCritPct: 0, hasCathodeGrace: false })
       : null;
@@ -421,6 +424,7 @@ export class AbilityRepository {
             statusChance: stat.status_chance ?? 1,
             ...(critResult ? { critChance: critResult.moddedCritChance * 100, critMult: critResult.moddedCritDamage } : {}),
             ...(Object.keys(lawDeviations).length > 0 ? { lawDeviations } : {}),
+            ...(Object.keys(typedStatusDamagePct).length > 0 ? { typedStatusDamagePct } : {}),
           }),
         });
       }

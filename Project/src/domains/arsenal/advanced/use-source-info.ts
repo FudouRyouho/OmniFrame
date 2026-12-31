@@ -43,7 +43,7 @@ function describe({ bearer, kind, slot, uniqueName }: BuildSource, scene: Scene,
       const mounted = bearerAt(scene, "warframe")?.shards?.[slot];
       const entry = shards?.[uniqueName];
       const effect = entry?.stats.find(({ id }) => id === mounted?.effectId);
-      return entry && mounted && effect ? { name: entry.name, lines: [resolveStatLabel(effect.label, effect.value, mounted.isTauforged)] } : unknown;
+      return entry && mounted && effect ? { name: entry.name, lines: [resolveStatLabel(effect, mounted.isTauforged)] } : unknown;
     }
     case "perk": {
       const weaponId = bearerAt(scene, bearer)?.uniqueName;

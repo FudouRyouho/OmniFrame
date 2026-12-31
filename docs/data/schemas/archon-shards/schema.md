@@ -4,7 +4,7 @@ Rol: "Contrato del archivo archon-shards.json — catálogo de tipos de shard y 
 Impacto_ID: "data-archon-schema"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-20"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Archon Shards — Schema
@@ -36,7 +36,8 @@ interface ArchonShardStat {
   upgrade_type: string | null; // Token D-6. null si el efecto no tiene mapping aún
   condition?: string | null;   // Taxonomía D-18 — ver tabla. Ausente = pasivo · null = hueco · token canónico
   doubled_when?: string;       // Con esta condición el shard suma su valor una vez más
-  max_stacks?: number;         // `value` es por stack y suma hasta esta cantidad
+  max_stacks?: number | [number, number]; // `value` es por stack; un tope, o [normal, tauforged]
+  per_shard?: { value: [number, number]; shards: string[] }; // suma por cada shard equipado de esos tipos
   notes?: string[];            // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 ```
@@ -48,7 +49,8 @@ interface ArchonShardStat {
 Resuelve a `value[is_tau ? 1 : 0]`. El renderer decide el índice según si el shard es tauforged.
 
 No confundir con el patrón de mods donde `|val1|/|val2|` indexa entradas de `values[]`.
-Aquí cada stat es un único efecto — `|val1|` siempre es la única variable del label.
+Aquí cada stat es un único efecto: `|val1|` es su valor y `|val2|`, si hay `per_shard`, el extra por shard de la
+misma variante (`per_shard.value`). `|max|` es el tope del efecto por stacks: `value` por `max_stacks`.
 
 ### `value: [normal, tauforged]`
 
@@ -97,7 +99,22 @@ shard. Cada shard suma por separado. En modo estático se lee con el tope lleno;
 declaradas cuenta los stacks declarados (`stack_decay:shard:<id>`, compartido entre shards del mismo
 efecto). A diferencia de mods y arcanos, el dato no es el total al máximo.
 
-Único caso: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged, según la wiki).
+Si el tope cambia entre variantes se declara como `[normal, tauforged]`. Con un token `FLAT` los stacks
+suman un valor plano después de todos los bonos; con los demás, al porcentaje de los mods.
+
+Casos, según la wiki: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged) y
+`topaz-health-on-blast-kill` (salud 1 / 2 por muerte, hasta 300 / 450: 300 / 225 stacks).
+
+### `per_shard`
+
+`value` crece una vez por cada shard equipado cuyo tipo esté en `shards`, **incluido el que lo porta**.
+Cuánto aporta cada uno lo fija el tier del shard **que da el efecto** (`[normal, tauforged]`), no el del
+contado.
+
+Único caso: `violet-primary-electricity-damage`, que cuenta Crimson, Azure y Violet (+10 / +15). Medido en
+el juego: con 3 normales, 1 Tauforged y un Azure de cualquier variante, el total es 360 %.
+
+Su electricidad se combina después de los mods, junto a los elementos innatos del arma y en orden HCET.
 
 ### `notes` (ejemplos archon)
 
@@ -111,7 +128,6 @@ Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos 
 | Deuda | Descripción |
 |---|---|
 | `id` naming convention | Kebab-case descriptivo por ahora (`"crimson-ability-strength"`). Pendiente formalizar como vocab semántico. |
-| `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | Deuda residual del slot-awareness: violet shard aún no en `UPGRADES[]`. Sub-familia D-6 ya definida (ver D-6 §extensión). |
-| Violet stacking bonus | `violet-primary-electricity-damage` tiene un bonus adicional que escala con cantidad de shards de familia equipados (`n * value`). No es `condition` booleano ni `upgrade_type` estándar — necesita un escalado por conteo en el `Modifier`. **Nota:** NO existe un `context_variable` genérico — el único escalado-por-contexto es la operation de familia `CONDITION_OVERLOAD` (`co_factors`), específica de CO/GunCO. Violet requiere su propio mecanismo (o una generalización futura). Pendiente. |
+| Electricidad de Violet con ranuras vacías | Con 3 o 4 shards el juego da lo mismo que contando 5. El parche 35.5 lo lista como bug arreglado (`references/wiki/archon-shards/archon-shard.wikitext`); el motor cuenta sólo los equipados. Abierto en #260. |
 | Violet Equilibrium (`condition: null`) | Los efectos condicionales de shards ya están mapeados a tokens canónicos (`docs/semantic/conditions.md`, D-18). Único hueco restante: Violet Equilibrium (conversión de recursos, naturaleza propia pendiente de diseño). |
-| Valores tauforged sin verificar | La mayoría usa estimación 1.5x. `topaz-health-on-blast-kill: [1, 2]` es el único confirmado. Resto pendiente verificación contra el juego. |
+| Valores sin medir en el juego | Los 27 efectos coinciden en normal y Tauforged con la tabla de la wiki (`references/wiki/archon-shards/archon-shard.wikitext`). No son 1,5x en todos los casos: la salud por muerte con Blast es 1 / 2. |

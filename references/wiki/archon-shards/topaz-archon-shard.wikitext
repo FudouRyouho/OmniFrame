@@ -1,0 +1,123 @@
+{{ResourceInfobox}}
+The '''Topaz Archon Shard''' is an [[Archon Shard]] that adds one of these effects:
+* Gain [[Health]] per enemy killed with {{D|Blast}} Damage
+* Regenerate [[Shield]]s when you kill an enemy with {{D|Blast}} Damage
+* Increase [[Secondary]] [[Critical Chance]] every time you kill an enemy affected by {{D|Heat}} proc
+* Gain [[Ability Damage]] bonus on enemies affected by {{D|Radiation}} proc
+
+'''Tauforged Topaz Archon Shards''' are a rarer variant of the Topaz Archon Shard that provide a larger bonus to the same stats.
+
+==Acquisition==
+See [[Archon Shard#Fusion]] for more details:
+*Combining {{Resource|Crimson Archon Shard|Crimson}} and {{Resource|Amber Archon Shard|Amber}} creates a {{Resource|Topaz Archon Shard}}.
+**Combining {{Resource|Tauforged Crimson Archon Shard|Tauforged Crimson}} and {{Resource|Tauforged Amber Archon Shard|Tauforged Amber}} creates a {{Resource|Tauforged Topaz Archon Shard}}.
+*Combining three {{Resource|Topaz Archon Shard|Topaz}} creates a {{Resource|Tauforged Topaz Archon Shard}}.
+
+{{Transclude|Archon Shard#Acquisition}}
+
+==Shard Buffs==
+{| class="wikitable sortable" width="100%"
+|-
+! width="20%" class="unsortable" | Shard
+! class="unsortable" | Buff
+! class="unsortable" | Notes
+|-
+{{#lst:Archon Shard|topaz_archon_shard_buffs}}
+|}
+
+==Tips and Interactions==
+=== Gain Max Health per enemy killed with Blast Damage ===
+* The maximum bonus health provided from a full set of 5 tauforged topaz shards is 2250, which would take 225 kills to achieve.
+** With 5 normal topaz shards, the maximum bonus of 1500 additional health would be achieved after 300 kills.
+* The additional health provided can be useful in tandem with {{Arcane|Arcane Blessing}} on Warframes with low base health for achieving the maximum bonuses of certain mods or arcanes, such as {{M|Dreadful Killshot}} and {{Arcane|Arcane Bellicose}}.
+* Using sources of high health [[Healing|regeneration]] or healing such as {{Arcane|Arcane Grace}}, {{Arcane|Magus Repair}} and {{M|Hunter Recovery}}, can help restore the large amount of health a Warframe can gain from this bonus, as health orbs may drop too infrequently to replenish health quickly enough.
+** The lifesteal and healing offered from the subsumable abilities {{A|Gloom}}, {{A|Well of Life}}, {{A|Blood Altar}}, {{A|Molt}} (and {{M|Regenerative Molt}}), {{A|Reave}}, and {{A|Omamori}} can also be very valuable.
+* Increasing the armor on a Warframe with {{A|Warcry}}, {{Arcane|Arcane Guardian}}, or {{Arcane|Melee Fortification}} can help with reducing additional damage, since armor bonuses can be particularly scarce among many builds.
+=== Regenerate Shields when you kill an enemy with Blast Damage ===
+* Useful on frames that can output a lot of {{D|Blast}} damage either through their abilities or using weapons that can kill many enemies extremely quickly, such as {{WF|Nova}} and {{WF|Sevagoth}}'s {{A|Reap}}.
+** Increasing the damage reduction on a Warframe through sources like {{M|Adaptation}} increases the effective amount of shields gained each kill.
+* Since the shield regeneration on kill does not work after [[Shield#Shield Gating|shield gating]] occurs and until the shield starts recharging, having a short recharge delay through sources such as {{M|Fast Deflection}} or {{Arcane|Arcane Aegis}} may be beneficial.
+=== Increase Secondary Critical Chance every time you kill an enemy affected by Heat status ===
+* The maximum bonus secondary [[critical chance]] from a full set set of 5 tauforged topaz shards is +375%. With 5 normal topaz shards, the maximum critical chance bonus is +250%.
+** It will always take 50 kills to max out this bonus.
+* Useful for Warframes with Secondary Exalted Weapons, such as {{WF|Hildryn}} and {{WF|Mesa}}, or Warframes with a Secondary Weapon focused playstyle, such as {{WF|Yareli}}.
+** [[Crimson Archon Shard]]s provide a similar bonus without the need for kills, but with the caveat of increasing critical chance by half as much at +25% (+37.5%). The bonus that the topaz shards provide may be significantly more valuable in longer missions.
+* Having a companion or weapon modded with high {{D|Heat}} status chance can help build this bonus up faster.
+=== Ability Damage bonus on enemies affected by Radiation status ===
+* Useful on Warframes that can spread lots of {{D|Radiation}} status effects while also featuring abilities that deal high damage, such as {{WF|Oberon}}, {{WF|Qorvex}}, and {{WF|Nyx}}.
+** Alternatively, a companion or weapon that has been modded for spreading status effects featuring {{D|Radiation}} can also be effective, like a [[Hound (Companion)|Hound]] with {{M|Manifold Bond}} and {{M|Synergized Prospectus}} equipped.
+* Certain abilities may be able to reach certain damage thresholds that they can't achieve through only increasing {{Stat|Ability Strength}}.
+** {{WF|Oberon}}'s {{A|Smite}} is able to instantly kill its main target with enough ability strength and [[Ability Damage|ability damage]] bonuses.
+
+==Patch History==
+{{Scrollbox/Article|
+
+{{ver|38.6}}
+* Each Archon Shard type now uses a different Secretion instead of all Bile in its removal cost. 
+** Topaz: Pheromones 
+* Reduced the Secretion cost of base Archon Shard removal by half from 30% to 15% (Tauforged Shards are unchanged at 30%)
+
+{{ver|36}}
+* Topaz Archon Shards have been changed to grant Shields from enemies hit by Blast Damage to enemies killed with it.
+** The description in-game has always stated “Kills” but this was not actually the case - Shields were being regenerated from enemies hit with Blast Damage. While we understand that this changes the efficacy of the perk and deviates away from what players have been used to, the change was made to avoid photosensitivity issues resulting from Shields breaking and recharging quickly in certain scenarios (ex: Mesa’s Peacemaker Regulators with Blast Damage).
+
+{{ver|35.5}}
+;ARCHON SHARD EXPANSION&#58; ASCENT FUSION
+
+The process of '''Ascent Fusion''' allows for three Archon Shards of the same type to be fused together to create a single Tauforged Shard. 
+
+'''Requirements'''
+*'''Helminth Archon Shard Segment:''' The Blueprint is earned for completing the Veilbreaker Quest. 
+*3 Archon Shards of the same type. 
+*'''Helminth Coalescent Segment:''' The Blueprint is purchased from Bird3 in the Sanctum Anatomica. 
+**If you already have the Helminth Coalescent Segment on your Helminth, both Coalescent AND Ascent Fusion are now available to you! 
+*'''100 Stela:''' Resource earned from Albrecht’s Laboratories.
+
+'''How to unlock Ascent Fusion'''<br/>
+The Helminth Coalescent Segment Blueprint can be acquired from Bird3 in the Sanctum Anatomica after reaching Rank 2 (Researcher) in the Cavia Syndicate. Once you have built and claimed it from your Foundry, return to the Helminth Room in your Orbiter to install it.
+
+For players who already have the Helminth Coalescent Segment Blueprint installed, Ascent Fusion is ready for you to use!  
+ 
+'''How to use Ascent Fusion'''
+
+'''Step 1.''' After installing the Segment, interact with the Helminth chair and select the “Archon Shards” button.
+ 
+'''Step 2.''' Select the new Ascent Fusion icon located on the right of the Archon Shard embed UI.
+
+'''Step 3.''' Hover over one of the three slots on screen to select the Archon Shard type you’d like to fuse together. Once you’ve selected an Archon Shard, the rest of the slots will be automatically filled with the same type from your inventory (only types with 3 or more Shards will be selectable). The Tauforged Archon Shard fused from the base Shards will appear in the center. Hover over the Tauforged Archon Shard to preview its stats and bonuses. 
+
+'''Step 4.''' Select the “Fuse” button to complete the process. 
+*Fusion Requirement: 100 Stela for each Fuse.
+
+* Updated the following Topaz Archon Embed Bonus descriptions to make them more accurate:
+** "Regenerate X Shields when you kill an enemy with Blast Damage.”
+** “Increase Secondary Critical Chance by X% every time you kill an enemy affected by Heat Status. Max X%.”
+* Fixed Shard Ephemeras not properly showing Tauforged VFX for equipped Tauforged Violet, Topaz, and Emerald Archon Shards.
+
+{{ver|35.0.7}}
+* Changed the "Regenerate Shields when you inflict an enemy with Blast Status" Topaz Archon Shard embed bonus to no longer apply when Shield Gate is triggered.
+** An unintended degree of invulnerability could be obtained using this effect while continuously triggering Shield Gate, so it was changed to function similarly to Caliban’s Lethal Progeny ability, where the Shield recharge is disabled when Shield Gate is triggered and only resumes when the Shields begin to regenerate themselves.
+* Fixed Topaz Archon Shard embed bonuses not triggering from enemies that were killed by the required conditions.
+** For example, if you killed an enemy with Electricity Damage, it would not trigger the embed bonus of gaining Ability Damage on enemies affected by Electricity Status. With this fix, if the killing blow was going to apply the required condition, it will count towards the embed bonus.
+* Fixed the "Regenerate Shields when you inflict an enemy with Blast Status" Topaz Archon Shard embed bonus removing Overshields when triggered.
+
+{{ver|35.0.5}}
+* '''Topaz Archon Shard Fixes:'''
+
+* Fixed Topaz Archon Shard traits applying the buffs every 5 kills instead of every kill where described.
+* Fixed the Shield regen buff provided by a Topaz Archon Shard not functioning.
+** ''You will not get the Shield regen buff when a Blast damage is applied.''
+* Fixed the Secondary Critical Chance buff provided by the Topaz Archon Shard not functioning.
+
+{{ver|35.0.4}}
+* Updated Topaz Archon Shard Blast Damage embed bonus description to more clearly communicate the effect.
+** ''Now: “Gain X Health per enemy killed with Blast Damage."''
+* Fixed Topaz Archon Shard Secondary Crit buff not functioning as intended. Also fixed the Tauforged variant being capped at 50% instead of the 75%.
+* Fixed Topaz Archon Shard bonuses being capped at the value of 1 Shard regardless if multiple Shards were embedded.
+** ''Now if you have 5 Topaz Shards embedded, your Secondary Crit Chance would be capped at 250% instead of only 50% before, as an example.''
+
+{{ver|35}}
+*Introduced.
+}}
+
+{{ResourceNav}}

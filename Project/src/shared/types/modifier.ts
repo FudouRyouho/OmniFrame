@@ -204,6 +204,8 @@ export const UPGRADES = [
   // WARFRAME que buffean un arma (por eso el canal es imprescindible — montados en el
   // warframe, su `target_entity` no es donde aterriza el efecto).
   'WEAPON_PRIMARY_ADD_STATUS_CHANCE',
+  // Violet Archon Shard: combines with the weapon's elements (`DamageCombiner`).
+  'WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE',
   'WEAPON_SECONDARY_ADD_CRIT_CHANCE',
   'WEAPON_MELEE_ADD_CRIT_MULT',
   // Arcane Rage, Arcane Rise (on_headshot / on_reload)
@@ -397,6 +399,8 @@ export interface SniperComboFactors {
 export interface StackDecayFactors {
   /** The stacks add to the base value (Incarnon perks), not to the percentage of mods. */
   to_base?: boolean;
+  /** The stacks are a flat amount added after all bonuses (Topaz shard health). */
+  to_flat?: boolean;
   // Familia STACK_DECAY_BUFF (arch-decisions §11). Shape MIXTO, mismo patrón que SniperComboFactors:
   //  - `stacks_var` = NOMBRE de variable de contexto (C1-declarado, mismo escalón que activeStacks de CO).
   //  - `cap`        = VALOR literal por-mod/arcano (`max_stacks` del override), bakeado en hidratación.

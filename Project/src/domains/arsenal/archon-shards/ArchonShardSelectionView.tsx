@@ -12,6 +12,7 @@ import { mountSupport } from "@providers/Ensemble/mount-support";
 import { useCatalog } from "@shared/hooks/data/use-catalog";
 import { isWarframe, type ArchonShardCatalog } from "@shared/types";
 import { bearerAt } from "@shared/types/scene-compose";
+import type { ShardIntent } from "@shared/types/scene";
 import StatTable from "@shared/components/items/specs/StatTable";
 import CustomPopover from "@shared/components/CustomPopover";
 import UnavailableHint, { HintText, NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
@@ -22,6 +23,12 @@ import SocketFrame from "./SocketFrame";
 import { resolveStatLabel } from "./stat-label";
 
 const SOCKETS = [0, 1, 2, 3, 4];
+
+/** Effects a warframe cannot take for lack of the pool they add to. */
+const NEEDS_POOL: Partial<Record<string, { stat: "shield" | "energy"; hint: string }>> = {
+  AVATAR_FLAT_SHIELD_MAX: { stat: "shield", hint: "Este warframe no tiene escudos" },
+  AVATAR_FLAT_ENERGY_MAX: { stat: "energy", hint: "Este warframe no usa energía" },
+};
 
 interface Kind {
   uniqueName: string;
@@ -53,6 +60,17 @@ export default function ArchonShardSelectionView() {
   const kind = picked ?? current ?? { uniqueName: Object.keys(catalog)[0], isTauforged: false };
   const entry = catalog[kind.uniqueName];
   const entity = entities.find(({ channel }) => channel === "warframe");
+
+  /** An effect the engine does not compute is marked and can still be equipped. */
+  const unsupported = (shard: ShardIntent) =>
+    mountSupport(warframe.uniqueName, { kind: "shard", slot: "warframe", shard }) === "none";
+  /** Why a shard does nothing here, if it does nothing. */
+  const missing = (shard: ShardIntent) => {
+    const upgradeType = catalog[shard.uniqueName]?.stats.find(({ id }) => id === shard.effectId)?.upgrade_type;
+    const pool = upgradeType ? NEEDS_POOL[upgradeType] : undefined;
+    if (pool && frame && isWarframe(frame) && frame.stats[pool.stat] === 0) return pool.hint;
+    return unsupported(shard) ? NOT_IMPLEMENTED : undefined;
+  };
 
   const select = (index: number) => {
     selectArchonShardSlot(index);
@@ -106,13 +124,16 @@ export default function ArchonShardSelectionView() {
           const shard = shards[index];
           const shardEntry = shard && catalog[shard.uniqueName];
           const effect = shardEntry?.stats.find(({ id }) => id === shard.effectId);
-          const label = effect && resolveStatLabel(effect.label, effect.value, shard.isTauforged);
+          const label = effect && resolveStatLabel(effect, shard.isTauforged);
+          const hint = shard && effect ? missing(shard) : undefined;
           return (
             <button
               key={index}
               type="button"
               className="wf-socket"
               data-empty={!shard || undefined}
+              data-unsupported={hint ? true : undefined}
+              aria-description={hint}
               aria-pressed={index === selected}
               aria-label={`Slot ${index + 1}: ${label ? `${label}. Clic derecho o Supr: quitar` : "vacío"}`}
               onClick={() => select(index)}
@@ -132,18 +153,25 @@ export default function ArchonShardSelectionView() {
 
       <section className="wf-effects" aria-label="Efectos">
         <h2>{kind.isTauforged && "Tauforged "}{entry.name}</h2>
-        {entry.stats.map(({ id, label, value }) => {
-          const support = mountSupport(warframe.uniqueName, {
-            kind: "shard", slot: "warframe", shard: { uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id },
-          });
+        {entry.stats.map((stat) => {
+          const { id } = stat;
+          const hint = missing({ uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id });
           const isOn = current?.effectId === id && current.isTauforged === kind.isTauforged;
-          return (
-            <UnavailableHint key={id} hint={support === "none" ? NOT_IMPLEMENTED : undefined}>
-              <button type="button" disabled={support === "none"} aria-pressed={isOn} onClick={() => equip(id)}>
-                {resolveStatLabel(label, value, kind.isTauforged)}
-              </button>
-            </UnavailableHint>
+          const button = (
+            <button
+              key={id}
+              type="button"
+              data-unsupported={hint ? true : undefined}
+              aria-description={hint}
+              aria-pressed={isOn}
+              onClick={() => equip(id)}
+            >
+              {resolveStatLabel(stat, kind.isTauforged)}
+            </button>
           );
+          return hint
+            ? <CustomPopover key={id} popover={<HintText>{hint}</HintText>} placement="right">{button}</CustomPopover>
+            : button;
         })}
       </section>
 

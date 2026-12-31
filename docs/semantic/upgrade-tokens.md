@@ -4,7 +4,7 @@ Rol: "Taxonomía de UpgradeType — vocabulario canónico OmniFrame D-6"
 Impacto_ID: "semantic-upgrade-tokens"
 Fidelidad_Fisica: "Project/src/shared/types/modifier.ts"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 Dependencias:
   - "Project/src/shared/types/damage.ts"
   - "docs/data/schemas/mods/mods-schema.md"
@@ -333,6 +333,7 @@ El ruteo por canal **está implementado**: `resolve/hydration/channel-routing.ts
 | Tipo OmniFrame D-6 | target_channel | Modelo | Fuente |
 | :--- | :--- | :--- | :--- |
 | `WEAPON_PRIMARY_ADD_STATUS_CHANCE` | `primary` | `C1` | Crimson Archon Shard |
+| `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | `primary` | `C1` | Violet Archon Shard |
 | `WEAPON_SECONDARY_ADD_CRIT_CHANCE` | `secondary` | `C1` | Crimson Archon Shard |
 | `WEAPON_MELEE_ADD_CRIT_MULT` | `melee` | `C1` | Crimson Archon Shard |
 | `WEAPON_PRIMARY_ADD_DAMAGE` | `primary` | `C1` | Arcane Rage, Arcane Rise (arcanos de **warframe**) |
