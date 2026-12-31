@@ -128,5 +128,6 @@ Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos 
 | Deuda | Descripción |
 |---|---|
 | `id` naming convention | Kebab-case descriptivo por ahora (`"crimson-ability-strength"`). Pendiente formalizar como vocab semántico. |
+| Electricidad de Violet con ranuras vacías | Con 3 o 4 shards el juego da lo mismo que contando 5. El parche 35.5 lo lista como bug arreglado (`references/wiki/archon-shards/archon-shard.wikitext`); el motor cuenta sólo los equipados. |
 | Violet Equilibrium (`condition: null`) | Los efectos condicionales de shards ya están mapeados a tokens canónicos (`docs/semantic/conditions.md`, D-18). Único hueco restante: Violet Equilibrium (conversión de recursos, naturaleza propia pendiente de diseño). |
 | Valores sin medir en el juego | Los 27 efectos coinciden en normal y Tauforged con la tabla de la wiki (`references/wiki/archon-shards/archon-shard.wikitext`). No son 1,5x en todos los casos: la salud por muerte con Blast es 1 / 2. |
