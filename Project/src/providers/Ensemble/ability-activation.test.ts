@@ -1,16 +1,18 @@
 /**
  * El aviso de activación (#255) contra el motor real: cada habilidad de cada warframe se activa con armas
- * equipadas, y lleva el aviso si y sólo si no mueve ningún atributo.
+ * equipadas, y lleva el aviso si y sólo si no mueve ningún atributo ni suma una instancia de daño.
  */
 import { describe, expect, it } from 'vitest';
 import { EnsembleStore } from '@core/intention/ensemble-store';
 import { loadEngineData } from '@core/engine/bootstrap/engine-data';
+import { breakDownBuild } from '@core/engine/output/build-breakdown';
 import { changedAttributes } from '@core/engine/output/effect-support';
 import { abilityEntries } from '@lib/ability-entries';
 import { toOverrideAbilityId } from '@shared/data/ability-id';
 import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { DataRegistry } from '@shared/data/DataRegistry';
 import type { Warframe } from '@shared/types';
+import type { Scene } from '@shared/types/scene';
 
 const source = new NodeAdapter();
 await loadEngineData(source);
@@ -24,13 +26,18 @@ const WEAPONS = {
 
 const NOTE = 'Activación · No implementado: no cambia ningún cálculo.';
 
+/** What each weapon hits with, as Advanced lists it. */
+const instances = (scene: Scene) =>
+  JSON.stringify(breakDownBuild(scene, { conditionals: true }).entities.map((entity) => entity.instances));
+
 function changes(warframe: Warframe, uniqueName: string) {
   const store = new EnsembleStore();
   store.setItem('warframe', warframe.unique_name);
   Object.entries(WEAPONS).forEach(([slot, weapon]) => store.setItem(slot as keyof typeof WEAPONS, weapon));
   const base = store.getState();
   store.setAbilities([{ uniqueName: toOverrideAbilityId(uniqueName) }]);
-  return changedAttributes(base, store.getState()).size > 0;
+  const mounted = store.getState();
+  return changedAttributes(base, mounted).size > 0 || instances(base) !== instances(mounted);
 }
 
 describe('aviso de habilidades que no cambian nada', () => {
@@ -49,5 +56,5 @@ describe('aviso de habilidades que no cambian nada', () => {
     }
     expect(silent).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 });

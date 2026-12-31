@@ -57,10 +57,10 @@ function supportNotes(support: AbilitySupport | undefined): string[] {
   return [...(own ? [own] : []), ...augments];
 }
 
-/** Activarla sólo mueve algo si algún renglón declara a qué atributo va; las diferidas ya lo dicen. */
+/** Activarla mueve algo si un renglón declara su atributo o suma un golpe; las diferidas ya lo dicen. */
 function activationNotes({ stats, support }: Ability): string[] {
-  const applies = stats?.groups?.some((group) => group.stats.some(({ upgrade_type }) =>
-    [upgrade_type ?? []].flat().some((token) => resolveUpgradeEntry(token))));
+  const applies = stats?.groups?.some((group) => group.stats.some(({ upgrade_type, extra_hit }) =>
+    extra_hit || [upgrade_type ?? []].flat().some((token) => resolveUpgradeEntry(token))));
   return applies || support?.status === "not_implemented" ? [] : ["Activación · No implementado: no cambia ningún cálculo."];
 }
 
