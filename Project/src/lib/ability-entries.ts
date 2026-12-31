@@ -1,4 +1,4 @@
-import { resolveDamageTypeTag, type Ability, type AbilityStatEntry, type DamageType, type Warframe } from "@shared/types";
+import { resolveDamageTypeTag, type Ability, type AbilityStatEntry, type AbilitySupport, type DamageType, type Warframe } from "@shared/types";
 import { resolveLocalImageUrl } from "@lib/image-url";
 import type { BaseStatGroup } from "@lib/format/base-stats";
 
@@ -7,6 +7,8 @@ export interface AbilityEntry {
   /** Vacío cuando los datos no alcanzan para mostrarlo. */
   text: string;
   icon?: string;
+  /** Lo que la app todavía no hace de ella, una línea por marca. */
+  notes: string[];
   /** Los números base o, si se pasa cómo resolverlos, los de la build. */
   groups: BaseStatGroup[];
 }
@@ -46,14 +48,22 @@ function fillHoles(text: string, stats: AbilityStatEntry[], resolve: AbilityReso
   });
 }
 
+function supportNotes(support: AbilitySupport | undefined): string[] {
+  if (!support) return [];
+  const own = support.status && `${support.status === "partial" ? "Parcial · " : ""}No implementado: ${support.missing}`;
+  const augments = (support.augments ?? []).map(({ name, missing }) => `${name} · No implementado: ${missing}`);
+  return [...(own ? [own] : []), ...augments];
+}
+
 /** La pasiva y las habilidades de un warframe, en el orden del juego. */
 export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = baseOf): AbilityEntry[] {
   const passive = fillHoles(warframe.passive_description ?? "", warframe.passive_stats ?? [], resolve);
   return [
-    { name: "Passive", text: hasUnresolvedValue(passive) ? "" : passive, groups: [] },
+    { name: "Passive", text: hasUnresolvedValue(passive) ? "" : passive, notes: supportNotes(warframe.passive_support), groups: [] },
     ...warframe.abilities.map((ability) => ({
       name: ability.name,
       text: ability.description,
+      notes: supportNotes(ability.support),
       icon: resolveLocalImageUrl(ability.image_name),
       groups: abilityGroups(ability, resolve),
     })),

@@ -92,7 +92,15 @@ export interface AbilityStatsData {
   groups: AbilityGroup[];
 }
 
+/** Lo que una habilidad o pasiva hace y la app todavía no (`ability-deferred.json`, #249). Se puede usar igual. */
+export interface AbilitySupport {
+  status?: 'partial' | 'not_implemented';
+  missing?: string;
+  augments?: { name: string; missing: string }[];
+}
+
 export interface Ability {
+  support?: AbilitySupport;
   unique_name: string;
   name: string;
   description: string;

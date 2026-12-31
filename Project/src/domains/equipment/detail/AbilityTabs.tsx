@@ -12,7 +12,7 @@ const STEPS: Partial<Record<string, number>> = { ArrowRight: 1, ArrowLeft: -1 };
 const AbilityTabs = ({ warframe }: { warframe: Warframe }) => {
   const entries = abilityEntries(warframe);
   const [selected, setSelected] = useState(Math.min(1, entries.length - 1));
-  const { name, text, groups } = entries[selected];
+  const { name, text, notes, groups } = entries[selected];
 
   const step = (event: KeyboardEvent<HTMLElement>) => {
     const by = STEPS[event.key];
@@ -40,7 +40,7 @@ const AbilityTabs = ({ warframe }: { warframe: Warframe }) => {
         ))}
       </div>
       <div role="tabpanel" aria-label={name}>
-        <InfoTip title={name} lines={[text || NOT_IMPLEMENTED]} />
+        <InfoTip title={name} lines={[text || NOT_IMPLEMENTED, ...notes]} />
         {groups.length > 0 && <div className="wf-stats"><BaseStatTable groups={groups} /></div>}
       </div>
     </div>

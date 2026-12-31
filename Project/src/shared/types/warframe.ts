@@ -3,7 +3,7 @@
  * @SSoT docs/semantic/damage-types.md
  */
 import type { BaseItem } from './base'
-import type { Ability, AbilityStatEntry } from './ability'
+import type { Ability, AbilityStatEntry, AbilitySupport } from './ability'
 
 export type WarframeCategory = 'warframe' | 'archwing' | 'necramech' | 'operator';
 
@@ -18,6 +18,7 @@ export interface Warframe extends BaseItem {
   passive_description?: string;
   /** Un valor por hueco de `passive_description`, en el orden en que aparecen. */
   passive_stats?: AbilityStatEntry[];
+  passive_support?: AbilitySupport;
   passive?: string | { name: string, description: string };
   abilities: Ability[];
   aura?: string;

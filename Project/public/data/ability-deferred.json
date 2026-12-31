@@ -1,0 +1,116 @@
+{
+  "/Lotus/Powersuits/Necro/Abilities/CloneTheDeadAbility": {
+    "status": "partial",
+    "missing": "las habilidades del enemigo que usa cada copia."
+  },
+  "/Lotus/Powersuits/Harlequin/Abilities/HarlequinObjectChangeAbility": {
+    "status": "partial",
+    "missing": "trampas en objetos, un efecto distinto según el objeto.",
+    "augments": [
+      {
+        "name": "Explosive Legerdemain",
+        "missing": "convertir los pickups en minas."
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Magician/Magician": {
+    "status": "partial",
+    "missing": "el cambio de plano y el portal del Rift."
+  },
+  "/Lotus/Powersuits/Magician/LimboPrime": {
+    "status": "partial",
+    "missing": "el cambio de plano y el portal del Rift."
+  },
+  "/Lotus/Powersuits/Magician/Abilities/BanishAbility": {
+    "status": "not_implemented",
+    "missing": "envío y retorno entre planos."
+  },
+  "/Lotus/Powersuits/Magician/Abilities/VolatileAbility": {
+    "status": "partial",
+    "missing": "el Banish radial al salir del Rift."
+  },
+  "/Lotus/Powersuits/Magician/Abilities/TearInSpaceAbility": {
+    "status": "not_implemented",
+    "missing": "la zona de Rift que cambia de plano todo lo que está dentro."
+  },
+  "/Lotus/Powersuits/MonkeyKing/MonkeyKing": {
+    "status": "partial",
+    "missing": "la selección de técnica ante daño letal."
+  },
+  "/Lotus/Powersuits/MonkeyKing/WukongPrime": {
+    "status": "partial",
+    "missing": "la selección de técnica ante daño letal."
+  },
+  "/Lotus/Powersuits/Ranger/Abilities/RangerControlAbility": {
+    "status": "not_implemented",
+    "missing": "el control del proyectil en vuelo."
+  },
+  "/Lotus/Powersuits/Excalibur/ExcaliburUmbra": {
+    "status": "partial",
+    "missing": "Umbra actuando solo sin Transference."
+  },
+  "/Lotus/Powersuits/Wraith/Wraith": {
+    "status": "not_implemented",
+    "missing": "el control de la Sombra y revivir juntando almas."
+  },
+  "/Lotus/Powersuits/Wraith/SevagothPrime": {
+    "status": "not_implemented",
+    "missing": "el control de la Sombra y revivir juntando almas."
+  },
+  "/Lotus/Powersuits/Wraith/Abilities/WraithReaperAbility": {
+    "status": "not_implemented",
+    "missing": "la transformación en la Sombra y sus cuatro habilidades."
+  },
+  "/Lotus/Powersuits/Devourer/Abilities/DevourerDevourAbility": {
+    "status": "not_implemented",
+    "missing": "tragar enemigos."
+  },
+  "/Lotus/Powersuits/Odalisk/Abilities/OdaliskAnchorAbility": {
+    "status": "not_implemented",
+    "missing": "el rebobinado de estado y posición."
+  },
+  "/Lotus/Powersuits/Pagemaster/Pagemaster": {
+    "status": "partial",
+    "missing": "el escaneo al Codex."
+  },
+  "/Lotus/Powersuits/Koumei/Abilities/KoumeiFortuneAbility": {
+    "status": "not_implemented",
+    "missing": "el desafío que da un Decree o un debuff al azar."
+  },
+  "/Lotus/Powersuits/Choir/Choir": {
+    "status": "partial",
+    "missing": "los dos slots de Aura."
+  },
+  "/Lotus/Powersuits/Inkblot/Abilities/InkSketchAbility": {
+    "status": "partial",
+    "missing": "los objetos de misión y la invocación de un Eximus."
+  },
+  "/Lotus/Powersuits/SiriusOrion/SiriusSuit": {
+    "status": "partial",
+    "missing": "el cambio de warframe y el hermano controlado por la IA."
+  },
+  "/Lotus/Powersuits/SiriusOrion/OrionSuit": {
+    "status": "partial",
+    "missing": "el cambio de warframe y el hermano controlado por la IA."
+  },
+  "/Lotus/Powersuits/Brysko/Brysko": {
+    "status": "partial",
+    "missing": "el control de Laika para juntar cores en Bleedout."
+  },
+  "/Lotus/Powersuits/Brawler/Abilities/BrawlerSummonAbility": {
+    "augments": [
+      {
+        "name": "Rumbled",
+        "missing": "transformarse en Rumbler con sus propias habilidades."
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Ranger/Abilities/RangerStealAbility": {
+    "augments": [
+      {
+        "name": "Infiltrate",
+        "missing": "atravesar láseres y sensores."
+      }
+    ]
+  }
+}
