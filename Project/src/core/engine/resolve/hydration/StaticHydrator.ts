@@ -395,6 +395,11 @@ export class StaticHydrator {
         if (holder?.domain === 'warframe' && route && !holder.routes?.includes(route)) {
           const targets = resolveFamilyEntities(family, entities)
             .filter(id => entityById.get(id)?.owner === holder.owner);
+          // Un tope de stacks o un Status Damage también lo declara el lanzador: sus habilidades
+          // emiten instancias y lo leen de él, con o sin arma equipada.
+          if (family === 'GAMEPLAY' && (lawParamOf(m.target_attribute) || isStatusDamageToken(m.target_attribute))) {
+            targets.unshift(holder.id);
+          }
           if (targets.length === 0) {
             discarded.push({ m, reason: `el portador no tiene armas propias que reciban \`${family}\`` });
             continue;
