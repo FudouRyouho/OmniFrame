@@ -464,10 +464,12 @@ export class StaticHydrator {
     //     con un segundo productor que los parámetros de ley no tienen — #30.
     //   - `isStatusDamageToken` — un pool que sólo lee el tick: el arma no trae Status Damage propio.
     //   - `isStatusDurationToken` — igual: el arma no trae duración de estado propia.
+    //   - `WEAPON_ADD_COMBO_INITIAL` — el piso del contador de combo: sólo lo declaran mods y evoluciones.
     //   - `AVATAR_ADD_ABILITY_DAMAGE` — multiplicador que sólo traen los shards (#228). Su neutro es
     //     base 100, como el resto de los stats de habilidad, no 0.
     const isAbilityDamageToken = (attr: string) => attr === 'AVATAR_ADD_ABILITY_DAMAGE';
-    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isAbilityDamageToken];
+    const isComboInitialToken = (attr: string) => attr === 'WEAPON_ADD_COMBO_INITIAL';
+    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isComboInitialToken, isAbilityDamageToken];
     for (const m of routed) {
       if (!LAZY_SEED_PREDICATES.some(p => p(m.target_attribute))) continue;
       const target = entityById.get(m.target_entity);
