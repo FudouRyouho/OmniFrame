@@ -2,7 +2,7 @@
  * src/shared/data/DataRegistry.ts
  * Single Source of Truth para el acceso y carga de datos en OmniFrame.
  */
-import type { BaseItem, Weapon, Warframe, Mod, Arcane, Companion, Vehicle, Ability, AbilityStatsData } from "@shared/types";
+import type { BaseItem, Weapon, Warframe, Mod, Arcane, Companion, Vehicle, Ability, AbilityStatsData, AbilityStatEntry } from "@shared/types";
 import type { DataSource } from "@shared/data/DataSource";
 import { toOverrideAbilityId } from "@shared/data/ability-id";
 import { browserSource } from "@shared/data/adapters/BrowserAdapter";
@@ -23,6 +23,7 @@ export class DataRegistry {
   private loadingPromises: Map<DatasetKey, Promise<any[]>> = new Map();
   private abilityStatsDb: Record<string, any> | null = null;
   private passivesDb: Record<string, { name: string; description: string }> | null = null;
+  private passiveStatsDb: Record<string, { groups?: { stats: AbilityStatEntry[] }[] }> | null = null;
   // Catálogos crudos (forma Record<key,entry>, no BaseItem[]): archon-shards, incarnon, etc.
   private catalogCache: Map<string, unknown> = new Map();
   private catalogPromises: Map<string, Promise<unknown>> = new Map();
@@ -67,6 +68,9 @@ export class DataRegistry {
     if (!this.passivesDb) {
       this.passivesDb = await this.source.read('passives').catch(() => ({})) as Record<string, { name: string; description: string }>;
     }
+    if (!this.passiveStatsDb) {
+      this.passiveStatsDb = await this.source.read('passives-stats.override').catch(() => ({})) as NonNullable<DataRegistry['passiveStatsDb']>;
+    }
 
     return warframes.map(wf => ({
       ...wf,
@@ -78,6 +82,9 @@ export class DataRegistry {
       passive_description:
         (typeof wf.passive === 'string' ? this.passivesDb![wf.passive]?.description : undefined)
           ?? wf.passive_description,
+      passive_stats: typeof wf.passive === 'string'
+        ? this.passiveStatsDb![wf.passive]?.groups?.flatMap(group => group.stats)
+        : undefined,
       abilities: wf.abilities.map(a => this.hydrateAbility(a))
     }));
   }

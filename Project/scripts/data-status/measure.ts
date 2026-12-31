@@ -225,7 +225,7 @@ export async function measureDataStatus({ images: imagesDir = DEFAULT_IMAGES } =
   }))
   const passiveNames = groupByName(passiveRows)
   const passiveEffects = passiveNames.map((versions) =>
-    versions.flatMap(({ id }) => (passiveOverrides[id]?.groups ?? []).flatMap((group: Json) => group.stats.flatMap((stat: Json) => stat.values))))
+    versions.flatMap(({ id }) => (passiveOverrides[id]?.groups ?? []).flatMap((group: Json) => group.stats ?? [])))
   domains.push({
     id: 'passives', label: 'Pasivas', unit: 'nombre', rows: passiveRows.length, count: passiveNames.length,
     published: null,

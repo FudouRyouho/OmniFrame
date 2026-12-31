@@ -37,9 +37,18 @@ function abilityGroups({ stats }: Ability, resolve: AbilityResolver): BaseStatGr
   }));
 }
 
+/** Cada hueco toma, en orden, el valor de su renglón; si sobra alguno, el texto sigue sin resolver. */
+function fillHoles(text: string, stats: AbilityStatEntry[], resolve: AbilityResolver) {
+  let next = 0;
+  return text.replace(/\|(?!DT_)\w+\|/g, (hole) => {
+    const stat = stats[next++];
+    return stat ? write(resolve(stat)[0]) : hole;
+  });
+}
+
 /** La pasiva y las habilidades de un warframe, en el orden del juego. */
 export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = baseOf): AbilityEntry[] {
-  const passive = warframe.passive_description ?? "";
+  const passive = fillHoles(warframe.passive_description ?? "", warframe.passive_stats ?? [], resolve);
   return [
     { name: "Passive", text: hasUnresolvedValue(passive) ? "" : passive, groups: [] },
     ...warframe.abilities.map((ability) => ({
