@@ -4,6 +4,19 @@
 
 ---
 
+### v0.7.0 — Archon Shards
+
+- **Shards**: 19 de los 27 efectos cambian el cálculo, en su valor normal y Tauforged y con sus topes.
+- **Nuevos**: la electricidad de Violet en la primaria y la salud por muerte con Blast de Topaz.
+- **Sin efecto todavía**: los otros 8 se pueden equipar y figuran como «No implementado».
+- **Correcciones**: un warframe sin escudos o sin energía ya no los recibe, y los efectos de Emerald llegan a las habilidades.
+- **Límites conocidos**:
+  - En el juego sólo se midieron la electricidad de Violet y los textos de algunos efectos.
+  - Ningún shard llega a las armas exaltadas.
+  - Con ranuras vacías, el juego suma de más la electricidad de Violet; OmniFrame cuenta los shards equipados (#260).
+
+---
+
 ### v0.6.0 — Primitivas de habilidad
 
 - **Habilidades**: se activan desde el Arsenal y sus números cambian con la build, respetando sus topes.
