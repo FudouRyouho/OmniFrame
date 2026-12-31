@@ -33,9 +33,9 @@ Health Drain: 10
 // 4 - SHADOWS OF THE DEAD
 Drain: <ENERGY> 100 $EFFICIENCY
 Enemies Affected: 7
-Damage Multiplier: 2,5X $STRENGTH
-Health Multiplier: 2x $STRENGTH
-Shield Multiplier: 2x $STRENGTH
+Damage Multiplier: 2,5X $STRENGTH <bonus/>
+Health Multiplier: 2x $STRENGTH <bonus/>
+Shield Multiplier: 2x $STRENGTH <bonus/>
 Health Decay / Second: 3%  $DURATION
 #### SHIELD OF SHADOWS
 Radius: 50m $RANGE

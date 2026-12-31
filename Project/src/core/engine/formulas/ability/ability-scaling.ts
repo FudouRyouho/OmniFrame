@@ -36,18 +36,17 @@ const at = (limit: number | readonly number[] | undefined, index: number) => (li
 /**
  * Los valores de un renglón: uno, o los dos de un rango.
  *
- * Un multiplicador escala su bono y no el total, pero la carta no dice cuáles son un bono. Sólo se sabe de
- * los que declaran `upgrade_type`; los demás quedan en su base antes que mostrar un número inventado.
+ * Un multiplicador (`2x`) escala el total, como cualquier otro número. Cuando la carta escribe `1,5x`
+ * queriendo decir +50 %, el dato lo marca con `bonus` y escala sólo la parte que pasa de 1.
  */
 export function scaleAbilityStat(stat: AbilityStatEntry, axes: AbilityAxes): number[] {
   const values = asList<number>(stat.base_value);
-  const multiplies = isMultiplierLabel(stat.label);
-  if (!stat.upgrade_by || (multiplies && !stat.upgrade_type)) return [...values];
+  if (!stat.upgrade_by) return [...values];
 
   const product = asList(stat.upgrade_by).reduce((total, axis) => total * FACTORS[axis](axes), 1);
   const factor = stat.inverse ? 1 / product : product;
   return values.map((base, index) => {
-    const scaled = multiplies ? 1 + (base - 1) * factor : base * factor;
+    const scaled = stat.bonus ? 1 + (base - 1) * factor : base * factor;
     return Math.max(at(stat.floor, index) ?? -Infinity, Math.min(at(stat.cap, index) ?? Infinity, scaled));
   });
 }

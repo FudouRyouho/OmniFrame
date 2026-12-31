@@ -20,7 +20,7 @@ Radius: 2,5m $RANGE
 Damage / Second: <DT_IMPACT> <DT_PUNCTURE> <DT_SLASH> 250 $STRENGTH
 Duration: 22s $DURATION
 Damage Reduction: 70% $STRENGTH //! 90% cap
-Damage Multiplier: 1,35x $STRENGTH
+Damage Multiplier: 1,35x $STRENGTH <bonus/>
 #### MENDING SPLINTERS
 Health / Second: 15 $STRENGTH
 
@@ -40,7 +40,7 @@ Drain: <ENERGY> 75 $EFFICIENCY
 Drain / Second: <ENERGY> 5 $DRAIN
 Max Radius: 11m $DURATION $RANGE //! Double "upgrade" edge-case, needed check formulas for this ability.
 Health: 2.600 $STRENGTH
-Damage Multiplier: 1,5x $STRENGTH
+Damage Multiplier: 1,5x $STRENGTH <bonus/>
 Effect Duration: 16s $DURATION
 Explosion Range: 15m $RANGE
 Explosion Damage: <DT_PUNCTURE> <DT_SLASH> <DT_IMPACT> 800 $STRENGTH

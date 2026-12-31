@@ -35,7 +35,7 @@ Max Duration: 30s $DURATION //! max duration
 Drain: <ENERGY> 5 $EFFICIENCY //! ¿Cost cast? maybe yes but it's a channeling ability (exalted) maybe use diferent mechanic for consumition of energy
 Drain / Shot: <ENERGY> 10 $EFFICIENCY //! cost for shot
 Alternate Fire Drain: <ENERGY> 20 $EFFICIENCY //! cost for shot
-Damage Multiplier: 1.25x $STRENGTH
+Damage Multiplier: 1,25x $STRENGTH
 Number Of Ricochets: 4
 Ricochet Range: 10m $RANGE
 Damage Loss / Ricochet: 20%

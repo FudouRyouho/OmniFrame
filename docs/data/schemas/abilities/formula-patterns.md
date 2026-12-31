@@ -4,7 +4,7 @@ Rol: "Los patrones de fórmula que una carta de habilidad puede declarar, y cuá
 Impacto_ID: "data-abilities-formulas"
 Fidelidad_Fisica: "Project/src/core/engine/"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-26"
+Fecha_de_actualizacion: "2026-12-30"
 ---
 
 # Ability Formula Patterns
@@ -24,7 +24,7 @@ anotado.
 | **Inverse** | `baseValue / variable` | ✅ en la carta. Ningún stat lo declara todavía |
 | **Energía (Uso)** | `(2 - EFF) * baseValue`, mínimo 25 % | ✅ en la carta |
 | **Energía (Drain)** | `(2 - EFF) * baseValue / DUR`, entre 25 % y 175 % | ✅ en la carta |
-| **Multiplicador** | `1 + (baseValue - 1) * variable` | ⚠️ sólo los que declaran `upgrade_type`. La carta no dice si un `x` es un bono o un total: los demás quedan en su base |
+| **Multiplicador** | `baseValue * variable`; con `bonus`, `1 + (baseValue - 1) * variable` | ✅ en la carta. `bonus` marca el `x` que es 1 más un bono (`1,5x` = +50 %). La clasificación sale de la wiki, sin medir en el juego |
 | **Cross-stat** | lee otro stat del portador, no un eje de habilidad | ❌ **ninguna existe todavía**; Iron Skin es la primera prevista |
 
 **La carta** es `scaleAbilityStat` (`formulas/ability/ability-scaling.ts`): cuánto vale cada renglón con la build

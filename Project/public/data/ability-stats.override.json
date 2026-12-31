@@ -1775,17 +1775,20 @@
           {
             "label": "Damage Multiplier: |val1|X",
             "base_value": 2.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health Multiplier: |val1|x",
             "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Shield Multiplier: |val1|x",
             "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health Decay / Second: |val1|%",
@@ -3681,7 +3684,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Effect Duration: |val1|s",
@@ -3787,7 +3791,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.35,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       },
@@ -4709,7 +4714,8 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.15,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health / Second: |val1|",
@@ -6640,8 +6646,7 @@
           },
           {
             "label": "Multiplier Growth: |val1|x",
-            "base_value": 1,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
+            "base_value": 1
           }
         ]
       }
@@ -6738,7 +6743,8 @@
           {
             "label": "Headshot Damage: |val1|x",
             "base_value": 1.4,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       }
@@ -7955,7 +7961,8 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Buff Duration: |val1|s",
@@ -8488,7 +8495,8 @@
             "upgrade_type": [
               "AVATAR_ADD_MOVEMENT_SPEED",
               "MELEE_ADD_ATTACK_SPEED"
-            ]
+            ],
+            "bonus": true
           },
           {
             "label": "Reload Speed: |val1|%",
@@ -9030,12 +9038,14 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.25,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 125,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "base_value": 1.25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       }
@@ -10114,8 +10124,7 @@
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 0.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "base_value": 0.5
           }
         ]
       },
@@ -10231,7 +10240,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.25,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Speed Increase: |val1|%",
@@ -10903,7 +10913,7 @@
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 125,
+            "base_value": 1.25,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {

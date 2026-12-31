@@ -7,7 +7,7 @@
 Drain: <ENERGY> 25 $EFFICIENCY
 Duration: 25s $DURATION
 ### Day
-Damage Multiplier: 1,25x $STRENGTH
+Damage Multiplier: 1,25x $STRENGTH <bonus/>
 Speed Increase: 15% $STRENGTH
 ### Night
 Shield Capacity: 150 $STRENGTH
@@ -40,7 +40,7 @@ Energy / Ability: <ENERGY> 3 $EFFICIENCY
 Strength: 20% $STRENGTH
 ### Night
 Energy / Enemy: <ENERGY> 0,5 $EFFICIENCY
-Damage Multiplier: 0,5x $STRENGTH
+Damage Multiplier: 0,5x // sin confirmar cómo escala
 #### PEACEFUL PROVOCATION
 Slow: 40% $STRENGTH
 Strength: 15% $STRENGTH

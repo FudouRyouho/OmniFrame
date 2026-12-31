@@ -25,7 +25,7 @@ Propagation Delay: 0,5s $DURATION
 Energy / Mark: <ENERGY> 25
 Energy / Revive: <ENERGY> 50
 Respawn Time: 45s
-Speed Multiplier: 1,15x $STRENGTH
+Speed Multiplier: 1,15x $STRENGTH <bonus/>
 Health / Second: 50 $STRENGTH
 Snare Damage: <DT_SLASH> 350 $STRENGTH
 #### VENARI BODYGUARD

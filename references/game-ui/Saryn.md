@@ -27,7 +27,7 @@ Duration: 40s $DURATION
 Health: 500 $STRENGTH
 Radius: 10m $RANGE
 Damage: <DT_TOXIN> 400 $STRENGTH
-Speed Multiplier: 1,5x $STRENGTH
+Speed Multiplier: 1,5x $STRENGTH <bonus/>
 Buff Duration: 5s $DURATION
 #### REGENERATIVE MOLT
 Health / Second: 50 $STRENGTH
