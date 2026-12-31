@@ -141,7 +141,10 @@ function parseStat(line: string, src: string): AbilityStatEntry | null {
   // Icon tags al inicio: "<ENERGY>", "<DT_*>", etc.
   const iconMatch = rest.match(/^(<[^>]+>\s*)+/)
   const iconStr   = iconMatch ? iconMatch[0].trimEnd() + ' ' : ''
-  const numStr    = iconMatch ? rest.slice(iconMatch[0].length).trim() : rest.trim()
+  const valueStr  = iconMatch ? rest.slice(iconMatch[0].length).trim() : rest.trim()
+  // Icono postfijo (`25x <KOUMEI_DICE_1>`): se queda detrás del valor, que multiplica por lo que represente.
+  const tail      = valueStr.match(/\s*<[A-Z0-9_]+>$/)?.[0] ?? ''
+  const numStr    = valueStr.slice(0, valueStr.length - tail.length)
 
   const extras = {
     ...(upgradeBy   ? { upgrade_by:   upgradeBy   } : {}),
@@ -159,10 +162,7 @@ function parseStat(line: string, src: string): AbilityStatEntry | null {
   //   `[a-zA-Z%°]` cortaba en la barra y el match moría contra el `$` final. 10 stats más, ninguna
   //   listada en el issue: aparecieron barriendo los 63 `.md` en vez de los 5 que lo originaron.
   //
-  // Lo que sigue devolviendo null es deliberado, no un tercer gap sin arreglar: icono POSTFIJO
-  // (`25x <KOUMEI_DICE_1>`) y captura mal formateada (`<DT_BLAST> M 200`, `<TIMER>: 60`). Ahí el
-  // valor correcto no es deducible del texto, y adivinarlo sería peor que perderlo — el warn de
-  // `parseMd` ahora los nombra uno por uno en vez de tragárselos.
+  // Lo que sigue devolviendo null es captura mal formateada: el warn de `parseMd` la nombra.
   //
   // Min-max: "40 - 85%" o "150 - 300"
   const minMax = numStr.match(/^(-?\d[\d.,]*)\s*-\s*(-?\d[\d.,]*)([a-zA-Z%°]*(?:\s*\/\s*[a-zA-Z]+)?)$/)
@@ -171,7 +171,7 @@ function parseStat(line: string, src: string): AbilityStatEntry | null {
     const v2   = parseEuNumber(minMax[2])
     const unit = minMax[3]
     return {
-      label:      `${labelPrefix}: ${iconStr}|val1| - |val2|${unit}`.trimEnd(),
+      label:      `${labelPrefix}: ${iconStr}|val1| - |val2|${unit}${tail}`.trimEnd(),
       base_value: [v1, v2],
       ...extras,
     }
@@ -184,7 +184,7 @@ function parseStat(line: string, src: string): AbilityStatEntry | null {
   const val  = parseEuNumber(simple[1])
   const unit = simple[2]
   return {
-    label:      `${labelPrefix}: ${iconStr}|val1|${unit}`.trimEnd(),
+    label:      `${labelPrefix}: ${iconStr}|val1|${unit}${tail}`.trimEnd(),
     base_value: val,
     ...extras,
   }

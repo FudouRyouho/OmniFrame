@@ -18,7 +18,7 @@ Damage: <DT_HEAT> 240 $STRENGTH
 // 2 - ANTIMATTER DROP
 Drain: <ENERGY> 50 $EFFICIENCY
 Radius: 15m $RANGE
-Orb Damage: <DT_BLAST> M 200 $STRENGTH
+Orb Damage: <DT_BLAST> 200 $STRENGTH
 Projectile Multiplier: 8x $STRENGTH
 #### ANTIMATTER ABSORB
 Radius: 5m $RANGE

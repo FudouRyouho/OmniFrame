@@ -28,7 +28,8 @@ function abilityGroups({ stats }: Ability, resolve: AbilityResolver): BaseStatGr
   return (stats?.groups ?? []).map((group) => ({
     title: group.label,
     rows: group.stats.map((stat) => {
-      const { label } = stat;
+      // El icono del dado no es adorno: el valor se multiplica por lo que salga.
+      const label = stat.label.replace(/<KOUMEI_DICE_\d>/g, "⚀");
       const values = resolve(stat);
       const damageTypes = [...label.matchAll(/<(DT_\w+)>/g)]
         .map(([, tag]) => resolveDamageTypeTag(tag))

@@ -27,7 +27,7 @@ Radius: 16m $RANGE
 // Titania.md:28 — el grupo entero se perdía porque su única stat era negativa
 ### DUST
 Hit Chance: -50%
-// sigue sin parsear A PROPÓSITO: icono POSTFIJO (Koumei.md:10), valor no deducible
+// icono POSTFIJO (Koumei.md:10): se conserva detrás del valor
 ### DICE
 Damage: 25x <KOUMEI_DICE_1>
 // sigue sin parsear A PROPÓSITO: falta el ':' que el README declara obligatorio (Nezha.md:42)

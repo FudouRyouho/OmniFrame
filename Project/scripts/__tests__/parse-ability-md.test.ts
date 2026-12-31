@@ -131,8 +131,10 @@ describe('flushGroup — el grupo entero dejó de desaparecer (#31)', () => {
 })
 
 describe('lo que NO se recupera es deliberado, no un gap sin cerrar', () => {
-  it('icono POSTFIJO sigue fuera: el valor no es deducible del texto', () => {
-    expect(group('dice')).toBeUndefined()
+  it('un icono POSTFIJO se conserva detrás del valor, que multiplica por lo que represente (#68)', () => {
+    expect(group('dice')?.stats).toEqual([
+      { label: 'Damage: |val1|x <KOUMEI_DICE_1>', base_value: 25 },
+    ])
   })
 
   it("una línea sin ':' sigue fuera: viola la convención que declara references/game-ui/README.md", () => {
@@ -140,7 +142,6 @@ describe('lo que NO se recupera es deliberado, no un gap sin cerrar', () => {
   })
 
   it('pero ya no se pierden en silencio — el script las nombra', () => {
-    expect(stderr).toContain('Damage: 25x <KOUMEI_DICE_1>')
     expect(stderr).toContain('Strength 50%')
   })
 })
