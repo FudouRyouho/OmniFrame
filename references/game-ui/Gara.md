@@ -19,7 +19,7 @@ Range: 30m $RANGE
 Radius: 2,5m $RANGE
 Damage / Second: <DT_IMPACT> <DT_PUNCTURE> <DT_SLASH> 250 $STRENGTH
 Duration: 22s $DURATION
-Damage Reduction: 70% $STRENGTH //! 90% cap
+Damage Reduction: 70% $STRENGTH <cap:90/>
 Damage Multiplier: 1,35x $STRENGTH <bonus/>
 #### MENDING SPLINTERS
 Health / Second: 15 $STRENGTH

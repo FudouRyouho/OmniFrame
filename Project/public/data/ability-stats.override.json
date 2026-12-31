@@ -1898,7 +1898,8 @@
           {
             "label": "Defense Reduction: |val1|%",
             "base_value": 80,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 100
           },
           {
             "label": "Armor / Enemy: |val1|",
@@ -2600,7 +2601,11 @@
               40,
               85
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              50,
+              90
+            ]
           },
           {
             "label": "Immolation Meter: |val1|% / s",
@@ -2618,7 +2623,11 @@
               20,
               43
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              25,
+              45
+            ]
           }
         ]
       }
@@ -3799,7 +3808,8 @@
           {
             "label": "Damage Reduction: |val1|%",
             "base_value": 70,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 90
           },
           {
             "label": "Damage Multiplier: |val1|x",
@@ -7418,7 +7428,11 @@
               20,
               100
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              50,
+              100
+            ]
           },
           {
             "label": "Energy Conversion: |val1|%",
@@ -8085,7 +8099,8 @@
           {
             "label": "Speed Decrease: |val1|%",
             "base_value": 30,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 75
           }
         ]
       }
@@ -11903,7 +11918,8 @@
           {
             "label": "Damage Reduction: |val1|%",
             "base_value": 35,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 50
           }
         ]
       }
@@ -14183,7 +14199,8 @@
               15,
               45
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 75
           },
           {
             "label": "Revive Cooldown: <TIMER> |val1|s",

@@ -18,7 +18,7 @@ Radius: 8m $RANGE
 // 2 - KINETIC PLATING
 Drain: <ENERGY> 50 $EFFICIENCY
 Duration: 30s $DURATION
-Damage Reduction: 20 - 100% $STRENGTH //! only affected first value, second value cap on 100
+Damage Reduction: 20 - 100% $STRENGTH <cap:50-100/>
 Energy Conversion: 5%
 
 ## /Lotus/Powersuits/PowersuitAbilities/RunnerTransferAbility

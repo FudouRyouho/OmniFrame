@@ -19,7 +19,7 @@ Drain: 50 $EFFICIENCY
 Bolts: 9
 Additional Bolts / Death: 2
 Debuff Duration: 15s $DURATION
-Defense Reduction: 80% $STRENGTH //! cap 100%
+Defense Reduction: 80% $STRENGTH <cap:100/>
 Armor / Enemy: 25 $STRENGTH
 Armor Buff Duration: 20s $DURATION
 Max Armor: 1.000 $STRENGTH

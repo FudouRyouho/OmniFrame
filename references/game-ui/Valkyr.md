@@ -29,7 +29,7 @@ Radius: 10m $RANGE
 Damage: <DT_IMPACT> 400 $STRENGTH
 Knockback Strength: 1.000 $STRENGTH
 Damage Vulnerability: 50% $STRENGTH
-Speed Decrease: 30% $STRENGTH //! cap 75%
+Speed Decrease: 30% $STRENGTH <cap:75/>
 #### PROLONGED PARALYSIS
 
 ## /Lotus/Powersuits/PowersuitAbilities/LastStandAbility

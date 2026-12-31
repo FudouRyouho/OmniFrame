@@ -51,5 +51,4 @@ Alternate Fire: <DT_HEAT> 1.500 $STRENGTH
 Alternate Fire Radius: 4m $RANGE
 Empowered Range Multiplier: 1,5x
 Judgment Chance: 10%
-//! Damage Reduction is capped at 50% (35% shows 50% at 199% Strength); the cap annotation is not parsed yet.
-Damage Reduction: 35% $STRENGTH
+Damage Reduction: 35% $STRENGTH <cap:50/>
