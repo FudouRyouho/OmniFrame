@@ -173,7 +173,7 @@
       },
       {
         "id": "violet-pickup-health-energy-conversion",
-        "label": "+|val1|% Health/Energy Pickup Conversion",
+        "label": "Health pickups give +|val1|% Energy. Energy pickups give +|val1|% Health.",
         "value": [20, 30],
         "upgrade_type": null,
         "condition": null,
