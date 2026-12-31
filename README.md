@@ -4,6 +4,23 @@
 
 ---
 
+### v0.6.0 — Primitivas de habilidad
+
+- **Habilidades**: se activan desde el Arsenal y sus números cambian con la build, respetando sus topes.
+- **Pasivas**: el texto muestra sus números.
+- **Advanced**: lista las instancias de daño de cada arma y de dónde sale cada número.
+- **Melee**: suma slide, slam, ataque pesado y los golpes de cada clase sin stance.
+- **Datos**: mods, perks Incarnon, shards y fichas de habilidades corregidos.
+- **Límites conocidos**:
+  - Nada está medido en el juego: los valores salen de las pantallas capturadas y de la wiki.
+  - Al activarse sólo cambian el cálculo Warcry, Nourish, Penance, Roar, Speed, Toxic Lash y Xata's Whisper.
+  - Las pasivas no entran en el cálculo.
+  - El daño propio de las habilidades no figura entre las instancias.
+  - Los efectos que necesitan una función propia figuran como «No implementado».
+  - Algunos renglones todavía no escalan y esperan capturas (#251).
+
+---
+
 ### v0.5.0 — La UI del juego
 
 - **Pantallas**: Arsenal, Upgrade, Swap, Archon Shards, Incarnon y Equipment tienen el reparto del juego.
