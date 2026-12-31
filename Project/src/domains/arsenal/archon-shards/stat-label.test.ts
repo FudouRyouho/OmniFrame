@@ -19,4 +19,15 @@ describe('shard labels', () => {
       'Gain +30% Primary Electricity Damage. Gain an additional +10% per Crimson, Azure, or Violet Archon Shard equipped. Electricity will combine with Mods.',
     );
   });
+
+  // Captured in game, Tauforged Topaz.
+  it.each([
+    ['topaz-health-on-blast-kill', 'Gain 2 Health per enemy killed with Blast Damage. Max 450 Health.'],
+    ['topaz-shields-on-blast-kill', 'Regenerate +7.5 Shields when you kill an enemy with Blast Damage.'],
+    ['topaz-secondary-crit-on-heat-kill', 'Increase Secondary Critical Chance by 1.5% every time you kill an enemy affected by Heat Status. Max 75%.'],
+    ['topaz-radiation-ability-damage', 'Gain +15% Ability Damage on enemies affected by Radiation Status'],
+  ])('writes %s as the game does', (id, text) => {
+    const topaz = catalog['/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalOrange'];
+    expect(resolveStatLabel(topaz.stats.find((stat) => stat.id === id) as ArchonShardStat, true)).toBe(text);
+  });
 });

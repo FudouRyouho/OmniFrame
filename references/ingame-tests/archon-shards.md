@@ -39,3 +39,7 @@ El armor del warframe pasa de 105 a 255 en `d` y a 330 en `e`.
 | Violet (Tauforged) | Gain +30% (+45%) Primary Electricity Damage. Gain an additional +10% (+15%) per Crimson, Azure, or Violet Archon Shard equipped. Electricity will combine with Mods. |
 | Violet Tauforged | Health pickups give +30% Energy. Energy pickups give +30% Health. |
 | Azure (Tauforged) | +150 (+225) Armor |
+| Topaz Tauforged | Gain 2 Health per enemy killed with Blast Damage. Max 450 Health. |
+| Topaz Tauforged | Regenerate +7.5 Shields when you kill an enemy with Blast Damage. |
+| Topaz Tauforged | Increase Secondary Critical Chance by 1.5% every time you kill an enemy affected by Heat Status. Max 75%. |
+| Topaz Tauforged | Gain +15% Ability Damage on enemies affected by Radiation Status |

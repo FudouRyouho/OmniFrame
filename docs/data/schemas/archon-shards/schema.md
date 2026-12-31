@@ -50,7 +50,7 @@ Resuelve a `value[is_tau ? 1 : 0]`. El renderer decide el índice según si el s
 
 No confundir con el patrón de mods donde `|val1|/|val2|` indexa entradas de `values[]`.
 Aquí cada stat es un único efecto: `|val1|` es su valor y `|val2|`, si hay `per_shard`, el extra por shard de la
-misma variante (`per_shard.value`).
+misma variante (`per_shard.value`). `|max|` es el tope del efecto por stacks: `value` por `max_stacks`.
 
 ### `value: [normal, tauforged]`
 

@@ -117,14 +117,14 @@
     "stats": [
       {
         "id": "topaz-radiation-ability-damage",
-        "label": "+|val1|% Ability Damage on enemies affected by Radiation",
+        "label": "Gain +|val1|% Ability Damage on enemies affected by Radiation Status",
         "value": [10, 15],
         "upgrade_type": "AVATAR_ADD_ABILITY_DAMAGE",
         "condition": "on_hitting_enemies_affected_by_radiation"
       },
       {
         "id": "topaz-health-on-blast-kill",
-        "label": "+|val1| Health per enemy killed with Blast",
+        "label": "Gain |val1| Health per enemy killed with Blast Damage. Max |max| Health.",
         "value": [1, 2],
         "upgrade_type": "AVATAR_FLAT_HEALTH_MAX",
         "condition": "on_blast_kill",
@@ -132,14 +132,14 @@
       },
       {
         "id": "topaz-shields-on-blast-kill",
-        "label": "+|val1| Shields on Blast kill",
+        "label": "Regenerate +|val1| Shields when you kill an enemy with Blast Damage.",
         "value": [5, 7.5],
         "upgrade_type": null,
         "condition": "on_blast_kill"
       },
       {
         "id": "topaz-secondary-crit-on-heat-kill",
-        "label": "+|val1|% Secondary Critical Chance on Heat-status kill",
+        "label": "Increase Secondary Critical Chance by |val1|% every time you kill an enemy affected by Heat Status. Max |max|%.",
         "value": [1, 1.5],
         "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_CHANCE",
         "condition": "on_heat_status_kill",
