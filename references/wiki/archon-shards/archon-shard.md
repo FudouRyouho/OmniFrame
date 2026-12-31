@@ -95,6 +95,8 @@ Los cinco son **valores planos aplicados después de todos los bonus**.
 | +25% (+37.5%) **Melee Critical Damage**; el bonus se **duplica** con Energy máxima superior a 500 | **No** se activa con exactamente 500 de Energy máxima: hacen falta 501 o más. Aditivo con buffs similares. |
 | Los pickups de Health dan +20% (+30%) **Energy**; los de Energy dan +20% (+30%) **Health** | Aditivo con buffs similares como Equilibrium. **No** interactúa con los buffs de Amber. |
 
+> ⚠️ Discrepancia → [`../../ingame-tests/archon-shards.md`](../../ingame-tests/archon-shards.md)
+
 ## Fuentes
 
 - https://wiki.warframe.com/w/Archon_Shard
