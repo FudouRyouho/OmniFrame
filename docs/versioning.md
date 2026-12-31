@@ -24,7 +24,10 @@ Una sola versión para todo el repo: `Project/` y `omniframe-items/` comparten n
 - Hay un solo milestone abierto a la vez.
 - Se centra en una sola cosa. Una lista de arreglos sueltos no es un milestone.
 - Una issue entra sólo si sirve a la frase. El resto queda sin milestone.
-- Lo que se descubre en el camino entra sólo si impide cerrarlo.
+- **Un milestone puede crecer.** Lo que no se previó y sirve a su frase entra cuando aparece; lo que no
+  sirve queda fuera.
+- Si no se puede comprobar algo en el juego, como un warframe que no se tiene, se trabaja con la wiki y
+  con lo que recuerde el usuario, y queda anotado como sin comprobar en su issue.
 
 ## Qué es v1.0.0
 
