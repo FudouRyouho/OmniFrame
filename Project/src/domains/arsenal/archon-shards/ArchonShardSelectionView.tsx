@@ -24,6 +24,12 @@ import { resolveStatLabel } from "./stat-label";
 
 const SOCKETS = [0, 1, 2, 3, 4];
 
+/** Effects a warframe cannot take for lack of the pool they add to. */
+const NEEDS_POOL: Partial<Record<string, { stat: "shield" | "energy"; hint: string }>> = {
+  AVATAR_FLAT_SHIELD_MAX: { stat: "shield", hint: "Este warframe no tiene escudos" },
+  AVATAR_FLAT_ENERGY_MAX: { stat: "energy", hint: "Este warframe no usa energía" },
+};
+
 interface Kind {
   uniqueName: string;
   isTauforged: boolean;
@@ -58,6 +64,13 @@ export default function ArchonShardSelectionView() {
   /** An effect the engine does not compute is marked and can still be equipped. */
   const unsupported = (shard: ShardIntent) =>
     mountSupport(warframe.uniqueName, { kind: "shard", slot: "warframe", shard }) === "none";
+  /** Why a shard does nothing here, if it does nothing. */
+  const missing = (shard: ShardIntent) => {
+    const upgradeType = catalog[shard.uniqueName]?.stats.find(({ id }) => id === shard.effectId)?.upgrade_type;
+    const pool = upgradeType ? NEEDS_POOL[upgradeType] : undefined;
+    if (pool && frame && isWarframe(frame) && frame.stats[pool.stat] === 0) return pool.hint;
+    return unsupported(shard) ? NOT_IMPLEMENTED : undefined;
+  };
 
   const select = (index: number) => {
     selectArchonShardSlot(index);
@@ -112,15 +125,15 @@ export default function ArchonShardSelectionView() {
           const shardEntry = shard && catalog[shard.uniqueName];
           const effect = shardEntry?.stats.find(({ id }) => id === shard.effectId);
           const label = effect && resolveStatLabel(effect.label, effect.value, shard.isTauforged);
-          const marked = shard && effect && unsupported(shard);
+          const hint = shard && effect ? missing(shard) : undefined;
           return (
             <button
               key={index}
               type="button"
               className="wf-socket"
               data-empty={!shard || undefined}
-              data-unsupported={marked || undefined}
-              aria-description={marked ? NOT_IMPLEMENTED : undefined}
+              data-unsupported={hint ? true : undefined}
+              aria-description={hint}
               aria-pressed={index === selected}
               aria-label={`Slot ${index + 1}: ${label ? `${label}. Clic derecho o Supr: quitar` : "vacío"}`}
               onClick={() => select(index)}
@@ -141,22 +154,22 @@ export default function ArchonShardSelectionView() {
       <section className="wf-effects" aria-label="Efectos">
         <h2>{kind.isTauforged && "Tauforged "}{entry.name}</h2>
         {entry.stats.map(({ id, label, value }) => {
-          const marked = unsupported({ uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id });
+          const hint = missing({ uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id });
           const isOn = current?.effectId === id && current.isTauforged === kind.isTauforged;
           const button = (
             <button
               key={id}
               type="button"
-              data-unsupported={marked || undefined}
-              aria-description={marked ? NOT_IMPLEMENTED : undefined}
+              data-unsupported={hint ? true : undefined}
+              aria-description={hint}
               aria-pressed={isOn}
               onClick={() => equip(id)}
             >
               {resolveStatLabel(label, value, kind.isTauforged)}
             </button>
           );
-          return marked
-            ? <CustomPopover key={id} popover={<HintText>{NOT_IMPLEMENTED}</HintText>} placement="right">{button}</CustomPopover>
+          return hint
+            ? <CustomPopover key={id} popover={<HintText>{hint}</HintText>} placement="right">{button}</CustomPopover>
             : button;
         })}
       </section>

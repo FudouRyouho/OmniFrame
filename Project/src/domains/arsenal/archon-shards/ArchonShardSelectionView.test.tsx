@@ -13,9 +13,14 @@ const catalog = vi.hoisted(() => ({
     stats: [{ id: 'strength', label: '+|val1|% Ability Strength', value: [10, 15] }, { id: 'duration', label: '+|val1|% Ability Duration', value: [10, 15] }],
   },
   amber: { name: 'Amber Archon Shard', image_name: 'AmberArchonShard.png', stats: [{ id: 'spawn', label: '+|val1|% Energy on Spawn', value: [30, 45] }] },
+  azure: {
+    name: 'Azure Archon Shard', image_name: 'AzureArchonShard.png',
+    stats: [{ id: 'shields', label: '+|val1| Shield Capacity', value: [150, 225], upgrade_type: 'AVATAR_FLAT_SHIELD_MAX' }],
+  },
 }));
 vi.mock('@shared/hooks/data/use-catalog', () => ({ useCatalog: () => catalog }));
-vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () => ({}) }));
+const equipped = vi.hoisted(() => ({ warframe: undefined as unknown }));
+vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () => equipped }));
 vi.mock('@providers/Ensemble/use-view-model', () => ({
   useViewModel: () => ({ entities: [{ channel: 'warframe', stats: [{ id: 'AVATAR_ADD_HEALTH_MAX', value: 300, unit: '' }] }] }),
 }));
@@ -34,7 +39,7 @@ beforeEach(() => {
   ensembleStore.setItem('warframe', 'volt');
   render(<><ArchonShardSelectionView /><ShardsFooter /></>);
 });
-afterEach(cleanup);
+afterEach(() => { cleanup(); equipped.warframe = undefined; });
 
 describe('Archon Shards', () => {
   it('equipa un efecto normal o Tauforged y se queda en la pantalla', async () => {
@@ -92,5 +97,15 @@ describe('Archon Shards', () => {
     expect(shards()).toEqual(['strength', 'duration']);
     await press('Remove all');
     expect(shards()).toEqual([]);
+  });
+
+  it('un warframe sin escudos se entera antes de equipar el shard de escudos', async () => {
+    equipped.warframe = { domain: 'warframe', kind: 'warframe', stats: { health: 455, shield: 0, armor: 240, energy: 100, sprint_speed: 1 }, abilities: [] };
+    cleanup();
+    render(<ArchonShardSelectionView />);
+    await press('Azure Archon Shard');
+    const shields = effect('+150 Shield Capacity');
+    expect(shields).toBeEnabled();
+    expect(shields).toHaveAttribute('aria-description', 'Este warframe no tiene escudos');
   });
 });

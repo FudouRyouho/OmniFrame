@@ -31,6 +31,8 @@ function withValence(
   return Object.fromEntries(Object.entries(all).sort(([a], [b]) => rank(a) - rank(b)));
 }
 
+const POOL_ATTRIBUTES = new Set(['AVATAR_ADD_SHIELD_MAX', 'AVATAR_ADD_ENERGY_MAX']);
+
 export class StaticHydrator {
   /**
    * Convierte los participantes del espacio —ya con su molde— en entidades listas para el motor.
@@ -237,6 +239,9 @@ export class StaticHydrator {
       for (const [slot, shard] of (intent.shards ?? []).entries()) {
         const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged, intent.shards);
         if (!resolved || isWeaponDamageToken(resolved.attr)) continue;
+        // A warframe without shields or without energy gets none from a shard.
+        const bearer = entities.find((entity) => entity.id === intent.entity_id);
+        if (POOL_ATTRIBUTES.has(resolved.attr) && !bearer?.attributes[resolved.attr]?.base) continue;
 
         const push = (suffix: string, condition: ConditionInput | undefined) => {
           const base = {
