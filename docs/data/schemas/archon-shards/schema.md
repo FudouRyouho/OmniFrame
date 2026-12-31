@@ -125,4 +125,4 @@ Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos 
 | `id` naming convention | Kebab-case descriptivo por ahora (`"crimson-ability-strength"`). Pendiente formalizar como vocab semántico. |
 | Violet Equilibrium (`condition: null`) | Los efectos condicionales de shards ya están mapeados a tokens canónicos (`docs/semantic/conditions.md`, D-18). Único hueco restante: Violet Equilibrium (conversión de recursos, naturaleza propia pendiente de diseño). |
 | Texto de `violet-primary-electricity-damage` | El `label` no menciona el extra por shard equipado. El juego tiene un texto para eso y falta su redacción exacta: no se inventa hasta tener la captura. |
-| Valores tauforged sin verificar | La mayoría usa estimación 1.5x. `topaz-health-on-blast-kill: [1, 2]` es el único confirmado. Resto pendiente verificación contra el juego. |
+| Valores sin medir en el juego | Los 27 efectos coinciden en normal y Tauforged con la tabla de la wiki (`references/wiki/archon-shards/archon-shard.wikitext`). No son 1,5x en todos los casos: la salud por muerte con Blast es 1 / 2. |
