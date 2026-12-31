@@ -60,6 +60,8 @@ export interface AbilityStatEntry {
   helminth_base?: number;
   helminth_cap?: number;
   inverse?: boolean;
+  /** The card's multiplier is 1 plus a bonus (`1.5x` = +50%), and only the bonus scales. */
+  bonus?: boolean;
   /** Share of `base_value` per damage type; adds up to 1. Without it, a multi-type stat emits nothing. */
   damage_split?: Partial<Record<DamageType, number>>;
   /** 0..1. Absent means the ability always procs. */
@@ -90,7 +92,15 @@ export interface AbilityStatsData {
   groups: AbilityGroup[];
 }
 
+/** Lo que una habilidad o pasiva hace y la app todavía no (`ability-deferred.json`, #249). Se puede usar igual. */
+export interface AbilitySupport {
+  status?: 'partial' | 'not_implemented';
+  missing?: string;
+  augments?: { name: string; missing: string }[];
+}
+
 export interface Ability {
+  support?: AbilitySupport;
   unique_name: string;
   name: string;
   description: string;

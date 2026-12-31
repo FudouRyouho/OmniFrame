@@ -19,7 +19,7 @@ Chance To Resist: 100% $STRENGTH
 Drain: <ENERGY> 25 $EFFICIENCY
 Drain / Second: <ENERGY> 3 $DRAIN
 Damage Multiplier: 5x $STRENGTH
-Multiplier Growth: 1x $DURATION //! negative 155% "Duration" pass 1x a 0,65x, needed check formula.
+Multiplier Growth: 1x //! negative 155% "Duration" pass 1x a 0,65x, needed check formula.
 #### PIERCING NAVIGATOR
 
 ## /Lotus/Powersuits/PowersuitAbilities/RangerStealAbility
@@ -29,7 +29,7 @@ Drain / Second: <ENERGY> 1 $DRAIN
 Range: 4m $RANGE
 Extra Loot: 100%
 Steal Time: 2,5s $DURATION
-Headshot Damage: 1,4x $STRENGTH
+Headshot Damage: 1,4x $STRENGTH <bonus/>
 #### INFILTRATE
 
 ## /Lotus/Powersuits/PowersuitAbilities/RangerBowAbility

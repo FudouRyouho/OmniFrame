@@ -129,6 +129,7 @@ Citar la fuente en un `//`.
 | `<status:N/>` | `status_chance` (0 a 1) | `<status:0.1/>` |
 | `<extra-hit:estado,melee=N/>` | `extra_hit`: el stat es una parte de cada golpe del arma y pega como un golpe nuevo. `estado` es `guaranteed` o `weapon` (la chance del arma); `melee` es opcional | `<extra-hit:guaranteed,melee=2/>` |
 | `<cap:N/>` o `<cap:N-M/>` | `cap`: el valor escalado no pasa de ahí; la pantalla no lo muestra | `Slow: 25% $STRENGTH <cap:100/>` |
+| `<bonus/>` | `bonus: true`: el multiplicador es 1 más un bono (`1,5x` = +50 %) y sólo escala el bono. Sin la marca escala el total (`5x` al 200 % es `10x`) | `Speed Multiplier: 1,5x $STRENGTH <bonus/>` |
 
 ---
 

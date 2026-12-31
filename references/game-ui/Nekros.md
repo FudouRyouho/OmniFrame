@@ -27,15 +27,15 @@ Energy / Enemy: <ENERGY> 10 $EFFICIENCY
 Radius: 25m $RANGE
 Extra Loot: 54%
 #### DESPOIL
-Health Drain: 10
+Health Drain: 10 $ENERGY_COST
 
 ## /Lotus/Powersuits/PowersuitAbilities/CloneTheDeadAbility
 // 4 - SHADOWS OF THE DEAD
 Drain: <ENERGY> 100 $EFFICIENCY
 Enemies Affected: 7
-Damage Multiplier: 2,5X $STRENGTH
-Health Multiplier: 2x $STRENGTH
-Shield Multiplier: 2x $STRENGTH
+Damage Multiplier: 2,5X $STRENGTH <bonus/>
+Health Multiplier: 2x $STRENGTH <bonus/>
+Shield Multiplier: 2x $STRENGTH <bonus/>
 Health Decay / Second: 3%  $DURATION
 #### SHIELD OF SHADOWS
 Radius: 50m $RANGE

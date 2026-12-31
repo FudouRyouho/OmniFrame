@@ -1191,7 +1191,9 @@
           },
           {
             "label": "Rumbler Heal: |val1|%",
-            "base_value": 100
+            "base_value": 100,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 100
           },
           {
             "label": "Angle: |val1|°",
@@ -1333,7 +1335,8 @@
         "stats": [
           {
             "label": "Health Multiplier: |val1|x",
-            "base_value": 3
+            "base_value": 3,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Damage Multiplier: |val1|x",
@@ -1775,17 +1778,20 @@
           {
             "label": "Damage Multiplier: |val1|X",
             "base_value": 2.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health Multiplier: |val1|x",
             "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Shield Multiplier: |val1|x",
             "base_value": 2,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health Decay / Second: |val1|%",
@@ -2258,7 +2264,8 @@
           },
           {
             "label": "Damage / Second: <DT_*> |val1|",
-            "base_value": 400
+            "base_value": 400,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Range: |val1|m",
@@ -2478,7 +2485,8 @@
           },
           {
             "label": "Energy Refund / Hit: |val1|",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "ENERGY_COST"
           }
         ]
       }
@@ -2692,7 +2700,9 @@
           },
           {
             "label": "Pulse Interval: |val1|s",
-            "base_value": 2.25
+            "base_value": 2.25,
+            "upgrade_by": "AVATAR_ABILITY_DURATION",
+            "cap": 2.25
           },
           {
             "label": "Range: |val1|m",
@@ -3018,7 +3028,8 @@
         "stats": [
           {
             "label": "Energy: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Boosted Radius: |val1|%",
@@ -3359,6 +3370,11 @@
             "base_value": [
               50,
               100
+            ],
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              50,
+              100
             ]
           }
         ]
@@ -3681,7 +3697,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Effect Duration: |val1|s",
@@ -3787,7 +3804,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.35,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       },
@@ -3850,11 +3868,12 @@
           {
             "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
-            "upgrade_by": "ENERGY_DRAIN"
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Energy / Second: <ENERGY> |val1|",
-            "base_value": 15
+            "base_value": 15,
+            "upgrade_by": "ENERGY_DRAIN"
           },
           {
             "label": "Damage Multiplier: |val1|x",
@@ -4447,7 +4466,8 @@
         "stats": [
           {
             "label": "Shield: <SHIELD> |val1|",
-            "base_value": 250
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -4518,7 +4538,8 @@
         "stats": [
           {
             "label": "Drain: <SHIELD> |val1|",
-            "base_value": 150
+            "base_value": 150,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Radius: |val1|m",
@@ -4696,11 +4717,13 @@
         "stats": [
           {
             "label": "Energy / Mark: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Energy / Revive: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Respawn Time: |val1|s",
@@ -4709,7 +4732,8 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.15,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Health / Second: |val1|",
@@ -5874,7 +5898,8 @@
         "stats": [
           {
             "label": "Damage Absorption: <SHIELD> |val1|%",
-            "base_value": 3
+            "base_value": 3,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -6640,8 +6665,7 @@
           },
           {
             "label": "Multiplier Growth: |val1|x",
-            "base_value": 1,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
+            "base_value": 1
           }
         ]
       }
@@ -6738,7 +6762,8 @@
           {
             "label": "Headshot Damage: |val1|x",
             "base_value": 1.4,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       }
@@ -7095,7 +7120,8 @@
         "stats": [
           {
             "label": "Damage: |val1|%",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -7844,7 +7870,8 @@
         "stats": [
           {
             "label": "Health Drain: |val1|",
-            "base_value": 10
+            "base_value": 10,
+            "upgrade_by": "ENERGY_COST"
           }
         ]
       }
@@ -7955,7 +7982,8 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Buff Duration: |val1|s",
@@ -8488,7 +8516,8 @@
             "upgrade_type": [
               "AVATAR_ADD_MOVEMENT_SPEED",
               "MELEE_ADD_ATTACK_SPEED"
-            ]
+            ],
+            "bonus": true
           },
           {
             "label": "Reload Speed: |val1|%",
@@ -9030,12 +9059,14 @@
           {
             "label": "Speed Multiplier: |val1|x",
             "base_value": 1.25,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 125,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "base_value": 1.25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           }
         ]
       }
@@ -10081,7 +10112,8 @@
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 16
+            "base_value": 16,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       },
@@ -10114,8 +10146,7 @@
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 0.5,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "base_value": 0.5
           }
         ]
       },
@@ -10156,7 +10187,8 @@
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 18
+            "base_value": 18,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       },
@@ -10231,7 +10263,8 @@
           {
             "label": "Damage Multiplier: |val1|x",
             "base_value": 1.25,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "bonus": true
           },
           {
             "label": "Speed Increase: |val1|%",
@@ -10288,7 +10321,8 @@
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Duration: |val1|s",
@@ -10297,7 +10331,8 @@
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       },
@@ -10335,7 +10370,8 @@
         "stats": [
           {
             "label": "Radius: |val1|m",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Duration: |val1|%",
@@ -10669,11 +10705,13 @@
           },
           {
             "label": "Health Orb Drop: |val1|%",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Energy Orb Drop: |val1|%",
-            "base_value": 20
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -10724,7 +10762,8 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 75
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
           }
         ]
       }
@@ -10739,19 +10778,23 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 100
+            "base_value": 100,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 30
+            "base_value": 30,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage: <DT_IMPACT> |val1|",
-            "base_value": 250
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 5
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Critical Chance: |val1|%",
@@ -10790,7 +10833,8 @@
           },
           {
             "label": "Punch Through: |val1|m",
-            "base_value": 10
+            "base_value": 10,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Weak Point Damage: |val1|%",
@@ -10903,7 +10947,7 @@
           },
           {
             "label": "Damage Multiplier: |val1|x",
-            "base_value": 125,
+            "base_value": 1.25,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
@@ -11601,7 +11645,8 @@
         "stats": [
           {
             "label": "Health: |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -11939,7 +11984,8 @@
           },
           {
             "label": "Heal Multiplier: |val1|x",
-            "base_value": 1
+            "base_value": 1,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Recast Count: |val1|",
@@ -12485,7 +12531,8 @@
           },
           {
             "label": "Max Health: |val1|x",
-            "base_value": 2
+            "base_value": 2,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Extra Damage: <DT_TOXIN> |val1|%",
@@ -12520,23 +12567,28 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Duration: |val1|s",
-            "base_value": 20
+            "base_value": 35,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Damage: <DT_RADIATION> |val1|",
-            "base_value": 700
+            "base_value": 1000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Empowered Duration: |val1|s",
-            "base_value": 5
+            "base_value": 5,
+            "upgrade_by": "AVATAR_ABILITY_DURATION"
           },
           {
             "label": "Radius: |val1|m",
-            "base_value": 5
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Max Pillars: |val1|",
@@ -12559,23 +12611,28 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 50
+            "base_value": 50,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 14
+            "base_value": 20,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage: <DT_IMPACT> |val1|",
-            "base_value": 2000
+            "base_value": 3500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Jamage / Second: <DT_RADIATION> |val1|",
-            "base_value": 125
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Jamage Vulnerability: |val1|%",
-            "base_value": 25
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           }
         ]
       }
@@ -12590,19 +12647,21 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 75
+            "base_value": 75,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Area Damage: <DT_RADIATION> |val1|",
-            "base_value": 200
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Max Stacks: |val1|",
-            "base_value": 5
+            "base_value": 10
           },
           {
             "label": "Initial Stacks: |val1|",
-            "base_value": 2
+            "base_value": 5
           },
           {
             "label": "Chance Per Status: |val1|%",
@@ -12621,27 +12680,33 @@
         "stats": [
           {
             "label": "Drain: <ENERGY> |val1|",
-            "base_value": 100
+            "base_value": 100,
+            "upgrade_by": "ENERGY_COST"
           },
           {
             "label": "Range: |val1|m",
-            "base_value": 40
+            "base_value": 40,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
             "label": "Damage / Second: <DT_RADIATION> |val1|",
-            "base_value": 2500
+            "base_value": 10000,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Explosion Base Damage: <DT_RADIATION> |val1|",
-            "base_value": 200
+            "base_value": 500,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Explosion Damage Per Status: <DT_RADIATION> |val1|",
-            "base_value": 100
+            "base_value": 250,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Explosion Radius: |val1|m",
-            "base_value": 5
+            "base_value": 8,
+            "upgrade_by": "AVATAR_ABILITY_RANGE"
           }
         ]
       }

@@ -9,11 +9,11 @@ Drain / Shot: <SHIELD> 100 - 200 $EFFICIENCY
 Damage: <DT_ELECTRICITY> 500 - 1.500 $STRENGTH
 Explosion Radius: 3 $RANGE
 #### BALEFIRE SURGE
-Shield: <SHIELD> 250
+Shield: <SHIELD> 250 $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/IronFrameStripAbility
 // 2 - PILLAGE
-Drain: <SHIELD> 150
+Drain: <SHIELD> 150 $ENERGY_COST
 Radius: 8m $RANGE
 Duration: 2s $DURATION
 Drain: 25% $STRENGTH

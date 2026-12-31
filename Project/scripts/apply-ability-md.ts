@@ -25,6 +25,7 @@ interface AbilityStatEntry {
   status_chance?: number
   extra_hit?: { status: string; melee?: number }
   cap?: number | number[]
+  bonus?: boolean
 }
 
 // `exclusive` se deriva del nivel de header (`###` = grupo exclusivo, `references/game-ui/
@@ -89,7 +90,7 @@ function parseStat(line: string): AbilityStatEntry | null {
 
   // `<split:slash=1/3,impact=2/3/>` and `<status:0.1/>`: per-line data the game UI does not show.
   // `<extra-hit:guaranteed,melee=2/>`: a share of every weapon hit, dealt as a new hit.
-  const annotations: Pick<AbilityStatEntry, 'damage_split' | 'status_chance' | 'extra_hit' | 'cap'> = {}
+  const annotations: Pick<AbilityStatEntry, 'damage_split' | 'status_chance' | 'extra_hit' | 'cap' | 'bonus'> = {}
   const toShare = (text = '') => { const [num, den] = text.split('/'); return Number(num) / Number(den ?? 1) }
   rest = rest.replace(/<(split|status|extra-hit|cap):([^>]*?)\/>/g, (_, key: string, value: string) => {
     if (key === 'split') {
@@ -111,6 +112,12 @@ function parseStat(line: string): AbilityStatEntry | null {
     }
     return ''
   }).trim()
+
+  // `<bonus/>`: the card writes `1,5x` meaning +50%, so only what is above 1 scales.
+  if (rest.includes('<bonus/>')) {
+    annotations.bonus = true
+    rest = rest.replace('<bonus/>', '').trim()
+  }
 
   // N tokens por línea — ver el comentario extenso en `parse-ability-md.ts` (misma lógica,
   // duplicada inline en ambos scripts por diseño: no dependen de `src/`).

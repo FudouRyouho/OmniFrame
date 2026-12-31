@@ -4,7 +4,7 @@ Rol: "Entry point operativo del dominio data/ — estado de overrides, pipeline 
 Impacto_ID: "D-Data-Status"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-22"
-Fecha_de_actualizacion: "2026-12-25"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Data Domain — Estado Operativo
@@ -147,14 +147,11 @@ grep -rl "UPDATE NEEDED" references/game-ui/
 
 ## Passives
 
-**Schema:** ❌ Sin definir (posiblemente similar a ability-stats — groups + upgrade_by/type)
-**Override:** ❌ Sin override operativo; existe `passives-stats.override.json` (scaffold stale, schema pre-D-12, tokens raw sin normalizar). Purgar antes de crear override real.
+**Schema:** la forma de habilidades (`groups[].stats[]`: `label`, `base_value`, `upgrade_by`), hasta que las pasivas muestren la necesidad de divergir.
+**Override:** ✅ `passives-stats.override.json`: un renglón por hueco `|X|` del texto de `passives.json`, en el orden en que aparecen. Lo lee la app (`DataRegistry` → `passive_stats`); el motor no.
+**Fuente:** la línea `##P` de cada carta de `references/game-ui/`; sin carta o con erratas, la wiki. Se editan a mano en el JSON: no hay generador.
 
-**Casos de referencia para schema:**
-- Ash (pasiva "mod global"): `upgrade_type` → daño de sigilo → mismo patrón que mod
-- Hydroid (pasiva "cambia reglas"): lógica de ley, NO es un modificador de atributo
-
-**Deuda:** `data:debt:schema data:debt` Definir schema y crear primer override con 2-3 casos (uno "mod global" como Ash, uno "ley" como Hydroid). Sin blocker de vocabulario — los tokens necesarios ya existen. `[empirical]`
+**Deuda:** `data:debt` Los números se muestran, pero ningún efecto de pasiva entra al cálculo (p. ej. Ash, daño de Slash; Hydroid, cambia reglas). `[empirical]`
 
 ---
 
@@ -245,4 +242,4 @@ engine consume como llave de los desvíos de ley del receptor.
 1. Completar `.md` restantes (~10 warframes) + revisar los 5 con `//! UPDATE NEEDED`
 2. Incarnon — ampliar token coverage (P1 de `gaps.md §2`: ~9 tokens simples, +60 efectos adicionales)
 3. Arcanos — schema a definir, posponer hasta tener ability stats más completos
-4. Passives — schema pendiente de definir
+4. Passives — efectos sin consumidor en el engine

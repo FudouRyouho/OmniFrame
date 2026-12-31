@@ -31,9 +31,10 @@ describe('scaleAbilityStat', () => {
     expect(scaleAbilityStat({ label: 'Slow: |val1|%', base_value: 25, upgrade_by: 'AVATAR_ABILITY_STRENGTH', cap: 100 }, axes({ strength: 5 }))).toEqual([100]);
   });
 
-  it('un multiplicador escala sólo su bono, y sólo si el dato dice que es un bono', () => {
-    const speed = { label: 'Speed Multiplier: |val1|x', base_value: 1.75, upgrade_by: 'AVATAR_ABILITY_STRENGTH' } as const;
-    expect(scaleAbilityStat({ ...speed, upgrade_type: 'AVATAR_ADD_MOVEMENT_SPEED' }, axes({ strength: 2 }))).toEqual([2.5]);
-    expect(scaleAbilityStat(speed, axes({ strength: 2 }))).toEqual([1.75]);
+  it('un multiplicador escala el total, o sólo el bono si el dato lo marca', () => {
+    const speed = { label: 'Speed Multiplier: |val1|x', base_value: 1.5, upgrade_by: 'AVATAR_ABILITY_STRENGTH' } as const;
+    expect(scaleAbilityStat(speed, axes({ strength: 2 }))).toEqual([3]);
+    expect(scaleAbilityStat({ ...speed, bonus: true }, axes({ strength: 2 }))).toEqual([2]);
+    expect(scaleAbilityStat({ label: speed.label, base_value: 1.5 }, axes({ strength: 2 }))).toEqual([1.5]);
   });
 });

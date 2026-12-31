@@ -26,4 +26,14 @@ describe('abilityEntries', () => {
     expect(abilityEntries(frame([]))[0]).toMatchObject({ name: 'Passive', text: '' });
     expect(abilityEntries(frame([], 'Regains health.'))[0].text).toBe('Regains health.');
   });
+
+  it('llena los huecos de la pasiva en orden, con el resolutor de la build', () => {
+    const warframe = {
+      ...frame([], '<DT_SLASH> lasts |DURATION|s and gains |SPEED|%.'),
+      passive_stats: [{ label: 'DURATION: |val1|', base_value: 45 }, { label: 'SPEED: |val1|', base_value: 15 }],
+    } as unknown as Warframe;
+    expect(abilityEntries(warframe)[0].text).toBe('<DT_SLASH> lasts 45s and gains 15%.');
+    expect(abilityEntries(warframe, ({ base_value }) => [(base_value as number) * 1.3])[0].text)
+      .toBe('<DT_SLASH> lasts 58.5s and gains 19.5%.');
+  });
 });

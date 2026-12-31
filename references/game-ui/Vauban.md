@@ -24,8 +24,8 @@ Grab Range: 20m $RANGE
 Damage: 300 $STRENGTH
 ### VECTOR-OVERDRIVE PAD
 Boost Speed: 25m/s $STRENGTH
-Speed Multiplier: 1,25x $STRENGTH
-Damage Multiplier: 1.25x $STRENGTH
+Speed Multiplier: 1,25x $STRENGTH <bonus/>
+Damage Multiplier: 1,25x $STRENGTH <bonus/>
 
 ## /Lotus/Powersuits/PowersuitAbilities/TrapperStrikeAbility
 // 3 - PHOTON STRIKE

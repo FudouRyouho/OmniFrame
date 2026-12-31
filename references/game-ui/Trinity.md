@@ -21,7 +21,7 @@ Max Targets: 3
 // 2 - ENERGY VAMPIRE
 Drain: <ENERGY> 50 $EFFICIENCY
 Energy / Pulse: <ENERGY> 25 $STRENGTH
-Pulse Interval: 2,25s
+Pulse Interval: 2,25s $DURATION <cap:2.25/>
 Range: 100m $RANGE
 Radius: 25m $RANGE
 Duration: 9s $DURATION

@@ -21,10 +21,10 @@ const AbilityBar = ({ warframe, resolve, active, onToggle }: AbilityBarProps) =>
   const built = resolve && abilityEntries(warframe, resolve);
   return (
     <ul className="wf-abilities" aria-label="Abilities">
-      {abilityEntries(warframe).map(({ name, text, icon, groups }, index) => (
+      {abilityEntries(warframe).map(({ name, text, icon, notes, groups }, index) => (
         <li key={name}>
           <CustomPopover popover={(
-            <InfoTip title={name} lines={[text || NOT_IMPLEMENTED]}>
+            <InfoTip title={name} lines={[text || NOT_IMPLEMENTED, ...notes]}>
               {groups.length > 0 && <div className="wf-stats"><BaseStatTable groups={groups} compared={built?.[index].groups} /></div>}
             </InfoTip>
           )} placement="left" maxWidth="none">

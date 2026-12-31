@@ -71,6 +71,10 @@
           "type": "number",
           "description": "Cap alternativo para la versión Helminth."
         },
+        "bonus": {
+          "type": "boolean",
+          "description": "El multiplicador de la carta es 1 más un bono (1.5x = +50%) y sólo escala el bono."
+        },
         "inverse": {
           "type": "boolean",
           "description": "true si el valor disminuye cuando el stat sube (ej: efficiency reduce drain)."

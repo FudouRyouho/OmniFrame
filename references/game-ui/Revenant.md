@@ -10,7 +10,7 @@ Duration: 30s $DURATION
 Damage / Second: <DT_IMPACT> <DT_PUNCTURE> <DT_SLASH> 1.000 $STRENGTH
 Effect Radius: 2m $RANGE
 #### THRALL PACT
-Damage: 25%
+Damage: 25% $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/RevenantSentientAbility
 // 2 - MESMER SKIN

@@ -9,8 +9,8 @@
 Drain: <ENERGY> 25 $EFFICIENCY
 Range: 14m $RANGE
 Damage: <DT_IMPACT> <DT_SLASH> 500 $STRENGTH
-Health Orb Drop: 50%
-Energy Orb Drop: 20%
+Health Orb Drop: 50% $STRENGTH
+Energy Orb Drop: 20% $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/GeodeShellAbility
 // 2 - PRESERVING SHELL
@@ -22,14 +22,15 @@ Damage Reduction / Assist: 1% $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/GeodeCrystalAbility
 // 3 - PRISMATIC GEM
-Drain: <ENERGY> 75
+Drain: <ENERGY> 75 $ENERGY_COST
 #### PRISMATIC COMPANION
 
 ## /Lotus/Powersuits/PowersuitAbilities/GeodeGrowthsAbility
 // 4 - CRYSTALLIZE
-Drain: <ENERGY> 100
-Range: 30m
-Damage: <DT_IMPACT> 250
-Duration: 5s
+// Rango máximo según Module:Maximization/data de la wiki (2026-12-14); pendiente de captura.
+Drain: <ENERGY> 100 $ENERGY_COST
+Range: 30m $RANGE
+Damage: <DT_IMPACT> 500 $STRENGTH
+Duration: 8s $DURATION
 Critical Chance: 300%
 #### RECRYSTALIZE

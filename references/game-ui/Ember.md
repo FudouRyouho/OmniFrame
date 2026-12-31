@@ -31,7 +31,7 @@ Damage: <DT_HEAT> 200 $STRENGTH
 Radius: 25m $RANGE
 Immolation Meter On Cast: -50%
 Immolation Meter: -2% / s
-Armor Reduction: 50 - 100%
+Armor Reduction: 50 - 100% $STRENGTH <cap:50-100/>
 #### HEALING FLAME
 Health: 25 - 50 $STRENGTH
 Overguard Cap: 10.000 $STRENGTH
