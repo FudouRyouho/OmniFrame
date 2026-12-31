@@ -34,7 +34,7 @@ Drain: <ENERGY> 75 $EFFICIENCY
 Stone Duration: 20s $DURATION
 Damage Vulnerability: 50%
 Range: 14m $RANGE
-Rumbler Heal: 100%
+Rumbler Heal: 100% $STRENGTH <cap:100/>
 Angle: 120°
 #### ORE GAZE
 Drop Chance: 25% $STRENGTH
@@ -51,7 +51,7 @@ Explosion Radius: 6m $RANGE
 Stone Radius: 6m $RANGE
 Speed Multiplier: 1x $RANGE
 #### TITANIC RUMBLER
-Health Multiplier: 3x
+Health Multiplier: 3x $STRENGTH
 Damage Multiplier: 4x
 Slam Damage: <DT_IMPACT> 500 $STRENGTH
 Slam Range: 15m $RANGE

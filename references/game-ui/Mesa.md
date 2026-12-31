@@ -31,8 +31,8 @@ Status Chance: <DT_IMPACT> 50% $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/GunFuAbility
 // 4 - PEACEMARKER //! EXALTED
-Drain: <ENERGY> 25 $DRAIN $EFFICIENCY
-Energy / Second: <ENERGY> 15
+Drain: <ENERGY> 25 $EFFICIENCY
+Energy / Second: <ENERGY> 15 $ENERGY_DRAIN
 Damage Multiplier: 1,5x $STRENGTH
 Field Of View: 15° $RANGE
 #### MESA'S WALTZ

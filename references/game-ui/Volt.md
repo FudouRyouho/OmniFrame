@@ -41,4 +41,4 @@ Duration: 4s
 Damage / Second: <DT_ELECTRICITY> 1.200 $STRENGTH
 Effect Duration: 6s $DURATION
 #### CAPACITANCE
-Damage Absorption: <SHIELD> 3%
+Damage Absorption: <SHIELD> 3% $STRENGTH

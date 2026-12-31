@@ -23,7 +23,7 @@ Cooldown Cap: 150s
 // 3 - 
 Drain: <ENERGY> 75 $EFFICIENCY
 Block Chance: 50%
-Heal Multiplier: 1x
+Heal Multiplier: 1x $STRENGTH
 Recast Count: 5
 Internal Cooldown: <TIMER> 3s
 Number Of Charms: 1x <KOUMEI_DICE_1>

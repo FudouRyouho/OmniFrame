@@ -19,22 +19,22 @@ Damage Multiplier: 300%
 ## /Lotus/Powersuits/PowersuitAbilities/YinYangTargetAbility
 // 2 - REST & RAGE
 Drain: <ENERGY> 25 $EFFICIENCY
-Range: 50m
+Range: 50m $RANGE
 Duration: 22s $DURATION
-Radius: 5m
+Radius: 5m $RANGE
 ### Day
 Damage Vulnerability: 50% $STRENGTH
 Speed Increase: 20% $STRENGTH
 ### Night
 Wakeup Health Threshold: 50%
 #### CALM & FRENZY
-Radius: 5m
+Radius: 5m $RANGE
 Duration: 100%
 
 ## /Lotus/Powersuits/PowersuitAbilities/YinYangAuraAbility
 // 3 - PACIFY & PROVOKE
 Drain: <ENERGY> 10 $EFFICIENCY
-Radius: 16m
+Radius: 16m $RANGE
 ### Day
 Energy / Ability: <ENERGY> 3 $EFFICIENCY
 Strength: 20% $STRENGTH
@@ -49,7 +49,7 @@ Strength: 15% $STRENGTH
 // 4 - MEND & MAIM
 Drain: <ENERGY> 50 $EFFICIENCY
 Drain / Second: <ENERGY> 3,5 $DURATION
-Radius: 18m
+Radius: 18m $RANGE
 ### Day
 Damage: <DT_SLASH> 150 $STRENGTH
 Damage Multiplier: 0,75x

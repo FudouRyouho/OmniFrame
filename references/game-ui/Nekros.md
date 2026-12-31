@@ -27,7 +27,7 @@ Energy / Enemy: <ENERGY> 10 $EFFICIENCY
 Radius: 25m $RANGE
 Extra Loot: 54%
 #### DESPOIL
-Health Drain: 10
+Health Drain: 10 $ENERGY_COST
 
 ## /Lotus/Powersuits/PowersuitAbilities/CloneTheDeadAbility
 // 4 - SHADOWS OF THE DEAD

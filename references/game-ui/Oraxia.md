@@ -41,7 +41,7 @@ Drain: <ENERGY> 25 $EFFICIENCY
 Drain / Second: <ENERGY> 5 $DRAIN
 Range: 75m $RANGE
 //! Max Health: 2x shows 2,99x at 199% Strength, so only the part above 1 scales (1 + 1 x 1,99). No $ until the format can express it.
-Max Health: 2x
+Max Health: 2x $STRENGTH
 Extra Damage: <DT_TOXIN> 40% $STRENGTH
 Wall Latch Extra Damage: <DT_TOXIN> 80% $STRENGTH
 Explosion Damage: <DT_TOXIN> 500 $STRENGTH

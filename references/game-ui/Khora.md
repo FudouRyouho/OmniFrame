@@ -22,8 +22,8 @@ Propagation Delay: 0,5s $DURATION
 ## /Lotus/Powersuits/PowersuitAbilities/KhoraKavatAbility
 // 3 - VENARI
 
-Energy / Mark: <ENERGY> 25
-Energy / Revive: <ENERGY> 50
+Energy / Mark: <ENERGY> 25 $ENERGY_COST
+Energy / Revive: <ENERGY> 50 $ENERGY_COST
 Respawn Time: 45s
 Speed Multiplier: 1,15x $STRENGTH <bonus/>
 Health / Second: 50 $STRENGTH

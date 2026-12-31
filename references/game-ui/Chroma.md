@@ -7,7 +7,7 @@ Wings sprout for an additional jump and bullet jump.
 // 1 - SPECTRAL SCREAM
 Drain: <ENERGY> 10 $ENERGY_COST
 Drain / Second: <ENERGY> 3 $ENERGY_DRAIN
-Damage / Second: <DT_*> 400
+Damage / Second: <DT_*> 400 $STRENGTH
 Range: 10m $AVATAR_ABILITY_RANGE
 Status Chance: 100%
 Spread Range: 10m
@@ -70,4 +70,4 @@ Speed Increase: 20%
 Armor Reduction: 50%
 #### GUIDED EFFIGY
 Damage / Second: <DT_*> 4.000 $AVATAR_ABILITY_STRENGTH
-Energy Refund / Hit: 5
+Energy Refund / Hit: 5 $ENERGY_COST

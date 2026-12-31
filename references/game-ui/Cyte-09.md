@@ -8,7 +8,7 @@ Drain: <ENERGY> 25 $EFFICIENCY
 Range: 60m $RANGE
 Duration: 35s $DURATION
 Scan Duration: 5s $DURATION //! NO CONFIRM
-Punch Through: 10m
+Punch Through: 10m $RANGE
 Weak Point Damage: 75% $STRENGTH //! Weak point damage ¿Only for weapons or global "upgrade" (companions and abilitys for example)? need check
 Max Antennas: 3
 Angle: 75°

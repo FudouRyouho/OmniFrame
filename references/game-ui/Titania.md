@@ -11,7 +11,7 @@ Range: 50m $RANGE
 Radius: 5m $RANGE
 Duration: 16s $DURATION
 #### SPELLBOUND HARVEST
-Energy: <ENERGY> 50
+Energy: <ENERGY> 50 $STRENGTH
 Boosted Radius: 40%
 
 ## /Lotus/Powersuits/PowersuitAbilities/FairySoulAbility

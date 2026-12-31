@@ -31,7 +31,7 @@ Damage / Enemy: <DT_CORROSIVE> 10% $STRENGTH
 Damage / <DT_CORROSIVE> Status Effect: 10% $STRENGTH
 Max <DT_CORROSIVE> Corrosive Damage: 200% $STRENGTH
 #### ROUSING PLUNDER
-Health: 50
+Health: 50 $STRENGTH
 
 ## /Lotus/Powersuits/PowersuitAbilities/KrakenAbility
 // 4 - TENTACLE SWARM
