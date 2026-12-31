@@ -1,6 +1,6 @@
 /**
  * The Violet shard's primary electricity (#258): its own value, plus one bonus for each Crimson, Azure or
- * Violet shard equipped, itself included, by the tier of the counted shard.
+ * Violet shard equipped, itself included, whose size follows the tier of the Violet shard giving it.
  */
 import { describe, expect, it } from 'vitest';
 import { loadEngineData } from '@core/engine/bootstrap/engine-data';
@@ -41,9 +41,20 @@ describe('Violet shard primary electricity', () => {
     expect(electricity('primary', [normal(VIOLET)])).toBeCloseTo(40);
   });
 
-  it('adds 15 for each Tauforged counted shard and 10 for each normal one', () => {
-    // 45 + 15 + 15 + 15 + 10 + 10
-    expect(electricity('primary', [tau(VIOLET), tau(CRIMSON), tau(AZURE), normal(CRIMSON), normal(AZURE)])).toBeCloseTo(110);
+  it('sizes the bonus by the tier of the Violet shard, not of the counted one', () => {
+    // 45 + 5 x 15, and 30 + 5 x 10.
+    expect(electricity('primary', [tau(VIOLET), tau(CRIMSON), tau(AZURE), normal(CRIMSON), normal(AZURE)])).toBeCloseTo(120);
+    expect(electricity('primary', [normal(VIOLET), tau(CRIMSON), tau(AZURE), tau(CRIMSON), tau(AZURE)])).toBeCloseTo(80);
+  });
+
+  // Measured in game: Baza Prime without mods, 38.4 -> 57.6 -> 76.8 electricity over 16 base damage.
+  it.each([false, true])('gives 360% with three normal, one Tauforged and an Azure shard (Tauforged: %s)', (azureTier) => {
+    const shards = [normal(VIOLET), normal(VIOLET), normal(VIOLET), tau(VIOLET), { ...AZURE, isTauforged: azureTier }];
+    expect(electricity('primary', shards)).toBeCloseTo(360);
+  });
+
+  it('gives 480% with three normal and two Tauforged Violet shards', () => {
+    expect(electricity('primary', [normal(VIOLET), normal(VIOLET), normal(VIOLET), tau(VIOLET), tau(VIOLET)])).toBeCloseTo(480);
   });
 
   it('does not count other colors and does not reach the secondary', () => {

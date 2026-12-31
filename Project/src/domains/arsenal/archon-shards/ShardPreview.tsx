@@ -34,7 +34,7 @@ const ShardPreview = () => {
             key={index}
             placement="top"
             disabled={!effect}
-            popover={effect && <HintText>{resolveStatLabel(effect.label, effect.value, shard.isTauforged)}</HintText>}
+            popover={effect && <HintText>{resolveStatLabel(effect, shard.isTauforged)}</HintText>}
           >
             <button
               type="button"

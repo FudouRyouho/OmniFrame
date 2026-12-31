@@ -160,7 +160,7 @@
       },
       {
         "id": "violet-primary-electricity-damage",
-        "label": "+|val1|% Primary Electricity Damage",
+        "label": "Gain +|val1|% Primary Electricity Damage. Gain an additional +|val2|% per Crimson, Azure, or Violet Archon Shard equipped. Electricity will combine with Mods.",
         "value": [30, 45],
         "upgrade_type": "WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE",
         "per_shard": { "value": [10, 15], "shards": ["/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalAmar", "/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalBoreal", "/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalViolet"] }

@@ -49,7 +49,7 @@ export class ShardRepository {
     const rawValue = Array.isArray(stat.value) ? stat.value[isTau ? 1 : 0] : stat.value;
     const perShard: number = equipped
       .filter((other) => stat.per_shard?.shards.includes(other.uniqueName))
-      .reduce((sum, other) => sum + stat.per_shard.value[other.isTauforged ? 1 : 0], 0);
+      .length * (stat.per_shard?.value[isTau ? 1 : 0] ?? 0);
     const value = decodeUpgradeValue(entry, rawValue + perShard);
 
     return {

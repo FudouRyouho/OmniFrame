@@ -49,7 +49,8 @@ interface ArchonShardStat {
 Resuelve a `value[is_tau ? 1 : 0]`. El renderer decide el índice según si el shard es tauforged.
 
 No confundir con el patrón de mods donde `|val1|/|val2|` indexa entradas de `values[]`.
-Aquí cada stat es un único efecto — `|val1|` siempre es la única variable del label.
+Aquí cada stat es un único efecto: `|val1|` es su valor y `|val2|`, si hay `per_shard`, el extra por shard de la
+misma variante (`per_shard.value`).
 
 ### `value: [normal, tauforged]`
 
@@ -107,11 +108,11 @@ Casos, según la wiki: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 7
 ### `per_shard`
 
 `value` crece una vez por cada shard equipado cuyo tipo esté en `shards`, **incluido el que lo porta**.
-Cuánto aporta cada uno lo fija el tier del shard **contado** (`[normal, tauforged]`), no el del que porta el
-efecto.
+Cuánto aporta cada uno lo fija el tier del shard **que da el efecto** (`[normal, tauforged]`), no el del
+contado.
 
-Único caso: `violet-primary-electricity-damage`, que cuenta Crimson, Azure y Violet (+10 / +15). La wiki
-confirma a quiénes cuenta; que el tier sea el del contado es un supuesto del usuario, sin comprobar en el juego.
+Único caso: `violet-primary-electricity-damage`, que cuenta Crimson, Azure y Violet (+10 / +15). Medido en
+el juego: con 3 normales, 1 Tauforged y un Azure de cualquier variante, el total es 360 %.
 
 Su electricidad se combina después de los mods, junto a los elementos innatos del arma y en orden HCET.
 
@@ -128,5 +129,4 @@ Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos 
 |---|---|
 | `id` naming convention | Kebab-case descriptivo por ahora (`"crimson-ability-strength"`). Pendiente formalizar como vocab semántico. |
 | Violet Equilibrium (`condition: null`) | Los efectos condicionales de shards ya están mapeados a tokens canónicos (`docs/semantic/conditions.md`, D-18). Único hueco restante: Violet Equilibrium (conversión de recursos, naturaleza propia pendiente de diseño). |
-| Texto de `violet-primary-electricity-damage` | El `label` no menciona el extra por shard equipado. El juego tiene un texto para eso y falta su redacción exacta: no se inventa hasta tener la captura. |
 | Valores sin medir en el juego | Los 27 efectos coinciden en normal y Tauforged con la tabla de la wiki (`references/wiki/archon-shards/archon-shard.wikitext`). No son 1,5x en todos los casos: la salud por muerte con Blast es 1 / 2. |

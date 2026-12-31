@@ -16,7 +16,7 @@ export interface ArchonShardStat {
   /** `value` es por stack y suma hasta esta cantidad. */
   /** One cap for both tiers, or `[normal, tauforged]`. */
   max_stacks?: number | [number, number];
-  /** `value` grows once per equipped shard of these types, itself included; each one by its own tier. */
+  /** `value` grows once per equipped shard of these types, itself included; by the tier of the shard giving the effect. */
   per_shard?: { value: [number, number]; shards: string[] };
 }
 

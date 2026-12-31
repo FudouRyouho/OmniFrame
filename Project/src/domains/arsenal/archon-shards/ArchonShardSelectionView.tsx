@@ -124,7 +124,7 @@ export default function ArchonShardSelectionView() {
           const shard = shards[index];
           const shardEntry = shard && catalog[shard.uniqueName];
           const effect = shardEntry?.stats.find(({ id }) => id === shard.effectId);
-          const label = effect && resolveStatLabel(effect.label, effect.value, shard.isTauforged);
+          const label = effect && resolveStatLabel(effect, shard.isTauforged);
           const hint = shard && effect ? missing(shard) : undefined;
           return (
             <button
@@ -153,7 +153,8 @@ export default function ArchonShardSelectionView() {
 
       <section className="wf-effects" aria-label="Efectos">
         <h2>{kind.isTauforged && "Tauforged "}{entry.name}</h2>
-        {entry.stats.map(({ id, label, value }) => {
+        {entry.stats.map((stat) => {
+          const { id } = stat;
           const hint = missing({ uniqueName: kind.uniqueName, isTauforged: kind.isTauforged, effectId: id });
           const isOn = current?.effectId === id && current.isTauforged === kind.isTauforged;
           const button = (
@@ -165,7 +166,7 @@ export default function ArchonShardSelectionView() {
               aria-pressed={isOn}
               onClick={() => equip(id)}
             >
-              {resolveStatLabel(label, value, kind.isTauforged)}
+              {resolveStatLabel(stat, kind.isTauforged)}
             </button>
           );
           return hint
