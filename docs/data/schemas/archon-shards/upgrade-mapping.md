@@ -4,7 +4,7 @@ Rol: "Mapeo de upgrade_type por stat de Archon Shard — catálogo de tokens D-6
 Impacto_ID: "data-archon-mapping"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-25"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Archon Shards — Mapeo upgrade_type
@@ -67,7 +67,6 @@ Efectos que no encajan en el modelo de atributos continuo:
 | Stat | Razón | Nota |
 |---|---|---|
 | `amber-energy-filled-on-spawn` | Inicialización de energía al spawn — no es atributo continuo | Out of scope |
-| `violet-primary-electricity-damage` | Necesita `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` (no en UPGRADES[]) | Deuda existente — añadir junto con gap §2 Incarnon |
 | `violet-pickup-health-energy-conversion` | Conversión pickup — mecánica de orbs, sin token ni semántica definida | Out of scope |
 
 ---
@@ -76,8 +75,6 @@ Efectos que no encajan en el modelo de atributos continuo:
 
 | Deuda | Descripción |
 |---|---|
-| Violet stacking bonus | `violet-primary-electricity-damage` tiene bonus adicional de `+10%`/`+15%` por cada shard Crimson/Azure/Violet equipado. Necesita escalado por conteo en `Modifier` — no hay `context_variable` genérico (el único escalado-por-contexto es `CONDITION_OVERLOAD`/`co_factors`, específico de CO). Mecanismo propio pendiente. |
-| `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | Token sub-familia de daño elemental — no en UPGRADES[]. Añadir cuando se trabaje gap §2 de Incarnon o se necesite para shards. |
 | Valores tauforged sin verificar | La mayoría usa estimación 1.5x. `topaz-health-on-blast-kill: [1, 2]` único confirmado. |
 
 ---

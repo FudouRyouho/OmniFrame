@@ -15,6 +15,8 @@ export interface ArchonShardStat {
   doubled_when?: ConditionInput;
   /** `value` es por stack y suma hasta esta cantidad. */
   max_stacks?: number;
+  /** `value` grows once per equipped shard of these types, itself included; each one by its own tier. */
+  per_shard?: { value: [number, number]; shards: string[] };
 }
 
 export interface ArchonShardEntry {

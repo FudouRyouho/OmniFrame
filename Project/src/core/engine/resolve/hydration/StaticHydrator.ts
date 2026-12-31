@@ -14,15 +14,12 @@ import { resolveChannelEntities, resolveFamilyEntities, familyRoute } from "./ch
 import type { MoldedIntent } from "./space";
 import { isUpgrade } from "@shared/types/modifier";
 
-import { DamageCombiner, PHYSICAL_TYPES, type ElementalMod } from "./DamageCombiner";
+import { DamageCombiner, PHYSICAL_TYPES, type ElementalMod, INNATE_ORDER } from "./DamageCombiner";
 import { isWeaponDamageToken, isCombinedDamageToken, damageTypeFromToken, GLOBAL_DAMAGE_POOLS, POOL_BEARER_DOMAINS } from "../../contracts/damage-logic";
 import { lawParamOf } from "../../contracts/law-params";
 import { originId } from "../../contracts/origin";
 import { isStatusDamageToken } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
-
-/** Two primary innate elements pair in this order (`damage-types.wikitext`, "HCET"). */
-const INNATE_ORDER = ['HEAT', 'COLD', 'ELECTRICITY', 'TOXIN'].map((type) => `WEAPON_ADD_${type}_DAMAGE`);
 
 function withValence(
   innate: Record<string, number>, { element, percent }: NonNullable<MoldedIntent['valence']>,
@@ -56,6 +53,14 @@ export class StaticHydrator {
   } {
     const entities: SimulationEntity[] = [];
     const modifiers: Modifier[] = [];
+
+    // An element a shard puts on a weapon has to be there before the elements combine, not after.
+    const shardElements = intents.flatMap((intent) => (intent.shards ?? []).flatMap((shard, slot) => {
+      const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged, intent.shards);
+      if (!resolved || !isWeaponDamageToken(resolved.attr)) return [];
+      const origin = originId({ bearer: intent.entity_id, kind: 'shard', slot });
+      return [{ channel: resolved.target_channel, type: resolved.attr, percentage: resolved.value, origin, index: slot }];
+    }));
 
     // 2. Hydrate Entities and Modifiers
     intents.forEach(intent => {
@@ -112,7 +117,8 @@ export class StaticHydrator {
 
       // The valence bonus is one more innate damage: base for mods and ticks, combined last.
       const innate = intent.valence ? withValence(innate_damage, intent.valence) : innate_damage;
-      const combined_damage = DamageCombiner.combine(innate, combination_mods);
+      const innateLike = shardElements.filter((element) => element.channel === intent.channel);
+      const combined_damage = DamageCombiner.combine(innate, combination_mods, innateLike);
 
       // 3.b Enriquecimiento C1→C2 para el DoT (contracts §dot_scaling): el combiner descarta el base
       // innato y el % de mods de elemento. El DoT escala con el **base innato** (NO el compuesto — el
@@ -122,7 +128,7 @@ export class StaticHydrator {
       // combination_mods; el seam lo consume como output de C1 (simulation-architecture §2.0.1).
       const innateBaseTotal = Object.values(innate).reduce((a, b) => a + b, 0);
       const ownElementBonusPct: Partial<Record<DamageType, number>> = {};
-      for (const mod of combination_mods) {
+      for (const mod of [...combination_mods, ...innateLike]) {
         if (PHYSICAL_TYPES.includes(mod.type)) continue;
         const dtype = damageTypeFromToken(mod.type);
         if (dtype) ownElementBonusPct[dtype] = (ownElementBonusPct[dtype] ?? 0) + mod.percentage;
@@ -229,8 +235,8 @@ export class StaticHydrator {
     // existiera una sola vez y solo para shards.
     for (const intent of intents) {
       for (const [slot, shard] of (intent.shards ?? []).entries()) {
-        const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged);
-        if (!resolved) continue;
+        const resolved = ShardRepository.resolve(shard.uniqueName, shard.effectId, shard.isTauforged, intent.shards);
+        if (!resolved || isWeaponDamageToken(resolved.attr)) continue;
 
         const push = (suffix: string, condition: ConditionInput | undefined) => {
           const base = {

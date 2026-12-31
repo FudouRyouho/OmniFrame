@@ -4,7 +4,7 @@ Rol: "Contrato del archivo archon-shards.json — catálogo de tipos de shard y 
 Impacto_ID: "data-archon-schema"
 Fidelidad_Fisica: "Project/public/data/archon-shards.json"
 Fecha_de_creacion: "2026-05-20"
-Fecha_de_actualizacion: "2026-12-30"
+Fecha_de_actualizacion: "2026-12-31"
 ---
 
 # Archon Shards — Schema
@@ -37,6 +37,7 @@ interface ArchonShardStat {
   condition?: string | null;   // Taxonomía D-18 — ver tabla. Ausente = pasivo · null = hueco · token canónico
   doubled_when?: string;       // Con esta condición el shard suma su valor una vez más
   max_stacks?: number;         // `value` es por stack y suma hasta esta cantidad
+  per_shard?: { value: [number, number]; shards: string[] }; // suma por cada shard equipado de esos tipos
   notes?: string[];            // contrato (SSoT): docs/data/rules/overrides.md §Contrato de notes[]
 }
 ```
@@ -99,6 +100,17 @@ efecto). A diferencia de mods y arcanos, el dato no es el total al máximo.
 
 Único caso: `topaz-secondary-crit-on-heat-kill` (50 stacks: 50 %, o 75 % tauforged, según la wiki).
 
+### `per_shard`
+
+`value` crece una vez por cada shard equipado cuyo tipo esté en `shards`, **incluido el que lo porta**.
+Cuánto aporta cada uno lo fija el tier del shard **contado** (`[normal, tauforged]`), no el del que porta el
+efecto.
+
+Único caso: `violet-primary-electricity-damage`, que cuenta Crimson, Azure y Violet (+10 / +15). La wiki
+confirma a quiénes cuenta; que el tier sea el del contado es un supuesto del usuario, sin comprobar en el juego.
+
+Su electricidad se combina después de los mods, junto a los elementos innatos del arma y en orden HCET.
+
 ### `notes` (ejemplos archon)
 
 Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos archon: Violet = Equilibrium
@@ -111,7 +123,6 @@ Contrato (SSoT): [`overrides.md` §notes[]](../../rules/overrides.md). Ejemplos 
 | Deuda | Descripción |
 |---|---|
 | `id` naming convention | Kebab-case descriptivo por ahora (`"crimson-ability-strength"`). Pendiente formalizar como vocab semántico. |
-| `WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE` | Deuda residual del slot-awareness: violet shard aún no en `UPGRADES[]`. Sub-familia D-6 ya definida (ver D-6 §extensión). |
-| Violet stacking bonus | `violet-primary-electricity-damage` tiene un bonus adicional que escala con cantidad de shards de familia equipados (`n * value`). No es `condition` booleano ni `upgrade_type` estándar — necesita un escalado por conteo en el `Modifier`. **Nota:** NO existe un `context_variable` genérico — el único escalado-por-contexto es la operation de familia `CONDITION_OVERLOAD` (`co_factors`), específica de CO/GunCO. Violet requiere su propio mecanismo (o una generalización futura). Pendiente. |
 | Violet Equilibrium (`condition: null`) | Los efectos condicionales de shards ya están mapeados a tokens canónicos (`docs/semantic/conditions.md`, D-18). Único hueco restante: Violet Equilibrium (conversión de recursos, naturaleza propia pendiente de diseño). |
+| Texto de `violet-primary-electricity-damage` | El `label` no menciona el extra por shard equipado. El juego tiene un texto para eso y falta su redacción exacta: no se inventa hasta tener la captura. |
 | Valores tauforged sin verificar | La mayoría usa estimación 1.5x. `topaz-health-on-blast-kill: [1, 2]` es el único confirmado. Resto pendiente verificación contra el juego. |

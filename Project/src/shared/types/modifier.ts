@@ -204,6 +204,8 @@ export const UPGRADES = [
   // WARFRAME que buffean un arma (por eso el canal es imprescindible — montados en el
   // warframe, su `target_entity` no es donde aterriza el efecto).
   'WEAPON_PRIMARY_ADD_STATUS_CHANCE',
+  // Violet Archon Shard: combines with the weapon's elements (`DamageCombiner`).
+  'WEAPON_PRIMARY_ADD_ELECTRICITY_DAMAGE',
   'WEAPON_SECONDARY_ADD_CRIT_CHANCE',
   'WEAPON_MELEE_ADD_CRIT_MULT',
   // Arcane Rage, Arcane Rise (on_headshot / on_reload)
