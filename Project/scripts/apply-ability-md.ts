@@ -270,7 +270,8 @@ function saveOverride(data: Record<string, OverrideEntry>) {
 
 // ── CLI ───────────────────────────────────────────────────────────────────────
 
-const inputs = process.argv.slice(2)
+// The guide lives next to the cards, so a `*.md` glob brings it along; its examples are not abilities.
+const inputs = process.argv.slice(2).filter(file => path.basename(file) !== 'README.md')
 if (inputs.length === 0) {
   console.error('Uso: tsx scripts/apply-ability-md.ts <Warframe.md> [...]')
   process.exit(1)
