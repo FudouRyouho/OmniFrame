@@ -1,0 +1,873 @@
+{{Navigation|Mod|Mod/Compatibility|Mod/List of Mods|Mod/Assets|Module:Mods/data}}
+{{DISPLAYTITLE:Mods}}
+{{Successor
+| precededby=Mods 1.0
+| precededbysince={{ver|7}}
+}}
+{{clr}}
+{{Infobox
+|Box title    = Mod
+|image        = Fusion Core horizontal.png
+}}
+{{Quote|Your collection of mods is impressive, Operator... But, I wonder if there are more to be had?|[[Ordis]]}}
+<section begin=intro />
+'''Mods''', short for '''Modifications'''<ref name="modification-reb">[https://forums.warframe.com/topic/1252293-dev-workshop-corpus-proxima-the-new-railjack Warframe Forums] – DE staff occasionally refers to Mods as Modifications</ref><ref>{{Ref|title=Mods (2.0) In Update 7|first=Steve|last=Sinclair|year=2013|month=3|day=18|publisher=Warframe Forums|url=https://forums.warframe.com/topic/15534-mods-20-in-update-7/|access-date=2023-01-04|archive-url=https://web.archive.org/web/20230104201107/https://forums.warframe.com/topic/15534-mods-20-in-update-7/|archive-date=2023-01-04|extra="Card-style system that supersedes old Upgrade Tree / Mod slots. Although it is a 'Card' metaphor we are going to continue calling this 'Mods' and 'Mod' System. The Upgrade Tree is gone. Mods are short for Modifcation but in Warframe they are intended to be symbolic of Orokin-derived technology. "Lost tech"."}}</ref> or '''Modules''', are the upgrade system in [[WARFRAME]] in the form of special cards that can be equipped on [[Warframes]], [[weapons]], [[companions]], and [[:Category:Vehicle|vehicles]] to enhance [[damage]], power, survivability, speed, mobility, [[Companions#Precept Mods|precepts]], and utility.
+
+The Mods system is accessible after the completion of [[The Teacher]] [[Quest]], by installing the Mods Segment reward from said mission onto the [[Orbiter]], which will permanently unlock the Mods system for use via the [[Arsenal]] ("Upgrade").
+
+From the [[Arsenal]], you can install mods on your equipment, but they are limited by the equipment's '''Mod Capacity''' that depends on the level of the equipment. Any mod can be installed/removed freely and can be applied to several pieces of equipment at the same time. You can also upgrade your mods by using {{Ec|[[Endo]]}} and {{Cc|[[Credits]]}} through the process of [[Fusion]].
+<section end=intro />{{tocright}}
+==Acquisition==
+*'''Drops from enemies:''' Almost all enemies have a chance of dropping a mod, selected from their [[Drop Tables|drop table]] ''(visit their respective pages for more details)''. The usual mod drop chance is '''3%''' (can be doubled with [[Mod Drop Chance Booster]]s) but may differ depending on the type of enemy. Typically if a mod drops from a specific enemy:
+**'''75.88%''' of the mod drops will be Common.
+**'''22.11%''' of the mod drops will be Uncommon.
+**'''2.01%''' of the mod drops will be Rare.
+*'''Drops from canisters:''' Mods can be obtained from the [[Orokin Void]] canisters and more commonly from treasure room canisters. Modules obtained are randomly chosen for every player.
+*'''[[Mission]] rewards:'''
+**Most non-endless mission types may offer a mod, [[blueprint]], {{Resource|Endo}}, or {{Resource|Credits}} as one of the mission rewards upon completion.
+**Every rotation of endless missions (e.g., [[Defense]]) will offer a reward chosen randomly from a drop table, which may include mods.
+**Completing a [[Nightmare Mode]] mission rewards a [[Nightmare Mode Mods|Nightmare Mode Mod]].
+**Completing [[quest]] missions may reward a mod.
+*'''Events & Tactical [[Alert]]s:''' Specific mods that are acquired as a reward for these activities are, in general, also obtainable later, by other means (typically, [[Baro Ki'Teer]] will sell them).
+*'''Vaults:'''
+**Opening an [[Orokin Vault]] always rewards a [[Corrupted Mods|Corrupted Mod]].
+**Opening an [[Isolation Vault]] may reward a [[Necramech]] mod. 
+*'''[[Transmutation]]'''
+*'''[[Market]]:''' Purchasing [[Essential Mod Bundle]]s from the Market.
+*'''[[Daily Tribute]]:''' Logging in for 200/400/600/900 days will award players {{M|Primed Fury}}, {{M|Primed Vigor}}, {{M|Primed Shred}}, and {{M|Primed Sure Footed}}.
+*'''In-game vendors.''' Players can purchase mods:
+**from [[Syndicates]] with {{sc}} standing. These generally consist of Warframe and weapon [[Augment Mods]]
+**from [[Nightwave]] Cred offerings. These include certain [[Aura]] Mods.
+**from [[Baro Ki'Teer]] on a relay for {{cc|Credits}} and {{dc|Ducats}}. These include all of the [[Primed Mods|Primed]] mods, except for those which are obtained through Daily Tribute.
+*'''[[Trading]]:''' All mods are tradeable '''except''' for those which are obtained through Daily Tribute (certain Primed mods), the [[Umbra Mod]]s (obtained via [[The Sacrifice]] quest or from {{Faction|Cephalon Simaris}}), [[Flawed Mods]] (obtained via [[Vor's Prize]] quest), and [[Amalgam Mods]] (obtained via the [[Thermia Fractures]] event or the {{E|Ropalolyst}} boss fight).
+**Trading recipient of a [[Riven Mods|Riven Mod]] must have attained [[Mastery Rank]] 8.
+**Last copy of {{Pol|Penjaga}} Precept polarity mods cannot be traded away.
+*Acquiring '''[[Companions]]''' provides the player with a set of precept mods specific to each companion.
+*See [[Riven Mods]] page for acquisition of such mods.
+*Opening [[Void Relic|Requiem Relics]] have a chance to reward [[Requiem Mods]] except Oull, which has a chance to drop when downing a [[Kuva Lich]] or a [[Sisters of Parvos|Sister of Parvos]].
+*Completing a [[Conclave]] match may reward a [[Conclave Mods|Conclave Mod]].
+
+{{clr}}
+
+==Increasing Mod Drop Chance==
+[[File:ModDropChanceBooster.png|right|150px]]
+The following bonuses directly increase the drop chance of Mods in missions. All bonuses are '''multiplicative''' to each other unless stated otherwise:
+* {{Resource|Mod Drop Chance Booster}} - '''2x'''
+* [[The Steel Path]] - '''2x'''
+* {{M|Spare Parts}} - '''3x''' on marked enemy ('''15s''' cooldown)
+
+Mod Drop Chance Boosts affect Mod, [[Endo]], and [[Arcane Enhancement|Arcane]] drops from enemies. All 3 are grouped together under an enemy's "Mod Drop Chance" list (colloquially referred to as the "Mod Drop Table") on the [[Drop Tables|Official Drop Table]].
+
+'''Mod Drop Chance is capped at 100%'''. For example, {{E|Leekter}} has a 50% chance give a drop from his mod drop table when defeated, with a successful drop having an 80% chance to yield a mod and a 20% chance for endo. Playing on Steel Path or using a Mod Drop Chance Booster can increase the mod drop table chance from 50% up to the limit of 100%, with the same 80% / 20% split between mods or endo. Guaranteed mod drops, like from [[Silver Grove Shrine#Specters|Silver Grove Specters]], {{E|Scaldra Screamer}}, and most [[bosses]], are also capped at 100%.
+
+[[Drop Tables#Rerolling Drop Tables|Looting Abilities]] can provide '''additional rolls on the loot table''', with mod drop chance determining the chance for each individual roll to be successful. For example, killing Leektur with {{WF|Hydroid}}'s {{M|Pilfering Swarm}} is guaranteed to give an additional loot drop, giving two 50% chances on the mod drop table and potentially yielding two drops. Mod drop chance boosts can increase each of those 50% chances up to a max of 100%, giving two guaranteed drops on the mod drop table.
+
+==Attributes==
+[[File:Attributes-information.png|right]]
+Mods have several attributes:
+#'''Name & Effect:''' The name of the mod and what it changes when installed. The name includes an identifier of the variant (the descriptors "Flawed", "Primed", and "Amalgam"), or [[Set Mods|set]] ''("Umbral" in the right image)'', if applicable.
+#'''Item Compatibility:''' What the mod can be equipped on and if it's part of a [[Set Mods|Mod Set]]. Individual mods are equippable either on any of a more general type of equipment (e.g. “MELEE”), or only on one of a subtype, (e.g. “SWORDS”), or only on a single piece of equipment and its closest variants (e.g. “SKANA”), or only exclusively on one specific variant (e.g. “BURSTON PRIME”).
+#*See [[Mod/Compatibility]] for details.
+#'''Special Indicator:''' Symbols that denote if the mod is an [[Aura]], [[Stance]], [[Exilus]], [[Riven Mods|Riven]] or part of a Set.
+#'''Drain & Polarity:''' The number is the amount of Capacity points a mod uses up when installed ("drain", except [[Aura]]/[[Stance]] mods that "provide" Capacity points instead). The symbol denotes [[Polarity]] ''(described further below)''.
+#*'''Base Capacity Cost''' refers to the Capacity points of the mod at rank 0.
+#'''Rank:''' The upgrade level of the mod, ranging from rank 0 to Maximum Rank, which varies by mod, the highest being 10. When the level of a mod is greater than zero, it is indicated by blue pips on the bottom of the card.'' (A small black hexagon appears above the rank pips on mods that are slotted – not visible in the right image.)''
+#'''Stack/Quantity:''' The quantity of a mod of the same rank that you own.
+#'''Rarity:''' Determines the order of appearance of mods when sorted by rarity in the mod inventory view, and will also be printed in the [[trading]] confirmation prefixing mod's rank (e.g. “RARE RANK 5” or “REQUIEM RANK 0”). Mods vary in 9 tiers of rarity, with higher tier rarity mods displayed earlier (more to the left) in the sorting order.
+
+===Rarity===
+For mods of the lowest 4 tiers (Common-Legendary), their rarity defines both increasing with rarity applicable [[Endo|fusion]] costs and [[trading]] taxes (being highest for Legendary out of all mods in game), while the 5 highest tiers (Riven-Requiem) share these with Rare mods (except Peculiar - sharing with Uncommon instead).
+
+Most mods have an increasing number of diamonds at the top of their mod cards depending on their rarity. In the order of increasing rarity these are:
+
+<gallery>
+FastHandsMod.png|x135px|<span style="font-weight:bold;color:#dca156;text-shadow:1px 1px 1px #666666">♦ Common</span><br />''[[Common Mods|Bronze]]''
+FetchMod.png|x135px|<span style="font-weight:bold;color:#cccccc;text-shadow:1px 1px 1px #666666">♦♦ Uncommon</span><br />''[[Uncommon Mods|Silver]]''
+ConstitutionMod.png|x135px|<span style="font-weight:bold;color:#ffd01c;text-shadow:1px 1px 1px #666666">♦♦♦ Rare</span><br />''[[Rare Mods|Gold]]''
+PrimedContinuityMod.png|x135px|<span style="font-weight:bold;color:#e6e6e6;text-shadow:1px 1px 1px #666666">♦♦♦♦ Legendary</span><br />''[[Legendary Mods|Platinum]]''
+RivenGrakataMod.png|x145px|<span style="font-weight:bold;color:#be87d4;text-shadow:1px 1px 1px #666666">♦♦♦♦♦ Riven</span><br />''[[Riven Mods|Crystal]]''
+ArchonFlowMod.png|x145px|<span style="font-weight:bold;color:#e1bf8c;text-shadow:1px 1px 1px #a93f36">♦♦♦♦♦ Archon</span><br />''[[Archon Mods|Narmer]]''
+</gallery>
+
+The other tiers do not have rarity pips displayed on their mod cards, and instead may be distinguished by a unique material on their mod cards (with exception of [[Antique Mods]] which has both):
+<gallery>
+PeculiarBloomMod.png|x145px|<span style="font-weight:bold;color:#aaaaaa;text-shadow:1px 1px 1px #666666">Peculiar</span><br />''[[Peculiar Mods|Smoke]]''<br />Uncommon
+AmalgamSerrationMod.png|x145px|<span style="font-weight:bold;color:#cbcbcb;text-shadow:1px 1px 1px #803333">Amalgam</span><br />''[[Amalgam Mods|Sentient]]''<br />Rare
+GalvanizedChamberMod.png|x145px|<span style="font-weight:bold;color:#636a8e;text-shadow:1px 1px 1px #666666">Galvanized</span><br />''[[Galvanized Mods|Metallic]]''<br />Rare
+OullMod.png|x145px|<span style="font-weight:bold;color:#6b6464;text-shadow:1px 1px 1px #666666">Requiem</span><br />''[[Requiem Mods|Obsidian]]''<br />Rare
+XataInvocationMod.png|x145px|<span style="font-weight:bold;color:#B5903D;text-shadow:1px 1px 1px #0D6086">Tome</span><br />''[[Tome Mods|Entrati Obols]]''<br />Rare
+TrojanTrackerMod.png|x145px|<span style="font-weight:bold;color:#00D3E2;text-shadow:1px 1px 1px #005862">Antivirus</span><br />''[[Antivirus Mods|Printed Circuit Board (PCB)]]''<br />Rare
+ThreatBlockerMod.png|x145px|<span style="font-weight:bold;color:#AFB3EA;text-shadow:1px 1px 1px #927004">Potency</span><br />''[[Potency Mods|Celebrity Photocards]]''<br />Rare
+Vikla-SaforMod.png|x145px|<span style="font-weight:bold;color:#636a8e;text-shadow:1px 1px 1px #927004">Tektolyst</span><br />''[[Antique Mods|Sentient]]''<br />Common/Uncommon/Rare
+</gallery>
+
+[[Plexus]] mods have a unique styling mimicking the [[Railjack]] aesthetic:
+<gallery>
+HyperstrikeMod.png|x145px|<span style="font-weight:bold;color:#dca156;text-shadow:1px 1px 1px #666666">♦ Common</span><br />''[[Common Mods|Bronze]]''
+WarheadMod.png|x145px|<span style="font-weight:bold;color:#cccccc;text-shadow:1px 1px 1px #666666">♦♦ Uncommon</span><br />''[[Uncommon Mods|Silver]]''
+ConicNozzleMod.png|x145px|<span style="font-weight:bold;color:#ffd01c;text-shadow:1px 1px 1px #666666">♦♦♦ Rare</span><br />''[[Rare Mods|Gold]]''
+</gallery>
+
+===Item Compatibility===
+{{Main|Mod/Compatibility#Item Compatibility}}
+
+===Hidden Attributes===
+{{Community}}
+*Some mods have <code>CompatibilityTags</code> and <code>IncompatibilityTags</code> associated that restrict what items that it can be equipped on. See [[Mod/Compatibility]] for more information.
+*Most mods will not be obtainable through [[Transmutation]]. Internally, there is a property associated with the mod that determines its transmutability status.
+*[[Stance]] mods will add new attack combos to [[Melee]] weapons which are not explained in fully in the mod's description or combo menu upon equipping the Stance. Many Stance combos have hidden damage multipliers and guaranteed status effects on its attacks.
+*Some mods may have hidden upgrades not explicitly stated in the mod's description. Notable examples include:
+**{{M|Heavy Caliber}}, {{M|Magnum Force}}, and {{M|Vicious Spread}} with additional hidden spread modifiers for specific weapons.
+**{{M|Sure Footed}} and {{M|Primed Sure Footed}} include chances to ignore staggers, stuns, and ragdoll effects.
+**{{M|Cunning Drift}}, {{M|Maglev}}, and {{M|Streamlined Form}} apply a hidden slide penalty when player is in mid-air to counteract the slide bonus (i.e. player only gets increased slide distance on ground).
+**{{M|Thundermiter}} also decreases Ammo Maximum despite not saying so in the description.
+**See [[:Category:Mods With Hidden Stats]].
+
+==Interaction==
+Multiple specialized UI environments exist to facilitate players' various interactions with mods:
+*'''Arsenal''' (used for '''installing''' all mods, except for Railjack mods)
+*'''Plexus''' (used for installing Railjack mods)
+*'''Mods Console''' (used for managing owned mods through '''Mod Actions''': ''"Fusion", "Transmute", "Sell", "Dissolve", "Quick Select", and "Filter"'')
+**'''Fusion''': Select one mod to Fuse it with {{Resource|Credits}} and {{Resource|Endo}} to increase its rank.
+**'''Transmute''': Select four identical rarity mods to Transmute them into a mod of that same rarity.  Costs a varying amount of Credits depending on Rarity.
+**'''Sell''': Sell your mods for {{Resource|Credits}}.
+**'''Dissolve''': Dissolve your mods into {{Resource|Endo}}.
+**'''Quick Select''': (Quick Select is only unlocked from Mastery 8 onwards.) Allows you to rapidly select mods based on locked and flexible criteria. Quick Select ''will always Skip Ranked Mods, keep one copy, and skip Legendary/Riven Mods.'' You can filter mod rarity by Common, Uncommon or Below, and Rare or Below. You can choose how many unranked copies to keep, from zero to 100. You can also select a total of up to ten mods to exclude from Quick Selection. Once you've quickly selected your mods, you are given the option to Sell them or Dissolve them.
+**'''Filter''': Brings up four toggles. You can show/hide max-ranked mods, specify rarity (all, Common, Uncommon, Rare, Legendary, or Riven), specify Polarity (all, Madurai, Vazarin, Naramon, Zenurik, Precept, Fusion, or Unairu), and specify the game mode (Universal, only Cooperative, or only Conclave).
+*'''Codex''' (used for '''obtaining knowledge''' on all existing mods, and ways to acquire them)
+*'''Trade screen''' (used for exchanges with other players involving mods)
+
+Introduced in {{ver|12}}, mods of the same type and fusion level are placed into an item stack, with a number on the top left showing how many of that item is available. This process is essential in reducing clutter and is also used to ease the process of selling or dissolving mods.
+
+===Installation===
+Once the Mods system has been unlocked, mods can be installed by visiting the [[Arsenal]] on your [[Orbiter]], selecting the desired Mod destination (e.g. [[Warframe]], [[Weapon]]), and then clicking on the {{Keybind|UPGRADE}} button. Afterward either click on {{Keybind|ACTIONS}} > {{Keybind|APPLY AUTO INSTALLATION}}, or simply drag a mod from the collection and drop it on a Mod slot. Mod installation and removal is instant and free.
+
+Mods are placed in '''Mod Slots''' (commonly referred to as "slots"), arrayed in a rectangular grid. In addition to these '''general slots''', which are compatible with the vast majority of mods, some types of equipment have '''special slots''', which are only compatible with a corresponding class of mods.
+
+{| class="wikitable" align="right" width=30% style="text-align:center;"
+|+ '''Mod priority order<br /><small>(for Companion Precepts and Elemental [[Damage]] mods)</small>'''
+|-
+| 1 || style="background:#00000040;" | 2 || 3 || style="background:#00000040;" | 4
+|-
+| style="background:#00000040;" | 5 || 6 || style="background:#00000040;" | 7 || 8
+|}
+
+The number and type of slots an item will have depends on the type of equipment:
+*[[Warframes]] have 8 general slots, an Exilus slot, and an Aura slot. [[Jade]] has a second Aura slot.
+*Primary and secondary weapons have 8 general slots and an Exilus slot.
+*[[Melee|Melee weapons]] have 8 general slots, an Exilus slot, and a Stance slot.
+*[[Archgun]]s, [[Archmelee]]s, and Robotic weapons have 8 general slots.
+*[[Exalted Weapon|Exalted weapons]] generally have the same slots as a normal weapon of the same type. For Exalted Melee weapons (not including [[Garuda Talons]]), the Stance slot is permanently occupied by an Ability-related Stance and can't be interacted with. [[Pseudo exalted|Pseudo-Exalted]] Melee weapons lack an Exilus slot.
+*[[Companion]]s have 10 general slots. 
+*[[Claws (Beast)|Beast Claws]] have 8 general slots and a Posture slot. 
+*[[Archwing]]s and [[K-Drive]]s have 8 general slots.
+*[[Necramech]]s have 12 general slots.
+*[[Tektolyst Artifact]]s have 5 general slots.
+*The {{Weapon|Parazon}} has 3 general slots and 3 special slots.
+*The [[Plexus]] (the [[Railjack]] modding system) has 8 general slots and an Aura slot on one grid (Integrated), and 3 special slots on each of the other two grids (Battle and Tactical).
+
+Items have a limited '''Mod Capacity''', that correlates to their Rank. The maximum rank is normally '''30''', but for some items it is '''40'''. Warframes/Companions/Archwings/K-Drives/Necramechs and Weapons can be supercharged with an [[Orokin Reactor]] or [[Orokin Catalyst]] respectively, which doubles the available Mod capacity. Mod Capacity functions as a limit to what mods can be equipped depending on their drain. Mods can have a '''drain''' of 0 to as high as 20 depending on the mod and what rank it is. Items also have a minimum mod capacity, which adds mod points onto items that are a lower rank than a player's current [[Mastery Rank]]. The amount of minimum mod capacity is 15, plus '''1''' per 2 [[Mastery Rank]]s.
+*As an example, a Mastery Rank 6 player would have a minimum mod capacity of 18.
+*After Mastery Rank 30, minimum mod capacity increases by 1 per Legendary Rank.
+
+If the Mod Capacity drain is less or equal to the item’s remaining Mod Capacity it will install and Mod Capacity will be deducted. 
+
+Mod drain is modified by [[Polarity]]:
+*Matching [[polarity]] reduces drain by half, rounded up: (e.g. {{M|Serration}} costs 14, but dropped into a {{Pol|Madurai}}Madurai polarized slot costs only 7)
+*Non-matching [[polarity]] increases drain by a quarter, rounded mathematically: drain of 0-1 will increase by 0, drain of 2-5 by 1, drain of 6-9 by 2, drain of 10-13 by 3, drain 14-16 by 4, etc.
+
+[[Aura]], [[Stance]] and [[Posture Mods|Posture]] mods increase Mod Capacity rather than drain it.
+*Polarity affects the amount of bonus Capacity that is provided: matching polarity doubles it, while non-matching polarity reduces it by 25%, rounded mathematically.
+
+The [[Railjack]] analogue of the Arsenal is the [[Plexus]], also located in the Orbiter, and accessible from a Dry Dock.
+
+====Example Modding Menu====
+{{ModConfig|Title=Warframe Modding Menu|Type = Warframe}}
+
+===Fusion===
+{{Main|Fusion}}
+Mods can have their overall power increased by the process called '''Fusion'''. Fusing a mod with [[Endo]] increases the rank, and thereby overall power, of the mod. While the base amount of Endo required to level up from rank 0 to rank 1 is determined by Mods' rarity, each subsequent rank-up requires twice the Endo amounts from the previous rank-up (e.g. Leveling a common mod from rank 0 to rank 1 requires 10 Endo, from rank 1 to rank 2 requires 20, from rank 2 to rank 3 require 40, and so forth).
+
+===Transmutation===
+{{Main|Transmutation}}
+Transmutation is one of the ways of acquiring mods. Choosing this Mod Action, players can sacrifice four selected unranked mods to generate a random mod from a list of mods that can be acquired in this way. Alternatively, three selected mods and one  {{M|Vazarin Transmute Core|Transmutation Core}} can be used to guarantee a random mod of a specific [[polarity]]. Transmutation of [[Riven Mods]] requires a [[Riven Transmuter]]. Mods that cannot be acquired by transmutation are conventionally called '''untransmutable mods'''.
+
+===Selling===
+Choosing this Mod Action, a player can convert a mod into an amount of {{Resource|Credits}} equal to '''75%''' of the Credits invested in the mod. Any selection of single mods and/or stacks of mods can be sold, and players are prompted to review and confirm the action after clicking ''"Sell"'' (after a mod has been "sold" this way, it isn't physically found anywhere – it has been eliminated). Notably, [[Riven Mods]] cannot be sold.
+
+{| class="wikitable"
+|-
+! Rarity
+! Rank 0 !! Rank 1 !! Rank 2 !! Rank 3 !! Rank 4 !! Rank 5 !! Rank 6 !! Rank 7 !! Rank 8 !! Rank 9 !! Rank 10
+|-
+| Common || 200 || 562 || 1,287 || 2,736 || 5,634 || 11,430 || 23,022 || 46,206 || 92,574 || 185,310 || 370,782
+|-
+| Uncommon/<br />Peculiar || 500 || 1,225 || 2,674 || 5,572 || 11,368 || 22,960 || 46,144 || 92,512 || 185,248 || 370,720 || 741,664
+|-
+| Rare/<br />Amalgam || 1,000 || 2,087 || 4,260 || 8,607 || 17,301 || 34,689 || 69,465 || 139,017 || 278,121 || 556,329 || 1,112,745
+|-
+| Legendary || 3,000 || 4,449 || 7,347 || 13,143 || 24,735 || 47,919 || 94,287 || 187,023 || 372,495 || 743,439 || 1,485,327
+|-
+| Requiem || 25,000<br />(0 charges) || 33,333<br />(1 charge) || 41,666<br />(2 charges) || 50,000<br />(3 charges) || — || — || — || — || — || — || —
+|}
+
+===Dissolution===
+Choosing this Mod Action, a player can convert a mod into a set amount of {{Resource|Endo}}, equal to '''75%''' of the Endo invested in the mod. Riven mods have a special calculation ''(see the table below)''. Any selection of single mods and/or stacks of mods can be sold, and players are prompted to review and confirm the action after clicking ''"Dissolve"''. 
+
+{| class="wikitable"
+|-
+! Rarity
+! Rank 0 !! Rank 1 !! Rank 2 !! Rank 3 !! Rank 4 !! Rank 5 !! Rank 6 !! Rank 7 !! Rank 8 !! Rank 9 !! Rank 10
+|-
+| Bronze/<br />Common || 5 || 13 || 28 || 58 || 118 || 238 || 478 || 958 || 1,918 || 3,838 || 7,678
+|-
+| Silver/<br />Uncommon/<br />Peculiar || 10 || 25 || 55 || 115|| 235 || 475 || 955 || 1,915 || 3,835 || 7,675 || 15,355
+|-
+| Golden/<br />Rare/<br />Amalgam || 15 || 38 || 83 || 173 || 353 || 713 || 1,433 || 2,873 || 5,753 || 11,513 || 23,033
+|-
+| Platinum/<br />Legendary || 20 || 50 || 110 || 230 || 470 || 950 || 1,910 || 3,830 || 7,670 || 15,350 || 30,710
+|-
+| Requiem || 500<br />(0 charges) || 667<br />(1 charge) || 833<br />(2 charges) || 1,000<br />(3 charges) || — || — || — || — || — || — || —
+|}
+
+===Changing Mod Image and Foil Wrapping===
+{{Main|Atragraph Mods}}
+For a select number of mods, players can change the card art and the foil wrapping through [[Atragraph Mods]]. This is purely cosmetic.
+
+==Standard Mods and Variants==
+{{For|information on calculating bonuses from mods|Calculating Bonuses}}
+
+Standard mods (or '''single-stat mods''') are the basic '''class of mods''': all the mods that provide a straightforward bonus to a single stat. In each item category, each base stat only corresponds to one standard mod. At times, changes to game mechanics have included total redesigns of some mods to become a different single-stat mod or dual-stat mods (e.g. {{M|Quickening}}), but these are still essentially standard mods. Standard mods are generally equipped in one of the main slots, but some are [[Exilus]] mods.
+
+A standard mod may come in seven variants: '''Normal''', '''Flawed''', '''Primed''', '''Umbra''', '''Amalgam''', '''Galvanized''', and '''Archon'''. In addition to being eligible for these variants, standard mods may also have a unique variant.
+
+Rarity only somewhat corresponds to classes of mods: some standard mods are Rare, and some nonstandard mods are Common. 
+
+Players '''cannot''' install duplicate mods onto a single piece of equipment. Likewise, different variants of the same mod '''cannot''' be equipped together. For example, a given pistol can only accept one {{M|Hornet Strike}} mod at a time, and {{M|Flow}}, {{M|Primed Flow}}, and {{M|Archon Flow}} can't be installed together on a single Warframe.
+
+{| class="wikitable"
+|-
+! Variant !! Description !! Example
+|-
+| Normal
+| Normal mods are mods that lack a property that would distinguish them as Flawed/Primed/Amalgam/Galvanized. This is the base variant and has a generic appearance. 
+Normal standard mods generally drop from regular enemies, and are the most easily obtainable mods. They are transmutable, sellable and tradeable.
+| {{M|Serration}}
+|-
+| Flawed
+| {{Main|Flawed Mods}}
+Flawed mods are an '''inferior variant''' of standard mods. They have a maximum rank of 3, and provide an overall reduced effect. Visually, Flawed mods have a cracked image. Prior to {{ver|34}}, Flawed Mods were awarded while progressing the [[Vor's Prize]] Quest. They are now sold from the mod storage box near [[Cressa Tal]] in [[Iron Wake]]. Flawed mods are untransmutable and untradeable.
+| {{M|Flawed Serration}}
+|-
+| Primed
+| {{Main|Primed Mods}}
+Primed mods are a '''superior variant''' of mods, that have had their maximum rank increased to 10. Most Primed mods can be obtained from [[Baro Ki'Teer]], but four Primed mods, {{M|Primed Fury}}, {{M|Primed Vigor}}, {{M|Primed Shred}}, and {{m|Primed Sure Footed}} are only obtained from 200/400/600/900 [[Daily Tribute]]s and cannot be traded with players. All Primed mods are of the Legendary rarity, and they are untransmutable.
+| {{M|Primed Continuity}}
+|-
+| Umbra
+| {{Main|Umbra Mods}}
+Umbra mods are a class of Legendary mods, that feature the properties of both Primed mods and [[Set Mods]]. All are a '''superior variant''' of a standard mod, while also possessing a '''second stat''' that grants enhanced effectiveness when fighting [[Sentient]] enemies. They are divided in sets, but the Set Bonus of each set is the same: an increase of each mod's bonuses. Umbra mods are acquired through the [[The Sacrifice]] [[Quest]] (and can thereafter be reacquired via [[Cephalon Simaris]]). They are untransmutable and untradeable. All Umbra mods have the exclusive {{Pol|Umbra}}Umbra polarity that can only be applied with an [[Umbra Forma]]. Visually, Umbra mods are Legendary mods with a set indicator. 
+| {{M|Sacrificial Pressure}}
+|-
+| Amalgam
+|{{Main|Amalgam Mods}}
+Amalgam mods can be either slightly inferior or superior variants, and come with certain '''additional properties'''. Some sacrifice a small amount of their main bonus to provide a small bonus ''to another stat of an altogether different item''. Others are weapon-specific, and are actually superior variants, while still having a second stat. The latter also usually have a third stat, generally understood as a novelty/utility feature (e.g. extra gore). Amalgam mods do not have a formal Rarity tier, but yield the same amount of Credits and Endo when sold and dissolved, respectively, as Rare mods. They are untransmutable and untradeable. Thematically, they are amalgamations of two existing mods (so for example, {{M|Amalgam Serration}} can be seen as a combination of {{M|Serration}} and {{M|Rush}}). These mods have a distinct Sentient-influenced visual styling. 
+| {{M|Amalgam Serration}}
+|-
+| Galvanized
+|{{Main|Galvanized Mods}}
+Galvanized mods have slightly inferior base stats than their original counterpart, but in turn have stacking buffs from killing enemies that make them a '''superior variant''' to standard mods. Their maximum ranks are increased to 10. Galvanized mods do not have a formal Rarity tier, but yield the same amount of Credits and Endo when sold and dissolved, respectively, as Rare mods. Galvanized mods are purchased from the [[Arbitrations]] vendor for 20 [[Vitus Essence]] each.
+| {{M|Galvanized Diffusion}}
+|-
+| Archon
+|{{Main|Archon Mods}}
+Introduced in [[Veilbreaker]], Archon mods are a special variant of Warframe mods that trigger special effects '''upon using Warframe Abilities that satisfy conditions''' such as killing an enemy with a particular element, causing an elemental proc, or healing. All currently existing Archon mods have a max rank of 10 and have rank up costs similar to Legendary mods. Archon mods are purchased using [[Stock]] from [[Chipper]] upon reaching Rank 3 (Fort) with [[Kahl's Garrison]].
+| {{M|Archon Stretch}}
+|-
+|}
+
+==Nonstandard Mods==
+Nonstandard mods are all the other mods that provide bonuses to either the same stats as the standard mods or to certain other stats, or modify equipment in specific ways. They come in different classes and have a more varied design. Nonstandard mods '''stack''' with other mods providing the same type of bonus (certain exceptions exist). Therefore, {{M|Vitality}} (a standard [[Health]] mod) stacks with {{M|Vigor}} (a Nightmare mod, providing both a [[Health]] and [[Shield]] bonus). They generally do not have variants (a small number of Primed Nightmare mods are one exception). 
+
+{| class="wikitable"
+|-
+! Variant !! Description !! Example
+|-
+| Nightmare
+| {{Main|Nightmare Mode Mods}}
+Nightmare Mode Mods (commonly called ''Nightmare Mods'') are a class of Rare '''dual-stat mods''' – they provide a bonus to two different stats ''for the same item''. They can be acquired through completing missions in the [[Nightmare Mode]]. Nightmare mods are untransmutable. Visually, they do not have a clearly distinguishing mark. 
+| {{M|Shred}}
+|-
+| Corrupted
+| {{Main|Corrupted Mods}}
+Corrupted mods are a class of Rare mods that affect '''one stat positively and another negatively'''. Those available for warframes are characterized by extremely high bonuses balanced by major penalties. Those available for weapons provide bonuses of a similar strength to their standard mod analogues, while still also having a penalty. Corrupted mods can be obtained from the [[Orokin Derelict]], using special [[Dragon Key]]s to unlock vaults located within. They are untransmutable. Visually, they do not have a clearly distinguishing mark.
+*Corrupted mods that provide a bonus to [[Critical Chance]] (e.g. {{M|Critical Delay}}) are a notable exception to the general pattern of nonstandard mods in that they can't be stacked with their standard analogues.  
+| {{M|Fleeting Expertise}}
+|-
+| Conditional
+| {{Main|Acolyte Mods}} ''(a subset of conditional mods)''
+Conditional mods are mods that '''require some condition to be met during combat''' in order for their effect to activate. A large subset of these mods are called '''[[Acolytes|Acolyte]] mods''', and these now drop in [[Deimos]] [[Bounty|bounties]]; others are dropped in the same manner as standard mods (notably, {{M|Condition Overload}}). Acolyte mods are untransmutable, and the remainder may or may not be. Visually, they do not have a clearly distinguishing mark. 
+*{{M|Split Flights}} (a conditional [[Multishot]] mod for Bows) and {{M|Split Chamber}} being mutually exclusive is another notable exception to the general pattern of nonstandard mods' ability to be stacked with standard mods. 
+*As a potent illustration of the difference between standard and non-standard mods, {{M|Charged Chamber}} and {{M|Primed Chamber}} ''(note that it is not a Primed mod; "Primed" here simply refers to priming such as that of an explosive charge)'' two conditional Sniper mods, the latter ostensibly a superior variant of the former, '''are''' in fact stackable – following the general pattern of nonstandard mods providing the same type of bonus not being mutually exclusive.  
+
+Many Set mods and some Augments (e.g. {{M|Hata-Satya}}) also have a conditional effect. 
+| {{M|Argon Scope}}
+|-
+| Augment
+| {{Main|Warframe Augment Mods}}{{Main|Weapon Augment Mods}}
+Augment mods (''commonly called Augments'') provide augmentation to a '''specific Warframe or weapon'''. On Warframes, they alter abilities or passives. On weapons, they provide straight up bonuses, sometimes superior to standard mods (e.g. {{M|Scattered Justice}}). Most can be obtained as [[:Category:Syndicate Offerings|Syndicate Offerings]], but a significant number is obtained elsewhere (for example, some are [[Executioner Mods]]). They are untransmutable. Augments granting Syndicate effects are overlaid with their Syndicate logo. 
+*Different Augments affecting the same ability or passive cannot be equipped together (e.g. {{M|Aviator}} with {{M|Ironclad Flight}} on {{WF|Titania}}). 
+*Single-weapon Amalgam mods (e.g. {{M|Amalgam Ripkas True Steel}}) should not be confused with Augments. Augments stack with standard mods (therefore ''augmenting'' that which is standardly available), while Amalgam mods do not, as they ''are'' the standard mods themselves, in that particular variant.
+| {{M|Smoke Shadow}}
+|-
+| Riven
+| {{Main|Riven Mods}}
+Riven Mods provide '''randomized bonuses''' to a '''specific weapon''': up to three bonuses, and a penalty. The bonuses on Rivens tend to be based around standard mods (normal or primed), and these base bonuses are modified by a stat individual to each weapon called disposition. When acquired, Riven Mods come in a veiled form which supplies no stats and must have a challenge completed in order to unveil it. They are transmutable using a [[Riven Transmuter]], and transmutation produces a veiled Riven. The only way to obtain unveiled Riven Mods directly is by trading with players. Riven mods are purple.
+| [[File:RivenGrakataMod.png|x100px]]
+|-
+| Set
+| {{Main|Set Mods}}
+Set Mods are a class of [[Mods]] that offer increasing bonuses when one or more mods in a set are equipped together in a current loadout. Each mod of a set, apart from it's individual effects, also provides a second '''Set Bonus''' effect shared between all the mods in the set, that becomes stronger the more of the set's mods are installed. Many set mods have conditional effects, and some even figure as dual-stat conditional mods (e.g. {{M|Motus Setup}}). Set mods are untransmutable. They are distinguishable by their shared set prefix (e.g. Augur, Gladiator, Vigilante, etc.) and icon on top of their card.
+| {{M|Augur Secrets}}
+|-
+|}
+
+==Special Slot Mods==
+The following types of mods have a special, dedicated slot.
+
+{| class="wikitable"
+|-
+! Variant !! Description !! Example
+|-
+| Aura
+| {{Main|Aura}}
+Aura Mods are Warframe mods that benefit the entire [[Squad]] and also increase the player's Warframe total mod capacity. They can only be equipped in the dedicated Aura slot and only one Aura can be equipped to a Warframe. They can normally be obtained from [[Nightwave]] Cred offerings, but some drop from [[The Silver Grove]] specters and [[Nox]]. They are untransmutable. 
+| {{M|Energy Siphon}}
+|-
+| Stance
+| {{Main|Stance}}
+Stance mods are special mods for [[:Category:Melee Weapons|Melee Weapons]]. They increase the player's melee weapon mod capacity and unlock unique attack combos. They can only be equipped in the dedicated Stance slot for a specific weapon type and only one Stance can be equipped to a melee weapon. Most Stance mods are transmutable. 
+| {{M|Crimson Dervish}}
+|-
+| Exilus
+| {{Main|Exilus Mods}}
+Exilus Mods are utility or mobility-based mods that can be equipped in the Exilus slot, or if the player chooses, in a general slot. The Exilus slot is present on all Warframes and primary and secondary weapons; on Warframes, it must be unlocked with an [[Exilus Adapter]], and on weapons, it must be unlocked with an [[Exilus Weapon Adapter]].
+
+Some Exilus mods exist as typical standard mods, e.g. {{M|Sure Footed}} and {{M|Primed Sure Footed}}.
+
+Some Exilus mods exist as somewhat atypical, but also essentially standard, mods:
+*A number of mods similar to {{M|Mobilize}} are treated as it's "cognates", meaning that {{M|Mobilize}}, {{M|Patagium}}, {{M|Battering Maneuver}}, {{M|Piercing Step}}, {{M|Rending Turn}}, {{M|Firewalker}}, {{M|Ice Spring}}, {{M|Lightning Dash}}, and {{M|Toxic Flight}} '''do not stack''', in line with the expectation that standard mods with the same type of effect do not stack. Despite these not being single-stat mods in a technical sense, their mobility enhancements are seen as a unified effect.
+
+Many Exilus mods are nonstandard mods, such as the the dual-stat "Drift" mods.
+*Consistent with standard and nonstandard mods being able to stack, {{M|Mobilize}} '''stacks''' with {{M|Stealth Drift}}.
+
+Exilus mods have the Exilus mark near the top.
+| {{M|Battering Maneuver}}
+|-
+| Peculiar
+| {{Main|Peculiar Mods}}
+Peculiar Mods are a subtype of Exilus mods. They do not offer any mechanical effects at all, instead only causing bizarre cosmetic effects. These mods, despite offering no real benefit to their users, are some of the rarest and most difficult to obtain artifacts in the system. They have a distinct smoky appearance.
+| {{M|Peculiar Bloom}}
+|-
+|}
+
+==Unique Mods==
+Mods that do not fit in the above categories:
+{| class="wikitable"
+|-
+! Variant !! Description !! Example
+|-
+| Precepts
+| {{Main|Precept}}
+Precepts are mods which alter the behavior of a [[Companion]], and are effectively the companion's "abilities". Every Companion has their own specific precepts. However, there are precepts that are universal within a class of companions. Upon acquiring a companion, the user is automatically granted some or all of the respective specific precept mods. 
+
+[[File:Precept System Priority.png|right|frame|Priority for precept usage (1 is highest priority and 10 is lowest).]]
+Precepts have "informally" designated slots by virtue of having the {{Pol|Penjaga}} Penjaga polarity, exclusive to them, and there being four matching-polarity slots on every companion. Since these are still general mod slots, the player can alter this setup in any number of ways, and Precepts can be installed in other slots as well. Companions will use their precepts in a prioritized order, where the top left slot is the highest priority and the bottom right slot is the lowest. 
+
+Players may not trade away / sell / dissolve a precept if it's their only copy of the mod. 
+
+Visually, Precepts do not have a clearly distinguishing mark (but can be identified in a glance by their polarity).
+| {{M|Charm}}
+|-
+| [[Parazon]]
+| {{Main|:Category:Parazon Mods}}
+{{Main|Requiem Mods}} ''(subset)''
+{{Main|Antivirus Mods}} ''(subset)''
+{{Main|Potency Mods}} ''(subset)''
+Parazon mods may only be equipped on the [[Parazon]] and grant effects which are tied to the Mercy mechanic and hacking. A type of Parazon mods are Requiem mods, which are used to defeat a Kuva Lich.
+| {{M|Intruder}}
+|-
+| Railjack/Plexus
+| {{Main|Plexus}}
+Railjack Mods ''(also called Plexus Mods)'' are applied to the [[Railjack]]-modding platfrom called [[Plexus]]. They are divided into three categories: Integrated, Battle, Tactical, each category being compatible with the respective mod grid within the Plexus. Integrated mods provide stat bonuses to the Railjack and it's Armaments, and include Railjack Aura mods. Battle Mods provide the Railjack with energy-based abilities, while Tactical Mods provide the Railjack with cooldown-based abilities. Mods in the latter two categories do not drain capacity, but are further divided into Defensive, Offensive, and Super subcategories, each corresponding to a single special slot. They drop in [[Empyrean]] missions, and are untransmutable. Visually, Railjack Mods can be identified by their molded alloy trim. 
+| {{M|Crimson Fugue}}
+|-
+| Conclave
+| {{Main|Conclave Mods}}
+Conclave Mods can be mainly acquired from the [[Conclave]] [[Syndicates|Syndicate]], where they originated from. Some of them can also be used in PvE (possibly with altered stats or effects) and can be obtained through [[Nightwave]] Cred offerings, while others are dropped by [[Sentient]]s.
+| {{M|Tear Gas}}
+|-
+|}
+
+==Notes==
+*Despite most succinctly described as "upgrades", ''Mods are not the only [[upgrade]]s''; in tandem with Mods, a few other forms of upgrades exist: [[Arcane Enhancement]]s (another type of extrinsic upgrades, not too dissimilar from Mods), [[:Category:Arcane Helmet|Arcane Helmets]] (a legacy alternative to an Arcane Enhancement), [[Valence Fusion]] (a way to upgrade base stats of certain items), [[Focus]], and [[Intrinsics]] (permanent intrinsic upgrades to the [[Operator]] and the [[Railjack]], respectively; they also affect certain other equipment, to a lesser degree).
+*For mods increasing shield, health, or energy, bonuses are calculated from a warframe's base value and '''stack additively with the [[Warframes#Leveling Up|Rank Bonuses]]'''. This prevents exponential increases with the passive leveling bonuses introduced in {{ver|7.6}}.
+*Mods dropped on the ground will display a visual effect where white specks of energy converge on its position, making the mod more visible. If two or more players are in a mission, this visual effect will remain in place as long as any player has not collected the mod, and will only disappear if all players have picked up the mod. The visual effect itself can be marked using a [[waypoint]] to inform other players where the mod is, even if the player placing the waypoint has already picked up the mod. Waypointing a mod will also display its name even if a player hasn't picked it up.
+**Rare mods project a stronger, yellow-gold effect with a clear column of golden energy projecting into the air. Similarly, the orbs for components and blueprints dropped by special enemies create a distinctive purple energy column. Mods dropped by enemies in [[Rathuum]] and [[The Index]] display a projection of red energy.
+<!-- **''In all other respects there is nothing mechanically special about Acolyte mods, that would merit their separation from conditional mods in general'' -->
+
+==Trivia==
+*There are around '''{{#invoke:Mods|getModCount|rarity=All}}''' mods existing in the game including [[Flawed Mods|Flawed]] variants but excluding unveiled [[Riven Mods]]. This count includes:
+**'''{{#invoke:Mods|getModCount|rarity=Common}}''' Common
+**'''{{#invoke:Mods|getModCount|rarity=Uncommon}}''' Uncommon
+***'''3''' Peculiar
+**'''{{#invoke:Mods|getModCount|rarity=Rare}}''' Rare
+***'''9''' Amalgam
+***'''9''' Requiem
+***'''8''' Riven (veiled)
+***'''9''' Galvanized
+***'''8''' Tome
+***'''5''' unique stance mods exclusive to certain [[Exalted Weapon]]s
+**'''{{#invoke:Mods|getModCount|rarity=Legendary}}''' Legendary
+***'''5''' Archon
+**The unobtainable [[Fusion Core]] and [[Ancient Fusion Core]]s
+*Some older mods still use legacy images that no longer apply to the current build of the game, usually by enemies that no longer wield those weapons.
+**This includes {{M|Point Blank}} and {{M|Hell's Chamber}} where a [[Lancer]] is using a {{Weapon|Braton}}; {{M|Corrosive Projection}} where a [[Shield Lancer]] is using a {{Weapon|Sicarus}} and so on.
+**Another instance is a mod like {{M|Antitoxin}} which still includes the image of a legacy version [[Toxic Ancient]], back when Infested Ancients used to be large mutated Crewmen instead.
+*Stat values displayed on a mod card are sometimes rounded to the nearest tenth place. This is rarely seen in mods like {{M|Reach}} and {{M|Primed Reach}} when the maximum effect number is not divisible by the number of mod ranks.
+**However, duration values are rounded to the nearest integer. This is seen in mods such as {{M|Triple Tap}} where a temporary buff is applied after meeting certain conditions.
+*Prior to {{ver|The Silver Grove}}, all mods and equipment had a special [[Conclave]] Score to limit loadout configurations by having more powerful mods have a higher Conclave Score. Since the rework to Conclave in {{ver|16}}, this feature had no use. It has since been removed from every equipment and mod.
+*After {{ver|16}}, when {{D|Cold}} based mods like {{M|Cryo Rounds}} increased their mod drain to 11, up from 9, builds who had those mods equipped and had 0 remaining mod capacity will show a negative capacity, such as -1 as it flashes red. Players are allowed to keep these builds as is, but removing any of the mods will correct the issue and not allow the player to replace the mod again.
+
+===Lore===
+{{Quote|See? Mods were the hidden power behind the Orokin's military. Capable of turning simple weapons into implements of mass destruction. Fueled by the miracle of Endo, they can be endlessly rearranged and tailored to cut through the defenses of any foe.|[[Teshin]] during [[The Teacher]]}}
+{{Stub}}
+
+==Media==
+{{VideoGallery
+|{{YouTube|ZuYfEJzpR4A|size=300px}}
+|{{YouTube|MBZvlUSQAs8|size=300px}}
+}}
+
+===Mod Components===
+{{Main|Mod/Assets}}
+
+==References==
+{{Reflist}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45.0.3}}
+*Fixed players getting stuck on a "Please Wait" screen when attempting to open various menus after selling or dissolving a Mod.
+
+{{ver|45}}
+*Fixed spot-loading when first entering the Mods screens.
+*Fixed Vehicles not being able to trigger Mods, Arcanes, Archon Mods, and more — notably this affected Yareli while on Merulina, and Necramechs.
+
+{{ver|44.0.3}}
+*Fixed Mods popping into view if they are partially offscreen while scrolling through Mods in the Mod Bench.
+
+{{ver|44}}
+*Fixed inadvertently fusing multiple copies of a Mod if a player spams the confirmation button on a controller.
+
+{{ver|43.0.7}}
+*Fixed toggling "Hide Equipped' in the Mods menu of the Trading screen resulting in the menu resetting to the All tab.
+
+{{ver|42.0.9}}
+*Fixed the pop-up when selecting a stack of Mods in the Mod Menu incorrectly using "sell" phrasing instead of "select".
+**This also applies to the same pop-up in the Trading menu.
+
+{{ver|41}}
+*Added tips while Modding to better assist players in matching polarity and reaching capacity.
+*Fixed players losing their Mod configurations until death following a Host Migration in Duviri’s Circuit.
+*Fixed mod slot UI backer scaling up and getting stuck in larger size after equipping a Mod. 
+
+{{ver|40.0.5}}
+*Fixed the cases of overlaid Mod or Upgrade screens when swapping to other menus — notably the Mod Menu remaining on-screen when rolling a Riven or viewing the Ayatan Treasures screen.
+*Fixed some minor UI misalignment on Stats, Rank Bonuses, Overlevelling, Search, and Sort elements in the Upgrade and Mod menus.
+*Fixed cases of Railjack Mods appearing in the wrong tab after placing them in the Battle or Tactical tabs of the Plexus.
+*Fixed Mods missing their background in the Bounty Stage Complete Reward pop-up.
+
+{{ver|40.0.4}}
+*Fixed opening Chat linked items while in the Mod Screen resulting in the item having a transparent background.
+
+{{ver|40.0.3}}
+*Reduced Stats font size so that more stats can fit on the screen in Upgrade and Mod menus, following community feedback.
+*Restored Mod and Upgrade screens to the transparent backgrounds, following community feedback.
+*Players no longer have to hover over the Stats bar to scroll through Stats in the Upgrade Menu.
+**Now, scrolling will move the Stats scrollbar if the cursor is above the Mod List, and will scroll through the Mod List while the cursor is within the Mod List. 
+*Adjusted capacity warning message placement to avoid clipping with other UI elements, and made a few minor tweaks to the Mod and Upgrade Screen UI element placement.
+*Fixed unnecessary refresh animation playing when swapping between Configs.
+*Fixed Mod Slot icons being misaligned in Polarizing screens (i.e. installing a Forma, swapping a Polarity, etc.).
+
+{{ver|40.0.2}}
+*Fixed background gameplay elements clipping into the Mod Menu.
+*Fixed the Mod Menu's background disappearing after entering and leaving the Ayatan Treasures screen.
+
+{{ver|40.0.1}}
+*Fixed the updated Mod and Upgrade menus appearing too small with Menu Scale set to Legacy.
+
+{{ver|40}}
+*Updated the Mods & Upgrades screens to improve layout, make them more new player friendly and make them more consistent with other UI screens. 
+**Upgrades screen specific changes: 
+***Your selected UI Background now applies to the Upgrades screen. 
+***Adjusted the spacing of the Search bar, category tabs and sorting drop-down menu evenly. 
+***Added Forma icon next to Forma count to better identify how many have been installed. 
+***Moved the equipment name, focus icon and Forma count header to the left of the screen and updated the font. 
+***Added VFX flair to the Damage type icons in the Upgrades stat window when equipping Mods with associated types. 
+***Made small visual tweaks to the Parazon Upgrade screen to better center the Mod slots on the screen.
+**Mods screen specific changes: 
+***Updated all of the Fusion, Transmute, Sell, Dissolve and Ayatan Treasures icons and text to better indicate what each option does. 
+***Your select UI Theme now applies to the Mods screen. 
+***Moved the Total, Duplicates and Riven Capacity counts to the center of the screen for better visibility on your Mod inventory status. 
+***Increased the opacity of the Mod dissolving window so that it is easier to read. 
+**Both: 
+***Added visuals to the tips pop-up window to better explain the help tips.
+*Retired the following Essential Mod bundles from the in-game Market. They were introduced in Update 25: The Jovian Concord as a way to help new players get started and familiar with modding in Warframe by offering category specific Mods. Now that we have The Teacher, we feel they are no longer needed as the Quest meets those needs. 
+**Essential Base Damage Mod Bundle
+**Essential Critical Chance Mod Bundle
+**Essential Cold Damage Mod Bundle
+**Essential Toxin Damage Mod Bundle
+**Essential Electricity Damage Mod Bundle
+**Essential Heat Damage Mod Bundle
+*Mods received via Inbox Message will now properly display their rank.
+
+{{ver|39.0.1}}
+*Fixed a script error caused by the Mod Capacity warning pop-up when Upgrading installed Mods
+
+{{ver|39}}
+*The Upgrade Screen now displays your Endo count (instead of only appearing once you entered the Enhance pop-up when enhancing a Mod).
+*Changed the “Hold to Fuse” binding callout text in the Mod Menu to “Hold to Enhance”.
+**As we have added quality of life changes to Mod upgrading, we’ve alternated between “Fuse” and “Enhance”. This change unifies the phrasing across the game to avoid confusion, as “Fuse” is a remnant of the old Fusion Core system.
+**This also fixes issues with the binding callout text not being unified across KBM and controller.  
+*Fixed Cyrillic characters not finding Mods in the Codex’s Mod search function.
+*Fixed misaligned UI glow when hovering Parazon Mods over a Mod Slot. 
+*Fixed stat UI in the Simulacrum Arsenal not adjusting when equipping Critical Chance Mods on Beast Weapons.  
+*Fixed Mods not showing as “New” in the Arsenal Upgrade screen when displayed in the collapsed or expanded states.
+
+{{ver|38.5.11}}
+*Mods incorrectly placed in Arcane and Exilus slots are now removed.
+**These Mods could be put into the incorrect slots when duplicating a Config on Exalted Weapons. We fixed this in 38.5.10 but the Mods were not removed in that patch.
+*Fixed Ember’s Immolated Radiance Augment Mod not being acquirable or upgradable.
+*Fixed Auto-Install not equipping Mods in slots with Omni polarities.
+*Fixed loss of function when attempting to duplicate a Mod config if players own many different versions of that weapon.
+*Fixed Antivirus Mods not appearing in the Reward Pop-Up at the end of Antivirus Bounty missions.
+*Fixed an issue when using Auto-Install on "indirect" Exalted weapons (ex: Venari's Claws).
+**This also fixes a soft-lock when Auto-Installing Mods on the Necramech.
+*Fixed the Antivirus Mods category being the default view in the Parazon upgrade screen.
+**It will continue to be the default view when upgrading your Parazon from the Technocyte Coda screen, but viewing your Parazon from the Arsenal should now properly default to the "All Mods" view.
+
+{{ver|38.5.10}}
+*Mods equipped in an Omni Polarity slot will now display an Omni Polarity indicator in the Upgrade Menu to help easily identify where Omni Forma have been installed.
+*Made general improvements to the Auto Install system:
+**Having duplicate copies of one Mod will no longer skew its weighting compared to similar Mods.
+**Mods with specific weapon buffs will no longer be prioritized on weapons that don't benefit from that buff.
+**Weapons that don't benefit from Attack Speed will now heavily deprioritize attack speed mods.
+**Fixed Mods with a negative priority becoming accidentally super prioritized if they're deprioritized further.
+**Fixed Auto Install not putting Mods in slots with an Omni Polarity.
+*Fixed the Quick Select tool in the Mod Menu not respecting the "Keep Extra Unranked Copies" value if the number is typed (instead of using the up/down arrows to change the value).
+**Also fixed using the Quick Select tool twice in a row without exiting the Mod screen resulting in the second "Keep Extra Unranked Copies" value not being respected.
+*Fixed duplicating a Mod config on an Exalted Weapon putting Mods into the Arcane or Exilus slot (where they clearly don't belong!).
+*Fixed the EFV-8 Mars being able to equip the Semi-Pistol Cannonade mod.
+**This weapon has a charged alt-fire, meaning it doesn't fit the Semi-Auto Trigger requirement.
+*Fixed a hitch when swapping to Dante and modding other equipment in Simulacrum.
+*Fixed cases of some Mods not being copied over when duplicating a Mod Config on Exalted weapons.
+*Fixed ranking up a Mod in the Upgrade Screen causing your search bar to clear (oftentimes resulting in you losing visibility on the Mod you were ranking up).
+
+{{ver|38.5.5}}
+*Fixed being unable to add Aura mods to the "Skip These Mods" in the Quick Select screen in the Mods menu.
+
+{{ver|38.5.3}}
+*Fixed On-Hover Capacity description in the Upgrade Screen sometimes not listing Mastery Rank values for equipment with a Level 40 cap. 
+**This was a UI only issue, the capacity was calculated correctly.
+
+{{ver|38.5.1}}
+*Fixed a script error related to the new Quick Select mod selector tool.
+
+{{ver|38.5}}
+;NEW PLAYER EXPERIENCE IMPROVEMENTS
+*Added an on-hover tooltip for Capacity Sources in the Upgrade screen as a way to teach players about Capacity and ways to increase it. 
+**Additionally, a pop-up will now appear when attempting to equip a Mod above the item’s capacity. Depending on their level of investment with said item, this pop-up will explain Aura Mod, Stance Mod, Orokin Catalysts/Reactors, Ranks and Forma as a means to get the most out of your item’s Mod Capacity.
+*Increased base Capacity on Unranked items from 0 to 15. 
+**This ensures that early-game Tenno are able to Mod their equipment without having ranked it up yet. 
+**Capacity earned from Mastery Rank is now distributed every 2 Mastery Ranks, and is '''added''' to the new base Capacity.
+***Example: an MR 4 player will now have 17 Capacity on a Rank 0 item (15 from base Capacity, and +2 from Mastery Rank). 
+*Added an icon in your Arsenal that directs players to new items, as a way of teaching players where to find their new gear.
+
+;ADDITIONS
+
+'''Mod Quick Select Tool'''
+
+A Quick Select tool has been added to the Mod Menu that allows players to mass select unranked Mods in their inventory based on the parameters set. In other words, your new favorite duplicate Mod cleanup tool! 
+
+'''How to use Quick Select:'''
+
+#Select the Quick Select button in the bottom right of the Mod Menu.
+#Adjust the Quick Select settings to the desired parameters:
+#'''Mod Rarity:''' Select the mod rarity of the mods you’d like to mass select:
+#*Common
+#*Uncommon or Below
+#*Rare or Below  
+#'''Keep Extra Unranked Copies:''' Fill in the field with the number of unranked copies you’d like to keep in your inventory that match the mod rarity perimeter you have set. 
+#'''Select Mods to Skip:''' Manually select the Mods (max of 10) you’d like to keep that match the mod rarity perimeter you have set.
+##You can edit the list of selected mods as many times as needed by selecting the Edit Skip Mods button. 
+#Hit the Select X Mods button
+##The total number of mods selected based on the above perimeters will be shown here. 
+##After doing so, you’ll be able to see which mods in your list have been selected and how many. From here you can decide what you’d like to do next with the mods, whether that’s selling them for Credits or Dissolving them for Endo. 
+#Type “Fusion” to confirm your Sell or Dissolve decision.
+##This confirmation dialogue only appears if you are Selling/Dissolving Mods selected via the “Quick Select” screen. 
+
+There are protections enabled to prevent any mishaps with selecting Mods you’d really not want to accidentally part with. The Quick Select tool will '''never''' select Ranked, Legendary, and Riven Mods and it will always ensure that you have at least 1 copy of any given Mod in your inventory. 
+
+'''General Additions:'''
+*Added a toggle to hide equipped Mods while trading with another player.
+*Added a fancy FX to Mod slots when a Polarization has occurred.
+
+;CHANGES
+'''Top Changes:'''
+*Aura Forma are now compatible for all Mod slots, instead of just Aura. We’ve renamed this Forma to be called '''Omni Forma''' to reflect this change.
+**Installing an Omni Forma will apply a Universal Polarity to the selected Mod Slot, which will halve the capacity of any Mod equipped in it (excluding Umbra Polarities). 
+**Enabled the ability to move the Polarity of the Aura Slot using the “Swap Polarities” action. This allows players who installed Aura Forma in this slot to make use of this Universal Polarity elsewhere, should they wish. 
+**With Aura Forma being reworked to become Omni Forma, a significantly more useful item than its predecessor, we have rebalanced the 1999 Calendar reward pool as follows:
+***Changed reward to Omni Forma Blueprint.
+***Increased drop pool rarity from Common to Rare.
+
+'''Misc. Changes'''
+*Changed the Fusion confirmation popup to include the Endo and Credit cost to complete Fusion.
+
+;FIXES
+'''UI FIXES:'''
+*Fixed the Magazine stat on Bows increasing with mods in the UI (bows cannot have their magazine increased). 
+*Fixed the minus symbol appearing in front of an already negative stat in mod descriptions – making it appear doubled. 
+*Fixed Nightwave Mods tooltips overlapping with the “Go To Nightwave” prompt in the Nightwave log-in Announcement.
+
+'''Misc. Fixes:'''
+*Fixed filepath error popping up after hitting “Accept” more than once when applying Fusion to a mod when you do not have the correct amount of Endo to rank it to max.
+
+{{ver|38}}
+*Fixed applying a Mod Link that uses an Exilus Mod slot on an item that does not have it unlocked yet installing the Exilus Mod anyways. 
+**If affected by the above, you’ll be prompted to add an Exilus Adapter upon opening Upgrade screen. You can either accept or cancel and remove the Mod manually.
+
+{{ver|37.0.9}}
+*Improved the Auto-Install feature to avoid equipping many mods with the same stat, making builds more well-rounded.
+**Its prioritization system is still maintained and will pick the mod with the best stats from the available options.
+*Fixed a rare issue that caused players to get kicked from the game and banned after selling the last copy of a max ranked Prime mod.
+
+{{ver|37.0.7}}
+*Fixed Mod remaining selected in the Mod Menu after ranking it up with Fusion if you own a duplicate. 
+**This was causing players to accidentally Dissolve, Sell, or Transmute their newly-ranked Mod since it stayed Selected even if they could no longer see it (depending on how their Mod Menu is sorted).
+*Fixed Warframe having negative Mod capacity after removing a Mod into the “Any” category in the Upgrade screen and then immediately adding Forma.
+
+{{ver|37.0.6}}
+*Fixed being unable to search unowned Mods in the Codex based on their description.
+
+{{ver|37.0.2}}
+*Fixed the “None of your Mods are compatible with this weapon” error occuring when entering the Upgrade screen after putting all your Mods on a weapon. 
+*Fixed mod inventory scrolling back to the start of the list in the Upgrade screen after trying to to switch the position of two mods within it.
+
+{{ver|37.0.1}}
+*Fixed several script errors caused by Mods in UI.
+
+{{ver|37}}
+*Unowned Mods viewed in the Codex will now show their full descriptions and drop locations.
+*Added the option to sort your Mods in the Upgrade screen by Rarity.
+*Fixed the scroll bar on the stats window snapping back to the top when equipping a new Mod. 
+*Fixed swapping Mods in the Upgrade Screen causing the replaced Mod to use its replacement name as a search term. 
+**If you’ve ever swapped out a Mod and had difficulty finding it in your Upgrade Screen afterward, this should fix that!
+*Fixed cases of Unique Traits with custom names clipping into Mod icons in the Upgrade Screen.
+*Fixed duplicating a Mod Config with an Augment Mod to another Config without that Augment’s Ability resulting in a random Mod being placed in its slot instead.
+*Fixed Auto-Installing Mods on Archguns equipped in the Heavy Weapon slot in your Arsenal using outdated Auto-Install logic. Now the correct logic should be applied regardless if the Archgun is equipped as an Archwing weapon or a Heavy Weapon.
+
+{{ver|36.0.8}}
+*Fixed script error caused by the Mod preview window.
+
+{{ver|36.0.2}}
+*Fixed Chat Link preview descriptions for several Mods being broken.
+
+{{ver|36}}
+*Fixed Mods in Market Bundles appearing stretched in Market previews.
+*Fixed being unable to use the “Remove Mod” binding on a controller in the Upgrades screen.
+
+{{ver|35.5}}
+;Upgrade Screen Changes
+*Dragging Mods will now provide more visual information in the Upgrade Screen: 
+**Dragging a Mod will now maintain the same aspect ratio as an “open” Mod but scaled down, so that you can still identify it, its Polarity, and its Capacity Cost when moving it across the screen. 
+**Slots with matching Polarities to the dragged Mod are now highlighted in green and have a slight pulsing effect to indicate that they are eligible. Slots with mismatched Polarities are highlighted in red.
+**Hovering a Mod over a slot will now show how its capacity cost will be affected based on their Polarities. 
+*Made it more obvious that Damage Type stats are affected when swapping a Weapon or Modding one. Now, when you are making changes, the Damage types that are negatively impacted will shuffle lower in the list and appear slightly transparent, so that it's easier to spot the changes between comparisons.  
+
+;General UI Changes&#58;
+*Added Mod tooltips (hovering over Mods with bold words in their description) for the following terms: 
+**Knockdown: Enemies fall to the ground, opening them up to melee ground finishers.
+**Sleep: Enemies become unable to perform actions and open to melee finishers.
+**Disarm: Disarmed enemies lose their firearms and can only engage in melee combat.
+**Lifted: Certain melee attacks can lift enemies into the air, making them temporarily incapable of attacking you.
+
+;GENERAL FIXES
+*Fixed artifacting issues on the Mod cards in the UI.
+
+{{ver|35.0.2}}
+*Fixed several script errors when Ranking up a Mod.
+
+{{ver|35}}
+*Added on-hover tooltips to Mods with unique effects. Mods with a special mechanic will now appear bolded in its description indicating that you can hover over it to learn more about it. This applies to the following (not exhaustive):
+**Syndicate Mods (Justice, Truth, Entropy, Blight, Purity, Sequence)
+**The new Tennokai Mods
+**Mods that grant Overguard
+
+{{ver|34}}
+*Adjusted Auto-Install prioritization based on new Warframe Health and Shield values, as well as checking for Shield Recharge Delay.
+
+{{ver|33.5.5}}
+*Fixed negative Mod capacity displaying negative number in Arsenal after selling/trading an equipped Aura Mod. 
+**''A pop-up will now appear when attempting to sell/trade an equipped Aura Mod, informing players where the Mod is equipped so that it may be unequipped to sell/trade.''
+
+{{ver|33.5}}
+;AUTO INSTALL OVERHAUL
+
+We’ve made a number of changes to how the Auto Install function works when Modding Warframes and weapons! Don’t expect this button to replace the need for careful Modding in high level content, but it should result in more consistently useful builds offering positive stats, especially for newer players.
+
+Part of this process includes the following changes:
+*Overhauled which stats are prioritized on which weapon types. 
+*Mods with universal benefits (like increased damage and multishot) are equipped first, while attempting to equip mods that benefit the weapon type (like critical and status increases) if the base stats are high enough.
+*Made Auto Install consider equipping unveiled Riven Mods depending on their stats.
+*Made Warframe Aura selection use its own prioritization system when choosing what to install.
+*Other Auto Install Fixes:
+**Fixed an issue where Auto Install tried to equip veiled Riven mods if there was space.
+**Fixed Auto Install prioritizing “conditional” mods that only triggered under special circumstances.
+
+{{ver|32.2.9}}
+*Fixed certain Mods stats having randomly long decimals.
+
+{{ver|32.2.5}}
+*Removed the Arsenal and Mods consoles in the Relay Drydock. 
+**''This was causing multiple issues, and was unnecessary since the Arsenal and Mods can be accessed via pause menu.''
+
+{{ver|32.1}}
+*Made changes to the Auto Install Mods logic on Warframes:
+**Auto Install valued survivability like health, shields and armor far above all else. These changes value “Ability” stats like Duration and Range just below survivability, choosing Mods like Stretch just after Vitality and Redirection.
+**Also added value to certain beginner QOL Mods, for players that don’t have base Ability stat Mods yet.
+
+{{ver|32.0.3}}
+*Fixed mod config chat links appearing incorrectly in the condensed link window while using controller.
+
+{{ver|32}}
+*The Modding Menu now shows relevant currencies to the Mod you are working on in the currency bar rather than the top corner for the Modding Menu.
+
+{{ver|31.1.3}}
+*Fixed chat linked Railjack mods dioramas having unnecessary description text next to the mod.
+
+{{ver|31.1}}
+*Fixed being able to hit negative Modding capacity after hitting the cap and then upgrading an equipped Mod beyond capacity as a Mastery Rank Legendary 1 player.
+
+{{ver|31.0.9}}
+*Fixed rare case of Mod Capacity going into a negative state when Upgrading Mods when you are over MR 30.
+
+{{ver|30.5}}
+*Fixed mod flickering up and down when attempting to upgrade it at the mod segment.
+*Added Galvanized mods
+
+{{ver|30.3.4}}
+*Fixed Modding discrepancies when moving a Polarity matching Mod and not having enough Mod capacity.
+
+{{ver|30.2}}
+*Fixed rare cases of acquired Mods being cut off in the UI.
+
+{{ver|29.6.8}}
+*Added a confirmation prompt when selecting to ‘REMOVE ALL’ Mods in the Upgrade screen to alleviate accidental removals.
+**''Accidental removal happened quite frequently when using a controller due to the button to remove a single Mod and all Mods are the same, and is dependent on whether your controller cursor is over a Mod at the time.''
+
+{{ver|28.0.6.1}}
+*Fixed a crash that could occur when viewing the ‘Incomplete’ tab of the Mod Station, and then attempting to change the Sorting method.
+
+{{ver|28.0.6}}
+*Fixed switching from 'Incomplete' tab to 'Riven' tab in the Foundry resulting in non-existent Mods showing at the end of your Riven list.
+
+{{ver|28}}
+*Increased the amount of invested currency that is refunded for the following: 
+**Dissolving ranked Mods refund more of the invested Endo (75% just like Rivens).
+**Selling ranked Mods refund more of the invested credits (75% just like Endo).
+
+{{ver|27.3.16}}
+*Fixed a noticeable hitch when picking up Bullet Jump Mods.
+*Fixed an issue where you'd sometimes not get the ‘NEW!’ tag on a Bullet Jump Mod if you already owned some other Bullet Jump Mod.
+
+{{ver|27.3.12}}
+*Fixed relevant Companion Mods not displaying when filtering by beast/robotic Mod types in the Mod Workbench.
+
+{{ver|26}}
+*Requiem and Parazon Mods added.
+*Weapon Exilus mod category added.
+
+{{ver|25.7}}
+*Mod descriptions are now included when searching in the Mod Trading screen (ie searching Toxin will display Fever Strike, etc).
+
+{{ver|25.6.2}}
+*Searching for combined elements (Radiation, Magnetic, etc.) in your Upgrade and Mod menus will now pull up the base element mods that can be combined to make that element!
+
+{{ver|25.5.1}}
+*Fixed an issue where you could install duplicate Mods in loadouts using an exploit. 
+
+{{ver|23.10}}
+*Introduced ‘BEAST’ category for Kubrows, Kavats (instead of COMPANIONS) and the Helminth Charger, and added ‘ROBOTIC’ category for Sentinels. Remaining Mods that indicate ‘COMPANION’ are useable across all Companion types.
+
+{{ver|Specters of the Rail}}
+*Archwing augment mods now display an "ARCHWING" tag to help differentiate them.
+*Removed Conclave rating.
+
+{{ver|18.13.2}}
+;Starting Mod Capacity Changes
+
+The starting Mod Capacity for your gear (new or Forma'd) is now determined by your Mastery Rank and if an item has an Orokin Reactor or Catalyst installed.
+
+For example, a Mastery 20 player would experience the following:
+#Claim a new Warframe from the Foundry with no Reactor installed.
+#Observe the 'Unranked' item and see the starting Mod capacity is 20.
+#Install a Reactor, observe the Mod capacity has doubled to 40. 
+
+The formula is: Starting Mod Capacity &#61; Mastery Rank (x2 if Orokin Reactor/Catalyst installed)
+
+The cap on capacity remains unchanged.
+
+Please note this is a slight deviation of our discussions on how Mastery Rank will reflect gear level, but by affecting capacity it fundamentally enables you to use Mods the moment you get your hands on new gear or Forma an item. Have fun!
+
+{{ver|18.12}}
+*Warframe Mod text descriptions are receiving a visual overhaul! All Mod descriptions are being manually audited by our team to reflect appropriate status icons and uniform text case. Our goal is to bring consistency to all Mods, and so far almost every Mod has been updated to this format! We ask that you be patient with this change as we comb through Warframe’s extensive Mod collection. This change is purely visual to reduce overly verbose descriptions and discrepancy, and does not affect the functionality of these Mods in any way.
+
+{{ver|15.1.3}}
+*Improved performance and stability of long missions by setting a cap on active Mods in a session. 50 mods can now exist simultaneously before new mods will replace the old.
+
+{{ver|15}}
+*Added a Search Bar to the Mod Screen/Inventory! You can now type in what you are looking for to find it instantly!
+
+{{ver|14.5}}
+*Added an overhauled look for Warframe Mod cards! Find out everything you need to know about these newly designed cards here: https://warframe.com/news/introducing-our-145-mod-update
+*Added Kubrow filters for Mods.
+
+{{ver|14.2}}
+*Added in a Kubrow Category for Kubrow specific mods.
+
+{{ver|9.5}}
+;Transmutation Introduced
+*Combine 4 mods to produce 1 random mod. Combining mods of similar polarity, rarity, or compatibility will influence the result.
+
+;Other Changes
+*Mods are now the same for entire squad. If you get Fast Hands from a mod drop, so does everyone else.
+{{ver|7}}
+;Mods 2.0 Introduced
+*Mods re-imagined - Please visit our forums to see details on how the new system works! Old Mods can feed the new system with the fusion system!
+*Default upgrade initial level is now 0 instead of 1
+}}
+{{ver/Lu|26}}
+{{MechNav}}
+[[de:Mods]]
+[[es:Mod]]
+[[fr:Mods]]
+[[it:Mod 2.0]]
+[[ru:Моды]]
+[[Category:Mechanics]]
+[[Category:Mods]]
+[[Category:Outline Pages]]
+[[Category:HomePage]]
+[[Category:Update 7]]
+[[Category:Upgrades]]

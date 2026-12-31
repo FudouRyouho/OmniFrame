@@ -1,0 +1,42 @@
+{{Infobox
+|Box title=Weapon Augment Mods
+|image=ScatteredJusticeMod.png
+|caption={{M|Scattered Justice}}, a [[Syndicate]] Augment Mod for the {{Weapon|Hek}}
+}}
+'''Weapon Augments''' are [[mods]] that apply to specific weapons, frequently adding unique mechanics that change how the weapon functions. For information on the radial effects such as [[Justice]] that are added by Syndicate augment mods, please consult the [[Syndicate Radial Effects]] page.
+
+==Acquisition==
+Weapon augment mods can be grouped into five categories according to their acquisition source: Syndicate, Arena, Amalgam, Nightwave, and Conclave.
+
+===Syndicate===
+'''Syndicate''' augment mods are purchased from [[Syndicate]]s. In order to purchase a Syndicate augment mod, the player must have reached Rank 4 with the appropriate syndicate. Purchasing a Syndicate augment mod costs 25,000 [[Syndicate#Ranking|Syndicate Standing]]. Once purchased, Syndicate augments may be traded to other players and used regardless of Syndicate rank. 
+*In addition to increasing the weapon's stats or giving it an additional effect, Syndicate Augments give the augmented weapon the ability to trigger a [[Syndicate Radial Effect]] when enough Affinity is earned by the weapon during a mission.
+
+===Arena===
+'''Arena''' augment mods are acquired from either enemies in [[The Index]] on [[Neptune]] or from defeating [[Kela De Thaym]] at Merrow, [[Sedna]]. Although Arena Augments are restricted to specific weapons and function similarly to Syndicate augments, they do not give the weapon the ability to trigger a radial effect.
+
+===Amalgam===
+'''Amalgam''' augment mods (or '''[[Amalgam Mods]]''') are acquired from defeating the [[Ropalolyst]] on [[Jupiter]]. Amalgam weapon augment mods are exclusive to specific weapons, while also providing a secondary stat bonus for different classes of weapons and a tertiary conditional effect.
+===Nightwave===
+'''Nightwave''' augment mods are acquired from ranking up with the [[Nightwave]] Syndicate or from the [[Nightwave Cred Offerings]].
+===Conclave===
+'''Conclave''' augment mods are purchased from [[Conclave]], obtained as a reward after a Conclave game or bought with Cred in [[Nightwave]]. These augments were originally made for [[PvP]], but can also be used in normal PvE missions, but might have tweaked stats.
+
+==Mechanics==
+Some weapon augments can be applied to multiple weapons. As a general rule, weapon variants such as [[Prisma]] or [[Wraith]] can use the same augments that their base counterpart can. {{M|Gilded Truth}} for {{Weapon|Burston Prime}}, {{M|Damzav-Vati}} for {{Weapon|Akbronco Prime}}, {{M|Zazvat-Kar}} for {{Weapon|Akstiletto Prime}}, {{M|Bhisaj-Bal}} for {{Weapon|Paris Prime}}, and {{M|Hata-Satya}} for {{Weapon|Soma Prime}} are exceptions, as the mods are specifically for the prime variants and not the regular. Whether or not [[Syndicate Weapons]] can use Augment mods depends on whether the weapon in question has a matching Syndicate Effect. For example, the {{Weapon|Rakta Dark Dagger}} can make use of {{M|Gleaming Blight}} as it does not have an innate [[Blight]] effect, where the {{Weapon|Vaykor Hek}} cannot use {{M|Scattered Justice}} due to its innate [[Justice]].
+
+==List of Weapon Augment Mods==
+
+===Augment Mods By Source/Weapon===
+{{AugmentedMods}}
+
+===All Augment Mods===
+{{PrettyCollapsible|All Weapon Augment Mods|All}}
+{{WeaponAugmentModsTable}}
+{{PrettyCollapsible/End}}
+
+{{ModNav}}
+[[es:Aumento de arma]]
+[[fr:Mod d'Augmentation d'Arme]]
+[[Category:Mechanics]]
+[[Category:Augment Mods]]
