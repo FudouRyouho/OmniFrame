@@ -11,11 +11,12 @@ import { DataRegistry } from './DataRegistry';
 const warframes = await new DataRegistry(new NodeAdapter()).getDataset<Warframe>('warframes');
 
 const notesOf = (frame: string, ability: string) =>
-  abilityEntries(warframes.find((item) => item.name === frame)!).find((entry) => entry.name === ability)!.notes;
+  abilityEntries(warframes.find((item) => item.name === frame)!).find((entry) => entry.name === ability)!.notes
+    .filter((note) => !note.startsWith('Activación'));
 
 /** `warframe · habilidad · estado` de todo lo marcado, sin repetir las versiones Prime. */
 const marked = [...new Set(warframes.flatMap((warframe) => abilityEntries(warframe).flatMap((entry) =>
-  entry.notes.map((note) => `${warframe.name.replace(/ Prime$/, '')} · ${entry.name} · ${note.split(':')[0]}`))))];
+  entry.notes.filter((note) => !note.startsWith('Activación')).map((note) => `${warframe.name.replace(/ Prime$/, '')} · ${entry.name} · ${note.split(':')[0]}`))))];
 
 describe('lo diferido de las habilidades', () => {
   it('marca lo parcial, lo no implementado y los aumentos', () => {

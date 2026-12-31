@@ -1,4 +1,5 @@
 import { resolveDamageTypeTag, type Ability, type AbilityStatEntry, type AbilitySupport, type DamageType, type Warframe } from "@shared/types";
+import { resolveUpgradeEntry } from "@shared/types/modifier";
 import { resolveLocalImageUrl } from "@lib/image-url";
 import type { BaseStatGroup } from "@lib/format/base-stats";
 
@@ -27,7 +28,8 @@ function abilityGroups({ stats }: Ability, resolve: AbilityResolver): BaseStatGr
   return (stats?.groups ?? []).map((group) => ({
     title: group.label,
     rows: group.stats.map((stat) => {
-      const { label } = stat;
+      // El icono del dado no es adorno: el valor se multiplica por lo que salga.
+      const label = stat.label.replace(/<KOUMEI_DICE_\d>/g, "⚀");
       const values = resolve(stat);
       const damageTypes = [...label.matchAll(/<(DT_\w+)>/g)]
         .map(([, tag]) => resolveDamageTypeTag(tag))
@@ -55,6 +57,13 @@ function supportNotes(support: AbilitySupport | undefined): string[] {
   return [...(own ? [own] : []), ...augments];
 }
 
+/** Activarla sólo mueve algo si algún renglón declara a qué atributo va; las diferidas ya lo dicen. */
+function activationNotes({ stats, support }: Ability): string[] {
+  const applies = stats?.groups?.some((group) => group.stats.some(({ upgrade_type }) =>
+    [upgrade_type ?? []].flat().some((token) => resolveUpgradeEntry(token))));
+  return applies || support?.status === "not_implemented" ? [] : ["Activación · No implementado: no cambia ningún cálculo."];
+}
+
 /** La pasiva y las habilidades de un warframe, en el orden del juego. */
 export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = baseOf): AbilityEntry[] {
   const passive = fillHoles(warframe.passive_description ?? "", warframe.passive_stats ?? [], resolve);
@@ -63,7 +72,7 @@ export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = ba
     ...warframe.abilities.map((ability) => ({
       name: ability.name,
       text: ability.description,
-      notes: supportNotes(ability.support),
+      notes: [...supportNotes(ability.support), ...activationNotes(ability)],
       icon: resolveLocalImageUrl(ability.image_name),
       groups: abilityGroups(ability, resolve),
     })),

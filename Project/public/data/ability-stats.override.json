@@ -665,6 +665,11 @@
             "upgrade_by": "AVATAR_ABILITY_RANGE"
           },
           {
+            "label": "Orb Damage: <DT_BLAST> |val1|",
+            "base_value": 200,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
             "label": "Projectile Multiplier: |val1|x",
             "base_value": 8,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
@@ -1898,7 +1903,8 @@
           {
             "label": "Defense Reduction: |val1|%",
             "base_value": 80,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 100
           },
           {
             "label": "Armor / Enemy: |val1|",
@@ -2600,7 +2606,11 @@
               40,
               85
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              50,
+              90
+            ]
           },
           {
             "label": "Immolation Meter: |val1|% / s",
@@ -2618,7 +2628,11 @@
               20,
               43
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              25,
+              45
+            ]
           }
         ]
       }
@@ -3799,7 +3813,8 @@
           {
             "label": "Damage Reduction: |val1|%",
             "base_value": 70,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 90
           },
           {
             "label": "Damage Multiplier: |val1|x",
@@ -7418,7 +7433,11 @@
               20,
               100
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": [
+              50,
+              100
+            ]
           },
           {
             "label": "Energy Conversion: |val1|%",
@@ -8085,7 +8104,8 @@
           {
             "label": "Speed Decrease: |val1|%",
             "base_value": 30,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 75
           }
         ]
       }
@@ -9458,6 +9478,10 @@
             "label": "Life Steal: |val1|%",
             "base_value": 1,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "label": "Immortality Cooldown: <TIMER> |val1|",
+            "base_value": 60
           },
           {
             "label": "Immortality Duration: |val1|s",
@@ -11903,7 +11927,8 @@
           {
             "label": "Damage Reduction: |val1|%",
             "base_value": 35,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 50
           }
         ]
       }
@@ -11920,6 +11945,11 @@
             "label": "Drain: <ENERGY> |val1|",
             "base_value": 25,
             "upgrade_by": "ENERGY_COST"
+          },
+          {
+            "label": "Damage: |val1|x <KOUMEI_DICE_1>",
+            "base_value": 25,
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
           },
           {
             "label": "Range: |val1|m",
@@ -11994,6 +12024,10 @@
           {
             "label": "Internal Cooldown: <TIMER> |val1|s",
             "base_value": 3
+          },
+          {
+            "label": "Number Of Charms: |val1|x <KOUMEI_DICE_1>",
+            "base_value": 1
           }
         ]
       }
@@ -12029,6 +12063,10 @@
             "label": "Duration: |val1|s",
             "base_value": 20,
             "upgrade_by": "AVATAR_ABILITY_DURATION"
+          },
+          {
+            "label": "Status / Enemy: |val1|x <KOUMEI_DICE_1>",
+            "base_value": 1
           }
         ]
       }
@@ -14183,7 +14221,8 @@
               15,
               45
             ],
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "cap": 75
           },
           {
             "label": "Revive Cooldown: <TIMER> |val1|s",

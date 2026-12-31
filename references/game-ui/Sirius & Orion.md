@@ -23,8 +23,7 @@ Drain: <ENERGY> 50 $EFFICIENCY
 Duration: 30s $DURATION
 Radius: 5 - 10m $RANGE
 Heal Rate: <HEALTH> 25 - 55 $STRENGTH
-//! Damage Reduction is capped at 75% (15 - 45% shows 33.45 - 75% at 223% Strength); the cap annotation is not parsed yet.
-Damage Reduction: 15 - 45% $STRENGTH
+Damage Reduction: 15 - 45% $STRENGTH <cap:75/>
 Revive Cooldown: <TIMER> 60s
 
 ## /Lotus/Powersuits/PowersuitAbilities/OrionScytheAbility

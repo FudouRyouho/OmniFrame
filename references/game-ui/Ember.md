@@ -19,10 +19,10 @@ Duration: 40s $DURATION
 // 2 - IMMOLATION
 Drain: <ENERGY> 50 $EFFICIENCY
 Drain Increase / Second: <ENERGY> 0,4 $DRAIN
-Damage Reduction: 40 - 85% $STRENGTH //! 50 - 90% cap
+Damage Reduction: 40 - 85% $STRENGTH <cap:50-90/>
 Immolation Meter: 0,5% / s
 #### IMMOLATED RADIANCE
-Damage Reduction: 20 - 43% $STRENGTH //! needed check cap for this
+Damage Reduction: 20 - 43% $STRENGTH <cap:25-45/>
 
 ## /Lotus/Powersuits/PowersuitAbilities/FireBlastAbility
 // 3 - FIRE BLAST

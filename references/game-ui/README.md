@@ -90,6 +90,8 @@ Drain: <ENERGY> 25 $ENERGY_COST
 
 Tags disponibles: `<DT_COLD_COLOR>` `<DT_HEAT_COLOR>` `<DT_ELECTRICITY_COLOR>` `<DT_TOXIN_COLOR>` `<DT_BLAST_COLOR>` `<DT_RADIATION_COLOR>` `<DT_SLASH_COLOR>` `<DT_IMPACT_COLOR>` `<DT_PUNCTURE_COLOR>` `<DT_VIRAL_COLOR>` `<DT_CORROSIVE_COLOR>` `<DT_GAS_COLOR>` `<DT_MAGNETIC_COLOR>` `<DT_VOID_COLOR>` `<ENERGY>` `<HEALTH>` `<SHIELD>`
 
+Un icono **detrás** del valor se conserva ahí (`Damage: 25x <KOUMEI_DICE_1> $STRENGTH`); el valor se multiplica por lo que represente, y la app muestra el dado como `⚀`.
+
 ---
 
 ## Casos especiales
