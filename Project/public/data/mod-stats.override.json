@@ -20087,5 +20087,334 @@
         ]
       }
     ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowHeatConversionMod": {
+    "name": "Burning Claws",
+    "stats": [
+      {
+        "label": "+|val1|% <DT_FIRE_COLOR>Heat",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_HEAT_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ]
+      },
+      {
+        "label": "Converts all elemental damage from these claws to Heat damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowColdConversionMod": {
+    "name": "Chilling Claws",
+    "stats": [
+      {
+        "label": "+|val1|% <DT_FREEZE_COLOR>Cold",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_COLD_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ]
+      },
+      {
+        "label": "Converts all elemental damage from these claws to Cold damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowToxicConversionMod": {
+    "name": "Sepsis Claws",
+    "stats": [
+      {
+        "label": "+|val1|% <DT_POISON_COLOR>Toxin",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_TOXIN_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ]
+      },
+      {
+        "label": "Converts all elemental damage from these claws to Toxin damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowElectricConversionMod": {
+    "name": "Shocking Claws",
+    "stats": [
+      {
+        "label": "+|val1|% <DT_ELECTRICITY_COLOR>Electricity",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_ELECTRICITY_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270,
+              300,
+              330
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ]
+      },
+      {
+        "label": "Converts all elemental damage from these claws to Electricity damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastBruteConditioningMod": {
+    "name": "Brute Conditioning",
+    "stats": [
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              35,
+              70,
+              105,
+              140,
+              175,
+              210,
+              245,
+              280,
+              315,
+              350,
+              385
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "Convert all base Physical Damage to Impact Damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastDisablingConditioningMod": {
+    "name": "Disabling Conditioning",
+    "stats": [
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              35,
+              70,
+              105,
+              140,
+              175,
+              210,
+              245,
+              280,
+              315,
+              350,
+              385
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "Convert all base Physical Damage to Puncture Damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastPrecisionConditioningMod": {
+    "name": "Precision Conditioning",
+    "stats": [
+      {
+        "label": "+|val1|% Melee Damage",
+        "values": [
+          {
+            "base_value": [
+              35,
+              70,
+              105,
+              140,
+              175,
+              210,
+              245,
+              280,
+              315,
+              350,
+              385
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "Convert all base Physical Damage to Slash Damage",
+        "values": [
+          {
+            "base_value": 0,
+            "upgrade_type": null
+          }
+        ]
+      }
+    ]
   }
 }
