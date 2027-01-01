@@ -532,7 +532,7 @@
           "status_chance": 0.2,
           "speed": 2,
           "shot_type": "Projectile",
-          "flight": 120,
+          "flight": 400,
           "falloff": null,
           "slide": null,
           "charge_time": null,
@@ -549,13 +549,13 @@
           "total_damage": 960,
           "crit_chance": 0.56,
           "crit_mult": 3,
-          "status_chance": 0.2,
+          "status_chance": 0.3,
           "speed": 2,
           "shot_type": "Projectile",
-          "flight": 140,
+          "flight": 400,
           "falloff": {
-            "start": 100,
-            "end": 200,
+            "start": 600,
+            "end": 1200,
             "reduction": 0.5
           },
           "slide": null,
@@ -568,7 +568,7 @@
     },
     "introduced": "Update 31.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CorvasPrime.png?290fd",
-    "wikia_url": "https://wiki.warframe.com/w/Corvas_Prime_(Atmosphere)"
+    "wikia_url": "https://wiki.warframe.com/w/Corvas_Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun",
@@ -1399,8 +1399,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": null,
-          "max_spread": null
+          "min_spread": 60,
+          "max_spread": 80
         },
         {
           "name": "Charge",
@@ -1420,8 +1420,8 @@
           "slide": null,
           "charge_time": 1.5,
           "punch_through": 0,
-          "min_spread": null,
-          "max_spread": null
+          "min_spread": 0,
+          "max_spread": 0
         }
       ]
     },
@@ -1642,7 +1642,7 @@
           "crit_mult": 3,
           "status_chance": 0.5,
           "speed": 0.833,
-          "shot_type": null,
+          "shot_type": "Projectile",
           "flight": null,
           "falloff": null,
           "slide": null,

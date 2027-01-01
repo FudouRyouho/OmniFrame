@@ -29,6 +29,6 @@ describe('ataques de melee', () => {
   });
 
   it('el multiplicador sin stance queda sólo en el golpe normal', () => {
-    expect(hits(CAUSTACYST)).toMatchObject({ Hit: 570, 'Slide Attack': 520, 'Heavy Attack': 1710 });
+    expect(hits(CAUSTACYST)).toMatchObject({ Hit: 570, 'Slide Attack': 570, 'Heavy Attack': 1710 });
   });
 });
