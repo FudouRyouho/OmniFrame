@@ -52,7 +52,10 @@ const quiet = <T>(fn: () => T): T => {
  * `strength`/`lawDeviations`/factor de pool caen a su default neutro — exactamente lo que estos
  * casos quieren ejercer (el parseo del override, no el peer-read de F3).
  */
-const emit = (abilityId: string): AbilityEmission[] => AbilityRepository.getEmissions(abilityId, '', []);
+// The census below reads every group, as if each augment were mounted.
+const ALL_AUGMENTS = { has: () => true } as unknown as ReadonlySet<string>;
+const emit = (abilityId: string): AbilityEmission[] =>
+  AbilityRepository.getEmissions(abilityId, '', [], undefined, ALL_AUGMENTS);
 
 /**
  * Ash + Shuriken, hidratado de verdad (F3) — el único caso de este archivo que ejercita el
@@ -238,5 +241,14 @@ describe('⭐ la instancia derivada del catálogo atraviesa el motor entero', ()
     const dañoDe = (i: typeof base) => CombatSimulator.resolveHit(i.instance.damageByType, hostil('Narmer')).total_damage;
     expect(dañoDe(buff)).toBe(dañoDe(base) * 2);
     expect(dañoDe(buff)).toBe(7500);
+  });
+});
+
+describe('augment groups (#29)', () => {
+  const labels = (augments?: ReadonlySet<string>) =>
+    AbilityRepository.getEmissions(NULL_STAR, '', [], undefined, augments).map((e) => e.label);
+
+  it('emits only when its augment is mounted', () => {
+    expect(labels(new Set(['neutron-star'])).length).toBeGreaterThan(labels().length);
   });
 });

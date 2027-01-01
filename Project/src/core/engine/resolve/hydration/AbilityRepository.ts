@@ -108,14 +108,10 @@ type AbilityStatRaw = {
 function toAdditivePercent(raw: number, label: string | undefined): number {
   return isMultiplierLabel(label) ? (raw - 1) * 100 : raw;
 }
-// Tipo más angosto que el contrato real (`@shared/types/ability.ts` declara además
-// `id`/`label`/`default_active`/`exclusive`) — deliberado: ninguno de los dos verbos gatea por grupo
-// hoy, así que leerlos acá sería aparentar un filtro que no existe. `getModifiers`/`getEmissions`
-// iteran TODOS los grupos de una entrada sin condición — un stat dentro de un grupo augment/modo se
-// resuelve igual que uno del grupo base. 19 casos confirmados de esto (Null Star + Neutron Star, uno
-// de ellos) — `docs/data/schemas/abilities/schema.md` §Gap declarado,
-// `.working/investigacion-source-state-groups-augments.md`.
-type AbilityGroupRaw = { stats?: AbilityStatRaw[] };
+// Un grupo con `id` y sin `exclusive` es un augment (`####` en las capturas): sólo emite con su mod
+// equipado. Los `exclusive` son modos de la habilidad y siguen sin filtro, igual que `getModifiers`.
+type AbilityGroupRaw = { id?: string; exclusive?: boolean; stats?: AbilityStatRaw[] };
+const NO_AUGMENTS: ReadonlySet<string> = new Set();
 type AbilityEntry = { name?: string; groups?: AbilityGroupRaw[] };
 
 /**
@@ -333,7 +329,10 @@ export class AbilityRepository {
    *   - **porcentual** `|val1|%` — no es daño absoluto sino un multiplicador sobre otra cosa
    *     (Dread Mirror: *"100% del daño guardado"*).
    */
-  public static getEmissions(abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number): AbilityEmission[] {
+  public static getEmissions(
+    abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number,
+    augments: ReadonlySet<string> = NO_AUGMENTS,
+  ): AbilityEmission[] {
     const entry = this.index.get(abilityId);
     if (!entry?.groups) return [];
 
@@ -369,6 +368,7 @@ export class AbilityRepository {
     const emissions: AbilityEmission[] = [];
 
     for (const group of entry.groups) {
+      if (group.id && !group.exclusive && !augments.has(group.id)) continue;
       for (const stat of group.stats ?? []) {
         if (stat.extra_hit) continue;   // no se emite sola: nace de cada golpe del arma (`getHitRules`)
         const label = stat.label ?? '';

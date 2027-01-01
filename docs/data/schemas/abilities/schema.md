@@ -69,12 +69,11 @@ El schema absorbe distintos patrones de organización de habilidades. Lista veri
 Equinox, Jade, Mag, Octavia, Protea, Titania, Vauban, Zephyr). `default_active` sigue en **cero
 ocurrencias**: no hay señal de header que lo distinga. Wisp (Vitality/Haste/Shock motes) queda
 deliberadamente afuera — la fuente los captura con `###` pero el patrón real es aditivo, no exclusivo
-(contradicción entre convención de header, captura y este mismo doc, sin reconciliar). Y ningún
-consumidor lee ninguno de los dos campos: ni `AbilityRepository` (`getModifiers`/`getEmissions` iteran
-`entry.groups` sin condición), ni ningún componente de UI, ni el CLI oracle — `exclusive` está poblado
-pero inerte. El campo `id` sirve hoy solo como discriminador estructural (identifica el grupo), no
-como gate de activación — un stat de daño dentro de un grupo augment/modo se emite igual que uno del
-grupo base. Medido: 19 casos confirmados de esto ([#29](https://github.com/FudouRyouho/OmniFrame/issues/29)).
+(contradicción entre convención de header, captura y este mismo doc, sin reconciliar).
+`AbilityRepository.getEmissions` trata un grupo con `id` y sin `exclusive` como augment: sólo emite si
+quien consulta declara ese augment equipado
+([#29](https://github.com/FudouRyouho/OmniFrame/issues/29)). Los modos `exclusive` siguen sin filtro, y
+`getModifiers` no lo necesita: ningún augment anotado tiene `upgrade_type`.
 
 **Expansión futura conocida (a verificar contra el schema cuando se modelen):**
 - **Lavos** — cooldowns vs energía: coste distinto a EFF/STR, requiere extensión del vocabulario `upgrade_by`.
@@ -173,7 +172,7 @@ Lista activa/extensible. Cambios de naming son un regex, no una refactorización
 ## Preguntas de diseño
 
 ### ¿Cómo se manejan los Augments?
-Se modelan como grupos adicionales en `groups[]`, identificados por `id`. Los grupos `###` (formas/elementos/modos) llevan `exclusive: true`, derivado del parser; los grupos `####` (augments) no llevan el campo — pero ningún consumidor lo lee todavía (ver gap declarado más arriba). Hoy, un stat dentro de un grupo `id` se resuelve igual que uno del grupo base — el gate real es "¿el jugador tiene el augment equipado o el modo activo?", pregunta que el schema no responde por sí solo (ver "Regla de separación"). Un caso no cubierto por el header level: augments `####` mutuamente excluyentes entre sí (Chroma, Vexing Retaliation/Guardian Armor), declarados sólo en un comentario `//` de la fuente — el shape `exclusive: boolean` no alcanza para "excluyente CON un partner nombrado" (candidato a `exclusive_with: string[]`, sin construir).
+Se modelan como grupos adicionales en `groups[]`, identificados por `id`. Los grupos `###` (formas/elementos/modos) llevan `exclusive: true`, derivado del parser; los grupos `####` (augments) no llevan el campo, y así `getEmissions` los reconoce (ver más arriba). Qué modo `exclusive` está activo sigue siendo una pregunta que el schema no responde por sí solo (ver "Regla de separación"). Un caso no cubierto por el header level: augments `####` mutuamente excluyentes entre sí (Chroma, Vexing Retaliation/Guardian Armor), declarados sólo en un comentario `//` de la fuente — el shape `exclusive: boolean` no alcanza para "excluyente CON un partner nombrado" (candidato a `exclusive_with: string[]`, sin construir).
 
 ### ¿Qué ocurre con los stats que no escalan?
 El campo `upgrade_by` se omite. Su ausencia es el contrato para "valor fijo" — el motor no aplica ningún multiplicador. `"NONE"` fue eliminado en D-11.
