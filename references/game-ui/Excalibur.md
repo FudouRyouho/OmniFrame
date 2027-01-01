@@ -13,6 +13,8 @@
 
 ##! /Lotus/Powersuits/PowersuitAbilities/RadialJavelinAbility
 // 3 - RADIAL JAVELIN
+// Capture pending. Forced Slash set by hand in ability-stats.override.json from the wiki:
+// wiki/warframes/excalibur/radial-javelin.wikitext
 
 ##! /Lotus/Powersuits/PowersuitAbilities/SwordOfDoomAbility
 // 4 - EXALTED BLADE

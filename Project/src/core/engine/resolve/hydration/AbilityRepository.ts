@@ -84,6 +84,8 @@ type AbilityStatRaw = {
   extra_hit?: ExtraHit;
   /** Valor base cuando la habilidad es de Helminth. */
   helminth_base?: number;
+  /** Estados que la habilidad pone además de su tirada: no salen del peso de daño ni se buffean. */
+  forced_procs?: DamageType[];
 };
 
 /**
@@ -427,6 +429,7 @@ export class AbilityRepository {
               (types as DamageType[]).map(type => [type, value * (types.length > 1 ? stat.damage_split![type]! : 1)]),
             ),
             statusChance: stat.status_chance ?? 1,
+            ...(stat.forced_procs ? { forcedProcs: stat.forced_procs } : {}),
             ...(critResult ? { critChance: critResult.moddedCritChance * 100, critMult: critResult.moddedCritDamage } : {}),
             ...(Object.keys(lawDeviations).length > 0 ? { lawDeviations } : {}),
             ...(Object.keys(typedStatusDamagePct).length > 0 ? { typedStatusDamagePct } : {}),

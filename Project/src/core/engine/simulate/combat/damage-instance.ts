@@ -43,6 +43,8 @@ export interface DamageInstance {
   // nace en el oráculo/CLI (D2) cuando D consuma la distribución de proc; se construye ahí, no antes.
   /** 0..1 (ya dividido /100). */
   statusChance: number;
+  /** Estados garantizados aparte de la chance (sólo habilidades hoy). */
+  forcedProcs?: DamageType[];
   statusDamageBonusPct: number;
   /** Bonus de duración de estado (%). */
   statusDurationBonusPct?: number;
@@ -78,6 +80,7 @@ export interface InstanceContent {
   critChance?: number;
   critMult?: number;
   /** 0..1. Default **0**: quien no declara chance, no proquea (`ausencia ≠ 0` — no es "siempre"). */
+  forcedProcs?: DamageType[];
   statusChance?: number;
   statusDamageBonusPct?: number;
   statusDurationBonusPct?: number;
@@ -118,6 +121,7 @@ export function makeInstance(content: InstanceContent): DamageInstance {
     critChance: content.critChance ?? 0,
     critMult: content.critMult ?? 1,
     statusChance: content.statusChance ?? 0,
+    ...(content.forcedProcs ? { forcedProcs: content.forcedProcs } : {}),
     statusDamageBonusPct: content.statusDamageBonusPct ?? 0,
     statusDurationBonusPct: content.statusDurationBonusPct ?? 0,
     multishot: content.multishot ?? 1,
