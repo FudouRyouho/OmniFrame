@@ -7,7 +7,7 @@
 import type { Arcane, BaseItem, Mod, Weapon } from '@shared/types';
 import type { LoadoutSlot } from '@shared/types/scene-compose';
 
-export type ModSlotKind = 'aura' | 'exilus' | 'general';
+export type ModSlotKind = 'aura' | 'stance' | 'exilus' | 'general';
 
 const PRIMARY_CLASSES: Record<string, string[]> = {
   Rifle: ['Rifle', 'Assault Rifle', 'Rifle (No Aoe)'],
@@ -23,6 +23,17 @@ const MELEE_CLASS_COMPAT: Record<string, string> = {
   'Dual Daggers': 'Dual Daggers',
   Polearm: 'Polearms',
   Whip: 'Whips',
+};
+
+// A stance names its class in plural, and not always the way `type` does.
+const STANCE_CLASS: Record<string, string> = {
+  'Assault Saw': 'Assault Saw', 'Blade and Whip': 'Blade And Whip', Claws: 'Claws', Dagger: 'Daggers',
+  'Dual Daggers': 'Dual Daggers', 'Dual Nikanas': 'Dual Nikanas', 'Dual Swords': 'Dual Swords', Fist: 'Fists',
+  Glaive: 'Glaives', Gunblade: 'Gunblade', Hammer: 'Hammers', 'Heavy Blade': 'Heavy Blade',
+  'Heavy Scythe': 'Heavy Scythe', Machete: 'Machetes', Nikana: 'Nikanas', Nunchaku: 'Nunchaku',
+  Polearm: 'Polearms', Rapier: 'Rapiers', Scythe: 'Scythes', Sparring: 'Sparring', Staff: 'Staves',
+  Sword: 'Swords', 'Sword and Shield': 'Sword And Shield', Tonfa: 'Tonfas',
+  'Two-Handed Nikana': 'Two-Handed Nikana', Warfan: 'Warfans', Whip: 'Whips',
 };
 
 /** Las armas de compañero comparten `type`: su clase sale de los tags, y sin gatillo es cuerpo a cuerpo. */
@@ -79,8 +90,9 @@ const isConclaveOnly = (mod: Mod): boolean => mod.unique_name.includes('PvP') &&
 
 export function acceptsMod(slot: LoadoutSlot, item: BaseItem, mod: Mod): boolean {
   const compat = mod.compat_name;
-  if (!compat || mod.type === 'Stance Mod') return false;
+  if (!compat) return false;
   if (isConclaveOnly(mod)) return false;
+  if (mod.type === 'Stance Mod') return slot === 'melee' && STANCE_CLASS[item.type ?? ''] === compat;
   if (slot === 'companion_weapon' && mod.incompatibility_tags?.includes('SENTINEL_WEAPON')) return false;
   const weaponTags = (item as Weapon).compatibility_tags;
   if (weaponTags && mod.incompatibility_tags?.some((tag) => weaponTags.includes(tag))) return false;
@@ -99,6 +111,8 @@ export function companionGroupsOf(mod: Mod): ('robotic' | 'beast')[] {
 export function fitsModSlot(slotKind: ModSlotKind, mod: Mod): boolean {
   const isAura = mod.compat_name === 'AURA';
   if (slotKind === 'aura') return isAura;
+  const isStance = mod.type === 'Stance Mod';
+  if (slotKind === 'stance' || isStance) return slotKind === 'stance' && isStance;
   return !isAura && (slotKind === 'general' || mod.is_exilus === true);
 }
 

@@ -6,13 +6,11 @@ import { fitsModSlot, type ModSlotKind } from "@shared/compat/mod-compat";
 export type UpgradeSlot = { uid: string; label: string } & (
   | { kind: "mod"; accepts: ModSlotKind; index: number }
   | { kind: "arcane"; index: number }
-  /** Existe en el juego y el arsenal todavía no lo soporta. */
-  | { kind: "unavailable" }
 );
 
 const AURA: UpgradeSlot = { uid: "aura", label: "Aura", kind: "mod", accepts: "aura", index: 100 };
 const EXILUS: UpgradeSlot = { uid: "exilus", label: "Exilus", kind: "mod", accepts: "exilus", index: 101 };
-const STANCE: UpgradeSlot = { uid: "stance", label: "Stance", kind: "unavailable" };
+const STANCE: UpgradeSlot = { uid: "stance", label: "Stance", kind: "mod", accepts: "stance", index: 102 };
 
 const general = (count: number): UpgradeSlot[] =>
   Array.from({ length: count }, (_, index) => ({

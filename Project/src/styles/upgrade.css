@@ -138,10 +138,6 @@
   width: calc(0.7 * var(--card));
 }
 
-.wf-place[data-unavailable] {
-  opacity: 0.4;
-}
-
 /* --- Arrastrar --- */
 .wf-place[data-drop="no"] {
   opacity: 0.35;
