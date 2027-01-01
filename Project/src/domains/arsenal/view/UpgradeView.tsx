@@ -134,7 +134,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
     const target = pointed && slotFor(slots, pointed, selected, (slot) => slot.kind === "mod"
       ? !bearer.mods?.[slot.index]
       : slot.kind === "arcane" && !bearer.arcanes?.[slot.index]);
-    if (!pointed || !target || target.kind === "unavailable") return undefined;
+    if (!pointed || !target) return undefined;
     const key = target.kind === "mod" ? "mods" : "arcanes";
     const next = { ...bearer, [key]: { ...bearer[key], [target.index]: maxed(pointed) } };
     return resolveScene(writeLoadoutBearer(scene, channel, next)).entities;
@@ -183,8 +183,12 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const renderSlot = (slot: UpgradeSlot) => {
     const item = itemIn(slot);
     const isAura = slot.kind === "mod" && slot.accepts === "aura";
+    // The only slot that holds something the engine does not compute, so the mounted card says so.
+    const isNotImplemented = !!item && !!bearerItem && slot.kind === "mod" && slot.accepts === "stance"
+      && mountSupport(bearerItem.unique_name, { kind: "mod", slot: channel, uniqueName: item.unique_name, level: (item as Mod).stats?.rank ?? 0 }) === "none";
     return (
       <SlotPlace
+        isNotImplemented={isNotImplemented}
         key={slot.uid}
         slot={slot}
         item={item}
@@ -202,8 +206,10 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
     const isUnsupported = support === "none";
     const partial = missing?.length ? `Parcial: no computa ${missing.join("; ")}` : undefined;
     const caveats = [partial, support === "conditional" ? CONDITIONAL_HINT : undefined].filter(Boolean).join(". ");
+    // A stance with no data still decides the weapon's move set: it is marked, and it can be equipped.
+    const isBlocked = isUnsupported && (item as Mod).type !== "Stance Mod";
     const common = {
-      isDisabled: isUnsupported,
+      isDisabled: isBlocked,
       hint: isUnsupported ? NOT_IMPLEMENTED : caveats || undefined,
       onClick: () => mount(item),
     };
@@ -216,7 +222,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
         onMouseLeave={unpoint}
         onFocus={point}
         onBlur={unpoint}
-        onPointerDown={isUnsupported ? undefined : (event) => startDrag(event, { item })}
+        onPointerDown={isBlocked ? undefined : (event) => startDrag(event, { item })}
       >
         {item.domain === "arcane"
           ? <ArcaneCard item={item as Arcane} {...common} />

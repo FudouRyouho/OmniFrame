@@ -4,7 +4,6 @@ import ArcaneCard from "@shared/components/items/cards/ArcaneCard";
 import ModCard from "@shared/components/items/cards/ModCard";
 import ArcaneSlot from "@shared/components/slots/ArcaneSlot";
 import ModSlot from "@shared/components/slots/ModSlot";
-import UnavailableHint, { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import type { UpgradeSlot } from "./upgrade-slots";
 
 const REMOVE_HINT = "Clic derecho o Supr: quitar";
@@ -14,6 +13,7 @@ interface SlotPlaceProps {
   item?: BaseItem;
   polarity?: string | null;
   isSelected: boolean;
+  isNotImplemented?: boolean;
   /** Mientras se arrastra algo: si este slot lo acepta, y si está debajo. */
   drop?: "no" | "yes" | "over";
   onSelect: () => void;
@@ -22,15 +22,7 @@ interface SlotPlaceProps {
 }
 
 /** Un slot de la pantalla de Upgrade, vacío o con lo que tiene montado. */
-const SlotPlace = ({ slot, item, polarity, isSelected, drop, onSelect, onClear, onPointerDown }: SlotPlaceProps) => {
-  if (slot.kind === "unavailable") {
-    return (
-      <div className="wf-place" data-unavailable>
-        <UnavailableHint hint={NOT_IMPLEMENTED}><ModSlot label={slot.label} /></UnavailableHint>
-      </div>
-    );
-  }
-
+const SlotPlace = ({ slot, item, polarity, isSelected, isNotImplemented, drop, onSelect, onClear, onPointerDown }: SlotPlaceProps) => {
   const clear = (event: MouseEvent | KeyboardEvent) => {
     event.preventDefault();
     if (!item) return;
@@ -39,7 +31,9 @@ const SlotPlace = ({ slot, item, polarity, isSelected, drop, onSelect, onClear, 
     // La carta desaparece con el foco puesto: pasa al slot vacío que queda en su lugar.
     requestAnimationFrame(() => place.querySelector("button")?.focus());
   };
-  const emblem = slot.kind === "mod" && slot.accepts !== "general" ? slot.accepts : undefined;
+  const emblem = slot.kind === "mod" && (slot.accepts === "aura" || slot.accepts === "exilus") ? slot.accepts : undefined;
+  // La stance no tiene emblema propio en el slot: se nombra.
+  const label = slot.kind === "mod" && slot.accepts === "stance" ? slot.label : undefined;
 
   return (
     <div
@@ -52,7 +46,7 @@ const SlotPlace = ({ slot, item, polarity, isSelected, drop, onSelect, onClear, 
       onPointerDown={onPointerDown}
     >
       {item?.domain === "mod" ? (
-        <ModCard item={item as Mod} isMounted slotPolarity={polarity} isSelected={isSelected} hint={REMOVE_HINT} onClick={onSelect} />
+        <ModCard item={item as Mod} isMounted isNotImplemented={isNotImplemented} slotPolarity={polarity} isSelected={isSelected} hint={REMOVE_HINT} onClick={onSelect} />
       ) : item ? (
         <ArcaneCard item={item as Arcane} isSelected={isSelected} hint={REMOVE_HINT} onClick={onSelect} />
       ) : (
@@ -66,7 +60,7 @@ const SlotPlace = ({ slot, item, polarity, isSelected, drop, onSelect, onClear, 
         >
           {slot.kind === "arcane"
             ? <ArcaneSlot label={slot.label} />
-            : <ModSlot emblem={emblem} polarity={polarity} isSelected={isSelected} />}
+            : <ModSlot emblem={emblem} label={label} polarity={polarity} isSelected={isSelected} />}
         </button>
       )}
     </div>
