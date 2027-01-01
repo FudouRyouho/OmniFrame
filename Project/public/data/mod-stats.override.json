@@ -20405,7 +20405,7 @@
         "values": [
           {
             "base_value": 0,
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_CONVERT_PHYSICAL_TO_IMPACT"
           }
         ]
       }
@@ -20440,7 +20440,7 @@
         "values": [
           {
             "base_value": 0,
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_CONVERT_PHYSICAL_TO_PUNCTURE"
           }
         ]
       }
@@ -20475,7 +20475,7 @@
         "values": [
           {
             "base_value": 0,
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_CONVERT_PHYSICAL_TO_SLASH"
           }
         ]
       }

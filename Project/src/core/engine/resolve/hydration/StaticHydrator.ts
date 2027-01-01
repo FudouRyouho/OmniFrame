@@ -14,7 +14,7 @@ import { resolveChannelEntities, resolveFamilyEntities, familyRoute } from "./ch
 import type { MoldedIntent } from "./space";
 import { isUpgrade } from "@shared/types/modifier";
 
-import { DamageCombiner, PHYSICAL_TYPES, type ElementalMod, INNATE_ORDER } from "./DamageCombiner";
+import { DamageCombiner, conversionTarget, convertPhysical, PHYSICAL_TYPES, type ElementalMod, INNATE_ORDER } from "./DamageCombiner";
 import { isWeaponDamageToken, isCombinedDamageToken, damageTypeFromToken, GLOBAL_DAMAGE_POOLS, POOL_BEARER_DOMAINS } from "../../contracts/damage-logic";
 import { lawParamOf } from "../../contracts/law-params";
 import { originId } from "../../contracts/origin";
@@ -83,6 +83,7 @@ export class StaticHydrator {
       entity.routes = [...intent.routes];
       if (intent.owner) entity.owner = intent.owner;
       const combination_mods: ElementalMod[] = [];
+      let conversion: string | undefined;
       const base_attributes = dna.profiles ? (dna.profiles[intent.profile_id] || dna.profiles["base"] || {}) : {};
       
       // La clave del slot ordena la combinación elemental (ver `index` abajo). Que sea un índice
@@ -108,6 +109,8 @@ export class StaticHydrator {
                index: index,
                origin,
             });
+          } else if (conversionTarget(m.target_attribute)) {
+            conversion = conversionTarget(m.target_attribute);
           } else {
             modifiers.push(enriched_mod);
           }
@@ -121,7 +124,9 @@ export class StaticHydrator {
       });
 
       // The valence bonus is one more innate damage: base for mods and ticks, combined last.
-      const innate = intent.valence ? withValence(innate_damage, intent.valence) : innate_damage;
+      const withBonus = intent.valence ? withValence(innate_damage, intent.valence) : innate_damage;
+      // Physical mods scale what is left after the conversion.
+      const innate = conversion ? convertPhysical(withBonus, conversion) : withBonus;
       const innateLike = shardElements.filter((element) => element.channel === intent.channel);
       const combined_damage = DamageCombiner.combine(innate, combination_mods, innateLike);
 
