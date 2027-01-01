@@ -597,6 +597,16 @@ function mapWeapon(
 }
 
 
+/**
+ * DE still declares 5 ranks for mods it later cut to 3, and the extra ones have no text nor value. A single text
+ * says nothing about the ranks, so it leaves the declared one (#270).
+ */
+const maxRankOf = (raw: SourceItem) => {
+  const declared = raw.maxRank ?? raw.fusionLimit ?? 0
+  const texts = raw.levelStats?.length ?? 0
+  return texts > 1 ? Math.min(declared, texts - 1) : declared
+}
+
 function mapMod(raw: SourceItem, polarityState: PolarityNormalizationState): GeneratedMod {
   return {
     ...buildBaseFields(raw, polarityState),
@@ -606,7 +616,7 @@ function mapMod(raw: SourceItem, polarityState: PolarityNormalizationState): Gen
     category_raw: raw.category ?? null,
     stats: {
       base_drain: raw.baseDrain ?? 0,
-      rank: raw.maxRank ?? raw.fusionLimit ?? 0,
+      rank: maxRankOf(raw),
       upgrade_types: raw.upgradeTypes ?? [],
       level_stats: raw.levelStats ?? undefined,
     },

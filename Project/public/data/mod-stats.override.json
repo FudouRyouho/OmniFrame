@@ -19642,79 +19642,6 @@
       }
     ]
   },
-  "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert": {
-    "name": "Primed Blunderbuss",
-    "stats": [
-      {
-        "label": "+|val1|% Critical Chance",
-        "values": [
-          {
-            "base_value": [
-              15,
-              30,
-              45,
-              60,
-              75,
-              90,
-              105,
-              120,
-              135,
-              150,
-              165
-            ],
-            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
-          }
-        ]
-      }
-    ]
-  },
-  "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert": {
-    "name": "Primed Fast Deflection",
-    "stats": [
-      {
-        "label": "+|val1|% Shield Recharge",
-        "values": [
-          {
-            "base_value": [
-              15,
-              30,
-              45,
-              60,
-              75,
-              90,
-              105,
-              120,
-              135,
-              150,
-              165
-            ],
-            "upgrade_type": "AVATAR_ADD_SHIELD_RECHARGE_RATE"
-          }
-        ]
-      },
-      {
-        "label": "-|val1|% Shield Recharge Delay",
-        "values": [
-          {
-            "base_value": [
-              -5,
-              -10,
-              -15,
-              -20,
-              -25,
-              -30,
-              -35,
-              -40,
-              -45,
-              -50,
-              -55
-            ],
-            "upgrade_type": null
-          }
-        ]
-      }
-    ]
-  },
   "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldMaxModExpert": {
     "name": "Primed Redirection",
     "stats": [
@@ -19951,27 +19878,6 @@
       }
     ]
   },
-  "/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponRecoilReductionModIntermediate": {
-    "name": "Stabilizer",
-    "stats": [
-      {
-        "label": "-|val1|% Weapon Recoil",
-        "values": [
-          {
-            "base_value": [
-              -15,
-              -30,
-              -45,
-              -60,
-              -75,
-              -90
-            ],
-            "upgrade_type": "WEAPON_ADD_RECOIL"
-          }
-        ]
-      }
-    ]
-  },
   "/Lotus/Upgrades/Mods/Rifle/WeaponRecoilReductionMod": {
     "name": "Stabilizer",
     "stats": [
@@ -19984,27 +19890,6 @@
               -30,
               -45,
               -60
-            ],
-            "upgrade_type": "WEAPON_ADD_RECOIL"
-          }
-        ]
-      }
-    ]
-  },
-  "/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponRecoilReductionModIntermediate": {
-    "name": "Steady Hands",
-    "stats": [
-      {
-        "label": "-|val1|% Weapon Recoil",
-        "values": [
-          {
-            "base_value": [
-              -15,
-              -30,
-              -45,
-              -60,
-              -75,
-              -90
             ],
             "upgrade_type": "WEAPON_ADD_RECOIL"
           }
@@ -20070,53 +19955,6 @@
               80,
               120,
               160
-            ],
-            "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
-          }
-        ]
-      }
-    ]
-  },
-  "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownRecoveryModExpert": {
-    "name": "Handspring",
-    "stats": [
-      {
-        "label": "+|val1|% Faster Knockdown Recovery",
-        "values": [
-          {
-            "base_value": [
-              40,
-              80,
-              120,
-              160,
-              200,
-              240,
-              280,
-              320,
-              360,
-              400,
-              440
-            ],
-            "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
-          }
-        ]
-      }
-    ]
-  },
-  "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownRecoveryModIntermediate": {
-    "name": "Handspring",
-    "stats": [
-      {
-        "label": "+|val1|% Faster Knockdown Recovery",
-        "values": [
-          {
-            "base_value": [
-              40,
-              80,
-              120,
-              160,
-              200,
-              240
             ],
             "upgrade_type": "AVATAR_KNOCKDOWN_RECOVERY_SPEED"
           }

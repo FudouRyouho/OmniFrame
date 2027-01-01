@@ -132,7 +132,9 @@ describe('acceptsArcane', () => {
 });
 
 describe('onePerName', () => {
-  const serrations = mods.filter((mod) => mod.name === 'Serration');
+  // El catálogo ya no trae copias de Serration: las versiones se arman sobre el mod real.
+  const serration = mods.find((mod) => mod.name === 'Serration')!;
+  const serrations = [{ ...serration, unique_name: 'flawed', is_flawed: true, stats: { ...serration.stats, rank: 3 } }, serration];
 
   it('de las versiones con el mismo nombre deja la conocida, y si no la no dañada', () => {
     expect(serrations.length).toBeGreaterThan(1);

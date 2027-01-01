@@ -29,7 +29,7 @@ describe('Plain stat mods', () => {
     ['Sets/Alliance/PistolAllianceModB', 10, NUKOR, 'WEAPON_ADD_FIRE_RATE', 2.32],
     ['Sets/Alliance/PistolAllianceModA', 10, NUKOR, 'WEAPON_ADD_DAMAGE', 3.2],
     ['Pistol/DualStat/CriticalDamagePunchThroughMod', 5, NUKOR, 'WEAPON_ADD_CRIT_MULT', 1.45],
-    ['Shotgun/Expert/WeaponCritChanceModExpert', 10, NUKOR, 'WEAPON_ADD_CRIT_CHANCE', 2.65],
+    ['Shotgun/WeaponCritChanceMod', 5, NUKOR, 'WEAPON_ADD_CRIT_CHANCE', 1.9],
     ['Warframe/Expert/AvatarShieldMaxModExpert', 10, RHINO, 'AVATAR_ADD_SHIELD_MAX', 2.8],
     ['Warframe/AvatarHealthRegenMaxMod', 10, RHINO, 'AVATAR_ADD_HEALTH_MAX', 1.75],
     ['Pistol/PistolSemiAutoFantasyMod', 5, NUKOR, 'WEAPON_ADD_DAMAGE', 4],
