@@ -400,6 +400,7 @@ escrita en el propio dato normalizado.
 | `AVATAR_ADD_ABILITY_RANGE` | `[empirical]` | `C1` | Stretch, Overextended |
 | `AVATAR_ADD_ABILITY_DURATION` | `[empirical]` | `C1` | Continuity, Narrow Minded |
 | `AVATAR_ADD_ABILITY_EFFICIENCY` | `[empirical]` | `C1` | Streamline, Fleeting Expertise |
+| `AVATAR_ADD_FOURTH_ABILITY_STRENGTH` | `[empirical]` | `C1` | Precision Intensify — fuerza que sólo recibe la cuarta habilidad, sumada a la general. Nodo sin base que nace sólo si algo lo declara; el arsenal no lo lista, Advanced sí. Medido con un Roar puesto en la cuarta posición por Helminth |
 | `AVATAR_ADD_ABILITY_DAMAGE` | `[empirical]` ⚠ | `C2·F` | Archon Shards Topaz/Violet/Emerald — multiplica el daño de las habilidades del portador, condicional por status; suma entre shards y es multiplicativo con `ABILITY_STRENGTH`. ⚠ El engine no excluye las armas exaltadas (`OQ-ENGINE-11`) |
 
 ### AVATAR — stats base
