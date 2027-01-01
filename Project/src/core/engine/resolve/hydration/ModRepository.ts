@@ -2,6 +2,7 @@
  * @domain Engine / Hydration
  * @status en-desarrollo
  */
+import type { ModRoll } from '@shared/types/scene';
 import { makeModifier, type Modifier, type EntityId } from "../../contracts";
 import type { ModOverrideEntry, ModStatRaw, ModStatValueRaw } from "../../contracts/mod-overrides";
 import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier";
@@ -52,7 +53,25 @@ export class ModRepository {
    * Obtiene los modificadores para un mod.
    * Prioridad: Registro manual (Leyes complejas) > Overrides deterministas.
    */
-  public static getModifiers(unique_name: string, target_id: EntityId, rank: number, isBow = false): Modifier[] {
+  public static getModifiers(unique_name: string, target_id: EntityId, rank: number, isBow = false, rolls?: readonly ModRoll[]): Modifier[] {
+    // Un Riven no tiene stats en el catálogo: las trae la build.
+    if (rolls) {
+      return rolls.flatMap((roll, index) => {
+        const entry = resolveUpgradeEntry(roll.upgrade_type);
+        if (!entry) return [];
+        return [makeModifier(
+          {
+            id: `roll:${unique_name}:${index}:${entry.attr}`,
+            target_entity: target_id,
+            target_channel: entry.target_channel,
+            target_attribute: entry.attr,
+          },
+          entry.op,
+          decodeUpgradeValue(entry, roll.value),
+        )];
+      });
+    }
+
     // 1. Registro manual (Stubs)
     const blueprint = this.registry.get(unique_name);
     if (blueprint) return blueprint.getModifiers(target_id, rank);
