@@ -488,9 +488,9 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "electricity": 378
+            "electricity": 390
           },
-          "total_damage": 378,
+          "total_damage": 390,
           "crit_chance": 0.24,
           "crit_mult": 2,
           "status_chance": 0.1,
@@ -1521,7 +1521,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 7,
+            "end": 8,
             "reduction": 0.3
           },
           "slide": null,
@@ -1865,7 +1865,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 8,
+            "end": 7,
             "reduction": 0.3
           },
           "slide": null,
@@ -2285,7 +2285,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "170",
+          "slide": "130",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -3118,7 +3118,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 8,
+            "end": 7,
             "reduction": 0.5
           },
           "slide": null,
@@ -3446,7 +3446,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "520",
+          "slide": "570",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -3969,7 +3969,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "524",
+          "slide": "540",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -5653,9 +5653,9 @@
         {
           "name": "Dokrahm Strike",
           "damage": {
-            "impact": 46.4,
+            "impact": 46.35,
             "slash": 154.5,
-            "puncture": 108.1
+            "puncture": 108.15
           },
           "total_damage": 309,
           "crit_chance": 0.18,
@@ -7562,7 +7562,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 8,
+            "end": 9,
             "reduction": 0.3
           },
           "slide": null,
@@ -8562,9 +8562,9 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "electricity": 750
+            "electricity": 690
           },
-          "total_damage": 750,
+          "total_damage": 690,
           "crit_chance": 0.12,
           "crit_mult": 1.6,
           "status_chance": 0.34,
@@ -9353,9 +9353,9 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "impact": 702
+            "impact": 468
           },
-          "total_damage": 702,
+          "total_damage": 468,
           "crit_chance": 0.19,
           "crit_mult": 2.5,
           "status_chance": 0.1,
@@ -9376,9 +9376,9 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "blast": 1170
+            "blast": 702
           },
-          "total_damage": 1170,
+          "total_damage": 702,
           "crit_chance": 0.19,
           "crit_mult": 2.5,
           "status_chance": 0.1,
@@ -10945,7 +10945,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 8,
+            "end": 9,
             "reduction": 0.3
           },
           "slide": null,
@@ -11284,9 +11284,9 @@
         {
           "name": "Throw Bounce Explosion",
           "damage": {
-            "blast": 450
+            "blast": 225
           },
-          "total_damage": 450,
+          "total_damage": 225,
           "crit_chance": 0.19,
           "crit_mult": 2.1,
           "status_chance": 0.31,
@@ -11518,11 +11518,11 @@
         {
           "name": "Throw",
           "damage": {
-            "impact": 87.7,
-            "slash": 87.7,
-            "puncture": 87.7
+            "impact": 26.3,
+            "slash": 26.3,
+            "puncture": 210.4
           },
-          "total_damage": 263.1,
+          "total_damage": 263,
           "crit_chance": 0.21,
           "crit_mult": 2.3,
           "status_chance": 0.39,
@@ -11586,10 +11586,10 @@
           "name": "Charged Throw",
           "damage": {
             "impact": 52.7,
-            "slash": 22.7,
+            "slash": 52.7,
             "puncture": 421.6
           },
-          "total_damage": 497,
+          "total_damage": 527,
           "crit_chance": 0.21,
           "crit_mult": 2.5,
           "status_chance": 0.41,
@@ -12688,7 +12688,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 6,
+            "end": 7,
             "reduction": 0.3
           },
           "slide": null,
@@ -16199,9 +16199,9 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "impact": 240
+            "impact": 422
           },
-          "total_damage": 240,
+          "total_damage": 422,
           "crit_chance": 0.19,
           "crit_mult": 2.1,
           "status_chance": 0.1,
@@ -16222,9 +16222,9 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "blast": 360
+            "blast": 633
           },
-          "total_damage": 360,
+          "total_damage": 633,
           "crit_chance": 0.19,
           "crit_mult": 2.1,
           "status_chance": 0.1,
@@ -19516,7 +19516,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 7,
+            "end": 8,
             "reduction": 0.3
           },
           "slide": null,
@@ -22778,7 +22778,7 @@
           "crit_chance": 0.2,
           "crit_mult": 2,
           "status_chance": 0.15,
-          "speed": 0.883,
+          "speed": 0.833,
           "shot_type": null,
           "flight": null,
           "falloff": null,
@@ -25228,7 +25228,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "75",
+          "slide": "120",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -25391,7 +25391,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 8,
+            "end": 7,
             "reduction": 0.3
           },
           "slide": null,
@@ -25704,9 +25704,9 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "toxin": 168
+            "toxin": 336
           },
-          "total_damage": 168,
+          "total_damage": 336,
           "crit_chance": 0.16,
           "crit_mult": 2.4,
           "status_chance": 0.1,
@@ -26482,9 +26482,9 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "blast": 522
+            "blast": 591
           },
-          "total_damage": 522,
+          "total_damage": 591,
           "crit_chance": 0.21,
           "crit_mult": 1.9,
           "status_chance": 0.1,
@@ -27531,7 +27531,7 @@
           "flight": null,
           "falloff": {
             "start": 0,
-            "end": 9,
+            "end": 8,
             "reduction": 0.3
           },
           "slide": null,
@@ -30232,7 +30232,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": null,
+          "slide": "500",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -30350,7 +30350,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": null,
+          "slide": "540",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -30359,9 +30359,9 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "impact": 500
+            "impact": 540
           },
-          "total_damage": 500,
+          "total_damage": 540,
           "crit_chance": 0.26,
           "crit_mult": 3.2,
           "status_chance": 0.1,
@@ -30646,7 +30646,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "500",
+          "slide": "440",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -31012,7 +31012,7 @@
           "shot_type": null,
           "flight": null,
           "falloff": null,
-          "slide": "260",
+          "slide": "596",
           "charge_time": null,
           "punch_through": 0,
           "min_spread": null,
@@ -39106,8 +39106,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": null,
-          "max_spread": null
+          "min_spread": 1,
+          "max_spread": 1
         },
         {
           "name": "Alt-Fire Radial Attack",
@@ -39130,8 +39130,8 @@
           "slide": null,
           "charge_time": null,
           "punch_through": 0,
-          "min_spread": null,
-          "max_spread": null
+          "min_spread": 1,
+          "max_spread": 1
         }
       ]
     },
@@ -42763,7 +42763,11 @@
           "speed": 1,
           "shot_type": "Projectile",
           "flight": 250,
-          "falloff": null,
+          "falloff": {
+            "start": 400,
+            "end": 600,
+            "reduction": 0.5
+          },
           "slide": null,
           "charge_time": 1,
           "punch_through": 0,
@@ -65744,7 +65748,7 @@
           "crit_chance": 0.08,
           "crit_mult": 2,
           "status_chance": 0.26,
-          "speed": 1.8,
+          "speed": 1.5,
           "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": null,
@@ -65765,7 +65769,7 @@
           "crit_mult": 2,
           "status_chance": 0.4,
           "speed": 1,
-          "shot_type": "Hitscan",
+          "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": null,
           "slide": null,
@@ -65856,7 +65860,7 @@
           "crit_chance": 0.12,
           "crit_mult": 2.4,
           "status_chance": 0.36,
-          "speed": 1.8,
+          "speed": 1.5,
           "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": null,
@@ -65877,7 +65881,7 @@
           "crit_mult": 2.4,
           "status_chance": 0.4,
           "speed": 1,
-          "shot_type": "Hitscan",
+          "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": null,
           "slide": null,
@@ -67485,8 +67489,8 @@
           "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": {
-            "start": 200,
-            "end": 300,
+            "start": 20,
+            "end": 30,
             "reduction": 0
           },
           "slide": null,

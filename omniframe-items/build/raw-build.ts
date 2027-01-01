@@ -34,6 +34,7 @@ import type {
   RawItemData,
   Warnings,
 } from '../harvest/build/types/shared.ts'
+import { writeStamp } from './lib/stamp.mjs'
 
 const dataDir = new URL('../data/', import.meta.url)
 const jsonDir = new URL('../data/json/', import.meta.url)
@@ -242,6 +243,7 @@ async function main(): Promise<void> {
   // El cache que lee el loader (`data/cache`) y el que lee el próximo build (`harvest/data/cache`).
   await fs.writeFile(new URL('.export.json', cacheDir), JSON.stringify(hashManager.exportCache, undefined, 1))
   await hashManager.saveExportCache()
+  writeStamp('raw')
 
   const counts = Object.entries(data)
     .filter(([category]) => EMITTED.has(category))

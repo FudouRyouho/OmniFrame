@@ -7,6 +7,8 @@ import fs from 'node:fs'
 
 import Items from 'omniframe-items'
 
+import { assertFreshData } from '../build/lib/stamp.mjs'
+
 import {
   createArcaneNormalizationState,
   reportArcaneNormalizationState,
@@ -34,6 +36,7 @@ import {
 export type { RuntimeDataArtifacts, SourceItem, SourcePatchlogLike } from './runtime-data-artifacts.ts'
 
 export function generateDatasets(outDir: string): { sourceItems: SourceItem[]; artifacts: RuntimeDataArtifacts } {
+  assertFreshData()
   const items = new Items()
   const wikiOnly = JSON.parse(fs.readFileSync(new URL('../sources/wiki-only-mods.json', import.meta.url), 'utf8')) as { mods: SourceItem[] }
   const unlisted = JSON.parse(fs.readFileSync(new URL('../sources/unlisted-variants.json', import.meta.url), 'utf8')) as { unique_names: string[] }

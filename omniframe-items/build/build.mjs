@@ -17,6 +17,7 @@ import ArcaneScraper from './wikia/ArcaneScraper.mjs'
 import EnemyScraper from './wikia/EnemyScraper.mjs'
 import StanceScraper from './wikia/StanceScraper.mjs'
 import { writeInputReport } from './lib/input-shape.mjs'
+import { writeStamp } from './lib/stamp.mjs'
 import { WIKI_SHAPES, checkShape, writeAll } from '../contract.mjs'
 
 const dataDir = new URL('../data/', import.meta.url)
@@ -43,6 +44,7 @@ try {
   await harvest('combos sin stance (por tipo de melee)', 'stances', new StanceScraper())
   // Nothing reaches disk until every source has passed.
   writeAll(files)
+  writeStamp('wiki')
   await writeInputReport(new URL('reports/inputs-wiki.json', dataDir), inputs)
 } catch (error) {
   console.error(`✗ wiki harvest failed, previous files kept. ${error.message}`)
