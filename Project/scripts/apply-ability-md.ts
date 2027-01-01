@@ -26,6 +26,7 @@ interface AbilityStatEntry {
   extra_hit?: { status: string; melee?: number }
   cap?: number | number[]
   helminth_base?: number
+  forced_procs?: string[]
   bonus?: boolean
 }
 
@@ -91,9 +92,9 @@ function parseStat(line: string): AbilityStatEntry | null {
 
   // `<split:slash=1/3,impact=2/3/>` and `<status:0.1/>`: per-line data the game UI does not show.
   // `<extra-hit:guaranteed,melee=2/>`: a share of every weapon hit, dealt as a new hit.
-  const annotations: Pick<AbilityStatEntry, 'damage_split' | 'status_chance' | 'extra_hit' | 'cap' | 'bonus' | 'helminth_base'> = {}
+  const annotations: Pick<AbilityStatEntry, 'damage_split' | 'status_chance' | 'extra_hit' | 'cap' | 'bonus' | 'helminth_base' | 'forced_procs'> = {}
   const toShare = (text = '') => { const [num, den] = text.split('/'); return Number(num) / Number(den ?? 1) }
-  rest = rest.replace(/<(split|status|extra-hit|cap|helminth):([^>]*?)\/>/g, (_, key: string, value: string) => {
+  rest = rest.replace(/<(split|status|extra-hit|cap|helminth|forced):([^>]*?)\/>/g, (_, key: string, value: string) => {
     if (key === 'split') {
       annotations.damage_split = Object.fromEntries(value.split(',').map(part => {
         const [type, share] = part.split('=')
@@ -103,6 +104,9 @@ function parseStat(line: string): AbilityStatEntry | null {
       const [status, melee] = value.split(',').map(part => part.trim())
       if (status !== 'guaranteed' && status !== 'weapon') throw new Error(`extra-hit inválido en "${labelPrefix}": ${value}`)
       annotations.extra_hit = { status, ...(melee ? { melee: toShare(melee.replace('melee=', '')) } : {}) }
+    } else if (key === 'forced') {
+      // `<forced:slash/>`: statuses applied on top of the status chance (#188).
+      annotations.forced_procs = value.split(',').map(type => type.trim())
     } else if (key === 'helminth') {
       annotations.helminth_base = Number(value)
     } else if (key === 'cap') {

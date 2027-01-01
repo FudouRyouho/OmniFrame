@@ -153,6 +153,8 @@ Los siguientes campos tienen **sintaxis `<key:value/>` acordada** pero el parser
 
 ## Fuera de scope
 
+`<forced:slash/>` (varios con coma) anota los estados que la habilidad pone además de su tirada (`forced_procs`).
+
 `helminth_cap` — sin anotación por ahora. `helminth_base` se anota con `<helminth:N/>`: el valor base cuando la
 habilidad es de Helminth (`HelminthValues` en `references/wiki/sources/ability-data-stats.lua`).
 
