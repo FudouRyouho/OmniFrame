@@ -18,6 +18,7 @@
 import { getDamageTypeIconPath, normalizeDamageType, DAMAGE_TYPE_DEFINITIONS, type DamageType } from "@shared/types";
 import type { StatViewModel } from "@shared/view-model";
 import { getPresentationMeta, type PresentationMeta } from "./stat-presentation";
+import { statTips, type StatTip } from "./stat-tips";
 
 /** Fila de presentación. SSoT del tipo — `StatPanel` e `item-details` lo importan. */
 export interface StatEntry {
@@ -27,6 +28,8 @@ export interface StatEntry {
   /** Separa secciones visualmente (ej. antes del bloque de daño). */
   isSectionHeader?: boolean;
   valueTone?: "default" | "accent";
+  /** What the game says when pointing at the stat. */
+  tip?: StatTip;
 }
 
 /**
@@ -88,7 +91,7 @@ export function toStatEntries(stats: StatViewModel[]): StatEntry[] {
 export const TOTAL_DAMAGE_KEY = "WEAPON_TOTAL_DAMAGE";
 
 /** Bonos que el arsenal del juego no lista como stat: el desglose está en Advanced. */
-const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD_HEADSHOT_MULT", "AVATAR_FLAT_ENERGY_REGEN"]);
+const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD_HEADSHOT_MULT", "AVATAR_FLAT_ENERGY_REGEN", "AVATAR_ADD_SHIELD_RECHARGE_RATE"]);
 
 /**
  * Las filas de la columna de stats del arsenal. Como en el juego, un arma no muestra su daño base:
@@ -97,7 +100,11 @@ const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD
 export function toArsenalEntries(stats: StatViewModel[]): StatEntry[] {
   const perType = stats.filter(({ id }) => damageTypeOf(id));
   const isWeapon = perType.length > 0 && stats.some(({ id }) => id === "WEAPON_ADD_DAMAGE");
-  if (!isWeapon) return toStatEntries(stats.filter(({ id }) => !ADVANCED_ONLY.has(id)));
+  if (!isWeapon) {
+    const tips = statTips(stats);
+    return toStatEntries(stats.filter(({ id }) => !ADVANCED_ONLY.has(id)))
+      .map((entry) => (tips.has(entry.key) ? { ...entry, tip: tips.get(entry.key) } : entry));
+  }
 
   const shots = stats.find(({ id }) => id === "WEAPON_ADD_MULTISHOT")?.value ?? 1;
   const total = perType.reduce((sum, { value }) => sum + value, 0) * shots;

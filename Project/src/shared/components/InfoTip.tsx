@@ -14,12 +14,14 @@ interface InfoTipProps {
   /** Un estado del ítem, antes del texto: «Active», por qué no se puede usar… */
   note?: string;
   lines: string[];
+  /** Lines under a rule, each marked with a diamond. */
+  details?: string[];
   /** Lo que va debajo del texto, como una tabla de stats. */
   children?: ReactNode;
 }
 
 /** El tooltip del juego: un nombre y su texto. */
-export const InfoTip = ({ title, subtitle, note, lines, children }: InfoTipProps) => (
+export const InfoTip = ({ title, subtitle, note, lines, details = [], children }: InfoTipProps) => (
   <div className="wf-tip">
     <header>
       {subtitle && <p>{subtitle}</p>}
@@ -29,6 +31,11 @@ export const InfoTip = ({ title, subtitle, note, lines, children }: InfoTipProps
       {note && <p className="wf-tip__note">{note}</p>}
       {lines.flatMap(cleanLines).map((line, index) => <p key={index}><FormattedText text={line} /></p>)}
     </div>
+    {details.length > 0 && (
+      <ul className="wf-tip__details">
+        {details.flatMap(cleanLines).map((line, index) => <li key={index}><FormattedText text={line} /></li>)}
+      </ul>
+    )}
     {children}
   </div>
 );

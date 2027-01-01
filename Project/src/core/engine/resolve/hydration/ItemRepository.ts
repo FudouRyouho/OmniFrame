@@ -225,6 +225,8 @@ export class ItemRepository {
       AVATAR_ADD_ABILITY_RANGE:      100,
       AVATAR_ADD_ABILITY_DURATION:   100,
       AVATAR_ADD_ABILITY_EFFICIENCY: 100,
+      // 100 = unmodded, like the ability stats.
+      AVATAR_ADD_SHIELD_RECHARGE_RATE: 100,
     };
 
     // `sprint_speed` del raw NO es velocidad de sprint: es el modificador base de MOVEMENT
