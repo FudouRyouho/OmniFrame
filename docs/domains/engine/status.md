@@ -180,34 +180,13 @@ ahí el N se declara y no envejece.
 decisión que esta invariante sostiene), `§19`, `OQ-ENGINE-16` (si declarar N es *fiel* sigue siendo
 pregunta de dato, y esto no la contesta).
 
-### 🔴 El reloj del timeline no es el que el corpus decía, y reconstruye los disparos adivinando
+### El reloj del timeline: cada disparo declara su instante (#192)
 
-`TimelineSimulator` **no** deriva su paso de la cadencia: `step = 0.1` **fijo** es lo que recibe
-`processDots`. `timeStep = 1/fireRate` se usa sólo para decidir si hay disparo, y el piso del `ttk`.
-Tres cosas se apartan de eso:
+El disparo `n` sale en `n / cadencia`, más una recarga por cargador vaciado; una melee usa su velocidad
+de ataque y no recarga. El paso de `0.1` queda sólo para los ticks de estado.
 
-- **El disparo se detecta por módulo, con tolerancia.** `currentTime % timeStep < 0.01` sobre un reloj
-  que avanza de a `0.1` sólo acierta cuando el período es múltiplo exacto del paso. Medido sobre la
-  condición literal, ráfaga de 6 s: `fireRate` 1 · 2 · 2.5 · 5 · 10 → exacto; **3 → 6 de 16** (0.375);
-  **7.5 → 13 de 38** (0.342); **12 → 11 de 61** (**0.18**). `total_damage`, `ttk` y `shots_to_kill`
-  heredan el faltante.
-- **Todo melee corre a `fireRate = 1`.** La lectura es `WEAPON_ADD_FIRE_RATE` fija, con fallback `|| 1`;
-  un melee declara `MELEE_ADD_ATTACK_SPEED`. Es **la misma clase de bug que `vitalsOf` ya cerró para los
-  vitales** —familia de token leída fija en vez de resuelta por la marca de ruteo del portador— y falla
-  igual: a un valor creíble, en silencio. El build del catálogo resuelve `1.62` y se simula a `1.0`.
-- **Los dos se tapan entre sí en el único banco que miramos:** como el melee cae a `fireRate = 1` y
-  `1/1` sí es múltiplo de `0.1`, el error de módulo no aparece ahí. Ningún test de la suite ve ninguno.
-
-La cura de fondo no es afinar la tolerancia: es que **el disparo declare su instante** en vez de que el
-reloj lo adivine — el mismo principio que ya separa lo invariante de lo que no (`§20`, muestreo).
-
-⚠️ **Y el reloj también asume que el emisor es un arma.** El censo de leyes
-escritas del lado-arma (`arch-decisions §18`, cuarta aparición) lo encuentra desde otro ángulo: `1/fireRate`
-no es una cadencia que una habilidad tenga. Una habilidad tiene **cast time, cooldown y duración**, y
-ninguno de los tres se deriva de `WEAPON_ADD_FIRE_RATE`. Hoy no muerde porque ninguna habilidad emite en
-producción —el emisor no-arma vive sólo en el banco (`__tests__/ability-instance.ts`)— pero el fallback
-`|| 1` le daría una cadencia inventada de 1/s en vez de sonar, que es la **tercera** vez que este mismo
-`|| 1` aparece en la lista de arriba. Refuerza la cura de fondo: quien emite declara **cuándo**.
+- **No modelado:** eficiencia de munición, combos y stance de melee, y el orden exacto entre un tick y un
+  disparo dentro del mismo paso.
 
 ### El efecto de Heat no sabe terminar — y terminar incluye su consecuencia
 
