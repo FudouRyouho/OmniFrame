@@ -22,6 +22,19 @@ export interface DamageShare {
 
 export const PHYSICAL_TYPES = ["WEAPON_ADD_IMPACT_DAMAGE", "WEAPON_ADD_PUNCTURE_DAMAGE", "WEAPON_ADD_SLASH_DAMAGE"];
 
+/** The physical type a conversion token turns all base physical damage into. */
+export function conversionTarget(token: string): string | undefined {
+  const name = /^WEAPON_CONVERT_PHYSICAL_TO_(IMPACT|PUNCTURE|SLASH)$/.exec(token)?.[1];
+  return name && `WEAPON_ADD_${name}_DAMAGE`;
+}
+
+/** Moves the base physical damage to one type; the total stays. */
+export function convertPhysical(damage: Record<string, number>, target: string): Record<string, number> {
+  const physical = PHYSICAL_TYPES.reduce((sum, type) => sum + (damage[type] ?? 0), 0);
+  const rest = Object.fromEntries(Object.entries(damage).filter(([type]) => !PHYSICAL_TYPES.includes(type)));
+  return physical > 0 ? { ...rest, [target]: physical } : rest;
+}
+
 /** Adaptadores token↔type sobre la ley SSoT (`formulas/common/status-base`). */
 function isPrimaryElement(token: string): boolean {
   const type = damageTypeFromToken(token);

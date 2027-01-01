@@ -291,6 +291,11 @@ export const UPGRADES = [
   // ── AVATAR — planos post-escala (ADD_FLAT) ───────────────────────────────
   // Fórmula: Base × (1 + Mods%) + FLAT. Fuentes: Archon Shards Azure, Stone Skin, Arcanos de armor.
   // No se amplifican por mods — se suman después del pool multiplicativo.
+  // ── WEAPON — all base physical damage turns into one type (beast claw Conditioning) ──
+  // Never a node: the damage combiner consumes it before the mods scale each type.
+  'WEAPON_CONVERT_PHYSICAL_TO_IMPACT',
+  'WEAPON_CONVERT_PHYSICAL_TO_PUNCTURE',
+  'WEAPON_CONVERT_PHYSICAL_TO_SLASH',
   'AVATAR_FLAT_HEALTH_MAX',
   'AVATAR_FLAT_SHIELD_MAX',
   'AVATAR_FLAT_ENERGY_MAX',
@@ -499,6 +504,9 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
 
   // ── Status Damage — pool sin base: el porcentaje ES el valor del nodo ─────────
   // `resolveToken()` derivaría `ADD`, y un % sobre base 0 da siempre 0 (`contracts/status-damage.ts`).
+  WEAPON_CONVERT_PHYSICAL_TO_IMPACT: { attr: 'WEAPON_CONVERT_PHYSICAL_TO_IMPACT', op: 'ADD_FLAT' },
+  WEAPON_CONVERT_PHYSICAL_TO_PUNCTURE: { attr: 'WEAPON_CONVERT_PHYSICAL_TO_PUNCTURE', op: 'ADD_FLAT' },
+  WEAPON_CONVERT_PHYSICAL_TO_SLASH: { attr: 'WEAPON_CONVERT_PHYSICAL_TO_SLASH', op: 'ADD_FLAT' },
   WEAPON_ADD_HEADSHOT_MULT:         { attr: 'WEAPON_ADD_HEADSHOT_MULT',         op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DAMAGE:         { attr: 'WEAPON_ADD_STATUS_DAMAGE',         op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DURATION:       { attr: 'WEAPON_ADD_STATUS_DURATION',       op: 'ADD_FLAT' },
