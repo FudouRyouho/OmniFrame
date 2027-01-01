@@ -19,7 +19,7 @@ import { isWeaponDamageToken, damageTypeFromToken, damageTokenFromType } from ".
 import { globalDamageBucketFactor } from "../../formulas/weapon/stat-accumulator";
 import { scaleDotBase } from "../../formulas/status/dot-base-scaling";
 import { emitterLawDeviations, type EmitterDeviations } from "../../contracts/law-params";
-import { STATUS_DAMAGE_TOKEN, typedStatusDamage } from "../../contracts/status-damage";
+import { STATUS_DAMAGE_TOKEN, STATUS_DURATION_TOKEN, typedStatusDamage } from "../../contracts/status-damage";
 import type { DamageType } from "@shared/types";
 
 export interface DamageInstance {
@@ -44,6 +44,8 @@ export interface DamageInstance {
   /** 0..1 (ya dividido /100). */
   statusChance: number;
   statusDamageBonusPct: number;
+  /** Bonus de duración de estado (%). */
+  statusDurationBonusPct?: number;
   /** Status Damage de un solo tipo (%), que se suma al general. Ausente = el emisor no declara ninguno. */
   typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   multishot: number;
@@ -78,6 +80,7 @@ export interface InstanceContent {
   /** 0..1. Default **0**: quien no declara chance, no proquea (`ausencia ≠ 0` — no es "siempre"). */
   statusChance?: number;
   statusDamageBonusPct?: number;
+  statusDurationBonusPct?: number;
   typedStatusDamagePct?: Partial<Record<DamageType, number>>;
   /** Default 1. Un emisor sin multishot emite una vez, que no es lo mismo que emitir cero. */
   multishot?: number;
@@ -116,6 +119,7 @@ export function makeInstance(content: InstanceContent): DamageInstance {
     critMult: content.critMult ?? 1,
     statusChance: content.statusChance ?? 0,
     statusDamageBonusPct: content.statusDamageBonusPct ?? 0,
+    statusDurationBonusPct: content.statusDurationBonusPct ?? 0,
     multishot: content.multishot ?? 1,
     emitterFactor: content.emitterFactor ?? 1,
     ...(content.typedStatusDamagePct ? { typedStatusDamagePct: content.typedStatusDamagePct } : {}),
@@ -164,6 +168,7 @@ export function deriveInstance(entity: SimulationEntity): DamageInstance {
     critMult: attrs["WEAPON_ADD_CRIT_MULT"]?.final || 1.0,
     statusChance: (attrs["WEAPON_ADD_STATUS_CHANCE"]?.final || 0) / 100,
     statusDamageBonusPct: attrs[STATUS_DAMAGE_TOKEN]?.final ?? 0,
+    statusDurationBonusPct: attrs[STATUS_DURATION_TOKEN]?.final ?? 0,
     multishot: attrs["WEAPON_ADD_MULTISHOT"]?.final || 1.0,
     emitterFactor: globalDamageBucketFactor(attrs["GAMEPLAY_MULT_FACTION_DAMAGE"]),
   });

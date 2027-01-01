@@ -1,0 +1,59 @@
+{{UpdateMe}}
+{{ModBox}}
+'''Sensate Strike''' increases {{D|Tau}} Damage for [[Claws (Beast)|Beast Claws]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{D|Tau}} Damage
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +15% || 4
+|-
+| 1 || +30% || 5
+|-
+| 2 || +45% || 6
+|-
+| 3 || +60% || 7
+|-
+| 4 || +75% || 8
+|-
+| 5 || +90% || 9
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+* Unlike the other [[Sensate]] mods, the enemies that drop this mod can be found in all tiles on [[Fornax]], with no particular area of focus.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45.0.4}}
+* Fornax Uncommon and Rare Mods:
+** Increased the drop chance of the following Mods from Hub-specific enemies. Our main aim was to increase the rate of Weak Point mods, but Sensate Mods have also received a lift as a bonus.
+*** Sensate Claws
+
+{{ver|45}}
+* Introduced.
+}}
+
+== See Also ==
+* {{M|Sensate Barrel}}, the Archgun Tau mod.
+* {{M|Sensate Edge}}, the Archmelee Tau mod.
+* {{M|Sensate Rounds}}, the Rifle Tau mod.
+* {{M|Sensate Shell}}, the Shotgun Tau mod.
+* {{M|Sensate Shot}}, the Pistol Tau mod.
+* {{M|Sensate Strike}}, the Melee Tau mod.
+
+{{ElementMods}}
+{{CompanionModsNav}}
+
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Tau Damage]]
+[[Category:Claw Mods]]
+[[Category:Update 45]]
+<references />
+[[Category:Naramon Mods]]

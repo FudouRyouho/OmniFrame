@@ -1,0 +1,57 @@
+{{ModBox}}
+'''Target Acquired''' is a sniper mod that increases the damage multiplier of headshots.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Additional Multiplier
+! [[Mods#Attributes|Cost]]
+|-
+| 0 || +10% || 6
+|-
+| 1 || +20% || 7
+|-
+| 2 || +30% || 8
+|-
+| 3 || +40% || 9
+|-
+| 4 || +50% || 10
+|-
+| 5 || +60% || 11
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*The headshot damage bonus stacks '''additively''' with other sources of headshot damage bonuses, such as {{Arcane|Primary Deadhead}} and the scope bonus for certain [[Sniper Rifle]]s. These are:
+**{{Weapon|Snipetron}} ({{Weapon|Snipetron Vandal|Vandal}}) — +30/50% bonus, thus +90/110% with max rank mod
+**{{Weapon|Sporothrix}} ({{Weapon|Coda Sporothrix|Coda}}) — +50% bonus, thus +110% with max rank mod
+**{{Weapon|Vectis}} — +30/50% bonus, thus +90/110% with max rank mod
+**{{weapon|Vectis Prime}} — +40/60% bonus, thus +100/120% with max rank mod
+**{{Weapon|Vulkar}} ({{Weapon|Vulkar Wraith|Wraith}}) — +35/55/70% bonus, thus +95/115/130% with max rank mod
+*This only increases the bonus damage gained from the headshot multiplier, '''not''' the one for general critical hits or multipliers for other [[Enemy Body Parts|critical body parts]] (such as a [[MOA]]'s backpack).
+
+{{clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|22}}
+*Introduced.
+}}
+
+==See Also==
+*{{M|Amalgam Daikyu Target Acquired}}, the Amalgam counterpart exclusive to the {{Weapon|Daikyu}}.
+
+==References==
+<references/>
+
+{{PrimaryMods}}
+[[de:Ziel erfasst]]
+[[es:Objetivo localizado]]
+[[ru:Цель Получена]]
+[[Category:Update 22]]
+[[Category:Sniper Mods]]
+[[Category:Madurai Mods]]
+[[uk:Визначена ціль]]

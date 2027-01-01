@@ -1,0 +1,53 @@
+{{ModBox}}
+The '''Finishing Touch''' mod increases damage dealt by [[Stealth#Stealth Attack|Stealth Attacks]], [[Finisher#Counter|Counterattack Finishers]], and [[Finisher#Ground_Finisher|Ground Finishers]] performed by melee weapons equipped with it.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +15% || 2
+|-
+| 1 || +30% || 3
+|-
+| 2 || +45% || 4
+|-
+| 3 || +60% || 5
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Tips==
+*Glaive weapons like the {{Weapon|Kestrel}} go well with this mod because of their knockdown ability when thrown. Works especially well versus [[MOA]]s if you can get to them fast enough.
+*[[Fist]] weapons such as the {{Weapon|Tekko}} when equipped with the {{M|Seismic Palm}} stance will also synergize well due to many of the combos ending in knockdowns or opening the enemy to a [[Melee_2.0#Stealth_Finisher|Finisher]]
+*Finishing touch does not increase the 8x damage multiplier when performing standard attacks on unalerted enemies (attacks that are not finishing maneuvers such as slide attacks). The same thing applies to melee riven mods that increase or decrease finisher damage.
+
+==Notes==
+*The 60% damage increase applies to the total damage dealt by the relevant maneuvers.
+
+==Media==
+<gallery hideaddbutton="true">
+FinishingTouchModOld.png|Old appearance
+</gallery>
+{{YouTube|Qe2uWm1BQKk|size=300px|align=center}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|10}}
+*Introduced.
+}}
+{{MeleeMods}}
+__NOTOC__
+[[de:Letzte Berührung]]
+[[es:Toque final]]
+[[pt:Finishing Touch]]
+[[ru:Финальный Штрих]]
+[[Category:Mods]]
+[[Category:Melee Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Update 10]]
+[[Category:Madurai Mods]]
+[[uk:Останній штрих]]

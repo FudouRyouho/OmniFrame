@@ -1,0 +1,46 @@
+{{ModBox}}
+'''Final Mercy''' is a [[Pistol]] [[mod]] that increases [[Enemy Body Parts|Weak Point]] Damage against enemies that are open to [[Parazon#Mercy|Mercy Kills]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! [[Enemy Body Parts|Weak Point]] Damage
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +150% || 6
+|-
+| 1 || +200% || 7
+|-
+| 2 || +250% || 8
+|-
+| 3 || +300% || 9
+|}
+
+==Drop Locations==
+===Enemy Drop Tables===
+{{DropLocations|Final Mercy|Enemy}}
+
+===Farming Locations===
+{{MissionTable|Lastbloom Lounge to Elder Rustgarden Mayhem|Manifold 90-BF to Lastbloom Lounge Mayhem}}
+
+==See also==
+*{{M|Exploitation}}, the Rifle equivalent.
+*{{M|Death Sender}}, the Shotgun equivalent.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45.0.4}}
+* Fornax Uncommon and Rare Mods:
+** Increased the drop chance of the following Mods from Hub-specific enemies. Our main aim was to increase the rate of Weak Point mods, but Sensate Mods have also received a lift as a bonus.
+*** Final Mercy
+
+{{ver|45}}
+*Introduced.
+}}
+
+[[Category:Mods]]
+[[Category:Pistol Mods]]
+[[Category:Rare Mods]]
+[[Category:Update 45]]
+[[Category:Naramon Mods]]

@@ -497,7 +497,11 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   // ── Status Damage — pool sin base: el porcentaje ES el valor del nodo ─────────
   // `resolveToken()` derivaría `ADD`, y un % sobre base 0 da siempre 0 (`contracts/status-damage.ts`).
   WEAPON_ADD_STATUS_DAMAGE:         { attr: 'WEAPON_ADD_STATUS_DAMAGE',         op: 'ADD_FLAT' },
+  WEAPON_ADD_STATUS_DURATION:       { attr: 'WEAPON_ADD_STATUS_DURATION',       op: 'ADD_FLAT' },
   GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { attr: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', op: 'ADD_FLAT' },
+
+  // El alcance se mide en metros y sus mods suman metros: un `ADD` los leería como porcentaje.
+  WEAPON_ADD_RANGE:                 { attr: 'WEAPON_ADD_RANGE',                 op: 'ADD_FLAT' },
 
   // ── (3) CONVERGENCIA — FLAT/BASE comparten nodo con su par ADD ────────────────
   // NO derivable por sintaxis: cuál FLAT/BASE converge al nodo ADD vs cuál es

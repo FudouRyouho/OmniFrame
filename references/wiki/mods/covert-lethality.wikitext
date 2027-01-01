@@ -1,0 +1,86 @@
+{{ModBox}}
+'''Covert Lethality''' is a [[mod]] that increases the base [[Melee#Combo|combo count]] of [[:Category:Dagger|single daggers]] and deals double damage on [[Melee#Finishers|finishers]].
+
+It can be used on the following weapons:
+*{{Weapon|Ceramic Dagger}}
+*{{Weapon|Dark Dagger}}
+*{{Weapon|Heat Dagger}}
+*{{Weapon|Innodem}}
+*{{Weapon|Karyst}} ({{Weapon|Karyst Prime|Prime}})
+*{{Weapon|Rakta Dark Dagger}}
+*{{Weapon|Rumblejack}}
+*{{Weapon|Sheev}}
+*{{Weapon|Balla}} Dagger [[Zaw]]
+*{{WF|Ash}}'s {{Weapon|Shadow Clones}}
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Initial Combo
+! Finisher Damage
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +4 || 25% || 10
+|-
+| 1 || +8 || 50% || 11
+|-
+| 2 || +12 || 75% || 12
+|-
+| 3 || +16 || +100% || 13
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*Stacks with {{M|Finishing Touch}} for +160% bonus finisher damage.
+*The "Initial Combo" bonus provided by this mod adds a flat number to the combo counter. When the combo counter is reset, either by using a heavy attack or through combo counter decay, it will reset to a minimum of this number.
+*Aside from [[Stealth]] attacks, the following [[Warframe]] abilities can also leave enemies vulnerable to melee finishers, regardless if the finisher is performed in front or behind the enemy;
+**{{WF|Ash}}'s {{A|Teleport}}.
+**{{WF|Banshee}}'s {{M|Savage Silence}} augment.
+***Savage Silence is required to make {{A|Silence}} open enemies to finishers, as the standard stun performed by the ability does not do so.
+**{{WF|Baruuk}}'s {{A|Lull}}
+**{{WF|Equinox}}' [[Rest and Rage|Rest]].
+***As any damage affected targets receive will make them fall to the ground, try to avoid attacking them if you plan to make use of Covert Lethality.
+**{{WF|Excalibur}}'s {{A|Radial Blind}} (power only, the slide attack Radial Blind from {{A|Exalted Blade}} does not open enemies to finishers).
+**{{WF|Gara}}'s passive may blind enemies when she casts an ability.
+**{{WF|Inaros}}' {{A|Desiccation}}.
+***Do note that enemies are only open to melee finishers if they are facing Inaros when Desiccation is cast.
+**{{WF|Ivara}}'s [[Quiver|Sleep Arrow]].
+**{{WF|Mirage}}'s {{A|Prism}}.
+**{{WF|Valkyr}}'s {{A|Paralysis}}.
+***It is not advised to equip the {{M|Prolonged Paralysis}} augment, as it instead leaves enemies vulnerable to [[Melee#Ground Finisher|ground finishers]].
+**{{WF|Wukong}}'s {{A|Cloud Walker}}.
+
+==Bugs==
+
+==Trivia==
+*Prior to {{ver|26}}, the mod possessed a unique mechanic called ''Lethal Damage'', which refers to the ability to instantly kill an enemy upon performing a finisher attack '''regardless of their level or defenses.'''
+
+==Media==
+{{VideoGallery
+|{{YouTube|wlsGqpcWiX8|size=300px}}
+|{{YouTube|mrHACOH4KwY|size=300px}}
+|{{YouTube|C3rKPra1Zfk|size=300px}}
+}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|26}}
+*Now gives +16 Initial Combo and 100% Finisher damage (previously +100 damage on melee attacks or lethal damage on finishers). 
+
+{{ver|17.0.4}}
+*Fixed an incorrect description on the Covert Lethality Mod to properly describe damage bonus.
+
+{{ver|17}}
+*Introduced.
+}}
+{{MeleeMods}}
+
+[[de:Verborgene Tödlichkeit]]
+[[es:Letalidad encubierta]]
+[[ru:Смертоносная Скрытность]]
+[[uk:Смертоносна скрадність]]
+[[fr:Létalité Furtive]]
+[[Category:Dagger]]

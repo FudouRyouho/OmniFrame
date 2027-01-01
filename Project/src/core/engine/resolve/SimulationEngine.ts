@@ -21,6 +21,8 @@ import { meleeComboMult } from "../formulas/weapon/melee-combo";
 import { sniperComboMult } from "../formulas/weapon/sniper-combo";
 import { evalCondition } from "@shared/types/condition";
 
+const COMBO_INITIAL_NODE = 'WEAPON_ADD_COMBO_INITIAL';
+
 /**
  * Mecánica CO/GunCO — familia `condition-scaled` **aditiva** (arch-decisions §9/§10).
  * Unidad cohesiva fuera del hot loop de `resolveNode`: computa el bonus (`coBonusPct`
@@ -53,6 +55,16 @@ function resolveConditionOverload(
   return { value, context_value: stacks * n };
 }
 
+/** El contador que lee la mecánica: el declarado, con el combo inicial del arma como piso. */
+function comboCount(
+  mod: MeleeComboModifier | ComboScaledAddModifier,
+  entity: SimulationEntity,
+  context: SimulationContext,
+): number {
+  const declared = context.variables[mod.melee_combo_factors.count_var] ?? 0;
+  return Math.max(declared, entity.attributes[COMBO_INITIAL_NODE]?.final ?? 0);
+}
+
 /**
  * Mecánica Melee Combo — heavy attack como consumidor de daño (§4.1). Hermana de
  * `resolveConditionOverload`: unidad cohesiva fuera del hot loop, disparada por
@@ -70,7 +82,7 @@ function resolveMeleeComboMult(
   node: AttributeNode,
   context: SimulationContext,
 ): { value: number; context_value: number } {
-  const count = context.variables[mod.melee_combo_factors.count_var] ?? 0;
+  const count = comboCount(mod, _entity, context);
   const mult = meleeComboMult(count);
   node.multiplicative *= mult;
   return { value: mult, context_value: count };
@@ -109,7 +121,7 @@ function resolveComboScaledAdd(
   node: AttributeNode,
   context: SimulationContext,
 ): { value: number; context_value: number } {
-  const count = context.variables[mod.melee_combo_factors.count_var] ?? 0;
+  const count = comboCount(mod, _entity, context);
   const mult = meleeComboMult(count);
   const value = mod.value * mult;
   node.mods_add_pct += value;
@@ -275,6 +287,15 @@ export class SimulationEngine {
     this.modifiers.forEach(mod => {
       const targetKey = `${mod.target_entity}:${mod.target_attribute}`;
       
+      // El combo se lee del nodo del arma: tiene que estar resuelto antes que lo que escala con él.
+      if ('melee_combo_factors' in mod) {
+        const comboKey = `${mod.target_entity}:${COMBO_INITIAL_NODE}`;
+        if (in_degree.has(comboKey)) {
+          adj.get(comboKey)!.push(targetKey);
+          in_degree.set(targetKey, (in_degree.get(targetKey) || 0) + 1);
+        }
+      }
+
       // Explicit source dependency. Con `source_entity` la arista CRUZA a otra entidad (buff
       // cross-entity, ej. Roar: warframe strength → pool de facción del arma; arch §15). Sin él,
       // intra-entidad (default histórico).

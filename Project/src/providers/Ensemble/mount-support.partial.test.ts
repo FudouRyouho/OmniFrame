@@ -16,11 +16,12 @@ const missingOf = (name: string) => {
 
 describe('efectos que un mod declara y el motor no computa', () => {
   it('un mod a medias dice qué línea falta, con su valor', () => {
-    expect(missingOf('Buzz Kill')).toEqual([expect.stringMatching(/^\+\d+% Status Duration$/)]);
+    expect(missingOf('Quickening')).toEqual([expect.stringMatching(/^\+\d+% Combo Count Chance$/i)]);
   });
 
   it('un mod completo no falta en nada', () => {
     expect(missingOf('Pressure Point')).toEqual([]);
+    expect(missingOf('Buzz Kill')).toEqual([]);
   });
 });
 

@@ -1,0 +1,68 @@
+{{Archived}}
+{{ArchModBox
+|image     = Helminth Ferocity 19.7.1.png
+|polarity  = {{Pol|Penjaga}}
+|rarity    = Rare
+|droppedby =
+|transmutable = No}} 
+{{Successor
+|succeededby=Proboscis
+|succeededbysince={{ver|20}}
+}}
+The '''{{PAGENAME}}''' mod allowed the [[Helminth Charger]] to use finisher attacks on enemies.
+
+This mod was '''unique''' to the Helminth Charger and was granted to players upon incubating of a Helminth Charger.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! [[Finisher]] Damage
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +20% || 0
+|-
+| 1 || +40% || 1
+|-
+| 2 || +60% || 2
+|-
+| 3 || +80% || 3
+|-
+| 4 || +100% || 4
+|-
+| 5 || +120% || 5
+|}
+
+==Notes==
+*Shared the same function as the {{M|Savagery}} and {{M|Ferocity}} mod. 
+*The Charger would be wrestled down onto the ground if it failed to kill its target, leaving it vulnerable for a few seconds.
+*Finishers performed by the companion would have triggered Arcane Ultimatum for the Warframe.
+*Although this mod has been removed from previous owners inventories and is not present in the codex, it was still possible to acquire via transmutation until {{ver|21.3.1}}. Existing copies of the mod acquired this way remained in their owners inventory.
+
+==Bugs==
+*If the Charger was smaller than the target and began to wrestle with the enemy, it might grow in size for the duration of the ability. (Confirmed, especially in extreme cases. Such as wrestling with the Juggernaut Behemoth)
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|21.3.1}}
+*Fixed the ability to procure the unreleased Helminth Ferocity mod via Transmute/trade.
+
+{{ver|20}}
+*Replaced by Proboscis.
+
+{{ver|19.5}}
+*Introduced (undocumented).
+}}<div align="right">''Last updated: {{ver|23.4.1}}''</div>
+
+==See Also==
+*{{M|Proboscis}}, the mod that replaced Helminth Ferocity.
+*[[Helminth Hunt]], another removed mod for the [[Helminth Charger]].
+{{KubrowNav}}
+[[de:Bösartigkeit]]
+[[ru:Гельминтная Свирепость]]
+__NOTOC__
+[[Category:Kubrow Mods]]
+[[Category:Penjaga Mods]]
+[[Category:Update 19]]
+[[Category:Rare Mods]]
+[[Category:Archived]]

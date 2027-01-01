@@ -43,6 +43,9 @@ interface OwnedPulse extends DotPulse { origin?: HitOrigin; }
 
 interface DotState { pulses: OwnedPulse[]; }
 
+/** Por cuánto se estira un estado puesto por este golpe. En 0 (−100 % o menos) no queda estado. */
+const durationScale = (hit: HitContext): number => Math.max(0, 1 + (hit.statusDurationBonusPct ?? 0) / 100);
+
 /** El Status Damage de un tick: el general más el de su propio tipo. */
 const statusDamageOf = (hit: HitContext, type: DotType): number =>
   hit.statusDamageBonusPct + (hit.typedStatusDamagePct?.[type] ?? 0);
@@ -55,7 +58,8 @@ function makeDotBehavior(effect: StatusEffect, dotType: DotType, as: DamageType)
       const tickValue = dotTickValue(dotType, hit.moddedBase, ownElement, statusDamageOf(hit, dotType));
       const pulse: OwnedPulse = {
         firstTick: t + DOT_SHAPE.procDelay,
-        ticks: DOT_SHAPE.ticks,
+        // La duración suma o quita ticks, redondeando hacia abajo.
+        ticks: Math.floor(DOT_SHAPE.ticks * durationScale(hit) + 1e-9),
         value: tickValue * amount,
         interval: DOT_SHAPE.interval,
         ...(hit.origin ? { origin: hit.origin } : {}),
@@ -103,7 +107,7 @@ const STACK_DURATION = {
  * `amount` admite fracciones: la corrida pone estados enteros (`rollProcs`), pero quien proyecte por
  * valor esperado puede aplicar `0.37` de un stack sin que el ciclo de vida lo redondee.
  */
-interface StackInstance { at: number; amount: number; }
+interface StackInstance { at: number; amount: number; scale?: number; }
 
 /**
  * ⚠️ **`count` es derivado y se conserva a propósito.** Ocho archivos de test leen el estado con un
@@ -143,16 +147,17 @@ function instancesOf(state: StackState | undefined, t: number): readonly StackIn
  * es por `at` de entrada y no por vencimiento.
  */
 function applyStackInstances(
-  prev: readonly StackInstance[], amount: number, cap: number, t: number,
+  prev: readonly StackInstance[], amount: number, cap: number, t: number, scale: number,
 ): readonly StackInstance[] {
+  if (scale <= 0) return prev;
   const count = prev.reduce((n, s) => n + s.amount, 0);
   if (count >= cap) {
     if (prev.length === 0) return prev;
     const [oldest, ...rest] = prev;
-    return [...rest, { at: t, amount: oldest.amount }];
+    return [...rest, { at: t, amount: oldest.amount, scale }];
   }
   // Bajo el cap: entra sin pasarse — misma acotación que `applyStackProc` (`min(cap, count+amount)`).
-  return [...prev, { at: t, amount: Math.min(amount, cap - count) }];
+  return [...prev, { at: t, amount: Math.min(amount, cap - count), scale }];
 }
 
 /**
@@ -179,7 +184,7 @@ function decayCount(count: number, dt: number): number {
 function expireStacks(
   stacks: readonly StackInstance[], duration: number, until: number,
 ): readonly StackInstance[] {
-  return stacks.filter((s) => s.at + duration > until);
+  return stacks.filter((s) => s.at + duration * (s.scale ?? 1) > until);
 }
 
 const corrosionBehavior: EffectBehavior<StackState> = {
@@ -196,7 +201,7 @@ const corrosionBehavior: EffectBehavior<StackState> = {
       emitter: hit.lawDeviations?.["corrosive.maxStacks"],
       receiver: receiverMaxStacks(receiver, "corrosion"),
     });
-    return stackState(applyStackInstances(instancesOf(state, t), amount, cap, t));
+    return stackState(applyStackInstances(instancesOf(state, t), amount, cap, t, durationScale(hit)));
   },
   advance(state, t, dt) {
     const live = expireStacks(instancesOf(state, t), STACK_DURATION.corrosion, t + dt);
@@ -217,8 +222,8 @@ const corrosionBehavior: EffectBehavior<StackState> = {
 
 const infectionBehavior: EffectBehavior<StackState> = {
   effect: "infection",
-  applyProc(state, _ctx, amount, t) {
-    return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t));
+  applyProc(state, { hit }, amount, t) {
+    return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t, durationScale(hit)));
   },
   advance(state, t, dt) {
     const live = expireStacks(instancesOf(state, t), STACK_DURATION.infection, t + dt);
@@ -232,8 +237,8 @@ const infectionBehavior: EffectBehavior<StackState> = {
 
 const disruptionBehavior: EffectBehavior<StackState> = {
   effect: "disruption",
-  applyProc(state, _ctx, amount, t) {
-    return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t));
+  applyProc(state, { hit }, amount, t) {
+    return stackState(applyStackInstances(instancesOf(state, t), amount, STATUS_MAX_STACKS, t, durationScale(hit)));
   },
   advance(state, t, dt) {
     const live = expireStacks(instancesOf(state, t), STACK_DURATION.disruption, t + dt);
@@ -291,8 +296,8 @@ const COLD_FREEZE_CRIT_ADD = 1.0;
 
 const weakenedBehavior: EffectBehavior<StackState> = {
   effect: "weakened",
-  applyProc(state, _ctx, amount, t) {
-    return stackState(applyStackInstances(instancesOf(state, t), amount, WEAKENED_MAX_STACKS, t));
+  applyProc(state, { hit }, amount, t) {
+    return stackState(applyStackInstances(instancesOf(state, t), amount, WEAKENED_MAX_STACKS, t, durationScale(hit)));
   },
   advance(state, t, dt) {
     const live = expireStacks(instancesOf(state, t), STACK_DURATION.weakened, t + dt);
@@ -309,7 +314,7 @@ const weakenedBehavior: EffectBehavior<StackState> = {
  * `null` fuera de la congelación; con valor, es el instante en que expira (mismo patrón que
  * `HeatState.firstProcTime` para timestamps discretos sobre un contenedor por lo demás fluido).
  */
-interface FreezeState extends StackState { frozenUntil: number | null; }
+interface FreezeState extends StackState { frozenUntil: number | null; frozenScale?: number; }
 
 /**
  * ¿Está congelado en este instante? **`!= null` y no `!== null`, a propósito:** el estado también
@@ -331,14 +336,16 @@ function isFrozen(state: FreezeState): boolean {
  */
 function settleFreeze(state: FreezeState, t: number): FreezeState {
   if (isFrozen(state) && t >= state.frozenUntil!) {
-    return { ...stackState([{ at: t, amount: COLD_FREEZE_RESIDUAL_STACKS }]), frozenUntil: null };
+    const residual = { at: t, amount: COLD_FREEZE_RESIDUAL_STACKS, scale: state.frozenScale };
+    return { ...stackState([residual]), frozenUntil: null };
   }
   return state;
 }
 
 const freezeBehavior: EffectBehavior<FreezeState> = {
   effect: "freeze",
-  applyProc(state, { receiver }, amount, t) {
+  applyProc(state, { hit, receiver }, amount, t) {
+    const scale = durationScale(hit);
     const settled = settleFreeze(state ?? { count: 0, frozenUntil: null }, t);
     // "Congelado no recibe más stacks de Cold" (status-effects.md §Cold) — el proc no se pierde
     // silencioso: simplemente no hay contador que subir mientras `frozenUntil` siga vigente.
@@ -347,10 +354,10 @@ const freezeBehavior: EffectBehavior<FreezeState> = {
     // ninguna fuente conocida sube el cap de Cold, así que este parámetro sólo tiene lado receptor —
     // que es una respuesta medida, no un hueco (`stack-debuff.ts`, la nota sobre los caps `f(maxStacks)`).
     const cap = resolveParam(FREEZE_MAX_STACKS, { receiver: receiverMaxStacks(receiver, "freeze") });
-    const live = applyStackInstances(instancesOf(settled, t), amount, cap, t);
+    const live = applyStackInstances(instancesOf(settled, t), amount, cap, t, scale);
     const next = stackState(live);
-    const frozenUntil = next.count >= FREEZE_MAX_STACKS ? t + COLD_FREEZE_DURATION : null;
-    return { ...next, frozenUntil };
+    const frozenUntil = next.count >= FREEZE_MAX_STACKS ? t + COLD_FREEZE_DURATION * scale : null;
+    return { ...next, frozenUntil, frozenScale: scale };
   },
   advance(state, t, dt) {
     const settled = settleFreeze(state, t + dt);
@@ -377,6 +384,8 @@ interface HeatState {
   pool: number;
   ignite: number;
   firstProcTime: number | null;
+  /** Estiramiento vigente: un proc nuevo lo sube al mayor entre los presentes, para todo el fuego. */
+  scale?: number;
   /**
    * De quién es el total. `null` = de más de uno: los procs se suman en un solo número y ya no hay
    * cómo repartirlo. Ausente = nadie lo declaró todavía.
@@ -394,12 +403,15 @@ const igniteBehavior: EffectBehavior<HeatState> = {
   effect: "ignite",
   applyProc(state, { hit }, amount, t) {
     const s = state ?? { pool: 0, ignite: 0, firstProcTime: null };
+    const scale = durationScale(hit);
+    if (scale <= 0) return s;
     const tickValue = dotTickValue("heat", hit.moddedBase, hit.elementBonusPct.heat ?? 0, statusDamageOf(hit, "heat"));
     return {
       pool: s.pool + tickValue * amount,
       ignite: Math.min(999, s.ignite + amount),
       firstProcTime: s.ignite === 0 && amount > 0 ? t : s.firstProcTime,
       source: heatSource(s, hit.origin?.source),
+      scale: s.pool > 0 ? Math.max(s.scale ?? 1, scale) : scale,
     };
   },
   advance(state, _t, dt) {
@@ -408,10 +420,11 @@ const igniteBehavior: EffectBehavior<HeatState> = {
       : [];
     return {
       state: {
-        pool: state.pool > 0 ? state.pool - (state.pool / DECAY_DURATION) * dt : state.pool,
-        ignite: decayCount(state.ignite, dt),
+        pool: state.pool > 0 ? state.pool - (state.pool / DECAY_DURATION) * (dt / (state.scale ?? 1)) : state.pool,
+        ignite: decayCount(state.ignite, dt / (state.scale ?? 1)),
         firstProcTime: state.firstProcTime,
         source: state.source,
+        scale: state.scale,
       },
       damage,
     };
@@ -419,7 +432,8 @@ const igniteBehavior: EffectBehavior<HeatState> = {
   resolutionModifier(state, t) {
     // Rampa de armor strip por TIEMPO transcurrido desde el 1er proc (0.5s→0 … 2s→50%). No es Familia A.
     if (state.ignite > 0 && state.firstProcTime !== null) {
-      const elapsed = t - state.firstProcTime;
+      // La duración hace más lenta la quita de armadura, no más honda.
+      const elapsed = (t - state.firstProcTime) / (state.scale ?? 1);
       if (elapsed > 0.5) {
         const rampProgress = Math.min(1.0, (elapsed - 0.5) / 1.5);
         return { armorMult: 1 - 0.5 * rampProgress };
