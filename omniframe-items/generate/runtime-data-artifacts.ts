@@ -761,9 +761,12 @@ function buildCompanionsArtifacts(sourceItems: SourceItem[], polarityState: Pola
     .map((item) => mapCompanion(item, polarityState))
 }
 
+/** The reduced variants handed out to new players. DE files them under Beginner, and the wiki flags only some of them (#145). */
+const isBrokenMod = (item: SourceItem) => Boolean(item.isFlawed) || String(item.uniqueName).includes('/Beginner/')
+
 function buildModsArtifacts(sourceItems: SourceItem[], polarityState: PolarityNormalizationState): GeneratedMod[] {
   return sourceItems
-    .filter((item) => item.category === 'Mods')
+    .filter((item) => item.category === 'Mods' && !isBrokenMod(item))
     .map((item) => mapMod(item, polarityState))
 }
 

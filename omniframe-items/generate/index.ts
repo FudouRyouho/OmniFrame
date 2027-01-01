@@ -3,6 +3,8 @@
  *
  * No conoce a la app. Quien llama decide el destino, y las correcciones manuales no pasan por acá.
  */
+import fs from 'node:fs'
+
 import Items from 'omniframe-items'
 
 import {
@@ -18,6 +20,7 @@ import {
   reportWeaponNormalizationState,
 } from './normalization/weapons.ts'
 import { persistArtifacts } from './persist-artifacts.ts'
+import { addWikiOnlyMods } from './wiki-only-mods.ts'
 import {
   buildRuntimeDataArtifacts,
   createEnemyBuildState,
@@ -31,7 +34,8 @@ export type { RuntimeDataArtifacts, SourceItem, SourcePatchlogLike } from './run
 
 export function generateDatasets(outDir: string): { sourceItems: SourceItem[]; artifacts: RuntimeDataArtifacts } {
   const items = new Items()
-  const sourceItems = Array.from(items) as SourceItem[]
+  const wikiOnly = JSON.parse(fs.readFileSync(new URL('../sources/wiki-only-mods.json', import.meta.url), 'utf8')) as { mods: SourceItem[] }
+  const sourceItems = addWikiOnlyMods(Array.from(items) as SourceItem[], wikiOnly.mods)
 
   const arcaneNormalizationState = createArcaneNormalizationState()
   const weaponNormalizationState = createWeaponNormalizationState()
@@ -54,7 +58,7 @@ export function generateDatasets(outDir: string): { sourceItems: SourceItem[]; a
   console.log(`✓ weapons.json — ${artifacts.weapons.length} weapons`)
   reportWeaponNormalizationState(weaponNormalizationState, items.harvestedSpread)
 
-  console.log(`✓ mods.json — ${artifacts.mods.length} mods (Flawed excluidos)`)
+  console.log(`✓ mods.json — ${artifacts.mods.length} mods (sin las variantes rotas)`)
 
   console.log(`✓ arcanes.json — ${artifacts.arcanes.length} arcanos`)
   reportArcaneNormalizationState(arcaneNormalizationState)
