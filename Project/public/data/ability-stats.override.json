@@ -6605,7 +6605,10 @@
               "impact": 0.3333333333333333,
               "puncture": 0.3333333333333333
             },
-            "status_chance": 0.1
+            "status_chance": 0.1,
+            "forced_procs": [
+              "slash"
+            ]
           },
           {
             "label": "Range: |val1|m",
@@ -9191,7 +9194,10 @@
               "impact": 0.3333333333333333,
               "puncture": 0.3333333333333333
             },
-            "status_chance": 0.1
+            "status_chance": 0.1,
+            "forced_procs": [
+              "slash"
+            ]
           }
         ]
       },
