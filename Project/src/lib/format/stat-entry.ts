@@ -87,8 +87,8 @@ export function toStatEntries(stats: StatViewModel[]): StatEntry[] {
 /** La fila que cierra el grupo de daño en el arsenal. */
 export const TOTAL_DAMAGE_KEY = "WEAPON_TOTAL_DAMAGE";
 
-/** Bonos que el arsenal no lista: ya se ven en los números de su habilidad, y el desglose está en Advanced. */
-const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH"]);
+/** Bonos que el arsenal del juego no lista como stat: el desglose está en Advanced. */
+const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD_HEADSHOT_MULT"]);
 
 /**
  * Las filas de la columna de stats del arsenal. Como en el juego, un arma no muestra su daño base:
@@ -102,7 +102,7 @@ export function toArsenalEntries(stats: StatViewModel[]): StatEntry[] {
   const shots = stats.find(({ id }) => id === "WEAPON_ADD_MULTISHOT")?.value ?? 1;
   const total = perType.reduce((sum, { value }) => sum + value, 0) * shots;
   return [
-    ...toStatEntries(stats.filter(({ id }) => id !== "WEAPON_ADD_DAMAGE")),
+    ...toStatEntries(stats.filter(({ id }) => id !== "WEAPON_ADD_DAMAGE" && !ADVANCED_ONLY.has(id))),
     { key: TOTAL_DAMAGE_KEY, label: "TOTAL", value: formatStatValue(total, "") },
   ];
 }
