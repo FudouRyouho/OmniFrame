@@ -120,6 +120,7 @@ export const STAT_PRESENTATION: Partial<Record<Upgrade, PresentationMeta>> = {
   // ── GAMEPLAY ────────────────────────────────────────────────────────────────
   GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { label: 'TOXIN STATUS DAMAGE', category: 'offensive', unit: '%' },
   GAMEPLAY_MULT_FACTION_DAMAGE: { label: 'FACTION DAMAGE', category: 'offensive', unit: '%' },
+  WEAPON_FLAT_PUNCTURE_MAX_STACKS: { label: 'PUNCTURE MAX STACKS', category: 'offensive', unit: '' },
   GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS: { label: 'CORROSIVE MAX STACKS', category: 'offensive', unit: '' },
 };
 

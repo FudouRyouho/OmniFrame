@@ -26,7 +26,7 @@ import { modifies, type ParamDeviation } from "../formulas/common/param-deviatio
  * ahí donde se encuentran. Crece de a un miembro por parámetro con desviación conocida — no por
  * anticipación.
  */
-export type LawParam = "corrosive.maxStacks";
+export type LawParam = "corrosive.maxStacks" | "weakened.maxStacks";
 
 /**
  * Token → parámetro que desvía. **Un token de esta tabla materializa nodo en su destino**; los que no
@@ -39,6 +39,7 @@ export type LawParam = "corrosive.maxStacks";
  */
 export const LAW_PARAM_TOKENS: Readonly<Record<string, LawParam>> = {
   GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS: "corrosive.maxStacks",
+  WEAPON_FLAT_PUNCTURE_MAX_STACKS: "weakened.maxStacks",
 };
 
 /** ¿Este token declara una desviación de parámetro en vez de un atributo? */

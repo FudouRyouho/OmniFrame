@@ -115,7 +115,7 @@ interface StackInstance { at: number; amount: number; scale?: number; }
  * los que usan `?.count ?? 0` habrían devuelto `0` en silencio y **pasado en falso**. El campo es la
  * lectura pública del estado; `stacks` es su mecanismo.
  */
-interface StackState { stacks?: readonly StackInstance[]; count: number; }
+interface StackState { stacks?: readonly StackInstance[]; count: number; maxStacks?: number; }
 
 /** Estado a partir de sus instancias — `count` siempre coherente con `stacks`. */
 function stackState(stacks: readonly StackInstance[]): StackState {
@@ -296,16 +296,22 @@ const COLD_FREEZE_CRIT_ADD = 1.0;
 
 const weakenedBehavior: EffectBehavior<StackState> = {
   effect: "weakened",
-  applyProc(state, { hit }, amount, t) {
-    return stackState(applyStackInstances(instancesOf(state, t), amount, WEAKENED_MAX_STACKS, t, durationScale(hit)));
+  applyProc(state, { hit, receiver }, amount, t) {
+    const cap = resolveParam(WEAKENED_MAX_STACKS, {
+      emitter: hit.lawDeviations?.["weakened.maxStacks"],
+      receiver: receiverMaxStacks(receiver, "weakened"),
+    });
+    return { ...stackState(applyStackInstances(instancesOf(state, t), amount, cap, t, durationScale(hit))), maxStacks: cap };
   },
   advance(state, t, dt) {
     const live = expireStacks(instancesOf(state, t), STACK_DURATION.weakened, t + dt);
-    return { state: stackState(live), damage: [] };
+    return { state: { ...stackState(live), maxStacks: state.maxStacks }, damage: [] };
   },
   critModifier(state) {
     if (state.count <= 0) return {};
-    return { critChanceAdd: stackDebuffValue(WEAKENED_CRIT_LAW, state.count) };
+    // The crit cap is the value at the stack cap, so it moves with it.
+    const cap = WEAKENED_CRIT_LAW.perAdditional * (state.maxStacks ?? WEAKENED_MAX_STACKS);
+    return { critChanceAdd: stackDebuffValue({ ...WEAKENED_CRIT_LAW, cap }, state.count) };
   },
 };
 

@@ -1221,6 +1221,22 @@
             "upgrade_type": null
           }
         ]
+      },
+      {
+        "label": "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": "WEAPON_FLAT_PUNCTURE_MAX_STACKS"
+          }
+        ]
       }
     ]
   },
@@ -2055,6 +2071,22 @@
             "upgrade_type": null
           }
         ]
+      },
+      {
+        "label": "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": "WEAPON_FLAT_PUNCTURE_MAX_STACKS"
+          }
+        ]
       }
     ]
   },
@@ -2224,6 +2256,22 @@
               1
             ],
             "upgrade_type": null
+          }
+        ]
+      },
+      {
+        "label": "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": "WEAPON_FLAT_PUNCTURE_MAX_STACKS"
           }
         ]
       }
@@ -10999,6 +11047,22 @@
               1
             ],
             "upgrade_type": null
+          }
+        ]
+      },
+      {
+        "label": "Increase max stacks of <DT_PUNCTURE_COLOR>Puncture Status by +|val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "upgrade_type": "WEAPON_FLAT_PUNCTURE_MAX_STACKS"
           }
         ]
       }
