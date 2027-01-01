@@ -4,7 +4,7 @@ Rol: "Taxonomía de UpgradeType — vocabulario canónico OmniFrame D-6"
 Impacto_ID: "semantic-upgrade-tokens"
 Fidelidad_Fisica: "Project/src/shared/types/modifier.ts"
 Fecha_de_creacion: "2026-04-18"
-Fecha_de_actualizacion: "2026-12-31"
+Fecha_de_actualizacion: "2027-01-01"
 Dependencias:
   - "Project/src/shared/types/damage.ts"
   - "docs/data/schemas/mods/mods-schema.md"
@@ -373,21 +373,17 @@ distingue — acá eran los dos a la vez, y el segundo sólo se vio una vez corr
 - el **texto de la carta** ya los distingue — Fury: `+30% Attack Speed`; Gunslinger: `+72% Fire Rate`;
 - el **raw** ya los trae separados — `attack.speed` en melee, `stats.fire_rate` en armas de fuego;
 - **no significan lo mismo**: fire rate es cadencia absoluta (disparos/segundo); attack speed es un
-  **multiplicador** sobre la animación del stance (el operando base no está en ninguna fuente — ver
-  la deuda de cadencia melee más abajo).
+  **multiplicador** sobre la animación del stance (el tiempo base de cada combo no está en ninguna fuente;
+  C2 lo aproxima).
 
 Es el mismo principio de derivación que rige todo este documento: DE suministra tipos genéricos,
 OmniFrame los normaliza al nodo correcto. Mantenerlos juntos hacía que `mod-stats.override.json`
 declarara `label: "+X% Attack Speed"` con `upgrade_type: WEAPON_ADD_FIRE_RATE` — la contradicción
 escrita en el propio dato normalizado.
 
-> ⚠️ **Deuda destapada por esta separación (no resuelta acá):** `CombatCalculator` y
-> `TimelineSimulator` consumen la cadencia como disparos/segundo, y la leen de `WEAPON_ADD_FIRE_RATE`
-> **fijo** — un nodo que una melee no materializa. No llegan a interpretar mal el multiplicador: caen
-> antes, al default `|| 1`, y simulan **1 golpe/s en silencio**. El bug es anterior a la separación;
-> ésta sólo lo hace visible. Y no se arregla leyendo el token de la familia melee: `MELEE_ADD_ATTACK_SPEED`
-> es un multiplicador sobre la animación del stance, y el **swing time base por stance no existe en
-> ninguna fuente del pipeline** — así que lo correcto es **fallar**, no estimar.
+> ⚠️ **Aproximación en C2:** una melee no materializa `WEAPON_ADD_FIRE_RATE`, así que `TimelineSimulator`
+> toma `MELEE_ADD_ATTACK_SPEED` como golpes por segundo. El **tiempo base por combo de stance no existe en
+> ninguna fuente del pipeline**; el factor se mide en el juego (#192).
 
 ### AVATAR — habilidades
 
@@ -554,7 +550,7 @@ que la sugirió.
 | `Healing Return` | Familia CO con efecto **no-daño**: escala por N status igual que CO, pero cura. No converge al nodo de CO (`WEAPON_ADD_DAMAGE`) y no tiene nodo propio. Pide op de familia + nodo + arista al estado del target: tres cosas nuevas para **1 caso** (D-20 puerta 3). | Un 2º caso de "efecto no-daño escalado por N tipos de status". |
 | Lifesteal de arma | 4 portadores de **una misma forma** (% del daño → HP): Life Strike, Winds of Purity, Amalgam Daikyu Target Acquired (`WEAPON_LIFE_STEAL`) y Exodia Might (`WEAPON_ADD_LIFESTEAL`, el rename D-6 aplicado a 1 de 4). Pasa la puerta 1 de D-20 y el precedente `WEAPON_FLAT_PUNCH_THROUGH` neutraliza la objeción "sin consumidor" — **lo que falta es la decisión, no la evidencia**. | Unificar los dos tokens y acuñar, o declarar el eje de sustain fuera de scope. |
 | multishot en melee | El `{dónde}` **no es taxonómico**: depende de la mecánica del arma (glaive / gunblade / incarnon), no de su clase. Ninguna sub-familia lo expresa. | Modelar el eje mecánica-de-arma, hoy inexistente. |
-| swing time por stance | Gap de **fuente**, no de vocabulario: ninguna ley de cadencia melee es expresable sin ese dato, y el dato no está en ninguna fuente que consumimos. | Que la cosecha wiki lo cubra. |
+| swing time por stance | Gap de **fuente**, no de vocabulario: sin ese dato la cadencia melee es una aproximación, y el dato no está en ninguna fuente que consumimos. | Que se mida en el juego (#192). |
 | Toxic Lash / `Extra-hit Buffs` | No son modificadores: son **instancias** de daño extra. No pasan por ningún nodo, así que ningún token puede describirlos. | **Construido sin token**: son reglas de golpe (`extra_hit`, [`damage-flow-model.md`](../domains/engine/design/damage-flow-model.md)). |
 | `AVATAR_CHANCE_RESIST_*` — **10 tokens / 11 usos** | Los tokens **existen en `UPGRADES`** y son regulares (`{dónde}_{qué}`), pero `resolveToken` no los resuelve: su segmento 1 es `CHANCE`, no una operación. Desviación D-6 declarada. | Gated por modelar **DR**: hasta entonces no hay bucket al que apuntar. |
 | **7 tokens `AVATAR_*` que no son tokens** — los 5 `AVATAR_SENTINEL_{ARMOUR,CRIT,HEALTH,SHIELD,STATUS}_LINK` (Link Vitality, Link Fiber, **Link Redirection**, Hunter Synergy, Mecha Overdrive) + `AVATAR_NPC_HIT_CHANCE` (Emp Aura) y `AVATAR_MARKED_DAMAGE_AMOUNT` (Mecha Empowered), 1 uso cada uno | Fallan el **test del eje nuevo** de arriba, por dos motivos distintos. Los `*_LINK` meten el eje **leer de otra entidad** —[`../data/rules/overrides.md`](../data/rules/overrides.md) lo clasifica como **relacional → fórmula dedicada**—: no es un valor nuevo del eje, es un eje que el token no puede portar. Los otros dos ponen un efecto **contra el enemigo** bajo prefijo `AVATAR_`: el `{dónde}` miente sobre el sujeto. | **No es migración** —ya están fuera de `UPGRADES` y gritan en hidratación—: es **darles nombre**. Fórmula dedicada para los `*_LINK`; para los dos hostiles, decidir su sujeto real antes de acuñar nada. El mecanismo para eso ya existe (`source_entity` + `source_attribute`, el de Roar) y **alcanza**: el vínculo es de máximo a máximo, `Warframe.max → Companion.max`. Lo que parece un vínculo de **estado** —[`link-redirection.wikitext`](../../references/wiki/mods/link-redirection.wikitext) §Notes dice que el mod *"allow[s] most direct forms of shield recovery to apply to the pet"* (Condemn, Pillage, Capacitance, Grenade Fan)— **no lo es**: [`link-vitality.wikitext`](../../references/wiki/mods/link-vitality.wikitext) §Patch History `ver|34` declara removida la propagación de curación *"never explained what forms of healing worked or why"* y, en la misma nota, levanta las restricciones de 14 habilidades *"as they apply to granting Health, **Shields**, or Damage Resistance to Companions"*. Post-`ver|34` esas restauraciones llegan al compañero **porque es un aliado**, no por el mod; lo que el mod aporta es el **contenedor** (un pool de máximo grande donde el efecto general puede entrar), y por eso la misma página aclara que no crea overshields ni comparte regen pasiva. **Dos mecanismos, no uno**. |

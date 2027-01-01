@@ -4,7 +4,7 @@ Rol: "Estado e integración de formulas/ como SSoT matemático del engine"
 Impacto_ID: "E-Formulas"
 Fidelidad_Fisica: "Project/src/core/engine/formulas/"
 Fecha_de_creacion: "2026-05-27"
-Fecha_de_actualizacion: "2026-12-26"
+Fecha_de_actualizacion: "2027-01-01"
 Dependencias:
   - "docs/domains/engine/design/simulation-architecture.md"
   - "docs/domains/engine/engine-audit.md"
@@ -48,11 +48,9 @@ cristalizado por `DC-OQ-ENGINE-8`, y su consumidor de producción es
 `scripts/oracle/internal/acquire.ts` — ese mismo DC ya lo registraba. La diferencia **ordena
 trabajo**, no es de vocabulario: la decisión de orden que se sigue de ella vive en `DC-2`.
 
-**Qué falta de verdad: D1.** Y no está gated por `formulas/` ni por `combat/` — está gated por la
-cadencia melee (`current-state.md`, fila *Cadencia melee en C2*, 🔴): `TimelineSimulator` lee
-`WEAPON_ADD_FIRE_RATE` fijo, nodo que una melee no materializa, y cae al default `|| 1`. El swing time
-base por stance **no existe en ninguna fuente del pipeline**, así que conectar D1 hoy pondría un número
-creíble y falso delante del usuario. En D2 lo mira quien construye el motor; en D1, quien usa la app.
+**Qué falta de verdad: D1.** Y no está gated por `formulas/` ni por `combat/`, sino por la UI que lo
+consuma. Para melee, la cadencia es una aproximación declarada (`current-state.md`, fila *Cadencia melee
+en C2*): D1 la muestra como tal, no como un dato medido.
 
 ---
 

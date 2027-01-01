@@ -4,7 +4,7 @@ Rol: "Registrar decisiones de arquitectura cerradas que no deben reabrirse sin e
 Impacto_ID: "G-ADL-Closed"
 Fidelidad_Fisica: "docs/governance/"
 Fecha_de_creacion: ""
-Fecha_de_actualizacion: "2026-12-26"
+Fecha_de_actualizacion: "2027-01-01"
 ---
 
 # Decisiones Cerradas de Arquitectura
@@ -418,17 +418,13 @@ capa (#11 construida, #37 construida, #18 pendiente) están a un solo dato de mo
 del oráculo, y ese dato es el origen del Overguard (#38). Es el orden barato: primero el input que
 falta, no un canal nuevo.
 
-**Segundo, conectar D1 hoy publicaría un número creíble y falso.** `TimelineSimulator` lee
-`WEAPON_ADD_FIRE_RATE` fijo — nodo que una melee no materializa — y cae al default `|| 1`: C2 simula
-toda melee a 1 golpe/s, en silencio (`current-state.md`, fila *Cadencia melee en C2*, 🔴). El fix
-necesita swing time base por stance, que **no existe en ninguna fuente del pipeline** ni se cierra por
-cosecha (candidato a `references/ingame-tests/`, precedente `OQ-ENGINE-15`). En D2 ese número lo mira
-quien construye el motor; en D1 lo miraría quien usa la app. El proyecto ya trata el número creíble y
-falso como peor que el hueco declarado — misma regla que veta poblar el Overguard desde
-`eximus_health` (#38).
+**Segundo, la cadencia melee es una aproximación declarada.** `TimelineSimulator` toma
+`MELEE_ADD_ATTACK_SPEED` como golpes por segundo. El tiempo propio de cada combo de stance no está en
+ninguna fuente del pipeline, y se mide en el juego (#192). Una aproximación con base conocida se puede
+contrastar y corregir; no tener número, no. Quien la muestre en la app la presenta como aproximación.
 
-**Qué la reabre:** que la cadencia melee se resuelva (mide su propio gate) o que aparezca un consumidor
-de D1 que no dependa de ella. Ninguno de los dos es "alguien quiere ver números en la UI".
+**Qué la reabre:** que aparezca un consumidor de D1 en la app, o que una medición muestre que un factor por
+stance no alcanza para aproximar la cadencia.
 
 **Lo que NO decide:** el orden *dentro* del cluster, que es de roadmap y vive en los Issues. Ni difiere
 D1 indefinidamente — difiere el argumento de que D1 destraba a C2, que es al revés.

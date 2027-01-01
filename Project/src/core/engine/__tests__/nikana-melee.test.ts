@@ -245,17 +245,9 @@ describe('Nikana Prime — Blood Rush (familia COMBO_SCALED_ADD)', () => {
 
 // ─── Borde — la cadencia melee en C2 (it.todo) ─────────────────────────────────────
 //
-// Este archivo es íntegramente C1: ningún test ejerce C2 sobre melee, y por eso el error de
-// abajo está latente, no activo. `CombatCalculator` y `TimelineSimulator` leen
-// `WEAPON_ADD_FIRE_RATE` — un nodo que una melee ya no materializa — y caen a su default (`|| 1`),
-// devolviendo un número plausible y falso en vez de fallar. Encima, aun leyendo el nodo correcto,
-// `MELEE_ADD_ATTACK_SPEED` es un multiplicador sobre la animación del stance, NO golpes/segundo:
-// convertirlo en cadencia absoluta requiere el swing time base por stance, que NO existe en
-// ninguna fuente del pipeline (el dataset no trae stance ni tiempos de animación; el Public Export
-// tampoco los publica). El gap es de dato antes que de diseño — candidato a medición propia
-// (`references/ingame-tests/`), no a cosecha. Alcance en OQ-ENGINE-14.
+// C2 toma `MELEE_ADD_ATTACK_SPEED` como golpes por segundo (`combat-clock.test.ts`). Es una aproximación:
+// el tiempo propio de cada combo de stance no está en ninguna fuente y falta medirlo en el juego.
 
 describe('Nikana Prime — cadencia en C2 (gap de dato, no de diseño)', () => {
-  it.todo('C2: una melee NO debe caer al default de fire rate — hoy `|| 1` devuelve 1 golpe/s en silencio [OQ-ENGINE-14]');
-  it.todo('C2: ley de cadencia melee = swing time base por stance × MELEE_ADD_ATTACK_SPEED — el swing time no existe en ninguna fuente [OQ-ENGINE-14]');
+  it.todo('C2: la cadencia melee aplica el factor medido por stance — #192');
 });

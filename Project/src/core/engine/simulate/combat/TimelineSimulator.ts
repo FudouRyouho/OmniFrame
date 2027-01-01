@@ -83,6 +83,8 @@ export class TimelineSimulator {
     
     // ⚠️ **El reloj asume que el emisor es un arma**: una habilidad tiene cast time, cooldown y duración,
     // no cadencia, y hoy ninguna entra acá.
+    // Aproximación para melee: la velocidad de ataque se toma como golpes por segundo. El tiempo propio de
+    // cada combo de stance no está en ninguna fuente y falta medirlo (#192).
     const attackSpeed = weapon.attributes["MELEE_ADD_ATTACK_SPEED"]?.final;
     const fireRate = attackSpeed ?? (weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.final || 1);
     const reloadTime = finalReloadTime(
