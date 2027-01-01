@@ -265,3 +265,8 @@ Cubre éxito, pérdida protegida, referencia ausente, candidato obsoleto, interr
 - **Sin autenticidad ni seguridad:** los hashes vinculan bytes locales; `provenance: not-authenticated`. `--modules` se confía. Los symlinks se rechazan al copiar, pero la comprobación no es una barrera contra cambios concurrentes.
 - No comprueba imágenes (no ejecuta `get:img`) ni paridad con producción más allá del JSON serializado; el reporte lo lista en `notChecked`.
 - El candidato no es una aprobación ni autoriza reemplazar `public/data/weapons.json`: eso requiere una decisión posterior.
+
+## Crudo viejo
+
+`data/` no se versiona. `pnpm run build` y `pnpm run build:raw` guardan en `data/stamps/` una huella del
+código que lo armó, y `pnpm run generate:data` falla si no coincide con el código actual.

@@ -24,7 +24,7 @@ const FILES = ['abilities', 'arcanes', 'enemies', 'mods', 'stances', 'warframes'
 async function build(t, results, failing) {
   const dir = await mkdtemp(join(tmpdir(), 'wiki-build-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
-  for (const module of ['contract.mjs', 'build/build.mjs', 'build/lib/input-shape.mjs']) {
+  for (const module of ['contract.mjs', 'build/build.mjs', 'build/lib/input-shape.mjs', 'build/lib/stamp.mjs']) {
     await mkdir(dirname(join(dir, module)), { recursive: true })
     await copyFile(new URL(module, root), join(dir, module))
   }
