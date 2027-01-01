@@ -337,6 +337,7 @@ export const UPGRADES = [
   // Emerald y la `Decaying Dragon Key` se equipan los dos en el jugador y desvían lados opuestos de
   // la misma cadena. Es una cuarta cosa, y el token declara tres.
   'GAMEPLAY_FLAT_CORROSIVE_MAX_STACKS',
+  'WEAPON_FLAT_PUNCTURE_MAX_STACKS',
 ] as const
 
 export type Upgrade = (typeof UPGRADES)[number]
