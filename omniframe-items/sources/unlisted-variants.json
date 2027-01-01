@@ -1,5 +1,5 @@
 {
-  "provenance": "Intermediate and Expert copies of a mod that the wiki does not list by internal name (Module:Mods/data, references/wiki/sources/mods-data.lua, read on 2026-12-31). The game hands out the listed mod; these only share its name (#270).",
+  "provenance": "Mods that the wiki does not list by internal name (Module:Mods/data, references/wiki/sources/mods-data.lua, read on 2026-12-31). Intermediate and Expert copies (#270), plus the same-named Adaptation, Health Conversion and Pressure Point (#272). Not checked in game.",
   "unique_names": [
     "/Lotus/Upgrades/Mods/Melee/Expert/WeaponArmorPiercingDamageModExpert",
     "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceModExpert",
@@ -111,6 +111,9 @@
     "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarMissionSpecificResistanceIceIntermediate",
     "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarParryMeleeModIntermediate",
     "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarRevengeDamageMeleeIntermediate",
-    "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate"
+    "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate",
+    "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageOnHeavyKillMod",
+    "/Lotus/Upgrades/Mods/Nemesis/AvatarSentientArmourMod",
+    "/Lotus/Upgrades/Tau/HealthPickupGivesArmourMax"
   ]
 }
