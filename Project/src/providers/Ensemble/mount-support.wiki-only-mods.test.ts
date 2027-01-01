@@ -10,6 +10,10 @@ const weapons = (await source.read('weapons')) as BaseItem[];
 const NAMES = ['Maglev', 'Quick Thinking', 'Metamorphic Magazine', 'Combat Reload', 'Eximus Advantage', 'Range Advantage'];
 
 describe('mods que sólo conserva la wiki', () => {
+  it('no queda ningún mod roto', () => {
+    expect(mods.filter((mod) => mod.is_flawed || mod.unique_name.includes('/Beginner/'))).toEqual([]);
+  });
+
   it.each(NAMES)('%s está una vez, con sus 5 rangos', (name) => {
     const found = mods.filter((mod) => mod.name === name);
     expect(found).toHaveLength(1);

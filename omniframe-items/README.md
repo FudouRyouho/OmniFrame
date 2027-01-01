@@ -9,7 +9,9 @@ la app lo llama con `pnpm run generate:data:json`. No importa nada de `Project/`
 ## Mods que DE dejó de publicar (#145)
 
 `sources/wiki-only-mods.json` lista los mods que DE quitó de `ExportUpgrades` y la wiki conserva, con su procedencia. La
-generación los agrega y quita las variantes que reemplazan. Si DE vuelve a publicar uno, gana el dato de DE.
+generación los agrega. Si DE vuelve a publicar uno, gana el dato de DE.
+
+La generación también excluye los mods rotos: los que la wiki marca como *Flawed* y toda variante `Beginner`.
 
 ## Imágenes de ítems desde DE (#100)
 

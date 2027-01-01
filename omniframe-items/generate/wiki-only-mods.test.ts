@@ -6,17 +6,14 @@ import type { SourceItem } from './runtime-data-artifacts.ts'
 import { addWikiOnlyMods } from './wiki-only-mods.ts'
 
 const mod = (uniqueName: string, maxRank: number) => ({ uniqueName, name: uniqueName, category: 'Mods', maxRank }) as unknown as SourceItem
-const names = (items: SourceItem[]) => items.map((item) => item.uniqueName)
 
 describe('wiki-only mods', () => {
-  const entries = [{ replaces: ['/Beginner'], item: mod('/Full', 5) }]
-
-  it('adds the mod and drops the variant it replaces', () => {
-    assert.deepEqual(names(addWikiOnlyMods([mod('/Beginner', 3), mod('/Other', 3)], entries)), ['/Other', '/Full'])
+  it('adds a mod the source does not publish', () => {
+    assert.deepEqual(addWikiOnlyMods([mod('/Other', 3)], [mod('/Full', 5)]).map((item) => item.uniqueName), ['/Other', '/Full'])
   })
 
   it('leaves the source alone when it publishes the mod again', () => {
-    const source = [mod('/Beginner', 3), mod('/Full', 10)]
-    assert.deepEqual(addWikiOnlyMods(source, entries), source)
+    const source = [mod('/Full', 10)]
+    assert.deepEqual(addWikiOnlyMods(source, [mod('/Full', 5)]), source)
   })
 })

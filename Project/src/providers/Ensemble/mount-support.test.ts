@@ -24,7 +24,7 @@ describe('createMountSupport', () => {
   });
 
   it('una versión que el motor no conoce no está implementada', () => {
-    expect(supportOf(SOMA_PRIME, mod('primary', 'Rifle/WeaponDamageAmountModBeginner', 3))).toBe('none');
+    expect(supportOf(SOMA_PRIME, mod('primary', 'Rifle/Intermediate/WeaponDamageAmountModIntermediate', 5))).toBe('none');
   });
 
   it('un porcentaje sobre una base cero está computado aunque el resultado no cambie', () => {

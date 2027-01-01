@@ -3197,62 +3197,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponAmmoMaxModBeginner",
-    "name": "Ammo Drum",
-    "image_name": "RifleAmmoMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponAmmoMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_AMMO_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+2.5% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+5% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+7.5% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Ammo Maximum"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Ammo Drum"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponAmmoMaxModExpert",
     "name": "Ammo Drum",
     "image_name": "RifleAmmoMaxMod.jpg",
@@ -3402,63 +3346,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Flawed Ammo Drum"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponClipMaxModBeginner",
-    "name": "Ammo Stock",
-    "image_name": "ShotgunClipMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponClipMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CLIP_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Magazine Capacity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Ammo Stock",
-      "Primed Ammo Stock"
     ],
     "incompatibility_tags": []
   },
@@ -4262,62 +4149,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Flawed Antitoxin"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistancePoisonBeginner",
-    "name": "Antitoxin",
-    "image_name": "AvatarDamageResistancePoison.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistancePoisonBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_DAMAGE_TAKEN"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_POISON_COLOR>Toxin Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_POISON_COLOR>Toxin Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_POISON_COLOR>Toxin Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_POISON_COLOR>Toxin Resistance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Antitoxin"
     ],
     "incompatibility_tags": []
   },
@@ -7665,63 +7496,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageCorpusBeginner",
-    "name": "Bane Of Corpus",
-    "image_name": "RifleDamageCorpus.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageCorpusBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Corpus"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Bane of Corpus",
-      "Primed Bane of Corpus"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponFactionDamageCorpusExpert",
     "name": "Bane Of Corpus",
     "image_name": "RifleDamageCorpus.jpg",
@@ -7876,63 +7650,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageGrineerBeginner",
-    "name": "Bane Of Grineer",
-    "image_name": "RifleDamageGrineer.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageGrineerBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Grineer"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Bane of Grineer",
-      "Primed Bane of Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponFactionDamageGrineerExpert",
     "name": "Bane Of Grineer",
     "image_name": "RifleDamageGrineer.jpg",
@@ -8083,63 +7800,6 @@
     "incompatible": [
       "Primed Bane of Grineer",
       "Flawed Bane of Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageInfestedBeginner",
-    "name": "Bane Of Infested",
-    "image_name": "RifleDamageInfested.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFactionDamageInfestedBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Infested"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Bane of Infested",
-      "Primed Bane of Infested"
     ],
     "incompatibility_tags": []
   },
@@ -8426,64 +8086,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Primed Bane of The Murmur"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireIterationsModBeginner",
-    "name": "Barrel Diffusion",
-    "image_name": "PistolFireIterationsMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireIterationsModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_ITERATIONS"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Multishot"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Barrel Diffusion",
-      "Amalgam Barrel Diffusion",
-      "Galvanized Diffusion"
     ],
     "incompatibility_tags": []
   },
@@ -9089,65 +8691,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner",
-    "name": "Berserker Fury",
-    "image_name": "MeleeBerserkerMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "On Melee Kill:\\n+5.8% Attack Speed for 10s. Stacks up to 2x."
-          ]
-        },
-        {
-          "stats": [
-            "On Melee Kill:\\n+11.7% Attack Speed for 10s. Stacks up to 2x."
-          ]
-        },
-        {
-          "stats": [
-            "On Melee Kill:\\n+17.5% Attack Speed for 10s. Stacks up to 2x."
-          ]
-        },
-        {
-          "stats": [
-            "On Melee Kill:\\n+23.3% Attack Speed for 10s. Stacks up to 2x."
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Berserker Fury",
-      "Fury",
-      "Primed Fury",
-      "Flawed Fury"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -10924,63 +10467,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritChanceModBeginner",
-    "name": "Blunderbuss",
-    "image_name": "ShotgunCriticalChanceMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Critical Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Blunderbuss",
-      "Critical Deceleration"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -14860,63 +14346,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponElectricityDamageModBeginner",
-    "name": "Charged Shell",
-    "image_name": "ShotgunElectricityDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponElectricityDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Charged Shell",
-      "Primed Charged Shell"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponElectricityDamageMod",
     "name": "Charged Shell",
     "image_name": "ShotgunElectricityDamageMod.jpg",
@@ -15203,58 +14632,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFreezeDamageModBeginner",
-    "name": "Chilling Grasp",
-    "image_name": "ShotgunFreezeDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFreezeDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_FREEZE_COLOR>Cold"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponFreezeDamageMod",
     "name": "Chilling Grasp",
     "image_name": "ShotgunFreezeDamageMod.jpg",
@@ -15433,58 +14810,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageCorpusBeginner",
-    "name": "Cleanse Corpus",
-    "image_name": "ShotgunDamageCorpus.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageCorpusBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.06 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.09 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.12 Damage to Corpus"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunFactionDamageCorpus",
     "name": "Cleanse Corpus",
     "image_name": "ShotgunDamageCorpus.jpg",
@@ -15552,58 +14877,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageGrineerBeginner",
-    "name": "Cleanse Grineer",
-    "image_name": "ShotgunDamageGrineer.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageGrineerBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.06 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.09 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.12 Damage to Grineer"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunFactionDamageGrineer",
     "name": "Cleanse Grineer",
     "image_name": "ShotgunDamageGrineer.jpg",
@@ -15668,58 +14941,6 @@
       "Flawed Cleanse Grineer",
       "Primed Cleanse Grineer"
     ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageInfestedBeginner",
-    "name": "Cleanse Infested",
-    "image_name": "ShotgunDamageInfested.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageInfestedBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.06 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.09 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.12 Damage to Infested"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
     "incompatibility_tags": []
   },
   {
@@ -17132,62 +16353,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponImpactDamageModBeginner",
-    "name": "Concussion Rounds",
-    "image_name": "ImpactDamagePistolMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponImpactDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+8% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+16% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+24% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+32% <DT_IMPACT_COLOR>Impact"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Concussion Rounds"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponImpactDamageModExpert",
     "name": "Concussion Rounds",
     "image_name": "ImpactDamagePistolMod.jpg",
@@ -17880,62 +17045,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponToxinDamageModBeginner",
-    "name": "Contagious Spread",
-    "image_name": "PoisonDamageShotgunMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponToxinDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_POISON_COLOR>Toxin"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Contagious Spread"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponToxinDamageModExpert",
     "name": "Contagious Spread",
     "image_name": "PoisonDamageShotgunMod.jpg",
@@ -18327,64 +17436,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityDurationModBeginner",
-    "name": "Continuity",
-    "image_name": "AbilityDurationMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityDurationModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ABILITY_DURATION"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Ability Duration"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Ability Duration"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Ability Duration"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Ability Duration"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Continuity",
-      "Archon Continuity",
-      "Primed Continuity"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/WeaponProcTimeMod",
     "name": "Continuous Misery",
     "image_name": "WeaponProcTimeRifleMod.jpg",
@@ -18501,63 +17552,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponElectricityDamageModBeginner",
-    "name": "Convulsion",
-    "image_name": "PistolElectricityDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponElectricityDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Convulsion",
-      "Primed Convulsion"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -20713,63 +19707,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFreezeDamageModBeginner",
-    "name": "Cryo Rounds",
-    "image_name": "RifleFreezeDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFreezeDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_FREEZE_COLOR>Cold"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Cryo Rounds",
-      "Primed Cryo Rounds"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/WeaponFreezeDamageMod",
     "name": "Cryo Rounds",
     "image_name": "RifleFreezeDamageMod.jpg",
@@ -21878,62 +20815,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFreezeDamageModBeginner",
-    "name": "Deep Freeze",
-    "image_name": "PistolFreezeDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFreezeDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FREEZE_COLOR>Cold"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Deep Freeze"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponFreezeDamageModExpert",
     "name": "Deep Freeze",
     "image_name": "PistolFreezeDamageMod.jpg",
@@ -22606,62 +21487,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Flawed Diamond Skin"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceLaserBeginner",
-    "name": "Diamond Skin",
-    "image_name": "AvatarDamageResistanceLaser.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceLaserBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_DAMAGE_TAKEN"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_RADIATION_COLOR>Radiation Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_RADIATION_COLOR>Radiation Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_RADIATION_COLOR>Radiation Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_RADIATION_COLOR>Radiation Resistance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Diamond Skin"
     ],
     "incompatibility_tags": []
   },
@@ -23370,62 +22195,6 @@
       "POWER_WEAPON_LITE",
       "NO_HEAVY_ATTACK"
     ]
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponImpactDamageModBeginner",
-    "name": "Disruptor",
-    "image_name": "ImpactDamageShotgunMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponImpactDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+6% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+9% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+12% <DT_IMPACT_COLOR>Impact"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Disruptor"
-    ],
-    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponImpactDamageModExpert",
@@ -26348,62 +25117,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarEnemyRadarModBeginner",
-    "name": "Enemy Sense",
-    "image_name": "EnemyRadarMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarEnemyRadarModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ENEMY_RADAR"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3m Enemy Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+6m Enemy Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+9m Enemy Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+12m Enemy Radar"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Enemy Sense"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarEnemyRadarModExpert",
     "name": "Enemy Sense",
     "image_name": "EnemyRadarMod.jpg",
@@ -27917,63 +26630,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarPickupBonusModBeginner",
-    "name": "Equilibrium",
-    "image_name": "AvatarPickupBonusMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarPickupBonusModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_PICKUP_BONUS_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "Health pickups give +8% Energy. Energy pickups give +8% Health."
-          ]
-        },
-        {
-          "stats": [
-            "Health pickups give +16% Energy. Energy pickups give +16% Health."
-          ]
-        },
-        {
-          "stats": [
-            "Health pickups give +24% Energy. Energy pickups give +24% Health."
-          ]
-        },
-        {
-          "stats": [
-            "Health pickups give +32% Energy. Energy pickups give +32% Health."
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Equilibrium",
-      "Pinnacle Pack Equilibrium"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetAntiMeleePrecept",
     "name": "Equilibrium Audit",
     "image_name": "ZanukaPetAntiMeleePrecept.jpg",
@@ -28813,63 +27469,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageCorpusBeginner",
-    "name": "Expel Corpus",
-    "image_name": "PistolDamageCorpus.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageCorpusBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Corpus"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Expel Corpus",
-      "Primed Expel Corpus"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageCorpus",
     "name": "Expel Corpus",
     "image_name": "PistolDamageCorpus.jpg",
@@ -28937,63 +27536,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageGrineerBeginner",
-    "name": "Expel Grineer",
-    "image_name": "PistolDamageGrineer.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageGrineerBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Grineer"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Expel Grineer",
-      "Primed Expel Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageGrineer",
     "name": "Expel Grineer",
     "image_name": "PistolDamageGrineer.jpg",
@@ -29057,63 +27599,6 @@
     "incompatible": [
       "Flawed Expel Grineer",
       "Primed Expel Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageInfestedBeginner",
-    "name": "Expel Infested",
-    "image_name": "PistolDamageInfested.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageInfestedBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.03 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.05 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.08 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Infested"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Expel Infested",
-      "Primed Expel Infested"
     ],
     "incompatibility_tags": []
   },
@@ -29996,119 +28481,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarShieldRechargeRateModBeginner",
-    "name": "Fast Deflection",
-    "image_name": "ShieldRechargeRate.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarShieldRechargeRateModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_SHIELD_RECHARGE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Shield Recharge"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Shield Recharge"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Shield Recharge"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Shield Recharge"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Fast Deflection"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponReloadSpeedModBeginner",
-    "name": "Fast Hands",
-    "image_name": "RifleReloadSpeedMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponReloadSpeedModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_RELOAD_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Reload Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Fast Hands",
-      "Primed Fast Hands"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/WeaponReloadSpeedMod",
     "name": "Fast Hands",
     "image_name": "RifleReloadSpeedMod.jpg",
@@ -30593,63 +28965,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponToxinDamageModBeginner",
-    "name": "Fever Strike",
-    "image_name": "PoisonDamageMeleeMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponToxinDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_POISON_COLOR>Toxin"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Fever Strike",
-      "Primed Fever Strike"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -31839,62 +30154,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceFireBeginner",
-    "name": "Flame Repellent",
-    "image_name": "AvatarDamageResistanceFire.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceFireBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_DAMAGE_TAKEN"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_FIRE_COLOR>Heat Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_FIRE_COLOR>Heat Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_FIRE_COLOR>Heat Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FIRE_COLOR>Heat Resistance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Flame Repellent"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceFireExpert",
     "name": "Flame Repellent",
     "image_name": "AvatarDamageResistanceFire.jpg",
@@ -31979,62 +30238,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "name": "Flechette",
-    "image_name": "ShotgunPunctureDepthMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+6% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+9% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+12% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Flechette"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -32326,64 +30529,6 @@
       "Archon Flow",
       "Primed Flow",
       "Flawed Flow"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarPowerMaxModBeginner",
-    "name": "Flow",
-    "image_name": "PowerMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarPowerMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_POWER_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+13% Energy Max"
-          ]
-        },
-        {
-          "stats": [
-            "+25% Energy Max"
-          ]
-        },
-        {
-          "stats": [
-            "+38% Energy Max"
-          ]
-        },
-        {
-          "stats": [
-            "+50% Energy Max"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Flow",
-      "Archon Flow",
-      "Primed Flow"
     ],
     "incompatibility_tags": []
   },
@@ -34216,65 +32361,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
-    "name": "Fury",
-    "image_name": "MeleeFireRateMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Attack Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Attack Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Attack Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Attack Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Berserker Fury",
-      "Flawed Berserker Fury",
-      "Fury",
-      "Primed Fury"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -37708,63 +35794,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireRateModBeginner",
-    "name": "Gunslinger",
-    "image_name": "PistolFireRateMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireRateModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+7.5% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+22.5% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Fire Rate"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Gunslinger",
-      "Kinbound Gunslinger"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponFireRateModExpert",
     "name": "Gunslinger",
     "image_name": "PistolFireRateMod.jpg",
@@ -39502,63 +37531,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireDamageModBeginner",
-    "name": "Heated Charge",
-    "image_name": "PistolFireDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_FIRE_COLOR>Heat"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Heated Charge",
-      "Primed Heated Charge"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponFireDamageMod",
     "name": "Heated Charge",
     "image_name": "PistolFireDamageMod.jpg",
@@ -39794,63 +37766,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarFallingImpactModBeginner",
-    "name": "Heavy Impact",
-    "image_name": "AvatarHeavyImpactMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarFallingImpactModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_FALL_IMPACT_RADIUS",
-        "AVATAR_FALL_IMPACT_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "Create 0.5m seismic shockwaves from heavy landings, dealing 50 Damage and knocking foes off their feet."
-          ]
-        },
-        {
-          "stats": [
-            "Create 1m seismic shockwaves from heavy landings, dealing 100 Damage and knocking foes off their feet."
-          ]
-        },
-        {
-          "stats": [
-            "Create 1.5m seismic shockwaves from heavy landings, dealing 150 Damage and knocking foes off their feet."
-          ]
-        },
-        {
-          "stats": [
-            "Create 2m seismic shockwaves from heavy landings, dealing 200 Damage and knocking foes off their feet."
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Heavy Impact"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarFallingImpactModExpert",
     "name": "Heavy Impact",
     "image_name": "AvatarHeavyImpactMod.jpg",
@@ -39935,63 +37850,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponImpactDamageModBeginner",
-    "name": "Heavy Trauma",
-    "image_name": "ImpactDamageMeleeMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponImpactDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+25% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+50% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+75% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+100% <DT_IMPACT_COLOR>Impact"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Heavy Trauma",
-      "Primed Heavy Trauma"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -40185,63 +38043,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireIterationsModBeginner",
-    "name": "Hell's Chamber",
-    "image_name": "ShotgunFireIterationsMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireIterationsModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_ITERATIONS"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Multishot"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Hell's Chamber",
-      "Galvanized Hell"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponFireIterationsModExpert",
     "name": "Hell's Chamber",
     "image_name": "ShotgunFireIterationsMod.jpg",
@@ -40392,62 +38193,6 @@
     "incompatible": [
       "Flawed Hell's Chamber",
       "Galvanized Hell"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireDamageModBeginner",
-    "name": "Hellfire",
-    "image_name": "RifleFireDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_FIRE_COLOR>Heat"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Hellfire"
     ],
     "incompatibility_tags": []
   },
@@ -41198,63 +38943,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponDamageAmountModBeginner",
-    "name": "Hornet Strike",
-    "image_name": "PistolDamageAmountMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponDamageAmountModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Hornet Strike",
-      "Kinbound Hornet Strike"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -43375,62 +41063,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireDamageModBeginner",
-    "name": "Incendiary Coat",
-    "image_name": "ShotgunFireDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_FIRE_COLOR>Heat"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Incendiary Coat"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponFireDamageModExpert",
     "name": "Incendiary Coat",
     "image_name": "ShotgunFireDamageMod.jpg",
@@ -43712,62 +41344,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponToxinDamageModBeginner",
-    "name": "Infected Clip",
-    "image_name": "PoisonDamageRifleMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponToxinDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_POISON_COLOR>Toxin"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Infected Clip"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -44475,62 +42051,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceIceBeginner",
-    "name": "Insulation",
-    "image_name": "AvatarDamageResistanceIce.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceIceBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_DAMAGE_TAKEN"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_FREEZE_COLOR>Cold Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_FREEZE_COLOR>Cold Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_FREEZE_COLOR>Cold Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_FREEZE_COLOR>Cold Resistance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Insulation"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceIceExpert",
     "name": "Insulation",
     "image_name": "AvatarDamageResistanceIce.jpg",
@@ -44682,65 +42202,6 @@
       "Archon Intensify",
       "Umbral Intensify",
       "Flawed Intensify",
-      "Precision Intensify"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityStrengthModBeginner",
-    "name": "Intensify",
-    "image_name": "AbilityStrengthMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityStrengthModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ABILITY_STRENGTH"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Ability Strength"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Ability Strength"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Ability Strength"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Ability Strength"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Intensify",
-      "Archon Intensify",
-      "Umbral Intensify",
       "Precision Intensify"
     ],
     "incompatibility_tags": []
@@ -44985,58 +42446,6 @@
     "incompatible": [
       "Flawed Intruder"
     ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarTimeLimitIncreaseModBeginner",
-    "name": "Intruder",
-    "image_name": "DataSpikeIntruderMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarTimeLimitIncreaseModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 0,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+0.5s to Hacking"
-          ]
-        },
-        {
-          "stats": [
-            "+1s to Hacking"
-          ]
-        },
-        {
-          "stats": [
-            "+1.5s to Hacking"
-          ]
-        },
-        {
-          "stats": [
-            "+2s to Hacking"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Parazon",
-    "polarity": "omni",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
     "incompatibility_tags": []
   },
   {
@@ -45693,62 +43102,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponSlashDamageModBeginner",
-    "name": "Jagged Edge",
-    "image_name": "BleedDamageMeleeMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponSlashDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+25% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+50% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+75% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+100% <DT_SLASH_COLOR>Slash"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Jagged Edge"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -48535,62 +45888,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceElectricityBeginner",
-    "name": "Lightning Rod",
-    "image_name": "AvatarDamageResistanceElectricity.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistanceElectricityBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_DAMAGE_TAKEN"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_ELECTRICITY_COLOR>Electricity Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_ELECTRICITY_COLOR>Electricity Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_ELECTRICITY_COLOR>Electricity Resistance"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_ELECTRICITY_COLOR>Electricity Resistance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Lightning Rod"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceElectricityExpert",
     "name": "Lightning Rod",
     "image_name": "AvatarDamageResistanceElectricity.jpg",
@@ -50330,64 +47627,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponClipMaxModBeginner",
-    "name": "Magazine Warp",
-    "image_name": "RifleClipMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponClipMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CLIP_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Magazine Capacity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Magazine Warp",
-      "Amalgam Javlok Magazine Warp",
-      "Primed Magazine Warp"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -53066,62 +50305,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponStunChanceModBeginner",
-    "name": "Melee Prowess",
-    "image_name": "StatusChanceMeleeMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponStunChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PROC_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Status Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Melee Prowess"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponStunChanceModExpert",
     "name": "Melee Prowess",
     "image_name": "StatusChanceMeleeMod.jpg",
@@ -53910,63 +51093,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponPunctureDepthModBeginner",
-    "name": "Metal Auger",
-    "image_name": "RiflePunctureDepthMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponPunctureDepthModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PUNCTURE_DEPTH"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+0.3 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.5 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.8 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+1 Punch Through"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Metal Auger",
-      "Amalgam Argonak Metal Auger"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -55135,62 +52261,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireDamageModBeginner",
-    "name": "Molten Impact",
-    "image_name": "MeleeFireDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_FIRE_COLOR>Heat"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_FIRE_COLOR>Heat"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Molten Impact"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -59186,62 +56256,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "name": "No Return",
-    "image_name": "PistolArmorPiercingDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "No Return"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponArmorPiercingDamageModExpert",
     "name": "No Return",
     "image_name": "PistolArmorPiercingDamageMod.jpg",
@@ -59474,62 +56488,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFreezeDamageModBeginner",
-    "name": "North Wind",
-    "image_name": "MeleeFreezeDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFreezeDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_FREEZE_COLOR>Cold"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_FREEZE_COLOR>Cold"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "North Wind"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -60312,63 +57270,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritDamageModBeginner",
-    "name": "Organ Shatter",
-    "image_name": "MeleeCritDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Critical Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Organ Shatter",
-      "Amalgam Organ Shatter"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -61740,58 +58641,6 @@
     ]
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarParryMeleeModBeginner",
-    "name": "Parry",
-    "image_name": "ChannelingParryMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarParryMeleeModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+12% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
-          ]
-        },
-        {
-          "stats": [
-            "+24% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
-          ]
-        },
-        {
-          "stats": [
-            "+36% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
-          ]
-        },
-        {
-          "stats": [
-            "+48% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarParryMeleeModExpert",
     "name": "Parry",
     "image_name": "ChannelingParryMod.jpg",
@@ -62217,62 +59066,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponToxinDamageModBeginner",
-    "name": "Pathogen Rounds",
-    "image_name": "PoisonDamagePistolMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponToxinDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_POISON_COLOR>Toxin"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_POISON_COLOR>Toxin"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Pathogen Rounds"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -63460,62 +60253,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "name": "Piercing Hit",
-    "image_name": "RifleArmorPiercingMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+6% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+9% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+12% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Piercing Hit"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponArmorPiercingDamageModExpert",
     "name": "Piercing Hit",
     "image_name": "RifleArmorPiercingMod.jpg",
@@ -64322,64 +61059,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritChanceModBeginner",
-    "name": "Pistol Gambit",
-    "image_name": "PistolCritChanceMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Critical Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Pistol Gambit",
-      "Primed Pistol Gambit",
-      "Creeping Bullseye"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
     "name": "Pistol Gambit",
     "image_name": "PistolCritChanceMod.jpg",
@@ -64751,63 +61430,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponDamageAmountModBeginner",
-    "name": "Point Blank",
-    "image_name": "ShotgunDamageAmountMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponDamageAmountModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Point Blank",
-      "Primed Point Blank"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponDamageAmountMod",
     "name": "Point Blank",
     "image_name": "ShotgunDamageAmountMod.jpg",
@@ -64871,63 +61493,6 @@
     "incompatible": [
       "Primed Point Blank",
       "Flawed Point Blank"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponCritChanceModBeginner",
-    "name": "Point Strike",
-    "image_name": "RifleCritChanceMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponCritChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Critical Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Critical Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Point Strike",
-      "Critical Delay"
     ],
     "incompatibility_tags": []
   },
@@ -65796,67 +62361,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaivePowerthrowModBeginner",
-    "name": "Power Throw",
-    "image_name": "GlaivePunctureMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaivePowerthrowModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PUNCTURE_DEPTH",
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+0.3 Punch Through",
-            "On Consecutive throw (Max stacks 3):\\n+16.7% Throw Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+0.7 Punch Through",
-            "On Consecutive throw (Max stacks 3):\\n+33.3% Throw Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+1 Punch Through",
-            "On Consecutive throw (Max stacks 3):\\n+50% Throw Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+1.3 Punch Through",
-            "On Consecutive throw (Max stacks 3):\\n+66.7% Throw Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Thrown Melee",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Power Throw"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponGlaivePowerthrowModExpert",
     "name": "Power Throw",
     "image_name": "GlaivePunctureMod.jpg",
@@ -66514,65 +63018,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner",
-    "name": "Pressure Point",
-    "image_name": "MeleeDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_MELEE_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+20% Melee Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Melee Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Melee Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+80% Melee Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Pressure Point",
-      "Primed Pressure Point",
-      "Sacrificial Pressure",
-      "Amanata Pressure"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -74611,62 +71056,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarGroundFireDmgModBeginner",
-    "name": "Provoked",
-    "image_name": "AvatarProvokedMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarGroundFireDmgModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Damage during Bleedout"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Damage during Bleedout"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Damage during Bleedout"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Damage during Bleedout"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Provoked"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarGroundFireDmgModIntermediate",
     "name": "Provoked",
     "image_name": "AvatarProvokedMod.jpg",
@@ -75444,63 +71833,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Flawed Quick Thinking"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponReloadSpeedModBeginner",
-    "name": "Quickdraw",
-    "image_name": "PistolReloadSpeedMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponReloadSpeedModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_RELOAD_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Reload Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Quickdraw",
-      "Primed Quickdraw"
     ],
     "incompatibility_tags": []
   },
@@ -76484,63 +72816,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritDamageModBeginner",
-    "name": "Ravage",
-    "image_name": "ShotgunCritDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+7.5% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+22.5% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Ravage",
-      "Primed Ravage"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponCritDamageMod",
     "name": "Ravage",
     "image_name": "ShotgunCritDamageMod.jpg",
@@ -76713,62 +72988,6 @@
     "incompatible": [
       "Impaler Munitions",
       "Meteor Munitions"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponSlashDamageModBeginner",
-    "name": "Razor Shot",
-    "image_name": "BleedDamagePistolMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponSlashDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+7.5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+15% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+22.5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_SLASH_COLOR>Slash"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Razor Shot"
     ],
     "incompatibility_tags": []
   },
@@ -77730,63 +73949,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarShieldMaxModBeginner",
-    "name": "Redirection",
-    "image_name": "ShieldMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarShieldMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_SHIELD_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+6% Shield Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+13% Shield Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+19% Shield Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+25% Shield Capacity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Redirection",
-      "Primed Redirection"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate",
     "name": "Redirection",
     "image_name": "ShieldMaxMod.jpg",
@@ -78029,60 +74191,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarParryReflectModBeginner",
-    "name": "Reflection",
-    "image_name": "AvatarParryReflectMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarParryReflectModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+12% Damage taken is reflected when Blocking attacks while Channeling"
-          ]
-        },
-        {
-          "stats": [
-            "+24% Damage taken is reflected when Blocking attacks while Channeling"
-          ]
-        },
-        {
-          "stats": [
-            "+36% Damage taken is reflected when Blocking attacks while Channeling"
-          ]
-        },
-        {
-          "stats": [
-            "+48% Damage taken is reflected when Blocking attacks while Channeling"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Reflection"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarParryReflectModExpert",
     "name": "Reflection",
     "image_name": "AvatarParryReflectMod.jpg",
@@ -78172,58 +74280,6 @@
     },
     "compat_name": "WARFRAME",
     "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeChannelingEfficiencyModBeginner",
-    "name": "Reflex Coil",
-    "image_name": "MeleeChargeRateMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeChannelingEfficiencyModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Heavy Attack Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Heavy Attack Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Heavy Attack Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Heavy Attack Efficiency"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
     "rarity": "Uncommon",
     "is_exilus": false,
     "is_flawed": false,
@@ -80856,58 +76912,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponStatusChanceModBeginner",
-    "name": "Rifle Aptitude",
-    "image_name": "StatusChanceRifleMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponStatusChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Status Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponStatusChanceModExpert",
     "name": "Rifle Aptitude",
     "image_name": "StatusChanceRifleMod.jpg",
@@ -82464,62 +78468,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponImpactDamageModBeginner",
-    "name": "Rupture",
-    "image_name": "ImpactDamageRifleMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponImpactDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+6% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+9% <DT_IMPACT_COLOR>Impact"
-          ]
-        },
-        {
-          "stats": [
-            "+12% <DT_IMPACT_COLOR>Impact"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Rupture"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponImpactDamageModExpert",
     "name": "Rupture",
     "image_name": "ImpactDamageRifleMod.jpg",
@@ -82735,62 +78683,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Flawed Rush"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarSprintSpeedModBeginner",
-    "name": "Rush",
-    "image_name": "SprintSpeedMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarSprintSpeedModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_SPRINT_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+2.5% Sprint Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+5% Sprint Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+7.5% Sprint Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Sprint Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Rush"
     ],
     "incompatibility_tags": []
   },
@@ -83728,62 +79620,6 @@
     "is_weapon_augment": false,
     "incompatible": [
       "Deceptive Bond"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponSlashDamageModBeginner",
-    "name": "Sawtooth Clip",
-    "image_name": "BleedDamageRifleMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponSlashDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+2.5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+7.5% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+10% <DT_SLASH_COLOR>Slash"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Sawtooth Clip"
     ],
     "incompatibility_tags": []
   },
@@ -84843,62 +80679,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPunctureDepthModBeginner",
-    "name": "Seeker",
-    "image_name": "PistolPunctureDepthMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPunctureDepthModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PUNCTURE_DEPTH"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+0.2 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.3 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.5 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.6 Punch Through"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Seeker"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPunctureDepthModExpert",
     "name": "Seeker",
     "image_name": "PistolPunctureDepthMod.jpg",
@@ -85151,62 +80931,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponPunctureDepthModBeginner",
-    "name": "Seeking Force",
-    "image_name": "ShotgunArmorPiercingDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponPunctureDepthModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PUNCTURE_DEPTH"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+0.2 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.4 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.6 Punch Through"
-          ]
-        },
-        {
-          "stats": [
-            "+0.8 Punch Through"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Seeking Force"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -87005,65 +82729,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponDamageAmountModBeginner",
-    "name": "Serration",
-    "image_name": "RifleDamageAmountMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponDamageAmountModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_DAMAGE_AMOUNT"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Serration",
-      "Higasa Serration",
-      "Amalgam Serration",
-      "Spectral Serration"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponDamageAmountModIntermediate",
     "name": "Serration",
     "image_name": "RifleDamageAmountMod.jpg",
@@ -87905,62 +83570,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponAmmoMaxModBeginner",
-    "name": "Shell Compression",
-    "image_name": "ShotgunAmmoMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponAmmoMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_AMMO_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Ammo Maximum"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Shell Compression"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -89094,62 +84703,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponElectricityDamageModBeginner",
-    "name": "Shocking Touch",
-    "image_name": "MeleeElectricityDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponElectricityDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 6,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Shocking Touch"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponElectricityDamageModExpert",
     "name": "Shocking Touch",
     "image_name": "MeleeElectricityDamageMod.jpg",
@@ -89545,63 +85098,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireRateModBeginner",
-    "name": "Shotgun Barrage",
-    "image_name": "ShotgunFireRateMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponFireRateModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Fire Rate"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Fire Rate"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Shotgun Barrage",
-      "Amalgam Shotgun Barrage"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponFireRateModExpert",
     "name": "Shotgun Barrage",
     "image_name": "ShotgunFireRateMod.jpg",
@@ -89890,63 +85386,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponStunChanceModBeginner",
-    "name": "Shotgun Savvy",
-    "image_name": "StatusChanceShotgunMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponStunChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PROC_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Status Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Shotgun Savvy",
-      "Galvanized Savvy"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -90401,62 +85840,6 @@
     "incompatible": [
       "Crash Shot",
       "Flak Shot"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponSlashDamageModBeginner",
-    "name": "Shredder",
-    "image_name": "BleedDamageShotgunMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponSlashDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+6% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+9% <DT_SLASH_COLOR>Slash"
-          ]
-        },
-        {
-          "stats": [
-            "+12% <DT_SLASH_COLOR>Slash"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Shredder"
     ],
     "incompatibility_tags": []
   },
@@ -91164,63 +86547,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponClipMaxModBeginner",
-    "name": "Slip Magazine",
-    "image_name": "PistolClipMax.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponClipMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CLIP_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+2.5% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+5% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+7.5% Magazine Capacity"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Magazine Capacity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Slip Magazine",
-      "Primed Slip Magazine"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/WeaponClipMaxMod",
     "name": "Slip Magazine",
     "image_name": "PistolClipMax.jpg",
@@ -91340,63 +86666,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageCorpusBeginner",
-    "name": "Smite Corpus",
-    "image_name": "MeleeDamageCorpus.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageCorpusBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.05 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.15 Damage to Corpus"
-          ]
-        },
-        {
-          "stats": [
-            "x1.2 Damage to Corpus"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Smite Corpus",
-      "Primed Smite Corpus"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageCorpus",
     "name": "Smite Corpus",
     "image_name": "MeleeDamageCorpus.jpg",
@@ -91464,63 +86733,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageGrineerBeginner",
-    "name": "Smite Grineer",
-    "image_name": "MeleeDamageGrineer.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageGrineerBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.05 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.15 Damage to Grineer"
-          ]
-        },
-        {
-          "stats": [
-            "x1.2 Damage to Grineer"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Smite Grineer",
-      "Primed Smite Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageGrineer",
     "name": "Smite Grineer",
     "image_name": "MeleeDamageGrineer.jpg",
@@ -91584,63 +86796,6 @@
     "incompatible": [
       "Flawed Smite Grineer",
       "Primed Smite Grineer"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageInfestedBeginner",
-    "name": "Smite Infested",
-    "image_name": "MeleeDamageInfested.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageInfestedBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "GAMEPLAY_FACTION_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "x1.05 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.1 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.15 Damage to Infested"
-          ]
-        },
-        {
-          "stats": [
-            "x1.2 Damage to Infested"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Smite Infested",
-      "Primed Smite Infested"
     ],
     "incompatibility_tags": []
   },
@@ -93061,62 +88216,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireRateModBeginner",
-    "name": "Speed Trigger",
-    "image_name": "RifleFireRateMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireRateModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_RATE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Fire Rate (x2 for Bows)"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Fire Rate (x2 for Bows)"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Fire Rate (x2 for Bows)"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Fire Rate (x2 for Bows)"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Speed Trigger"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponFireRateModExpert",
     "name": "Speed Trigger",
     "image_name": "RifleFireRateMod.jpg",
@@ -93379,64 +88478,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireIterationsModBeginner",
-    "name": "Split Chamber",
-    "image_name": "RifleFireIterationsMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponFireIterationsModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_FIRE_ITERATIONS"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Multishot"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Multishot"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Split Chamber",
-      "Split Flights",
-      "Galvanized Chamber"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -95239,63 +90280,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarArmourModBeginner",
-    "name": "Steel Fiber",
-    "image_name": "ArmourMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarArmourModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ARMOUR"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+8% Armor"
-          ]
-        },
-        {
-          "stats": [
-            "+16% Armor"
-          ]
-        },
-        {
-          "stats": [
-            "+24% Armor"
-          ]
-        },
-        {
-          "stats": [
-            "+32% Armor"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Steel Fiber",
-      "Umbral Fiber"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarArmourModIntermediate",
     "name": "Steel Fiber",
     "image_name": "ArmourMod.jpg",
@@ -95555,62 +90539,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponElectricityDamageModBeginner",
-    "name": "Stormbringer",
-    "image_name": "RifleElectricityDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponElectricityDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PERCENT_BASE_DAMAGE_ADDED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+20% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        },
-        {
-          "stats": [
-            "+40% <DT_ELECTRICITY_COLOR>Electricity"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Stormbringer"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -96135,62 +91063,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityEfficiencyModBeginner",
-    "name": "Streamline",
-    "image_name": "AbilityEfficiencyMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityEfficiencyModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ABILITY_EFFICIENCY"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Ability Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Ability Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Ability Efficiency"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Ability Efficiency"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Streamline"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/DualStat/HolsterSpeedSlideBoostMod",
     "name": "Streamlined Form",
     "image_name": "HolsterSpeedSlideBoostMod.jpg",
@@ -96325,63 +91197,6 @@
     "incompatible": [
       "Archon Stretch",
       "Flawed Stretch"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityRangeModBeginner",
-    "name": "Stretch",
-    "image_name": "AbilityRangeMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityRangeModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_ABILITY_RANGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5% Ability Range"
-          ]
-        },
-        {
-          "stats": [
-            "+10% Ability Range"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Ability Range"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Ability Range"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Stretch",
-      "Archon Stretch"
     ],
     "incompatibility_tags": []
   },
@@ -96826,58 +91641,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "name": "Sundering Strike",
-    "image_name": "MeleeArmorPiercingDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponArmorPiercingDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+30% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+45% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        },
-        {
-          "stats": [
-            "+60% <DT_PUNCTURE_COLOR>Puncture"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "naramon",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponArmorPiercingDamageModExpert",
     "name": "Sundering Strike",
     "image_name": "MeleeArmorPiercingDamageMod.jpg",
@@ -97283,58 +92046,6 @@
     "compat_name": "WARFRAME",
     "polarity": "vazarin",
     "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": false,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponStatusChanceModBeginner",
-    "name": "Sure Shot",
-    "image_name": "StatusChancePistolMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponStatusChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [],
-      "level_stats": [
-        {
-          "stats": [
-            "+1% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+2% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+3% Status Chance"
-          ]
-        },
-        {
-          "stats": [
-            "+4% Status Chance"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "vazarin",
-    "rarity": "Uncommon",
     "is_exilus": false,
     "is_flawed": false,
     "mod_class": null,
@@ -98815,63 +93526,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponReloadSpeedModBeginner",
-    "name": "Tactical Pump",
-    "image_name": "ShotgunReloadSpeedMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponReloadSpeedModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Shotgun Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_RELOAD_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+3% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+6% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+9% Reload Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+12% Reload Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Shotgun",
-    "polarity": "naramon",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Tactical Pump",
-      "Primed Tactical Pump"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Shotgun/WeaponReloadSpeedMod",
     "name": "Tactical Pump",
     "image_name": "ShotgunReloadSpeedMod.jpg",
@@ -99539,63 +94193,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritDamageModBeginner",
-    "name": "Target Cracker",
-    "image_name": "PistolCritDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+7.5% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+15% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+22.5% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "madurai",
-    "rarity": "Uncommon",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Target Cracker",
-      "Primed Target Cracker"
-    ],
     "incompatibility_tags": []
   },
   {
@@ -101558,62 +96155,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarLootRadarModBeginner",
-    "name": "Thief's Wit",
-    "image_name": "LootRadarMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarLootRadarModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "Minimap shows loot crates.",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_LOOT_RADAR"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+5m Loot Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+10m Loot Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+15m Loot Radar"
-          ]
-        },
-        {
-          "stats": [
-            "+20m Loot Radar"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Thief's Wit"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarLootRadarModExpert",
     "name": "Thief's Wit",
     "image_name": "LootRadarMod.jpg",
@@ -103196,62 +97737,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponAmmoMaxModBeginner",
-    "name": "Trick Mag",
-    "image_name": "PistolAmmoMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponAmmoMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Secondary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_AMMO_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+10% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+20% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Ammo Maximum"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Ammo Maximum"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Pistol",
-    "polarity": "naramon",
-    "rarity": "Common",
-    "is_exilus": true,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Trick Mag"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponAmmoMaxModExpert",
     "name": "Trick Mag",
     "image_name": "PistolAmmoMaxMod.jpg",
@@ -103549,65 +98034,6 @@
       "SENTINEL_WEAPON",
       "HOUND_WEAPON"
     ]
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner",
-    "name": "True Steel",
-    "image_name": "MeleeCritChanceMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_CHANCE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+20% Critical Chance (x2 for Heavy Attacks)"
-          ]
-        },
-        {
-          "stats": [
-            "+40% Critical Chance (x2 for Heavy Attacks)"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Critical Chance (x2 for Heavy Attacks)"
-          ]
-        },
-        {
-          "stats": [
-            "+80% Critical Chance (x2 for Heavy Attacks)"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Melee",
-    "polarity": "madurai",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "True Steel",
-      "Galvanized Steel",
-      "Sacrificial Steel",
-      "Amalgam Ripkas True Steel"
-    ],
-    "incompatibility_tags": []
   },
   {
     "id": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceModExpert",
@@ -108681,62 +103107,6 @@
     "incompatibility_tags": []
   },
   {
-    "id": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponCritDamageModBeginner",
-    "name": "Vital Sense",
-    "image_name": "RifleCritDamageMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponCritDamageModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Primary Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_CRIT_DAMAGE"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+15% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+30% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+45% Critical Damage"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Critical Damage"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Rifle",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Vital Sense"
-    ],
-    "incompatibility_tags": []
-  },
-  {
     "id": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponCritDamageModExpert",
     "name": "Vital Sense",
     "image_name": "RifleCritDamageMod.jpg",
@@ -109040,66 +103410,6 @@
       "Archon Vitality",
       "Umbral Vitality",
       "Flawed Vitality",
-      "Parasitic Vitality",
-      "Regenerating Vitality"
-    ],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarHealthMaxModBeginner",
-    "name": "Vitality",
-    "image_name": "HealthMaxMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarHealthMaxModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Warframe Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 2,
-      "rank": 3,
-      "upgrade_types": [
-        "AVATAR_HEALTH_MAX"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+6% Health"
-          ]
-        },
-        {
-          "stats": [
-            "+13% Health"
-          ]
-        },
-        {
-          "stats": [
-            "+19% Health"
-          ]
-        },
-        {
-          "stats": [
-            "+25% Health"
-          ]
-        }
-      ]
-    },
-    "compat_name": "WARFRAME",
-    "polarity": "vazarin",
-    "rarity": "Common",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Vitality",
-      "Archon Vitality",
-      "Umbral Vitality",
       "Parasitic Vitality",
       "Regenerating Vitality"
     ],
@@ -111678,62 +105988,6 @@
     "mod_class": null,
     "is_weapon_augment": false,
     "incompatible": [],
-    "incompatibility_tags": []
-  },
-  {
-    "id": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaiveSpeedModBeginner",
-    "name": "Whirlwind",
-    "image_name": "GlaiveWhirlwindMod.jpg",
-    "unique_name": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaiveSpeedModBeginner",
-    "domain": "mod",
-    "kind": "mod",
-    "family": "mod",
-    "category": "Mods",
-    "type": "Melee Mod",
-    "mastery_req": 0,
-    "polarities": [],
-    "tags": [],
-    "description": "",
-    "category_raw": "Mods",
-    "stats": {
-      "base_drain": 4,
-      "rank": 3,
-      "upgrade_types": [
-        "WEAPON_PROJECTILE_SPEED"
-      ],
-      "level_stats": [
-        {
-          "stats": [
-            "+30% Projectile Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+60% Projectile Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+90% Projectile Speed"
-          ]
-        },
-        {
-          "stats": [
-            "+120% Projectile Speed"
-          ]
-        }
-      ]
-    },
-    "compat_name": "Thrown Melee",
-    "polarity": "madurai",
-    "rarity": "Rare",
-    "is_exilus": false,
-    "is_flawed": true,
-    "mod_class": null,
-    "is_weapon_augment": false,
-    "incompatible": [
-      "Whirlwind"
-    ],
     "incompatibility_tags": []
   },
   {

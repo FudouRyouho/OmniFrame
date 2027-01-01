@@ -2,358 +2,336 @@
   "provenance": "Mods DE stopped publishing in ExportUpgrades and the wiki keeps (Module:Mods/data, read on 2026-12-23): drain, ranks, polarity and rarity checked against the wiki; the text of each rank is the last one DE published (git history of mods.json). The Zylok and Akjagara mods are filed as Secondary Mod: both are pistols, and DE had them as Primary Mod. Augmented Sonar is left out: the wiki does not have it (#145).",
   "mods": [
     {
-      "replaces": [
-        "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarSlideBoostModBeginner"
+      "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarSlideBoostMod",
+      "name": "Maglev",
+      "imageName": "SlideResistanceDecreaseMod.jpg",
+      "category": "Mods",
+      "type": "Warframe Mod",
+      "compatName": "WARFRAME",
+      "baseDrain": 6,
+      "maxRank": 5,
+      "polarity": "naramon",
+      "rarity": "Uncommon",
+      "isExilus": true,
+      "isWeaponAugment": false,
+      "upgradeTypes": [
+        "AVATAR_SLIDE_BOOST",
+        "AVATAR_SLIDE_FRICTION"
       ],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarSlideBoostMod",
-        "name": "Maglev",
-        "imageName": "SlideResistanceDecreaseMod.jpg",
-        "category": "Mods",
-        "type": "Warframe Mod",
-        "compatName": "WARFRAME",
-        "baseDrain": 6,
-        "maxRank": 5,
-        "polarity": "naramon",
-        "rarity": "Uncommon",
-        "isExilus": true,
-        "isWeaponAugment": false,
-        "upgradeTypes": [
-          "AVATAR_SLIDE_BOOST",
-          "AVATAR_SLIDE_FRICTION"
-        ],
-        "incompatible": [
-          "Flawed Maglev"
-        ],
-        "incompatibilityTags": [],
-        "levelStats": [
-          {
-            "stats": [
-              "+5% Slide",
-              "-5% Friction"
-            ]
-          },
-          {
-            "stats": [
-              "+10% Slide",
-              "-10% Friction"
-            ]
-          },
-          {
-            "stats": [
-              "+15% Slide",
-              "-15% Friction"
-            ]
-          },
-          {
-            "stats": [
-              "+20% Slide",
-              "-20% Friction"
-            ]
-          },
-          {
-            "stats": [
-              "+25% Slide",
-              "-25% Friction"
-            ]
-          },
-          {
-            "stats": [
-              "+30% Slide",
-              "-30% Friction"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "replaces": [
-        "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarPowerToHealthOnDeathModBeginner"
+      "incompatible": [
+        "Flawed Maglev"
       ],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarPowerToHealthOnDeathMod",
-        "name": "Quick Thinking",
-        "imageName": "AvatarQuickThinkingMod.jpg",
-        "category": "Mods",
-        "type": "Warframe Mod",
-        "compatName": "WARFRAME",
-        "baseDrain": 4,
-        "maxRank": 5,
-        "polarity": "vazarin",
-        "rarity": "Rare",
-        "isExilus": false,
-        "isWeaponAugment": false,
-        "upgradeTypes": [
-          "GAMEPLAY_POWER_TO_HEALTH_ON_DEATH"
-        ],
-        "incompatible": [
-          "Flawed Quick Thinking"
-        ],
-        "incompatibilityTags": [],
-        "levelStats": [
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 40% Efficiency."
-            ]
-          },
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 80% Efficiency."
-            ]
-          },
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 120% Efficiency."
-            ]
-          },
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 160% Efficiency."
-            ]
-          },
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 200% Efficiency."
-            ]
-          },
-          {
-            "stats": [
-              "Drains Energy to stop Lethal Damage with 240% Efficiency."
-            ]
-          }
-        ]
-      }
+      "incompatibilityTags": [],
+      "levelStats": [
+        {
+          "stats": [
+            "+5% Slide",
+            "-5% Friction"
+          ]
+        },
+        {
+          "stats": [
+            "+10% Slide",
+            "-10% Friction"
+          ]
+        },
+        {
+          "stats": [
+            "+15% Slide",
+            "-15% Friction"
+          ]
+        },
+        {
+          "stats": [
+            "+20% Slide",
+            "-20% Friction"
+          ]
+        },
+        {
+          "stats": [
+            "+25% Slide",
+            "-25% Friction"
+          ]
+        },
+        {
+          "stats": [
+            "+30% Slide",
+            "-30% Friction"
+          ]
+        }
+      ]
     },
     {
-      "replaces": [],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
-        "name": "Metamorphic Magazine",
-        "imageName": "NightwaveGorgonAugmentMod.jpg",
-        "category": "Mods",
-        "type": "Primary Mod",
-        "compatName": "Gorgon",
-        "baseDrain": 2,
-        "maxRank": 5,
-        "polarity": "naramon",
-        "rarity": "Rare",
-        "isExilus": false,
-        "isWeaponAugment": false,
-        "upgradeTypes": [
-          "WEAPON_CLIP_MAX",
-          "WEAPON_AMMO_MAX"
-        ],
-        "incompatible": [],
-        "incompatibilityTags": [],
-        "levelStats": [
-          {
-            "stats": [
-              "+15% Magazine Capacity",
-              "+15% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          },
-          {
-            "stats": [
-              "+30% Magazine Capacity",
-              "+30% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          },
-          {
-            "stats": [
-              "+45% Magazine Capacity",
-              "+45% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          },
-          {
-            "stats": [
-              "+60% Magazine Capacity",
-              "+60% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          },
-          {
-            "stats": [
-              "+75% Magazine Capacity",
-              "+75% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          },
-          {
-            "stats": [
-              "+90% Magazine Capacity",
-              "+90% Ammo Maximum",
-              "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-            ]
-          }
-        ]
-      }
+      "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarPowerToHealthOnDeathMod",
+      "name": "Quick Thinking",
+      "imageName": "AvatarQuickThinkingMod.jpg",
+      "category": "Mods",
+      "type": "Warframe Mod",
+      "compatName": "WARFRAME",
+      "baseDrain": 4,
+      "maxRank": 5,
+      "polarity": "vazarin",
+      "rarity": "Rare",
+      "isExilus": false,
+      "isWeaponAugment": false,
+      "upgradeTypes": [
+        "GAMEPLAY_POWER_TO_HEALTH_ON_DEATH"
+      ],
+      "incompatible": [
+        "Flawed Quick Thinking"
+      ],
+      "incompatibilityTags": [],
+      "levelStats": [
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 40% Efficiency."
+          ]
+        },
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 80% Efficiency."
+          ]
+        },
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 120% Efficiency."
+          ]
+        },
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 160% Efficiency."
+          ]
+        },
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 200% Efficiency."
+          ]
+        },
+        {
+          "stats": [
+            "Drains Energy to stop Lethal Damage with 240% Efficiency."
+          ]
+        }
+      ]
     },
     {
-      "replaces": [],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
-        "name": "Combat Reload",
-        "imageName": "NightwaveTigrisAugmentMod.jpg",
-        "category": "Mods",
-        "type": "Primary Mod",
-        "compatName": "Tigris",
-        "baseDrain": 4,
-        "maxRank": 5,
-        "polarity": "naramon",
-        "rarity": "Rare",
-        "isExilus": false,
-        "isWeaponAugment": true,
-        "upgradeTypes": [
-          "WEAPON_RELOAD_SPEED"
-        ],
-        "incompatible": [],
-        "incompatibilityTags": [
-          "POWER_WEAPON"
-        ],
-        "levelStats": [
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +20% for 3s."
-            ]
-          },
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +40% for 3s."
-            ]
-          },
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +60% for 3s."
-            ]
-          },
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +80% for 3s."
-            ]
-          },
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +100% for 3s."
-            ]
-          },
-          {
-            "stats": [
-              "If 5 pellets are headshots, increase reload speed by +120% for 3s."
-            ]
-          }
-        ]
-      }
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
+      "name": "Metamorphic Magazine",
+      "imageName": "NightwaveGorgonAugmentMod.jpg",
+      "category": "Mods",
+      "type": "Primary Mod",
+      "compatName": "Gorgon",
+      "baseDrain": 2,
+      "maxRank": 5,
+      "polarity": "naramon",
+      "rarity": "Rare",
+      "isExilus": false,
+      "isWeaponAugment": false,
+      "upgradeTypes": [
+        "WEAPON_CLIP_MAX",
+        "WEAPON_AMMO_MAX"
+      ],
+      "incompatible": [],
+      "incompatibilityTags": [],
+      "levelStats": [
+        {
+          "stats": [
+            "+15% Magazine Capacity",
+            "+15% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        },
+        {
+          "stats": [
+            "+30% Magazine Capacity",
+            "+30% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        },
+        {
+          "stats": [
+            "+45% Magazine Capacity",
+            "+45% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        },
+        {
+          "stats": [
+            "+60% Magazine Capacity",
+            "+60% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        },
+        {
+          "stats": [
+            "+75% Magazine Capacity",
+            "+75% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        },
+        {
+          "stats": [
+            "+90% Magazine Capacity",
+            "+90% Ammo Maximum",
+            "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+          ]
+        }
+      ]
     },
     {
-      "replaces": [],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
-        "name": "Eximus Advantage",
-        "imageName": "NightwaveZylokAugmentMod.jpg",
-        "category": "Mods",
-        "type": "Secondary Mod",
-        "compatName": "Zylok",
-        "baseDrain": 2,
-        "maxRank": 5,
-        "polarity": "madurai",
-        "rarity": "Rare",
-        "isExilus": false,
-        "isWeaponAugment": false,
-        "upgradeTypes": [
-          "WEAPON_DAMAGE_AMOUNT"
-        ],
-        "incompatible": [],
-        "incompatibilityTags": [],
-        "levelStats": [
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +100% for 10 secs."
-            ]
-          },
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +200% for 10 secs."
-            ]
-          },
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +300% for 10 secs."
-            ]
-          },
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +400% for 10 secs."
-            ]
-          },
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +500% for 10 secs."
-            ]
-          },
-          {
-            "stats": [
-              "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
-            ]
-          }
-        ]
-      }
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
+      "name": "Combat Reload",
+      "imageName": "NightwaveTigrisAugmentMod.jpg",
+      "category": "Mods",
+      "type": "Primary Mod",
+      "compatName": "Tigris",
+      "baseDrain": 4,
+      "maxRank": 5,
+      "polarity": "naramon",
+      "rarity": "Rare",
+      "isExilus": false,
+      "isWeaponAugment": true,
+      "upgradeTypes": [
+        "WEAPON_RELOAD_SPEED"
+      ],
+      "incompatible": [],
+      "incompatibilityTags": [
+        "POWER_WEAPON"
+      ],
+      "levelStats": [
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +20% for 3s."
+          ]
+        },
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +40% for 3s."
+          ]
+        },
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +60% for 3s."
+          ]
+        },
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +80% for 3s."
+          ]
+        },
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +100% for 3s."
+          ]
+        },
+        {
+          "stats": [
+            "If 5 pellets are headshots, increase reload speed by +120% for 3s."
+          ]
+        }
+      ]
     },
     {
-      "replaces": [],
-      "item": {
-        "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
-        "name": "Range Advantage",
-        "imageName": "NightwaveAkjagaraAugmentMod.jpg",
-        "category": "Mods",
-        "type": "Secondary Mod",
-        "compatName": "Akjagara",
-        "baseDrain": 4,
-        "maxRank": 5,
-        "polarity": "madurai",
-        "rarity": "Rare",
-        "isExilus": false,
-        "isWeaponAugment": true,
-        "upgradeTypes": [],
-        "incompatible": [],
-        "incompatibilityTags": [
-          "POWER_WEAPON"
-        ],
-        "levelStats": [
-          {
-            "stats": [
-              "+50% damage if no enemies are within 10m."
-            ]
-          },
-          {
-            "stats": [
-              "+100% damage if no enemies are within 10m."
-            ]
-          },
-          {
-            "stats": [
-              "+150% damage if no enemies are within 10m."
-            ]
-          },
-          {
-            "stats": [
-              "+200% damage if no enemies are within 10m."
-            ]
-          },
-          {
-            "stats": [
-              "+250% damage if no enemies are within 10m."
-            ]
-          },
-          {
-            "stats": [
-              "+300% damage if no enemies are within 10m."
-            ]
-          }
-        ]
-      }
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
+      "name": "Eximus Advantage",
+      "imageName": "NightwaveZylokAugmentMod.jpg",
+      "category": "Mods",
+      "type": "Secondary Mod",
+      "compatName": "Zylok",
+      "baseDrain": 2,
+      "maxRank": 5,
+      "polarity": "madurai",
+      "rarity": "Rare",
+      "isExilus": false,
+      "isWeaponAugment": false,
+      "upgradeTypes": [
+        "WEAPON_DAMAGE_AMOUNT"
+      ],
+      "incompatible": [],
+      "incompatibilityTags": [],
+      "levelStats": [
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +100% for 10 secs."
+          ]
+        },
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +200% for 10 secs."
+          ]
+        },
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +300% for 10 secs."
+          ]
+        },
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +400% for 10 secs."
+          ]
+        },
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +500% for 10 secs."
+          ]
+        },
+        {
+          "stats": [
+            "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
+          ]
+        }
+      ]
+    },
+    {
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
+      "name": "Range Advantage",
+      "imageName": "NightwaveAkjagaraAugmentMod.jpg",
+      "category": "Mods",
+      "type": "Secondary Mod",
+      "compatName": "Akjagara",
+      "baseDrain": 4,
+      "maxRank": 5,
+      "polarity": "madurai",
+      "rarity": "Rare",
+      "isExilus": false,
+      "isWeaponAugment": true,
+      "upgradeTypes": [],
+      "incompatible": [],
+      "incompatibilityTags": [
+        "POWER_WEAPON"
+      ],
+      "levelStats": [
+        {
+          "stats": [
+            "+50% damage if no enemies are within 10m."
+          ]
+        },
+        {
+          "stats": [
+            "+100% damage if no enemies are within 10m."
+          ]
+        },
+        {
+          "stats": [
+            "+150% damage if no enemies are within 10m."
+          ]
+        },
+        {
+          "stats": [
+            "+200% damage if no enemies are within 10m."
+          ]
+        },
+        {
+          "stats": [
+            "+250% damage if no enemies are within 10m."
+          ]
+        },
+        {
+          "stats": [
+            "+300% damage if no enemies are within 10m."
+          ]
+        }
+      ]
     }
   ]
 }
