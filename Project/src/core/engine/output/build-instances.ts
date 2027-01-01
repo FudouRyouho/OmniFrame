@@ -68,6 +68,27 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
   return [hit, ...shares, ...repeats];
 }
 
+/**
+ * One instance per damage line of an ability. Without ticks: an ability's damage over time has no measured
+ * law yet. Forced statuses add to the ones its chance gives.
+ */
+export function abilityInstances(
+  source: string, abilityId: string, emissions: readonly { label: string; instance: DamageInstance }[],
+): BuildInstance[] {
+  return emissions.map(({ label, instance }) => ({
+    id: `${source}:ability:${abilityId}:${label}`,
+    kind: 'ability',
+    source,
+    cause: `Ability:${abilityId}`,
+    damage: instance.damageByType,
+    critMultiplier: instance.critMult,
+    statuses: [
+      ...statusesOf(instance.damageByType, instance.statusChance),
+      ...(instance.forcedProcs ?? []).map((type) => ({ type, perHit: 1 })),
+    ],
+  }));
+}
+
 const isDot = (type: DamageType): type is DotType => type in DOT_COEF;
 
 function ticksOf({ instance, dotBase }: Born, weapon: DamageInstance): BuildInstance[] {

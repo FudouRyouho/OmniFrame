@@ -4,6 +4,7 @@
  * Ninguna de las dos cosas se calcula con una fórmula propia. Los términos salen del trace del motor,
  * y el aporte, de simular la misma escena sin la pieza. Un bono nuevo aparece solo.
  */
+import { AbilityRepository } from '../resolve/hydration/AbilityRepository';
 import type { EffectiveCadence } from "../formulas/weapon/dps";
 import type { Scene, SlotMap } from '@shared/types/scene';
 import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot, type LoadoutWeaponSlot } from '@shared/types/scene-compose';
@@ -13,7 +14,7 @@ import { originId, type OriginKind } from '../contracts/origin';
 import { CombatCalculator } from '../simulate/combat/CombatCalculator';
 import { deriveInstance } from '../simulate/combat/damage-instance';
 import { consume } from './consume';
-import { listInstances, possibleStatusTypes } from './build-instances';
+import { listInstances, possibleStatusTypes, abilityInstances } from './build-instances';
 import type { BuildInstance } from '../contracts/build-instance';
 import { ItemRepository } from '../resolve/hydration/ItemRepository';
 
@@ -205,6 +206,16 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
   });
 
   const resolved = resolveAll(scene, true);
+  const everyEntity = resolved.map(({ entity }) => entity);
+  /** What the abilities of a participant deal. Which augments are mounted is not read yet. */
+  const abilitiesOf = (entity: SimulationEntity): BuildInstance[] => {
+    const bearer = bearerAt(scene, entity.channel as LoadoutSlot);
+    const abilities = bearer && 'abilities' in bearer ? bearer.abilities ?? [] : [];
+    return abilities.flatMap((ability) => abilityInstances(
+      entity.id, ability.uniqueName,
+      AbilityRepository.getEmissions(ability.uniqueName, entity.id, everyEntity, ability.slot),
+    ));
+  };
   const entities = resolved.map(({ entity, probe }): EntityBreakdown => ({
     id: entity.id,
     slot: entity.channel as LoadoutSlot,
@@ -216,7 +227,7 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
         ...listInstances([entity]),
         ...meleeAttacks(scene, entity, conditionals ? conditionalsWith(assumed.get(entity.id)!) : AT_REST),
       ],
-    } : {}),
+    } : { instances: abilitiesOf(entity) }),
     ...(assumed.get(entity.id) ? { assumedStatusTypes: assumed.get(entity.id) } : {}),
   }));
 
