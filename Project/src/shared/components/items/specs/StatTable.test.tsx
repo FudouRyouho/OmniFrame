@@ -18,3 +18,13 @@ it('cada tipo de daño lleva su icono y el resto de las stats no', () => {
   expect(row('damage').querySelector('img')).toBeNull();
   expect(row('fire rate').querySelector('img')).toBeNull();
 });
+
+it('a stat with a tooltip can be focused and marks that it has details', () => {
+  render(<StatTable stats={[
+    { key: 'AVATAR_ADD_ARMOUR', label: 'ARMOR', value: '725', tip: { text: ['Reduces damage.'], details: ['Tau'] } },
+    { key: 'AVATAR_ADD_HEALTH_MAX', label: 'HEALTH', value: '1205', tip: { text: ['Sustains damage.'], details: [] } },
+  ]} />);
+  expect(row('armor').querySelector('span[tabindex]')).toHaveTextContent('armor◆');
+  expect(row('health').querySelector('span[tabindex]')).toHaveTextContent('health');
+  expect(row('health').textContent).not.toContain('◆');
+});

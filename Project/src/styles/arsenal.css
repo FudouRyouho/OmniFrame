@@ -297,14 +297,14 @@
   background: color-mix(in srgb, var(--ui-secondary) 9%, transparent);
 }
 
-.wf-stats :is(dt, dt button) {
+.wf-stats :is(dt, dt button, dt > span[tabindex]) {
   display: flex;
   align-items: center;
   gap: 6px;
   text-transform: capitalize;
 }
 
-.wf-stats dt button:is(:hover, :focus-visible) {
+.wf-stats dt :is(button, span[tabindex]):is(:hover, :focus-visible) {
   color: var(--ui-accent);
 }
 
@@ -533,6 +533,23 @@
 
 .wf-tip__text p + p {
   margin-top: 4px;
+}
+
+.wf-stats__more {
+  font-size: 0.7em;
+  font-style: normal;
+  color: var(--ui-accent);
+}
+
+.wf-tip__details {
+  margin: 10px 0 0;
+  padding: 10px 0 0 1.1em;
+  border-top: 1px solid var(--ui-accent);
+  list-style: "◆ ";
+}
+
+.wf-tip__details li + li {
+  margin-top: 8px;
 }
 
 .wf-tip__note {
