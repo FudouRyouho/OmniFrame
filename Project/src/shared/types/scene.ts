@@ -260,7 +260,8 @@ export interface CompanionIntent extends Bearer {
 export interface ModIntent    { uniqueName: string; level: number; }
 /** `rank` SÍ es semántico acá: indexa la serie `base_value[rank]`. No asumir 0-5 — hay arcanos 0-3. */
 export interface ArcaneIntent { uniqueName: string; rank: number; }
-export interface AbilityIntent { uniqueName: string; rank?: number; }
+/** `slot` es la posición de la habilidad en el warframe (0 a 3): la escena sólo lleva las activas. */
+export interface AbilityIntent { uniqueName: string; rank?: number; slot?: number; }
 
 /**
  * El shard sigue la misma convención que todo lo demás. El override de shards es NUESTRO (no viene

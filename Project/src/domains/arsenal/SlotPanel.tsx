@@ -37,7 +37,7 @@ const SlotPanel = ({ slot, channel, item }: SlotPanelProps) => {
   const activeSlots = (warframe: Warframe) => new Set(idsOf(warframe).flatMap((id, index) => (activeIds.has(id) ? [index] : [])));
   const toggle = (warframe: Warframe, index: number) => {
     const ids = idsOf(warframe);
-    setAbilities(ids.filter((id, at) => (at === index) !== activeIds.has(id)).map((uniqueName) => ({ uniqueName })));
+    setAbilities(ids.map((uniqueName, slot) => ({ uniqueName, slot })).filter(({ uniqueName, slot }) => (slot === index) !== activeIds.has(uniqueName)));
   };
 
   return (

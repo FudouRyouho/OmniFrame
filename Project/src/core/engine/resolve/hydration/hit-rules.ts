@@ -20,7 +20,7 @@ export function withHitRules(intents: readonly EntityIntent[], entities: Simulat
 
   for (const intent of intents) {
     for (const ability of intent.abilities ?? []) {
-      for (const { target, rule } of AbilityRepository.getHitRules(ability.uniqueName, intent.entity_id, entities)) add(target, rule);
+      for (const { target, rule } of AbilityRepository.getHitRules(ability.uniqueName, intent.entity_id, entities, ability.slot)) add(target, rule);
     }
     for (const arcane of Object.values(intent.arcanes ?? {})) {
       for (const rule of ArcaneRepository.getHitRules(arcane.uniqueName, arcane.rank)) add(intent.entity_id, rule);

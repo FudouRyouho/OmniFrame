@@ -280,10 +280,22 @@ export class StaticHydrator {
     // lo resuelve contra las entidades construidas (`channel-routing`). Un buff de habilidad puede
     // aterrizar en el warframe mismo (`AVATAR_ADD_MOVEMENT_SPEED`), en una sola arma
     // (`MELEE_ADD_ATTACK_SPEED`) o en todas (`WEAPON_ADD_RELOAD_SPEED` — el ALL-scope de Roar).
+    // La fuerza de la cuarta habilidad sólo existe si algo la declara, y su nodo tiene que estar antes de
+    // que las habilidades pregunten por él.
+    for (const m of modifiers) {
+      if (m.target_attribute !== 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH') continue;
+      const bearer = entities.find((entity) => entity.id === m.target_entity);
+      if (bearer) {
+        bearer.attributes[m.target_attribute] ??= {
+          base: 0, base_flat: 0, mods_add_pct: 0, total_flat: 0, multiplicative: 1.0, final: 0,
+        };
+      }
+    }
+
     for (const intent of intents) {
       for (const [slot, ability] of (intent.abilities ?? []).entries()) {
         const origin = originId({ bearer: intent.entity_id, kind: 'ability', slot });
-        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities)
+        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities, ability.slot)
           .map(m => ({ ...m, origin })));
       }
     }

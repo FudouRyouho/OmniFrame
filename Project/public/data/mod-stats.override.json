@@ -7754,6 +7754,27 @@
       }
     ]
   },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarAbilityFourStrengthMod": {
+    "name": "Precision Intensify",
+    "stats": [
+      {
+        "label": "+|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "AVATAR_ADD_FOURTH_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
+  },
   "/Lotus/Upgrades/Mods/Warframe/AvatarAbilityStrengthMod": {
     "name": "Intensify",
     "stats": [

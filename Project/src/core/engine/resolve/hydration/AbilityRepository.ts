@@ -34,7 +34,7 @@ import { makeInstance, type DamageInstance } from "../../simulate/combat/damage-
 import { resolveDamageTypeTag, type DamageType } from "@shared/types";
 import type { ExtraHit } from "@shared/types/ability";
 import type { HitRule } from "../../contracts/hit-rules";
-import { isMultiplierLabel } from "../../formulas/ability/ability-scaling";
+import { FOURTH_ABILITY_SLOT, isMultiplierLabel } from "../../formulas/ability/ability-scaling";
 import { hasAbilityCritException, calculateGyreCrit } from "../../formulas/ability/ability-crit";
 import { emitterLawDeviations } from "../../contracts/law-params";
 import { typedStatusDamage } from "../../contracts/status-damage";
@@ -54,6 +54,9 @@ const ABILITY_SCALE_NODE: Record<string, string> = {
   AVATAR_ABILITY_DURATION: 'AVATAR_ADD_ABILITY_DURATION',
 };
 
+/** La fuerza que Precision Intensify le da sólo a la cuarta habilidad, en puntos porcentuales. */
+const FOURTH_STRENGTH = 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH';
+
 /**
  * El factor `final/base` de `AVATAR_ADD_ABILITY_STRENGTH` en `sourceId` — 1 si la entidad no existe
  * o no lleva el nodo (sin buff de strength). Misma fórmula que `SimulationEngine.resolveNode` aplica
@@ -62,9 +65,12 @@ const ABILITY_SCALE_NODE: Record<string, string> = {
  * (F3, `.working/refactor-engine-2-recomposicion.md`): esto es exactamente el bug que esa duplicación
  * arriesgaba — dos lugares que pueden divergir en silencio si la fórmula cambia en uno solo.
  */
-export function resolveAbilityStrength(sourceId: EntityId, entities: SimulationEntity[]): number {
-  const node = entities.find(e => e.id === sourceId)?.attributes['AVATAR_ADD_ABILITY_STRENGTH'];
-  return node ? node.final / (node.base || 1) : 1;
+export function resolveAbilityStrength(sourceId: EntityId, entities: SimulationEntity[], slot?: number): number {
+  const attributes = entities.find(e => e.id === sourceId)?.attributes;
+  const node = attributes?.['AVATAR_ADD_ABILITY_STRENGTH'];
+  const strength = node ? node.final / (node.base || 1) : 1;
+  const fourth = slot === FOURTH_ABILITY_SLOT ? attributes?.[FOURTH_STRENGTH]?.final ?? 0 : 0;
+  return strength + fourth / 100;
 }
 
 type AbilityStatRaw = {
@@ -137,11 +143,13 @@ export class AbilityRepository {
    * @param sourceId  entidad que castea (el warframe) — de dónde se lee el scaling.
    * @param targetIds entidades que reciben el buff (armas equipadas).
    */
-  public static getModifiers(abilityId: string, sourceId: EntityId, entities: SimulationEntity[]): Modifier[] {
+  public static getModifiers(abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number): Modifier[] {
     const entry = this.index.get(abilityId);
     if (!entry?.groups) return [];
 
     const modifiers: Modifier[] = [];
+    const hasFourthStrength = slot === FOURTH_ABILITY_SLOT
+      && !!entities.find(e => e.id === sourceId)?.attributes[FOURTH_STRENGTH];
 
     entry.groups.forEach((group, gIdx) => {
       // La ventana es del GRUPO, no del stat: la carta declara una duración y N efectos que la
@@ -201,6 +209,26 @@ export class AbilityRepository {
             : resolveFamilyEntities(token.split('_')[0], entities);
 
           targetIds.forEach(targetId => {
+            const emit = (op: Parameters<typeof makeModifier>[1], amount: number) => {
+              const spec = {
+                id: `ability:${abilityId}:g${gIdx}:s${sIdx}:${target.attr}:${targetId}`,
+                source_id: `Ability:${abilityId}`,
+                target_entity: targetId,
+                target_attribute: target.attr,
+                source_entity: sourceId,
+                ...(source_attribute ? { source_attribute } : {}),
+                ...(window ? { window } : {}),
+              };
+              modifiers.push(makeModifier(spec, op, amount));
+              // La fuerza de la cuarta se suma como un segundo aporte, escalado por su propio nodo.
+              // Vale porque el aporte se suma al primero; en un multiplicativo habría que sumar antes.
+              if (hasFourthStrength && source_attribute === 'AVATAR_ADD_ABILITY_STRENGTH' && op !== 'MULTIPLICATIVE') {
+                modifiers.push(makeModifier(
+                  { ...spec, id: `${spec.id}:fourth`, source_attribute: FOURTH_STRENGTH }, op, amount / 100,
+                ));
+              }
+            };
+
             // Daño combinado (#30): mismo motivo que ArcaneRepository — `target.op` (ADD, contra
             // `mods_add_pct`) asume un nodo ya poblado por el arma. Un pool paralelo (Nourish:
             // "+75% Viral") no lo tiene — `mods_add_pct` sobre `base:0` (nodo recién sembrado por
@@ -209,36 +237,11 @@ export class AbilityRepository {
             // aplicando el escalado × Ability Strength encima, igual que cualquier otro modifier.
             if (isCombinedDamageToken(target.attr)) {
               const weapon = entities.find(e => e.id === targetId);
-              const innateBaseTotal = weapon?.dot_scaling?.innateBaseTotal ?? 0;
-              modifiers.push(makeModifier(
-                {
-                  id: `ability:${abilityId}:g${gIdx}:s${sIdx}:${target.attr}:${targetId}`,
-                  source_id: `Ability:${abilityId}`,
-                  target_entity: targetId,
-                  target_attribute: target.attr,
-                  source_entity: sourceId,
-                  ...(source_attribute ? { source_attribute } : {}),
-                  ...(window ? { window } : {}),
-                },
-                'ADD_FLAT',
-                (value / 100) * innateBaseTotal,
-              ));
+              emit('ADD_FLAT', (value / 100) * (weapon?.dot_scaling?.innateBaseTotal ?? 0));
               return;
             }
 
-            modifiers.push(makeModifier(
-              {
-                id: `ability:${abilityId}:g${gIdx}:s${sIdx}:${target.attr}:${targetId}`,
-                source_id: `Ability:${abilityId}`,
-                target_entity: targetId,
-                target_attribute: target.attr,
-                source_entity: sourceId,
-                ...(source_attribute ? { source_attribute } : {}),
-                ...(window ? { window } : {}),
-              },
-              target.op,
-              value,
-            ));
+            emit(target.op, value);
           });
         });
       });
@@ -252,7 +255,7 @@ export class AbilityRepository {
    * con las entidades resueltas. Alcanza a las armas de quien castea: la del compañero tiene otro dueño.
    */
   public static getHitRules(
-    abilityId: string, sourceId: EntityId, entities: SimulationEntity[],
+    abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number,
   ): { target: EntityId; rule: HitRule }[] {
     const stats = (this.index.get(abilityId)?.groups ?? []).flatMap((group) => group.stats ?? []);
     const caster = entities.find((e) => e.id === sourceId);
@@ -266,7 +269,7 @@ export class AbilityRepository {
         console.warn(`[Hydration] Golpe derivado sin tipo o sin valor único: ${abilityId} — "${stat.label}", stat omitido`);
         return [];
       }
-      const share = (stat.base_value / 100) * (stat.upgrade_by ? resolveAbilityStrength(sourceId, entities) : 1);
+      const share = (stat.base_value / 100) * (stat.upgrade_by ? resolveAbilityStrength(sourceId, entities, slot) : 1);
       return weapons.map((weapon) => ({
         target: weapon.id,
         rule: {
@@ -326,11 +329,11 @@ export class AbilityRepository {
    *   - **porcentual** `|val1|%` — no es daño absoluto sino un multiplicador sobre otra cosa
    *     (Dread Mirror: *"100% del daño guardado"*).
    */
-  public static getEmissions(abilityId: string, sourceId: EntityId, entities: SimulationEntity[]): AbilityEmission[] {
+  public static getEmissions(abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number): AbilityEmission[] {
     const entry = this.index.get(abilityId);
     if (!entry?.groups) return [];
 
-    const strength = resolveAbilityStrength(sourceId, entities);
+    const strength = resolveAbilityStrength(sourceId, entities, slot);
 
     // El peer que porta los pools de daño globales (`GAMEPLAY_*`) y los parámetros de ley que la
     // habilidad no tiene dónde declarar por sí misma — mismo fan-out que ya alcanza a Roar.

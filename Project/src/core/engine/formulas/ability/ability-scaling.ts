@@ -14,6 +14,9 @@ export interface AbilityAxes {
   efficiency: number;
 }
 
+/** La posición de la cuarta habilidad, la única que recibe fuerza propia. */
+export const FOURTH_ABILITY_SLOT = 3;
+
 /** El costo nunca baja de la cuarta parte; el drenaje, además, no pasa del 175 % de su base. */
 const MIN_ENERGY = 0.25;
 const MAX_DRAIN = 1.75;

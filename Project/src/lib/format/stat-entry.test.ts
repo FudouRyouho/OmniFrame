@@ -14,7 +14,7 @@ import { NodeAdapter } from '@shared/data/adapters/NodeAdapter';
 import { consume } from '@core/engine/output/consume';
 import { laetum, LAETUM } from '@core/engine/fixtures/builds';
 import { project } from '@shared/view-model';
-import { toStatEntries, formatStatValue } from './stat-entry';
+import { toArsenalEntries, toStatEntries, formatStatValue } from './stat-entry';
 
 await loadEngineData(new NodeAdapter());
 
@@ -79,4 +79,10 @@ describe('toStatEntries — proyección contra snapshot real (Laetum)', () => {
       expect(e.label).toBe(e.label.toUpperCase());
     }
   });
+});
+
+it('el arsenal no muestra la fuerza de la cuarta habilidad, que Advanced sí', () => {
+  const stats = [{ id: 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH', value: 90, unit: '%' as const }];
+  expect(toArsenalEntries(stats)).toEqual([]);
+  expect(toStatEntries(stats)).toHaveLength(1);
 });
