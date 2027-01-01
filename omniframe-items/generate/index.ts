@@ -20,6 +20,7 @@ import {
   reportWeaponNormalizationState,
 } from './normalization/weapons.ts'
 import { persistArtifacts } from './persist-artifacts.ts'
+import { dropUnlistedVariants } from './unlisted-variants.ts'
 import { addWikiOnlyMods } from './wiki-only-mods.ts'
 import {
   buildRuntimeDataArtifacts,
@@ -35,7 +36,8 @@ export type { RuntimeDataArtifacts, SourceItem, SourcePatchlogLike } from './run
 export function generateDatasets(outDir: string): { sourceItems: SourceItem[]; artifacts: RuntimeDataArtifacts } {
   const items = new Items()
   const wikiOnly = JSON.parse(fs.readFileSync(new URL('../sources/wiki-only-mods.json', import.meta.url), 'utf8')) as { mods: SourceItem[] }
-  const sourceItems = addWikiOnlyMods(Array.from(items) as SourceItem[], wikiOnly.mods)
+  const unlisted = JSON.parse(fs.readFileSync(new URL('../sources/unlisted-variants.json', import.meta.url), 'utf8')) as { unique_names: string[] }
+  const sourceItems = dropUnlistedVariants(addWikiOnlyMods(Array.from(items) as SourceItem[], wikiOnly.mods), unlisted.unique_names)
 
   const arcaneNormalizationState = createArcaneNormalizationState()
   const weaponNormalizationState = createWeaponNormalizationState()

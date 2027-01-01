@@ -23,7 +23,7 @@ describe('createMountSupport', () => {
     expect(supportOf(SOMA_PRIME, mod('primary', 'Rifle/Event/CritChanceWhileAimingRifleMod', 5))).toBe('conditional');
   });
 
-  it('una versión que el motor no conoce no está implementada', () => {
+  it('un mod que no está en el catálogo no está implementado', () => {
     expect(supportOf(SOMA_PRIME, mod('primary', 'Rifle/Intermediate/WeaponDamageAmountModIntermediate', 5))).toBe('none');
   });
 
