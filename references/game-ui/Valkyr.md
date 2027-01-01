@@ -16,7 +16,7 @@ Combo Window: 1s $DURATION
 Drain: <ENERGY> 75 $EFFICIENCY
 Duration: 20s $DURATION
 Armor Increase: 50% $STRENGTH $$AVATAR_ADD_ARMOUR
-Attack Speed: 50% $STRENGTH $$MELEE_ADD_ATTACK_SPEED
+Attack Speed: 50% $STRENGTH $$MELEE_ADD_ATTACK_SPEED <helminth:30/>
 #### ETERNAL WAR
 Time / Kill: 2s $DURATION
 Max Duration: 40s $DURATION

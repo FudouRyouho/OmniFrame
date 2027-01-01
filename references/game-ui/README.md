@@ -153,7 +153,8 @@ Los siguientes campos tienen **sintaxis `<key:value/>` acordada** pero el parser
 
 ## Fuera de scope
 
-`helminth_base`, `helminth_cap` — sin anotación por ahora. Sin suficientes casos.
+`helminth_cap` — sin anotación por ahora. `helminth_base` se anota con `<helminth:N/>`: el valor base cuando la
+habilidad es de Helminth (`HelminthValues` en `references/wiki/sources/ability-data-stats.lua`).
 
 La sintaxis de **passives** (`##P` u equivalente) está en diseño — se define después de las primeras pruebas de concepto con habilidades normales.
 

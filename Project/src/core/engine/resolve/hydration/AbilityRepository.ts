@@ -82,6 +82,8 @@ type AbilityStatRaw = {
   damage_split?: Partial<Record<DamageType, number>>;
   status_chance?: number;
   extra_hit?: ExtraHit;
+  /** Valor base cuando la habilidad es de Helminth. */
+  helminth_base?: number;
 };
 
 /**
@@ -143,7 +145,7 @@ export class AbilityRepository {
    * @param sourceId  entidad que castea (el warframe) — de dónde se lee el scaling.
    * @param targetIds entidades que reciben el buff (armas equipadas).
    */
-  public static getModifiers(abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number): Modifier[] {
+  public static getModifiers(abilityId: string, sourceId: EntityId, entities: SimulationEntity[], slot?: number, helminth = false): Modifier[] {
     const entry = this.index.get(abilityId);
     if (!entry?.groups) return [];
 
@@ -186,7 +188,7 @@ export class AbilityRepository {
           console.warn(`[Hydration] Rango sin estado que lo resuelva: ${abilityId} — "${stat.label}" = ${JSON.stringify(stat.base_value)}, stat omitido`);
           return;
         }
-        const raw = stat.base_value;
+        const raw = (helminth ? stat.helminth_base : undefined) ?? stat.base_value;
         if (raw === undefined) return;
         const value = toAdditivePercent(raw, stat.label);
 

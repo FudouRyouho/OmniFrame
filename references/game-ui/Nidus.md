@@ -17,7 +17,7 @@ Duration: 15s $DURATION
 ## /Lotus/Powersuits/PowersuitAbilities/InfestTendrilsAbility
 // 2 - LARVA
 Drain: <ENERGY> 25 $EFFICIENCY
-Radius: 12m $RANGE
+Radius: 12m $RANGE <helminth:8/>
 Duration: 7s $DURATION
 #### LARVA BURST
 Radius: 8m $RANGE
