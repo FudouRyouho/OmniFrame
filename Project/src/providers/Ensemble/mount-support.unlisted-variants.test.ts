@@ -32,3 +32,15 @@ describe('copias que la wiki no lista', () => {
     expect(mountSupport(bearer, { kind: 'mod', slot, uniqueName: mod.unique_name, level: mod.stats.rank })).toBe('computed');
   });
 });
+
+// Same-named copies outside the Intermediate and Expert paths; pending an in-game look (#272).
+describe('homónimos que la wiki no lista', () => {
+  it.each([
+    ['Adaptation', `${MODS}/Warframe/AvatarResistanceOnDamageMod`],
+    ['Health Conversion', `${MODS}/Warframe/HealthPickupGivesArmourMod`],
+    ['Pressure Point', `${MODS}/Melee/WeaponMeleeDamageMod`],
+  ])('de %s queda sólo el mod listado', (name, uniqueName) => {
+    const names = mods.filter((mod) => mod.name === name && !mod.unique_name.includes('/PvPMods/'));
+    expect(names.map((mod) => mod.unique_name)).toEqual([uniqueName]);
+  });
+});
