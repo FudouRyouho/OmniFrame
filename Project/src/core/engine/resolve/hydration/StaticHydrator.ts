@@ -33,6 +33,9 @@ function withValence(
 
 const POOL_ATTRIBUTES = new Set(['AVATAR_ADD_SHIELD_MAX', 'AVATAR_ADD_ENERGY_MAX']);
 
+
+/** Bonus attributes no entity has by itself: the node is seeded when something declares them. */
+const BONUS_ONLY_ATTRIBUTES = new Set(['AVATAR_ADD_FOURTH_ABILITY_STRENGTH', 'WEAPON_ADD_HEADSHOT_MULT']);
 export class StaticHydrator {
   /**
    * Convierte los participantes del espacio —ya con su molde— en entidades listas para el motor.
@@ -280,10 +283,10 @@ export class StaticHydrator {
     // lo resuelve contra las entidades construidas (`channel-routing`). Un buff de habilidad puede
     // aterrizar en el warframe mismo (`AVATAR_ADD_MOVEMENT_SPEED`), en una sola arma
     // (`MELEE_ADD_ATTACK_SPEED`) o en todas (`WEAPON_ADD_RELOAD_SPEED` — el ALL-scope de Roar).
-    // La fuerza de la cuarta habilidad sólo existe si algo la declara, y su nodo tiene que estar antes de
+    // Un bono sin atributo base sólo existe si algo lo declara, y su nodo tiene que estar antes de
     // que las habilidades pregunten por él.
     for (const m of modifiers) {
-      if (m.target_attribute !== 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH') continue;
+      if (!BONUS_ONLY_ATTRIBUTES.has(m.target_attribute)) continue;
       const bearer = entities.find((entity) => entity.id === m.target_entity);
       if (bearer) {
         bearer.attributes[m.target_attribute] ??= {
