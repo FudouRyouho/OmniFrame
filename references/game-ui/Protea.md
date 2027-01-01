@@ -29,7 +29,7 @@ Artillery Multiplier Cap: 20x
 ## /Lotus/Powersuits/PowersuitAbilities/OdaliskDispensaryAbility
 // 3 - 
 Drain: <DT_ENERGY> 75 $EFFICIENCY
-Duration: 25s $DURATION
+Duration: 25s $DURATION <helminth:12/>
 Extra Pickup Chance: 25% $STRENGTH
 #### REPAIR DISPENSARY
 

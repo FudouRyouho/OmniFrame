@@ -1056,7 +1056,8 @@
             "label": "Attack Speed: |val1|%",
             "base_value": 50,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH",
-            "upgrade_type": "MELEE_ADD_ATTACK_SPEED"
+            "upgrade_type": "MELEE_ADD_ATTACK_SPEED",
+            "helminth_base": 30
           }
         ]
       },
@@ -4336,7 +4337,8 @@
           {
             "label": "Radius: |val1|m",
             "base_value": 12,
-            "upgrade_by": "AVATAR_ABILITY_RANGE"
+            "upgrade_by": "AVATAR_ABILITY_RANGE",
+            "helminth_base": 8
           },
           {
             "label": "Duration: |val1|s",
@@ -4978,7 +4980,8 @@
           {
             "label": "Damage Increase: |val1|%",
             "base_value": 200,
-            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH",
+            "helminth_base": 150
           },
           {
             "label": "Damage Reduction: |val1|%",
@@ -5803,7 +5806,8 @@
           {
             "label": "Duration: |val1|s",
             "base_value": 25,
-            "upgrade_by": "AVATAR_ABILITY_DURATION"
+            "upgrade_by": "AVATAR_ABILITY_DURATION",
+            "helminth_base": 12
           },
           {
             "label": "Extra Pickup Chance: |val1|%",
@@ -7301,7 +7305,8 @@
             "label": "Damage Increase: |val1|%",
             "base_value": 50,
             "upgrade_by": "AVATAR_ABILITY_STRENGTH",
-            "upgrade_type": "GAMEPLAY_MULT_FACTION_DAMAGE"
+            "upgrade_type": "GAMEPLAY_MULT_FACTION_DAMAGE",
+            "helminth_base": 30
           }
         ]
       },

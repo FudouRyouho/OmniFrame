@@ -27,7 +27,7 @@ Status Chance: 100%
 // 3 - ECLIPSE
 Drain: <ENERGY> 25 $EFFICIENCY
 Duration: 25s $DURATION
-Damage Increase: 200% $STRENGTH
+Damage Increase: 200% $STRENGTH <helminth:150/>
 Damage Reduction: 75% $STRENGTH
 #### TOTAL ECLIPSE
 Radius: 15m $RANGE

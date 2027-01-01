@@ -298,7 +298,7 @@ export class StaticHydrator {
     for (const intent of intents) {
       for (const [slot, ability] of (intent.abilities ?? []).entries()) {
         const origin = originId({ bearer: intent.entity_id, kind: 'ability', slot });
-        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities, ability.slot)
+        modifiers.push(...AbilityRepository.getModifiers(ability.uniqueName, intent.entity_id, entities, ability.slot, ability.helminth)
           .map(m => ({ ...m, origin })));
       }
     }
