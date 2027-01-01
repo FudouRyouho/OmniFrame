@@ -257,7 +257,14 @@ export interface CompanionIntent extends Bearer {
 // código documentaba como "semánticamente vacío para mods". Un mod no es algo que se equipa: es algo
 // que se monta en algo que se equipa.
 
-export interface ModIntent    { uniqueName: string; level: number; }
+export interface ModIntent    {
+  uniqueName: string;
+  level: number;
+  /** Stats propias de este mod (un Riven): los valores que muestra la carta, en su rango actual. */
+  rolls?: ModRoll[];
+}
+/** Una línea de la carta: porcentaje o plano, con signo. */
+export interface ModRoll { upgrade_type: string; value: number; }
 /** `rank` SÍ es semántico acá: indexa la serie `base_value[rank]`. No asumir 0-5 — hay arcanos 0-3. */
 export interface ArcaneIntent { uniqueName: string; rank: number; }
 /** `slot` es la posición de la habilidad en el warframe (0 a 3): la escena sólo lleva las activas. */

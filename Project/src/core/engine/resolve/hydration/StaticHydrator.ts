@@ -91,7 +91,7 @@ export class StaticHydrator {
         if (!slot.uniqueName) return;
         const index = parseInt(index_str);
         const origin = originId({ bearer: intent.entity_id, kind: 'mod', slot: index });
-        const mod_modifiers = ModRepository.getModifiers(slot.uniqueName, intent.entity_id, slot.level || 0, Boolean(base_attributes.is_bow));
+        const mod_modifiers = ModRepository.getModifiers(slot.uniqueName, intent.entity_id, slot.level || 0, Boolean(base_attributes.is_bow), slot.rolls);
 
         mod_modifiers.forEach(m => {
           // Add source info for Audit Trace
