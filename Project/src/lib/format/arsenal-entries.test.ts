@@ -25,6 +25,19 @@ describe("toArsenalEntries", () => {
     expect(rows(stats).at(-1)).toBe("TOTAL 90");
   });
 
+  // A percent of a physical damage the weapon does not have adds nothing, and the game lists no row (#285).
+  it("lists no damage type the weapon does not deal", () => {
+    const stats = [
+      stat("WEAPON_ADD_DAMAGE", 140), stat("WEAPON_ADD_SLASH_DAMAGE", 0),
+      stat("WEAPON_ADD_IMPACT_DAMAGE", 126), stat("WEAPON_ADD_PUNCTURE_DAMAGE", 14),
+      stat("WEAPON_FLAT_PUNCH_THROUGH", 0),
+    ];
+    const listed = rows(stats);
+    expect(listed).not.toContainEqual(expect.stringContaining("SLASH"));
+    expect(listed).toContainEqual(expect.stringContaining("PUNCH THROUGH"));
+    expect(listed.at(-1)).toBe("TOTAL 140");
+  });
+
   it("adds no total to a bearer that is not a weapon", () => {
     expect(rows([stat("AVATAR_ADD_HEALTH_MAX", 100)])).toEqual([expect.not.stringContaining("TOTAL")]);
   });
