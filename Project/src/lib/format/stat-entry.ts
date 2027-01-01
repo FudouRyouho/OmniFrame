@@ -102,7 +102,9 @@ export function toArsenalEntries(stats: StatViewModel[]): StatEntry[] {
   const shots = stats.find(({ id }) => id === "WEAPON_ADD_MULTISHOT")?.value ?? 1;
   const total = perType.reduce((sum, { value }) => sum + value, 0) * shots;
   return [
-    ...toStatEntries(stats.filter(({ id }) => id !== "WEAPON_ADD_DAMAGE" && !ADVANCED_ONLY.has(id))),
+    // A damage type at 0 is one the weapon does not deal: the game lists no row for it.
+    ...toStatEntries(stats.filter(({ id, value }) =>
+      id !== "WEAPON_ADD_DAMAGE" && !ADVANCED_ONLY.has(id) && !(value === 0 && damageTypeOf(id)))),
     { key: TOTAL_DAMAGE_KEY, label: "TOTAL", value: formatStatValue(total, "") },
   ];
 }
