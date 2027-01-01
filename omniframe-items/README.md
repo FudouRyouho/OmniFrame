@@ -6,6 +6,11 @@ Cosecha los datos del juego y genera los datasets de OmniFrame (ver OQ-DATA-16).
 generación usa. `generate/` (`omniframe-items/generate`) normaliza el raw y escribe los datasets en el directorio que recibe;
 la app lo llama con `pnpm run generate:data:json`. No importa nada de `Project/`.
 
+## Mods que DE dejó de publicar (#145)
+
+`sources/wiki-only-mods.json` lista los mods que DE quitó de `ExportUpgrades` y la wiki conserva, con su procedencia. La
+generación los agrega y quita las variantes que reemplazan. Si DE vuelve a publicar uno, gana el dato de DE.
+
 ## Imágenes de ítems desde DE (#100)
 
 `Project/scripts/get-img.mjs` (`pnpm run get:img`) usa este productor para llenar `public/images`. Lo que sigue
