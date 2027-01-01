@@ -46,7 +46,12 @@ export interface SimulationResult {
   total_damage: number;
   /** El mismo total, separado por clase, emisor y tipo. */
   damage_by_source: DamageShare[];
+  /** Disparos o golpes efectuados en toda la ventana. */
+  shots_fired: number;
 }
+
+/** Holgura de coma flotante para comparar instantes. */
+const EPSILON = 1e-9;
 
 /**
  * TimelineSimulator - Proyecta el combate como una serie temporal de eventos.
@@ -76,20 +81,25 @@ export class TimelineSimulator {
     const state = new EntityState(target);
     const events: TimelineEvent[] = [];
     
-    // ⚠️ **El reloj asume que el emisor es un arma** — eje nuevo sobre una deuda ya registrada
-    // (`status.md §El reloj del timeline…`, que la mira por otro lado: la detección de disparo por
-    // módulo con tolerancia). Una habilidad no tiene cadencia: tiene cast time, cooldown y duración,
-    // y ninguno de los tres es `1/fireRate`. Hoy no muerde porque ninguna habilidad pasa por ESTE
-    // reloj — `getEmissions` sí emite en producción (el oracle CLI, `acquire.ts`), pero como foto
-    // estática sin loop, nunca como `weapon` de `TimelineSimulator`. El día que una habilidad entre acá,
-    // este `|| 1` le da una cadencia de 1/s inventada en vez de sonar.
-    const fireRate = weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.final || 1;
+    // ⚠️ **El reloj asume que el emisor es un arma**: una habilidad tiene cast time, cooldown y duración,
+    // no cadencia, y hoy ninguna entra acá.
+    // Aproximación para melee: la velocidad de ataque se toma como golpes por segundo. El tiempo propio de
+    // cada combo de stance no está en ninguna fuente y falta medirlo (#192).
+    const attackSpeed = weapon.attributes["MELEE_ADD_ATTACK_SPEED"]?.final;
+    const fireRate = attackSpeed ?? (weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.final || 1);
     const reloadTime = finalReloadTime(
       weapon.innate_dna?.profiles?.['base']?.['reload_time'] ?? 1,
       weapon.attributes["WEAPON_ADD_RELOAD_SPEED"]?.final ?? 100,
     );
-    const baseFireRate = weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.base || fireRate;
-    const timeStep = 1 / effectiveCadence(fireRate, baseFireRate, reloadTime, weapon.shot_timing).shotsPerSecond;
+    const baseFireRate = attackSpeed ?? (weapon.attributes["WEAPON_ADD_FIRE_RATE"]?.base || fireRate);
+    const cadence = effectiveCadence(fireRate, baseFireRate, reloadTime, attackSpeed ? undefined : weapon.shot_timing);
+    const timeStep = 1 / cadence.shotsPerSecond;
+    // Una melee no tiene cargador; un arco ya cuenta su recarga en la cadencia.
+    const magazine = attackSpeed || cadence.wait === 'reload'
+      ? 0
+      : Math.floor(weapon.attributes["WEAPON_ADD_MAGAZINE_MAX"]?.final ?? 0);
+    /** El instante del disparo `n` (desde 0): cada cargador vaciado suma una recarga. */
+    const shotTime = (n: number) => n * timeStep + (magazine > 0 ? Math.floor(n / magazine) * reloadTime : 0);
     let currentTime = 0;
     const ledger = new DamageLedger();
     let hitCount = 0;
@@ -151,18 +161,23 @@ export class TimelineSimulator {
         ledger.add("tick", emission.origin?.source ?? null, emission.as, damage, emission.origin?.rule);
       }
 
-      // 2. ¿Hay disparo en este momento? 
-      // Calculado como: ¿El tiempo actual coincide con un múltiplo del intervalo de disparo?
-      // Un tick pudo matarlo recién: a un cadáver no se le dispara.
-      const isFiring = !state.isDead() && currentTime <= burstDuration &&
-                      (currentTime === 0 || Math.abs((currentTime % timeStep)) < 0.01 || Math.abs((currentTime % timeStep) - timeStep) < 0.01);
-      
-      if (isFiring) {
+      // 2. Los disparos cuyo instante cae antes del próximo paso: cada disparo declara su momento, no lo
+      // adivina el reloj. A un cadáver no se le dispara.
+      for (
+        let t = shotTime(shotsFired);
+        !state.isDead() && t < currentTime + step - EPSILON && t <= burstDuration + EPSILON;
+        t = shotTime(shotsFired)
+      ) {
         shotsFired++;
         // Golpe por golpe, y detrás de cada uno lo que hace nacer. Estocástico pero reproducible por `rng`.
-        for (const hit of CombatSimulator.emitHits(instance, state, currentTime, rng)) {
-          land(hit, currentTime);
-          for (const born of hitsBornFrom(hit, rules, instance, state, currentTime, rng)) land(born, currentTime);
+        for (const hit of CombatSimulator.emitHits(instance, state, t, rng)) {
+          land(hit, t);
+          for (const born of hitsBornFrom(hit, rules, instance, state, t, rng)) land(born, t);
+        }
+        if (state.isDead()) {
+          // Piso = 1 ciclo de disparo: un one-shot mata en `timeStep`, no en 0, que rompería `total/ttk`.
+          ttk = Math.max(t, timeStep);
+          shotsToKill = shotsFired;
         }
       }
 
@@ -176,9 +191,8 @@ export class TimelineSimulator {
         stacks: Object.fromEntries(state.activeEffects().map((e) => [e, 1])),
       });
 
+      // Lo mató un tick.
       if (state.isDead() && ttk === null) {
-        // Piso = 1 ciclo de disparo: un one-shot mata en `timeStep`, no en 0. El reloj discreto pone
-        // el primer disparo en t=0; sin el piso, `ttk=0` mentiría y rompería cualquier `total/ttk`.
         ttk = Math.max(currentTime, timeStep);
         shotsToKill = shotsFired;
       }
@@ -193,6 +207,7 @@ export class TimelineSimulator {
       shots_to_kill: shotsToKill,
       total_damage: ledger.total,
       damage_by_source: ledger.list(),
+      shots_fired: shotsFired,
     };
   }
 }
