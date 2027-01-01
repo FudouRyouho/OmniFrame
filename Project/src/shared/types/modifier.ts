@@ -507,6 +507,7 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   AVATAR_ADD_FOURTH_ABILITY_STRENGTH: { attr: 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH', op: 'ADD_FLAT' },
 
   // El alcance se mide en metros y sus mods suman metros: un `ADD` los leería como porcentaje.
+  AVATAR_FLAT_ENERGY_REGEN:         { attr: 'AVATAR_FLAT_ENERGY_REGEN',         op: 'ADD_FLAT' },
   WEAPON_ADD_RANGE:                 { attr: 'WEAPON_ADD_RANGE',                 op: 'ADD_FLAT' },
 
   // ── (3) CONVERGENCIA — FLAT/BASE comparten nodo con su par ADD ────────────────
