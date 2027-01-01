@@ -238,6 +238,8 @@ export const UPGRADES = [
   'AVATAR_ADD_ABILITY_RANGE',
   'AVATAR_ADD_ABILITY_DURATION',
   'AVATAR_ADD_ABILITY_EFFICIENCY',
+  // Fuerza que sólo alcanza a la cuarta habilidad (Precision Intensify); vive aparte de la general.
+  'AVATAR_ADD_FOURTH_ABILITY_STRENGTH',
   // Multiplicador directo sobre output de daño de habilidades. Distinto de ABILITY_STRENGTH
   // (que escala stats base). Fuente: Archon Shards Topaz/Violet/Emerald (condicional por status).
   'AVATAR_ADD_ABILITY_DAMAGE',
@@ -499,6 +501,9 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   WEAPON_ADD_STATUS_DAMAGE:         { attr: 'WEAPON_ADD_STATUS_DAMAGE',         op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DURATION:       { attr: 'WEAPON_ADD_STATUS_DURATION',       op: 'ADD_FLAT' },
   GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { attr: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', op: 'ADD_FLAT' },
+
+  // Fuerza de la cuarta habilidad — sin base propia: el porcentaje es el valor del nodo.
+  AVATAR_ADD_FOURTH_ABILITY_STRENGTH: { attr: 'AVATAR_ADD_FOURTH_ABILITY_STRENGTH', op: 'ADD_FLAT' },
 
   // El alcance se mide en metros y sus mods suman metros: un `ADD` los leería como porcentaje.
   WEAPON_ADD_RANGE:                 { attr: 'WEAPON_ADD_RANGE',                 op: 'ADD_FLAT' },

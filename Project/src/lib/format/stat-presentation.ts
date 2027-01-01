@@ -97,6 +97,7 @@ export const STAT_PRESENTATION: Partial<Record<Upgrade, PresentationMeta>> = {
   AVATAR_ADD_ABILITY_RANGE:      { label: 'ABILITY RANGE',      category: 'offensive', unit: '%' },
   AVATAR_ADD_ABILITY_DURATION:   { label: 'ABILITY DURATION',   category: 'offensive', unit: '%' },
   AVATAR_ADD_ABILITY_EFFICIENCY: { label: 'ABILITY EFFICIENCY', category: 'offensive', unit: '%' },
+  AVATAR_ADD_FOURTH_ABILITY_STRENGTH: { label: 'FOURTH ABILITY STRENGTH', category: 'offensive', unit: '%' },
   AVATAR_ADD_ABILITY_DAMAGE:     { label: 'ABILITY DAMAGE',     category: 'offensive', unit: '%' },
 
   // ── AVATAR — utility ────────────────────────────────────────────────────────

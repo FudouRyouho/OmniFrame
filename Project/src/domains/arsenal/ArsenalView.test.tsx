@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ArsenalView from './ArsenalView';
 
 const TORID = '/Lotus/Weapons/Torid';
+const setAbilities = vi.hoisted(() => vi.fn());
 const build = vi.hoisted(() => ({
   equipped: {} as Record<string, unknown>,
   entities: [] as { channel: string; stats: unknown[] }[],
@@ -14,7 +15,7 @@ const build = vi.hoisted(() => ({
 
 vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () => build.equipped }));
 vi.mock('@providers/Ensemble/use-view-model', () => ({ useViewModel: () => ({ entities: build.entities }) }));
-vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => build.scene, useEnsembleActions: () => ({ setAbilities: () => {} }) }));
+vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => build.scene, useEnsembleActions: () => ({ setAbilities }) }));
 vi.mock('@shared/types/scene-compose', () => ({
   bearerAt: (scene: Record<string, unknown>, channel: string) => scene[channel],
 }));
@@ -91,6 +92,12 @@ describe('Arsenal', () => {
     const [swap, upgrade] = actions();
     expect(swap).toBeEnabled();
     expect(upgrade).toBeDisabled();
+  });
+
+  it('activar una habilidad manda su posición', async () => {
+    renderArsenal();
+    await select('Warcry');
+    expect(setAbilities).toHaveBeenLastCalledWith([{ uniqueName: expect.stringMatching(/Warcry/), slot: 0 }]);
   });
 
   it('el arma de compañero necesita un compañero', async () => {

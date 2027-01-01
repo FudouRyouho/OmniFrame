@@ -14,8 +14,8 @@ export interface AbilityEntry {
   groups: BaseStatGroup[];
 }
 
-/** Da los valores de un renglón: uno, o los dos de un rango. */
-export type AbilityResolver = (stat: AbilityStatEntry) => readonly number[];
+/** Da los valores de un renglón: uno, o los dos de un rango. `slot` es la posición de su habilidad (0 a 3). */
+export type AbilityResolver = (stat: AbilityStatEntry, slot?: number) => readonly number[];
 
 const baseOf: AbilityResolver = ({ base_value }) => (Array.isArray(base_value) ? base_value : [base_value]);
 const write = (value: number | undefined) => (typeof value === "number" ? String(Number(value.toFixed(2))) : "?");
@@ -24,13 +24,13 @@ const write = (value: number | undefined) => (typeof value === "number" ? String
 const hasUnresolvedValue = (text: string) => /\|(?!DT_)\w+\|/.test(text);
 
 /** `Damage: <DT_SLASH> |val1|` → la etiqueta, sus tipos de daño y el valor. */
-function abilityGroups({ stats }: Ability, resolve: AbilityResolver): BaseStatGroup[] {
+function abilityGroups({ stats }: Ability, resolve: AbilityResolver, slot: number): BaseStatGroup[] {
   return (stats?.groups ?? []).map((group) => ({
     title: group.label,
     rows: group.stats.map((stat) => {
       // El icono del dado no es adorno: el valor se multiplica por lo que salga.
       const label = stat.label.replace(/<KOUMEI_DICE_\d>/g, "⚀");
-      const values = resolve(stat);
+      const values = resolve(stat, slot);
       const damageTypes = [...label.matchAll(/<(DT_\w+)>/g)]
         .map(([, tag]) => resolveDamageTypeTag(tag))
         .filter((type): type is DamageType => !!type);
@@ -69,12 +69,12 @@ export function abilityEntries(warframe: Warframe, resolve: AbilityResolver = ba
   const passive = fillHoles(warframe.passive_description ?? "", warframe.passive_stats ?? [], resolve);
   return [
     { name: "Passive", text: hasUnresolvedValue(passive) ? "" : passive, notes: supportNotes(warframe.passive_support), groups: [] },
-    ...warframe.abilities.map((ability) => ({
+    ...warframe.abilities.map((ability, slot) => ({
       name: ability.name,
       text: ability.description,
       notes: [...supportNotes(ability.support), ...activationNotes(ability)],
       icon: resolveLocalImageUrl(ability.image_name),
-      groups: abilityGroups(ability, resolve),
+      groups: abilityGroups(ability, resolve, slot),
     })),
   ];
 }
