@@ -69,6 +69,8 @@ export interface EntityBreakdown {
   assumedStatusTypes?: number;
   /** What one hit of a weapon produces (`listInstances`). */
   instances?: BuildInstance[];
+  /** What the equipped abilities deal. Apart from `instances`: no view lists them yet (#213). */
+  abilityInstances?: BuildInstance[];
 }
 
 export interface SourceContribution extends BuildSource {
@@ -227,7 +229,8 @@ export function breakDownBuild(scene: Scene, { conditionals }: BreakdownOptions)
         ...listInstances([entity]),
         ...meleeAttacks(scene, entity, conditionals ? conditionalsWith(assumed.get(entity.id)!) : AT_REST),
       ],
-    } : { instances: abilitiesOf(entity) }),
+    } : {}),
+    abilityInstances: abilitiesOf(entity),
     ...(assumed.get(entity.id) ? { assumedStatusTypes: assumed.get(entity.id) } : {}),
   }));
 

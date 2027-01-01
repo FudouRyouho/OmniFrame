@@ -19,7 +19,7 @@ const warframe = () => {
 
 describe('abilities as damage instances', () => {
   it('lists the damage an ability of the build deals', () => {
-    const [stomp] = warframe().instances ?? [];
+    const [stomp] = warframe().abilityInstances ?? [];
     expect(stomp).toMatchObject({ kind: 'ability', cause: `Ability:${STOMP}` });
     const [[type, value]] = Object.entries(stomp.damage!);
     expect(value).toBeGreaterThan(0);
