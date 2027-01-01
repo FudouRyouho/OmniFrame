@@ -4,7 +4,7 @@ Rol: "Registro de decisiones D-series del dominio data/ con estado de evolución
 Impacto_ID: "D-Data-Decisions"
 Fidelidad_Fisica: "Project/public/data/"
 Fecha_de_creacion: "2026-05-24"
-Fecha_de_actualizacion: "2026-12-23"
+Fecha_de_actualizacion: "2027-01-01"
 ---
 
 # Data Domain — Decisiones (D-series)
@@ -61,7 +61,7 @@ Por defecto todas las D-series son VIGENTES. Solo se declara DEFINITIVA explíci
 **Estado:** VIGENTE
 **Fecha:** 2026-04-18
 **Decisión:** Cuatro categorías de deuda:
-- **A (intencionada):** helminth, focus — fuera de scope actual, sin modelar. Incarnon Genesis: pipeline de datos implementado (IncarnonRepository, override JSON, WEAPON_BASE_* tokens); features dinámicas (context.flags, on-kill stacking) siguen en categoría A.
+- **A (intencionada):** focus — fuera de scope actual, sin modelar. Helminth: el motor usa el valor base reducido de una habilidad subsumida; faltan el selector y las habilidades propias (#268). Incarnon Genesis: pipeline de datos implementado (IncarnonRepository, override JSON, WEAPON_BASE_* tokens); features dinámicas (context.flags, on-kill stacking) siguen en categoría A.
 - **B (legacy a purgar):** residuos de LoadoutState, rutas eliminadas — purgar cuando bloqueen
 - **C1/C2 (resolutiva):** deuda que bloquea features pero tiene solución definida
 - **Pipeline (vocabulario):** tokens sin mapping en UPGRADE_MAP — resolver por demanda
