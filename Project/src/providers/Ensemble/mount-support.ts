@@ -34,20 +34,35 @@ const SIMULATED_WITH: Record<LoadoutSlot, LoadoutSlot[]> = {
   warframe: ['warframe', 'primary', 'secondary', 'melee', 'companion'],
   primary: ['warframe', 'primary'],
   secondary: ['warframe', 'secondary'],
-  melee: ['warframe', 'melee'],
+  // Una melee puede bufar la secundaria (Combo Fury).
+  melee: ['warframe', 'secondary', 'melee'],
   companion: ['warframe', 'companion', 'companion_weapon'],
   companion_weapon: ['warframe', 'companion', 'companion_weapon'],
 };
+
+/** Las clases que el fusil de referencia no cubre, para las auras que sólo llegan a una. */
+const REFERENCE_CLASS_PRIMARY: Record<string, string> = {
+  Shotgun: '/Lotus/Weapons/Tenno/Shotgun/Shotgun',
+  Sniper: '/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle',
+};
+
+function referencePrimary(item: Mountable): string {
+  if (item.kind !== 'mod') return REFERENCE_ITEMS.primary;
+  const classes = ModRepository.getDeclaredStats(item.uniqueName).flatMap((stat) => stat.weapon_classes ?? []);
+  if (classes.length === 0 || classes.includes('Rifle')) return REFERENCE_ITEMS.primary;
+  return REFERENCE_CLASS_PRIMARY[classes[0]] ?? REFERENCE_ITEMS.primary;
+}
 
 /** Y un enemigo, para los efectos que caen sobre él. */
 const REFERENCE_ENEMY = { uniqueName: '/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/RocketBombardAvatar', level: 100 };
 
 const sceneOf = (store: EnsembleStore): Scene => ({ ...store.getState(), hostile: [REFERENCE_ENEMY] });
 
-function referenceStore(slot: LoadoutSlot, bearer: string): EnsembleStore {
+function referenceStore(slot: LoadoutSlot, bearer: string, primary: string): EnsembleStore {
   const store = new EnsembleStore();
+  const references = { ...REFERENCE_ITEMS, primary };
   for (const channel of SIMULATED_WITH[slot]) {
-    store.setItem(channel, channel === slot ? bearer : REFERENCE_ITEMS[channel]);
+    store.setItem(channel, channel === slot ? bearer : references[channel]);
   }
   return store;
 }
@@ -70,8 +85,9 @@ export function createMountSupport(): (bearer: string, item: Mountable) => Effec
     const known = answers.get(key);
     if (known) return known;
 
-    const store = referenceStore(item.slot, bearer);
-    const probeKey = `${item.slot}|${bearer}`;
+    const primary = referencePrimary(item);
+    const store = referenceStore(item.slot, bearer, primary);
+    const probeKey = `${item.slot}|${bearer}|${primary}`;
     const probe = probes.get(probeKey) ?? createEffectProbe(sceneOf(store));
     probes.set(probeKey, probe);
     mount(store, item);
@@ -92,7 +108,7 @@ export function missingEffects(bearer: string, item: Extract<Mountable, { kind: 
   const known = missing.get(key);
   if (known) return known;
 
-  const store = referenceStore(item.slot, bearer);
+  const store = referenceStore(item.slot, bearer, referencePrimary(item));
   const base = sceneOf(store);
   mount(store, item);
   const changed = changedAttributes(base, sceneOf(store));
