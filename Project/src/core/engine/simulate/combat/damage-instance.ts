@@ -23,6 +23,8 @@ import { STATUS_DAMAGE_TOKEN, STATUS_DURATION_TOKEN, typedStatusDamage } from ".
 import type { DamageType } from "@shared/types";
 
 export interface DamageInstance {
+  /** See `InstanceContent.firstShotBonusPct`. */
+  firstShotBonusPct?: number;
   /** Daño modded por token de daño D-6 (por proyectil), congelado. Lo consume `resolveHit`. */
   damageByToken: Record<string, number>;
   /** El mismo daño keyeado por `DamageType` canónico. Lo consume la población de procs. */
@@ -72,6 +74,8 @@ export interface DamageInstance {
  * ni su identidad, ni su familia de tokens, ni de qué capa salió.
  */
 export interface InstanceContent {
+  /** Extra damage (%) of the first shot of a magazine, multiplicative with everything else. */
+  firstShotBonusPct?: number;
   /** El daño por tipo. Es lo único obligatorio: una instancia sin daño no es una instancia. */
   damageByType: Partial<Record<DamageType, number>>;
   /** Default `moddedBase` (Σ del daño). Un arma lo baja porque su DoT no ve los mods de elemento. */
@@ -90,6 +94,16 @@ export interface InstanceContent {
   /** Default 1: el emisor no multiplica nada. */
   emitterFactor?: number;
   lawDeviations?: EmitterDeviations;
+}
+
+/** Damage (%) of the first shot of each magazine: Primed and Charged Chamber add up here. */
+export const FIRST_SHOT_TOKEN = 'WEAPON_INIT_DAMAGE_MOD';
+
+/** The same instance with its damage, and what its ticks start from, multiplied by `factor`. */
+export function scaleInstance(instance: DamageInstance, factor: number): DamageInstance {
+  if (factor === 1) return instance;
+  const scaled = Object.entries(instance.damageByType).map(([type, value]) => [type, value! * factor]);
+  return { ...instance, damageByType: Object.fromEntries(scaled), dotModdedBase: instance.dotModdedBase * factor };
 }
 
 /**
@@ -122,6 +136,7 @@ export function makeInstance(content: InstanceContent): DamageInstance {
     critMult: content.critMult ?? 1,
     statusChance: content.statusChance ?? 0,
     ...(content.forcedProcs ? { forcedProcs: content.forcedProcs } : {}),
+    ...(content.firstShotBonusPct ? { firstShotBonusPct: content.firstShotBonusPct } : {}),
     statusDamageBonusPct: content.statusDamageBonusPct ?? 0,
     statusDurationBonusPct: content.statusDurationBonusPct ?? 0,
     multishot: content.multishot ?? 1,
@@ -163,6 +178,7 @@ export function deriveInstance(entity: SimulationEntity): DamageInstance {
   const typedStatusDamagePct = typedStatusDamage(attrs);
 
   return makeInstance({
+    firstShotBonusPct: attrs[FIRST_SHOT_TOKEN]?.final ?? 0,
     damageByType,
     dotModdedBase: dot ? scaleDotBase(dot.innateBaseTotal, attrs["WEAPON_ADD_DAMAGE"]) : moddedBase,
     ownElementBonusPct: dot?.ownElementBonusPct ?? {},

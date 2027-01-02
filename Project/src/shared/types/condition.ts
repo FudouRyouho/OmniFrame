@@ -50,6 +50,7 @@ export const CONDITIONS = [
   'on_status_proc',
   'on_parkour',
   'on_health_orb_pickup',
+  'on_equip',
   // ── Estado — status del target (while_target_affected_by_*) ──────────────
   // Scope target (ortogonal a la naturaleza estado — ver condition-nature.md).
   'while_target_affected_by_cold',

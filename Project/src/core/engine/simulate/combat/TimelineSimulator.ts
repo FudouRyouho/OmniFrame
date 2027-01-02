@@ -12,7 +12,7 @@ import { advanceAndResolve } from "../advance";
 import { effectOfDamageType } from "@shared/types";
 import { rollProcs } from "../../formulas/status/proc-population";
 import type { HitContext } from "../../formulas/status/effect-behavior";
-import { deriveInstance } from "./damage-instance";
+import { deriveInstance, scaleInstance } from "./damage-instance";
 import { DamageLedger, type DamageShare } from "../../contracts/damage-ledger";
 import type { DamageType } from "@shared/types";
 
@@ -112,6 +112,7 @@ export class TimelineSimulator {
     // behavior computa su snapshot del `HitContext` (subset de la Instancia) al aplicar el proc.
     const instance = deriveInstance(weapon);
     const rules = weapon.hit_rules ?? [];
+    const firstShot = scaleInstance(instance, 1 + (instance.firstShotBonusPct ?? 0) / 100);
 
     /**
      * Un golpe llega al enemigo: pega, y recién entonces deja sus estados. Del arma o derivado, es el
@@ -170,11 +171,14 @@ export class TimelineSimulator {
         !state.isDead() && t < currentTime + step - EPSILON && t <= burstDuration + EPSILON;
         t = shotTime(shotsFired)
       ) {
+        // A weapon that reloads after every shot always fires a fresh magazine.
+        const fresh = cadence.wait === 'reload' || (magazine > 0 && shotsFired % magazine === 0);
+        const fired = fresh ? firstShot : instance;
         shotsFired++;
         // Golpe por golpe, y detrás de cada uno lo que hace nacer. Estocástico pero reproducible por `rng`.
-        for (const hit of CombatSimulator.emitHits(instance, state, t, rng)) {
+        for (const hit of CombatSimulator.emitHits(fired, state, t, rng)) {
           land(hit, t);
-          for (const born of hitsBornFrom(hit, rules, instance, state, t, rng)) land(born, t);
+          for (const born of hitsBornFrom(hit, rules, fired, state, t, rng)) land(born, t);
         }
         if (state.isDead()) {
           // Piso = 1 ciclo de disparo: un one-shot mata en `timeStep`, no en 0, que rompería `total/ttk`.

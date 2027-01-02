@@ -139,6 +139,8 @@ export const UPGRADES = [
   'WEAPON_ADD_AMMO_EFFICIENCY',
   'WEAPON_ADD_RELOAD_SPEED',
   'WEAPON_ADD_STATUS_DAMAGE',
+  // Daño (%) del primer disparo de cada cargador. Fuente: Primed Chamber, Charged Chamber.
+  'WEAPON_INIT_DAMAGE_MOD',
   // Chance (%) de forzar un estado tras un Impact o un crítico: la leen las reglas de golpe.
   // Fuente: Internal Bleeding, Hemorrhage, Magnetic Welt, Hunter Munitions.
   'WEAPON_SLASH_PROC_ON_IMPACT_CHANCE',
@@ -518,6 +520,7 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   WEAPON_SLASH_PROC_ON_IMPACT_CHANCE:{ attr: 'WEAPON_SLASH_PROC_ON_IMPACT_CHANCE', op: 'ADD_FLAT' },
   WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE:{ attr: 'WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE', op: 'ADD_FLAT' },
   WEAPON_SLASH_PROC_ON_CRIT_CHANCE: { attr: 'WEAPON_SLASH_PROC_ON_CRIT_CHANCE', op: 'ADD_FLAT' },
+  WEAPON_INIT_DAMAGE_MOD:           { attr: 'WEAPON_INIT_DAMAGE_MOD',           op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DURATION:       { attr: 'WEAPON_ADD_STATUS_DURATION',       op: 'ADD_FLAT' },
   GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { attr: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', op: 'ADD_FLAT' },
 

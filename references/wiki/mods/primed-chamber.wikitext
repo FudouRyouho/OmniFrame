@@ -1,0 +1,97 @@
+{{ModBox}}
+'''Primed Chamber''' is a [[:Category:Sniper Mods|sniper rifle mod]] that increases the [[damage]] from the first shot fired from a fresh magazine.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Effect
+! [[Mods#Attributes|Cost]]
+|-
+| 0 || +25% || 4
+|-
+| 1 || +50% || 5
+|-
+| 2 || +75% || 6
+|-
+| 3 || +100% || 7
+|}
+
+==Acquisition==
+*This mod can be purchased '''unranked''' from [[Baro Ki'Teer]] for {{dc|2,995}} and {{cc|1,000,000}}. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available every time.
+
+===Historical===
+*This was originally distributed to the top 100 ranked players in the [[Informant Event]], based on the number of [[Informer]] kills.
+*For a short time after {{ver|10.6}} it could have been acquired via transmutation<ref>{{Ref|title=Psa: Unintended Mod/aura Inclusion|first=Rebecca|last=Ford|year=2013|month=10|day=31|publisher=Warframe Forums|url=https://forums.warframe.com/index.php?/topic/126550-psa-unintended-modaura-inclusion/|access-date=2022-06-13|archive-url=https://web.archive.org/web/20220613164638/https://forums.warframe.com/topic/126550-psa-unintended-modaura-inclusion/|archive-date=2022-06-13}}</ref>. This was due to a bug where all mods (including unreleased ones) became obtainable through transmutation. This has since been fixed, but players who obtained the mod this way were allowed to keep it.
+*During Devstream 17, 18, 43, 49, 59, 94, 107, 112, and 116 one lucky winner was given a Primed Chamber mod through random selection. Two winners were randomly selected during Devstream 121.
+*A single Primed Chamber was given out as the first place reward for the [https://forums.warframe.com/index.php?/topic/393551-new-mirror-the-mod-contest/ Mirror the Mod Contest].
+*A Primed Chamber was given out upon reaching $4,000.00 during the [https://www.warframe.com/news/fan-channel-charity-stream WarframeFanChannels Extra-Life] event in February 2017.
+*The option of being given either a Primed Chamber or a Legendary Core was given by [DE]Sheldon at [[TennoCon/2017|TennoCon 2017]] to five people who caught MTG cards he threw out into the audience. He later signed these cards as proof of the prize.
+*A Primed Chamber was given to an attendee of the TennoVIP 2018 in Cologne, Germany. The winner was selected randomly from a list of attendees by [DE]Rebecca and [DE]Megan.
+*Two Primed Chambers were given out during QuietteShy's Twitch stream via random selection on January 16, 2019.
+
+==Notes==
+*Despite its name, Primed Chamber is not related to [[Primed Mods]], and was in fact added to the game long before the first such mod. As a result, it is not the "Primed version" of {{M|Charged Chamber}}, and thus can be equipped alongside it.
+*Primed Chamber is applied multiplicatively after all other modifiers from mods and abilities. 
+**For example, a {{Weapon|Vectis}} with a max rank Primed Chamber, {{M|Serration}}, {{M|Cryo Rounds}}, {{M|Target Acquired}}, and {{M|Bane of Grineer}}, and a subsumed {{A|Eclipse}} with base Ability Strength, will deal {{Math|225 {{mul}} (1 + 1.0) {{mul}} (1 + 1.65) {{mul}} (1 + 0.90) {{mul}} (1 + 0.60) {{mul}} (1 + 0.30) {{mul}} (1 + 0.30)|round=1|t=y}} headshot damage.
+*The damage bonus applies to all [[Multishot]] hits and to [[Status Damage]].
+*Stacks additively with {{M|Charged Chamber}} for up to 140% bonus damage.
+*If used with [[Ammo Efficiency]] bonuses, Primed Chamber will provide bonus damage to a shot as long as the magazine counter is at <math>\text{Max Magazine} - 1</math> <u>after</u> a shot is fired.
+**For example, a {{Weapon|Vulkar}} with {{A|Energized Munitions}} will have the 4th, 5th, 6th, and 7th shots buffed by Primed Chamber, since the magazine counter is at {{Math|6 - 1|bf=y}} during those shots.
+**Wait to trigger any 100% ammo efficiency effects until a single shot has been consumed from the magazine, since the buff doesn't apply if the mag remains completely full after the shot.
+
+==Tips==
+*This mod goes particularly well with the {{Weapon|Vectis}}. Its one-shot magazine ensures that the damage bonus applies to all shots fired.
+**When combined with {{M|Depleted Reload}}, this also applies to the {{Weapon|Vectis Prime}}.
+
+==Trivia==
+*[DE]Rebecca has stated the following on the topic of people being upset over Primed Chamber being exclusive:
+
+{{Quote|Ah, we did not say the Primed Chamber mod is Exclusive to the Drone weekend event, it was just the first time it was introduced. Sorry for the confusion there! I imagine it will appear again in future events.|[DE]Rebecca<ref>{{Ref|title=Ah, we did not say the Primed Chamber mod is Exclusive to the Drone weekend event, it was just the first time it was introduced.|first=Rebecca|last=Ford|year=2013|month=7|day=19|publisher=Warframe Forums|url=https://forums.warframe.com/topic/83159-so-i-guess-new-players-are-screwed-huh/?tab=comments#comment-907842|access-date=2022-06-13|archive-url=https://web.archive.org/web/20220613164450/https://forums.warframe.com/topic/83159-so-i-guess-new-players-are-screwed-huh/?tab=comments|archive-date=2022-06-13}}</ref>}}
+*Due to the release of {{M|Charged Chamber}}, it seemed unlikely that Primed Chamber will be released as a drop however the possibility of Primed Chamber appearing in another event has been confirmed in [[Livestream 17]]. DE said they were going to have it as a [[The Gradivus Dilemma|Gradivus Dilemma]] reward, but "didn't get that far" and are looking for the next appropriate event to add it to.
+**Since {{ver|27.1.1}}, the mod has been added to [[Baro Ki'Teer]]'s rotation with no prior notice.
+
+==Bugs==
+*Does not work on the {{Weapon|Vulklok}}.
+*Does not work on lightning strikes of the {{Weapon|Vadarya Prime}}.
+
+==See Also==
+*{{M|Charged Chamber}}
+*{{M|Synth Charge}} a similar mod for [[:Category:Secondary Weapons|Secondary Weapons]] that functions on the last shot.
+
+==References==
+{{Reflist}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43.5}}
+*Fixed the Vectis Incarnon Form benefitting from Primed Chamber on every shot.
+
+{{ver|27.1.1}}
+*(Undocumented) Introduced to Baro Ki'Teer's rotation.
+
+{{ver|19.6.3}}
+*Fixed Primed Chamber missing from the Codex for players that own it.
+
+{{ver|19.5.4}}
+*Fixed incorrect description.
+
+{{ver|8.3.1}}
+*Introduced.
+}}
+
+{{PrimaryMods}}
+
+
+[[de:Primäre Kammer]]
+[[es:Cámara preparada]]
+[[ru:Заряженный Патронник/Редкий]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Damage Mods]]
+[[Category:Sniper Mods]]
+[[Category:Madurai Mods]]
+[[Category:Update 8]]
+[[Category:Event Reward]]
+[[Category:Baro Ki'Teer Offering]]
+[[uk:Праймований зарядник]]

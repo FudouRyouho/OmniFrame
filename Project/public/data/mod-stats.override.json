@@ -2717,9 +2717,8 @@
             "upgrade_type": "WEAPON_INIT_DAMAGE_MOD"
           }
         ],
-        "condition": "on_first_shot_in_magazine",
         "notes": [
-          "engine:note · naturaleza diferida: evento (primer disparo del cargador) vs derivado (posición en cargador) — resolver al diseñar contador de munición del SimContext"
+          "engine:note · daño del primer disparo de cada cargador, multiplicativo; lo aplica el motor"
         ]
       }
     ]
@@ -11826,9 +11825,8 @@
             "upgrade_type": "WEAPON_INIT_DAMAGE_MOD"
           }
         ],
-        "condition": "on_first_shot_in_magazine",
         "notes": [
-          "engine:note · naturaleza diferida: evento (primer disparo del cargador) vs derivado (posición en cargador) — resolver al diseñar contador de munición del SimContext"
+          "engine:note · daño del primer disparo de cada cargador, multiplicativo; lo aplica el motor"
         ]
       }
     ]
@@ -17884,14 +17882,29 @@
               150,
               165
             ],
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE"
+          },
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90,
+              105,
+              120,
+              135,
+              150,
+              165
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_DAMAGE"
           }
         ],
         "condition": "on_equip",
         "notes": [
           "engine:note — duration:3s",
-          "engine:note — gap DECLARADO: el destino son las armas NO-melee (primaria + secundaria), no todas. La propia wiki lo marca como bug de texto: \"Reads as though to imply applying to all damage. Should say 'Projectile Damage' instead of 'Damage.'\" Un target_channel no expresa dos slots — mismo caso que Arcane Arachne. Fuente: references/wiki/mods/vigorous-swap.wikitext",
-          "engine:note — cuando el token exista, el bucket es aditivo: \"Stacks additively with mods like Serration and Hornet Strike, as well as Holster Amp and Arcane Arachne\" — mismo pool que WEAPON_ADD_DAMAGE"
+          "engine:note — sólo armas no melee: la wiki marca el texto \"Damage\" como bug (\"Projectile Damage\")"
         ]
       }
     ]
@@ -20659,6 +20672,43 @@
             ],
             "upgrade_type": "WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE"
           }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerHolsterSpeedAuraMod": {
+    "name": "Holster Amp",
+    "stats": [
+      {
+        "label": "On Equip: +|val1|% Damage for 3s",
+        "values": [
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE"
+          },
+          {
+            "base_value": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_DAMAGE"
+          }
+        ],
+        "condition": "on_equip",
+        "notes": [
+          "engine:note — duration:3s",
+          "engine:note — sólo armas no melee, por analogía con Vigorous Swap: la wiki no lo aclara para este aura"
         ]
       }
     ]
