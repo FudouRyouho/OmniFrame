@@ -20,7 +20,38 @@ interface Born {
 const statusesOf = (damage: BuildInstance['damage'], chance: number): BuildInstance['statuses'] =>
   expectedProcEvents(damage!, chance, 0).map(({ type, expected }) => ({ type, perHit: expected }));
 
+/** The chance that none of the statuses a hit rolls is one of `types`. */
+function noneRolled(damage: BuildInstance['damage'], chance: number, types: readonly DamageType[]): number {
+  const weight = expectedProcEvents(damage!, 1, 0)
+    .reduce((sum, { type, expected }) => sum + (types.includes(type) ? expected : 0), 0);
+  const guaranteed = Math.floor(chance);
+  return (1 - weight) ** guaranteed * (1 - (chance - guaranteed) * weight);
+}
+
+/** `statuses` plus what the status rules are expected to add to them. */
+function withForced(
+  statuses: BuildInstance['statuses'], damage: BuildInstance['damage'], chance: number,
+  rules: SimulationEntity['hit_rules'], critChance: number,
+): BuildInstance['statuses'] {
+  const missing = new Map<DamageType, number>();
+  for (const { chance: odds, product } of rules ?? []) {
+    if (product.kind !== 'status') continue;
+    const trigger = product.after === 'critical'
+      ? Math.min(1, critChance / 100)
+      // Its trigger landed and the status it adds did not.
+      : noneRolled(damage, chance, [product.type]) - noneRolled(damage, chance, [product.type, product.after]);
+    missing.set(product.type, (missing.get(product.type) ?? 1) * (1 - odds * trigger));
+  }
+  const total = new Map(statuses.map(({ type, perHit }) => [type, perHit]));
+  for (const [type, none] of missing) {
+    if (none < 1) total.set(type, (total.get(type) ?? 0) + 1 - none);
+  }
+  return [...total].map(([type, perHit]) => ({ type, perHit }));
+}
+
 function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
+  const forced = (damage: BuildInstance['damage'], chance: number) =>
+    withForced(statusesOf(damage, chance), damage, chance, entity.hit_rules, weapon.critChance);
   const hit: Born = {
     instance: {
       id: `${entity.id}:hit`,
@@ -28,7 +59,7 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
       source: entity.id,
       damage: weapon.damageByType,
       critMultiplier: weapon.critMult,
-      statuses: statusesOf(weapon.damageByType, weapon.statusChance),
+      statuses: forced(weapon.damageByType, weapon.statusChance),
     },
     dotBase: weapon.dotModdedBase * weapon.emitterFactor,
   };
@@ -45,7 +76,7 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
       parent: from.instance.id,
       damage,
       critMultiplier: weapon.critMult,
-      statuses: statusesOf(damage, chance),
+      statuses: forced(damage, chance),
     },
     dotBase,
   });
@@ -60,7 +91,8 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
   for (const rule of entity.hit_rules ?? []) {
     if (rule.product.kind !== 'repeat') continue;
     const first = shares[0] ?? hit;
-    const chance = first.instance.statuses.reduce((sum, { perHit }) => sum + perHit, 0);
+    // What it repeats is what that hit rolls; forced statuses are drawn again.
+    const chance = expectedProcEvents(first.instance.damage!, weapon.statusChance, 0).reduce((sum, e) => sum + e.expected, 0);
     const repeated = derived(rule.id, hit, first.instance.damage, chance, first.dotBase);
     if (rule.crit_tier !== undefined) repeated.instance.condition = 'on_critical_hit';
     repeats.push(repeated);

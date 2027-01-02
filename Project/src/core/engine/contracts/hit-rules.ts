@@ -28,12 +28,24 @@ export interface RepeatProduct {
   kind: 'repeat';
 }
 
+/**
+ * Agrega un estado al golpe que ya puso otro, o que salió crítico. Se sortea una vez por instancia y nunca
+ * fuerza dos veces el mismo estado. A diferencia de los otros productos no hace nacer nada, así que
+ * también alcanza a los golpes derivados.
+ */
+export interface StatusProduct {
+  kind: 'status';
+  /** Qué lo dispara: el estado que el golpe puso, o su crítico. */
+  after: DamageType | 'critical';
+  type: DamageType;
+}
+
 export interface HitRule {
-  /** De dónde sale: `Ability:<unique_name>` o `Arcane:<unique_name>`. */
+  /** De dónde sale: `Ability:<unique_name>`, `Arcane:<unique_name>` o `Mod:<regla>`. */
   id: string;
   /** 0..1. */
   chance: number;
   /** Sólo la dispara un crítico de este nivel exacto (1 = amarillo). Ausente = cualquier golpe. */
   crit_tier?: number;
-  product: ShareProduct | RepeatProduct;
+  product: ShareProduct | RepeatProduct | StatusProduct;
 }

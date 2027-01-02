@@ -1,0 +1,65 @@
+{{ModBox}}
+'''{{PAGENAME}}''' is a shotgun [[mod]] that gives a chance of every {{D|Impact}} status effect to produce an instance of a {{D|Magnetic}} proc. This chance is doubled when the weapon's [[fire rate]] is below 2.5.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +10% || 10
+|-
+| 1 || +15% || 11
+|-
+| 2 || +20% || 12
+|-
+| 3 || +25% || 13
+|-
+| 4 || +30% || 14
+|-
+| 5 || +35% || 15
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*Cannot produce multiple procs in a single instance of damage alongside any other {{D|Magnetic}} sources such as a weapon's innate {{D|Magnetic}}.
+*Proccing {{D|Impact}} more than once in a single instance of damage will not allow this mod to proc more than once, nor will it increase the chance of the mod proccing.
+*{{M|Hard Engage}} works with this mod.
+*[[Fire Rate]] buffs such as {{WF|Gauss}}' {{A|Redline}}, {{WF|Wisp}}'s Haste {{A|Reservoirs}}, and  {{Arcane|Arcane Tempo}} can negatively impact this mod's performance since it may increase the weapon's fire rate past 2.5.
+* If the weapon's fire rate is exactly 2.5, it will '''not''' receive the 2x bonus.
+
+==Tips==
+*Shotguns with very high {{D|Impact}} Damage & Status Chance include:
+** {{Weapon|Boar}} ({{Weapon|Boar Prime|Prime}})
+** {{Weapon|Sobek}} ({{Weapon|Kuva Sobek|Kuva}})
+** {{Weapon|Strun}} ({{Weapon|Mk1-Strun|Mk1}}, {{Weapon|Strun Wraith|Wraith}}, {{Weapon|Strun Prime|Prime}})
+*Shotguns with a '''guaranteed''' {{D|Impact}} Status Effect include:
+**{{Weapon|Astilla}} ({{Weapon|Astilla Prime|Prime}}) (on direct hit)
+**{{Weapon|Arca Plasmor}} ({{Weapon|Tenet Arca Plasmor|Tenet}}) (within 14 meters of the enemy)
+**{{Weapon|Catchmoon (Primary)|Catchmoon}} (within 10 meters of the enemy)
+**{{Weapon|Corinth}} ({{Weapon|Corinth Prime|Prime}}) (Alt-fire direct hit)
+**{{Weapon|Phantasma}} ({{Weapon|Phantasma Prime|Prime}}) (Alt-fire direct hit, projectiles)
+*{{M|Critical Deceleration}} and {{M|Tainted Shell}} have ''potential'' synergy with this mod, due to their [[fire rate]] penalty reducing fire rate below 2.5 on some weapons.
+
+==Trivia==
+*A [[:wikipedia:Welt (bruise)|welt]] is a type of bruise, often as a result of impact from an elongated object without any sharp edges.
+
+{{Clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|38}}
+*Introduced.
+}}
+{{PrimaryMods}}
+[[es:Cinta magnética]]
+[[fr:Bordure Magnétique]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Shotgun Mods]]
+[[Category:Madurai Mods]]
+[[Category:Update 38]]
+<references />

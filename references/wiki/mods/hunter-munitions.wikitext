@@ -1,0 +1,77 @@
+{{ModBox}}
+{{M|Hunter Munitions}} is a [[Set Mods|set mod]] dropped from the {{E|Hemocyte}} during [[Operation: Plague Star]], and [[Ghoul Purge|Ghoul&nbsp;Purge]] bounties, that grants [[Primary Weapon]]s a chance to force a {{D|Slash}} status effect upon a  [[Critical Hit]], alongside any other [[Status Effect]](s), that ''would'' have occurred from [[Status Chance]], or a weapon trait.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Chance
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +5% || 4
+|-
+| 1 || +10% || 5
+|-
+| 2 || +15% || 6
+|-
+| 3 || +20% || 7
+|-
+| 4 || +25% || 8
+|-
+| 5 || +30% || 9
+|}
+
+==Set Bonus==
+{{Transclude|Hunter Set#Set Bonus}}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*Ideal on weapons with high {{Stat|Critical Chance}} and low [[Status Chance]] such as the {{Weapon|Lenz}}, in order to help it scale better against [[armor]]ed targets.
+*Pure [[Elemental Damage|elemental]] weapons such as {{Weapon|Synapse}} can trigger {{D|Slash}} procs using this mod.
+*On direct hit, AoE weapons can potentially trigger Hunter {{M|Hunter Munitions}} twice, once on direct impact and an another on the AoE component.
+*Works with [[Exalted Weapon]]s such as {{A|Artemis Bow}}.
+*{{D|Slash}} proc damage scales with damage multipliers. As such, [[Headshot]]s, orange and red [[Critical Hit]]s will greatly increase the damage dealt.
+**As with all {{D|Slash}} procs, their damage only depends on the weapons modded base [[Damage]] and is therefore ''not'' affected by elemental and physical damage mods.
+*{{D|Slash}} is affected by status duration mods. Using {{M|Hunter Track}} in tandem with {{M|Hunter Munitions}} will increase the base 6-second duration to 11.4 seconds, allowing for 11 ticks of damage rather than the normal 6 ticks.
+*The 30% trigger chance is independent to itself and is '''not''' affected by the weapon's [[Status Chance]], or damage type distribution, besides being indirectly affected by its {{Stat|Critical Chance}}.
+*Cannot produce multiple procs in a single instance of damage alongside forced {{D|Slash}} from sources such as {{M|Internal Bleeding}} or the debuff from {{A|Seeking Talons}}, but can stack with {{D|Slash}} statuses applied using a weapon's innate status chance.
+**Procs of {{M|Hunter Munitions}} and {{M|Internal Bleeding}} are drawn independently, and if both proc at the same time, only 1 slash proc is applied. With both mods, if a shot both crits and applies impact status, the probability of {{D|Slash}} proc is {{text||54.5%|hover= 0.35*0.3 + (1-0.35)*0.3 + 0.35*(1-0.3) = Probability of both + Probability of only Hunter Munitions + Probability of only Internal Bleeding}} (with attack speed > 2.5) or {{text||79%|hover=0.70*0.3 + (1-0.70)*0.3 + 0.70*(1-0.3) = Probability of both + Probability of only Hunter Munitions + Probability of only Internal Bleeding}} (with attack speed <= 2.5).
+
+==Tips==
+*Combining this mod with {{M|Concentrated Arrow}} will allow the arrow's explosion to proc deadly {{D|Slash}} procs for potentially more than 3,500 {{D|True}} damage per tick.
+
+
+==Trivia==
+*Along with {{M|Vigilante Armaments}} and {{M|Hunter Track}}, this is one of the only primary weapon mods that can be used on rifles, shotguns, bows and launchers.
+
+==Media==
+<gallery hideaddbutton="true" widths="300" position="center" spacing="small">
+</onlyinclude>
+</gallery>
+{{VideoGallery
+|{{YouTube|WnJ_dO1Zhi4|size=300px}}
+}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|39.1}}
+*Fixed Companion Damage not being increased by the Hunter Mod set bonus when attacking enemies that are inflicted with Slash.
+
+{{ver|33}}
+*Fixed many mods that previously worked on Exalted Weapons not correctly applying, for example (but not exclusively) Hunter Munitions when installed on Ivara’s Artemis Bow.
+
+{{ver|22.3}}
+*Introduced
+}}
+{{SetModsNav}}
+[[es:Municiones del cazador]]
+[[de:Jäger: Munition]]
+[[ru:Боеприпасы Охотника]]
+[[Category:Set Mods]]
+[[Category:Hunter Mods]]
+[[Category:Update 22]]
+[[Category:Madurai Mods]]
+[[Category:Primary Mods]]
+[[uk:Боєприпаси мисливця]]
