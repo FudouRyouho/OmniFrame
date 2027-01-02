@@ -250,6 +250,9 @@ export const UPGRADES = [
   // Smoke Shadow, Biting Frost: crit chance a Warframe augment gives each weapon class.
   'WEAPON_PRIMARY_ADD_CRIT_CHANCE',
   'WEAPON_MELEE_ADD_CRIT_CHANCE',
+  // Empowered Quiver, Tharros Lethality: crit damage a Warframe augment gives the guns.
+  'WEAPON_PRIMARY_ADD_CRIT_MULT',
+  'WEAPON_SECONDARY_ADD_CRIT_MULT',
   'WEAPON_SECONDARY_ADD_AMMO_EFFICIENCY',
   // ── AVATAR — habilidades ─────────────────────────────────────────────────
   'AVATAR_ADD_ABILITY_STRENGTH',

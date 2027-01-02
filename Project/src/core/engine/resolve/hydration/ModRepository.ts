@@ -6,6 +6,7 @@ import type { ModRoll } from '@shared/types/scene';
 import { makeModifier, type Modifier, type EntityId } from "../../contracts";
 import type { ModOverrideEntry, ModStatRaw, ModStatValueRaw } from "../../contracts/mod-overrides";
 import { resolveUpgradeEntry, decodeUpgradeValue } from "@shared/types/modifier";
+import { ABILITY_SCALE_NODE } from "./AbilityRepository";
 
 // ⚠️ FLAGGED (shim temporal — arch-decisions §16, P2b): los tokens de daño por FACCIÓN (Bane/Cleanse)
 // son C2·F — su gate depende de la facción del TARGET, que solo se conoce en RESOLUCIÓN (③), NO en el
@@ -156,13 +157,17 @@ export class ModRepository {
               return;
             }
 
+            // The source stays on the wearer even when channel routing moves the target to a weapon.
+            const source_attribute = val.upgrade_by ? ABILITY_SCALE_NODE[val.upgrade_by] : undefined;
+
             modifiers.push(makeModifier(
               {
                 id: `override:${unique_name}:${entry.attr}`,
                 target_entity: target_id,
                 target_channel: entry.target_channel,
                 target_attribute: entry.attr,
-                ...(stat.condition ? { condition: stat.condition } : {})
+                ...(stat.condition ? { condition: stat.condition } : {}),
+                ...(source_attribute ? { source_entity: target_id, source_attribute } : {}),
               },
               entry.op,
               value,
