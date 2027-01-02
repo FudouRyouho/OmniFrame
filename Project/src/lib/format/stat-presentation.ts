@@ -59,6 +59,7 @@ export const STAT_PRESENTATION: Partial<Record<Upgrade, PresentationMeta>> = {
   WEAPON_ADD_ZOOM:             { label: 'ZOOM',             category: 'utility', unit: '' },
   WEAPON_FLAT_PUNCH_THROUGH:   { label: 'PUNCH THROUGH',    category: 'utility', unit: '' },
   AVATAR_FLAT_ENERGY_REGEN:    { label: 'ENERGY REGEN/S',   category: 'utility', unit: '' },
+  AVATAR_FLAT_HEALTH_REGEN:    { label: 'HEALTH REGEN/S',   category: 'utility', unit: '' },
   WEAPON_ADD_RANGE:            { label: 'RANGE',            category: 'utility', unit: '' },
   WEAPON_ADD_BEAM_RANGE:       { label: 'BEAM RANGE',       category: 'utility', unit: '' },
   WEAPON_ADD_SLAM_RADIUS:      { label: 'SLAM RADIUS',      category: 'utility', unit: '' },

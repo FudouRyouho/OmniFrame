@@ -555,14 +555,15 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   WEAPON_BASE_CRIT_MULT:            { attr: 'WEAPON_ADD_CRIT_MULT',             op: 'BASE_FLAT' },
   WEAPON_BASE_MULTISHOT:            { attr: 'WEAPON_ADD_MULTISHOT',             op: 'BASE_FLAT' },
   WEAPON_BASE_HEAVY_EFFICIENCY:     { attr: 'WEAPON_ADD_HEAVY_EFFICIENCY',      op: 'BASE_FLAT' },
-  WEAPON_BASE_COMBO_DURATION:       { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'BASE_FLAT' },
+  // Added seconds: a percentage penalty takes it from the weapon value only.
+  WEAPON_BASE_COMBO_DURATION:       { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'ADD_FLAT' },
   WEAPON_BASE_COMBO_INITIAL:        { attr: 'WEAPON_ADD_COMBO_INITIAL',         op: 'BASE_FLAT' },
   // Única sub-familia con entrada explícita, y no por excepción: el par ADD de este token **no se
   // deriva del segmento** (`BASE_COMBO_INITIAL` → nodo `ADD_COMBO_INITIAL`, no `BASE_COMBO_INITIAL`),
   // así que el fallback de `resolveToken` acertaría el canal y erraría el atributo. Donde el nombre
   // del nodo sí se deriva, el fallback alcanza y no hay entrada.
   WEAPON_MELEE_BASE_COMBO_INITIAL:  { attr: 'WEAPON_ADD_COMBO_INITIAL',         op: 'BASE_FLAT', target_channel: 'melee' },
-  WEAPON_MELEE_BASE_COMBO_DURATION: { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'BASE_FLAT', target_channel: 'melee' },
+  WEAPON_MELEE_BASE_COMBO_DURATION: { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'ADD_FLAT', target_channel: 'melee' },
   AVATAR_FLAT_HEALTH_MAX:           { attr: 'AVATAR_ADD_HEALTH_MAX',            op: 'ADD_FLAT' },
   AVATAR_FLAT_SHIELD_MAX:           { attr: 'AVATAR_ADD_SHIELD_MAX',            op: 'ADD_FLAT' },
   AVATAR_FLAT_ENERGY_MAX:           { attr: 'AVATAR_ADD_ENERGY_MAX',            op: 'ADD_FLAT' },

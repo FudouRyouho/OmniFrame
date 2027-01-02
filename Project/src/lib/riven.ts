@@ -62,7 +62,7 @@ export const RIVEN_TRAITS: readonly RivenTraitRule[] = [
   { id: 'punch-through', label: 'Punch Through', coefficients: ranged(0.03), token: 'WEAPON_FLAT_PUNCH_THROUGH', unit: 'flat', only: 'positive' },
   { id: 'range', label: 'Range', coefficients: melee(0.02158), token: 'WEAPON_ADD_RANGE', unit: 'flat' },
   { id: 'initial-combo', label: 'Initial Combo', coefficients: melee(0.27224), token: 'WEAPON_BASE_COMBO_INITIAL', unit: 'flat' },
-  { id: 'combo-duration', label: 'Combo Duration', coefficients: melee(0.09), token: 'WEAPON_BASE_COMBO_DURATION', unit: 'flat', notComputed: true },
+  { id: 'combo-duration', label: 'Combo Duration', coefficients: melee(0.09), token: 'WEAPON_BASE_COMBO_DURATION', unit: 'flat' },
   { id: 'additional-combo-chance', label: 'Additional Combo Count Chance', coefficients: melee(0.00653), token: 'WEAPON_ADD_COMBO_COUNT_CHANCE', only: 'positive', notComputed: true },
   { id: 'combo-chance', label: 'Chance to Gain Combo Count', coefficients: melee(-0.01165), token: 'WEAPON_ADD_COMBO_COUNT_CHANCE', only: 'negative', notComputed: true },
   { id: 'heavy-efficiency', label: 'Heavy Attack Efficiency', coefficients: melee(0.00816), token: 'WEAPON_ADD_HEAVY_EFFICIENCY', notComputed: true },

@@ -9430,7 +9430,7 @@
               10,
               12
             ],
-            "upgrade_type": "AVATAR_HEAL_RATE"
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
           }
         ]
       },
@@ -13926,7 +13926,7 @@
               2.5,
               3
             ],
-            "upgrade_type": "AVATAR_HEAL_RATE"
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
           }
         ]
       }
@@ -14072,7 +14072,7 @@
               15,
               18
             ],
-            "upgrade_type": "AVATAR_HEAL_RATE"
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
           }
         ]
       }
@@ -20586,7 +20586,7 @@
               25,
               30
             ],
-            "upgrade_type": "AVATAR_HEAL_RATE"
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
           }
         ],
         "condition": "on_parkour"
