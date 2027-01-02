@@ -24,16 +24,23 @@ vi.mock('@core/intention/ensemble-store', () => ({ EnsembleStore: class { setIte
 vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => ({ entities: [] }) }));
 
 vi.mock('@providers/Ensemble/riven-best-stats', () => ({
-  bestRivenStats: () => ({
-    baseline: 100,
+  FIGHT_SECONDS: 30,
+  searchRivenStats: function* (query: { objective: { kind: string } }) {
+    asked(query.objective);
+    yield 0.5;
+    return {
+    baseline: query.objective.kind === 'ttk' ? { output: 100, damage: 3000 } : { output: 100 },
     results: [{
       output: 250, negatives: ['zoom', 'status-chance'], ties: [['damage', 'multishot']],
       riven: { id: '', weapon: 'Furis', polarity: 'madurai', rank: 8, traits: [
         { trait: 'damage', value: 250, curse: false }, { trait: 'multishot', value: 130, curse: false },
       ] },
+      ...(query.objective.kind === 'ttk' ? { ttk: 4.25, damage: 9000 } : {}),
     }],
-  }),
+    };
+  },
 }));
+const asked = vi.hoisted(() => vi.fn());
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 afterEach(() => { cleanup(); localStorage.clear(); });
@@ -86,6 +93,20 @@ describe('Riven editor', () => {
     await user.click(button('Undo'));
     expect((line('Positive stat 1') as HTMLSelectElement).value).toBe('critical-chance');
     expect((line('Positive stat 2') as HTMLSelectElement).value).toBe('');
+  });
+
+  it('asks for the time to kill of the chosen enemy and level', async () => {
+    const user = userEvent.setup();
+    open('/equipment/rivens/new?weapon=Furis');
+    await user.selectOptions(line('Maximize'), 'ttk');
+    await user.selectOptions(line('Enemy'), 'Corpus Tech (Corpus)');
+    await user.clear(screen.getByRole('spinbutton', { name: 'Level' }));
+    await user.type(screen.getByRole('spinbutton', { name: 'Level' }), '60');
+    await user.click(button('Best stats'));
+
+    expect(await screen.findByRole('button', { name: /^4\.3 s/ })).toBeTruthy();
+    expect(asked).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'ttk', level: 60, enemy: expect.stringContaining('Spaceman') }));
+    expect(screen.getByRole('region', { name: 'Best stats' }).textContent).toContain('Without the Riven: 3,000 damage in 30 s');
   });
 
   it('links the slot it was opened from when the new Riven is first saved', async () => {

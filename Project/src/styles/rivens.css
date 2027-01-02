@@ -12,9 +12,10 @@
 .wf-riveneditor__card { display: flex; justify-content: center; align-items: flex-start; padding-top: 40px; }
 
 .wf-rivenbest { padding-top: 8px; font-size: 17px; color: var(--ui-primary); }
-.wf-rivenbest > div { display: flex; gap: 12px; margin-bottom: 10px; }
-.wf-rivenbest li button { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 8px; width: 100%; padding: 8px 0; border-top: 1px solid var(--line); text-align: left; cursor: pointer; }
+.wf-rivenbest > div { flex-wrap: wrap; align-items: end; display: flex; gap: 12px; margin-bottom: 10px; }
+.wf-rivenbest li button { display: grid; grid-template-columns: minmax(84px, max-content) minmax(0, 1fr); column-gap: 8px; width: 100%; padding: 8px 0; border-top: 1px solid var(--line); text-align: left; cursor: pointer; }
 .wf-rivenbest li button:hover { color: var(--ui-accent); }
+.wf-rivenbest input { width: 90px; }
 .wf-rivenbest b { grid-row: span 2; font-size: 21px; color: var(--ui-accent); }
 .wf-rivenbest span { font-size: 19px; color: var(--ui-secondary); }
 .wf-riveneditor__actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; gap: 12px; }
