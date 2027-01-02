@@ -1,23 +1,22 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
-import { EnsembleStore } from "@core/intention/ensemble-store";
 import { bearerAt, writeLoadoutBearer, type LoadoutSlot } from "@shared/types/scene-compose";
 import type { RivenClass, SavedRiven } from "@shared/types/riven";
-import type { Weapon } from "@shared/types";
 import { ModCardFace } from "@shared/components/items/cards/ModCard";
 import StatTable from "@shared/components/items/specs/StatTable";
 import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { toArsenalEntries } from "@lib/format/stat-entry";
 import { atRank, fromRank, RIVEN_TRAITS, rivenRolls, traitFits, traitRange, traitRule } from "@lib/riven";
 import { deleteRiven, loadRivens, saveRiven } from "@lib/riven-storage";
-import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
-import { rivenMount } from "@shared/riven/riven-mount";
-import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
+import { useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
+import { rivenMount, withRiven } from "@shared/riven/riven-mount";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
 import { rivenCard } from "@shared/riven/riven-card";
-import { draftLines, draftProblem, draftRiven, emptyLine, emptyRiven, fieldText, withRiven, type DraftLine } from "./riven-draft";
+import { draftLines, draftProblem, draftRiven, emptyLine, emptyRiven, fieldText, type DraftLine } from "./riven-draft";
 import { RIVEN_MODS, type RivenFamily } from "@shared/riven/riven-weapons";
+import BestStats from "./BestStats";
 import { useRivenCatalog } from "./use-riven-catalog";
+import { useRivenSource } from "./use-riven-source";
 
 const POLARITIES = ["madurai", "vazarin", "naramon"];
 const REMOVE_ICON = { "--i": "url(/assets/ui/CheckmarkFail.png)" } as CSSProperties;
@@ -26,17 +25,9 @@ const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 
 /** The weapon's stats without and with the Riven: in the build that holds it, or alone. */
 function useRivenStats(entry: RivenFamily, riven: SavedRiven) {
-  const scene = useEnsemble();
-  const equipped = useEquippedItems()[entry.channel] as Weapon | null | undefined;
-  const isFromBuild = equipped?.variant_family === entry.family;
+  const { scene: source, weapon, isFromBuild } = useRivenSource(entry);
 
   return useMemo(() => {
-    let source = scene;
-    if (!isFromBuild) {
-      const store = new EnsembleStore();
-      store.setItem(entry.channel, entry.weapon.unique_name);
-      source = store.getState();
-    }
     const bearer = bearerAt(source, entry.channel);
     if (!bearer) return null;
     const mods = withRiven(bearer.mods ?? {}, {
@@ -49,13 +40,12 @@ function useRivenStats(entry: RivenFamily, riven: SavedRiven) {
       resolveScene(writeLoadoutBearer(source, entry.channel, { ...bearer, mods: next })).entities
         .find((entity) => entity.channel === entry.channel)?.stats ?? [],
     );
-    const weaponName = isFromBuild ? equipped!.name : entry.weapon.name;
     return {
-      basis: isFromBuild ? `${weaponName} build: without the Riven, then with it` : `Base ${weaponName}: without the Riven, then with it`,
+      basis: isFromBuild ? `${weapon.name} build: without the Riven, then with it` : `Base ${weapon.name}: without the Riven, then with it`,
       without: statsWith(mods.without),
       with: statsWith(mods.with),
     };
-  }, [scene, isFromBuild, equipped, entry, riven]);
+  }, [source, weapon, isFromBuild, entry, riven]);
 }
 
 interface LineRowProps {
@@ -150,6 +140,7 @@ const Editor = ({ entry, initial, card }: { entry: RivenFamily; initial: SavedRi
   const [base, setBase] = useState(initial);
   const [lines, setLines] = useState(() => draftLines(initial));
   const [confirming, setConfirming] = useState(false);
+  const [beforePick, setBeforePick] = useState<DraftLine[] | null>(null);
 
   const riven = useMemo(() => draftRiven(base, lines, entry.rivenClass, entry.isBow), [base, lines, entry]);
   const stats = useRivenStats(entry, riven);
@@ -214,6 +205,14 @@ const Editor = ({ entry, initial, card }: { entry: RivenFamily; initial: SavedRi
           />
         ))}
         <p className="wf-rivenform__why" role="status">{problem}</p>
+        <BestStats
+          entry={entry}
+          onPick={(picked) => {
+            setBeforePick((previous) => previous ?? lines);
+            setLines(draftLines(picked));
+          }}
+          onUndo={beforePick ? () => { setLines(beforePick); setBeforePick(null); } : undefined}
+        />
       </section>
       <div className="wf-riveneditor__actions">
         {stored.id && (

@@ -1,6 +1,6 @@
 /** How a saved Riven sits in a build: the build keeps a copy of its values (#200). */
 import type { RivenClass, SavedRiven } from '@shared/types/riven';
-import type { ModIntent } from '@shared/types/scene';
+import type { ModIntent, SlotMap } from '@shared/types/scene';
 import { rivenRolls } from '@lib/riven';
 import { RIVEN_MODS } from './riven-weapons';
 
@@ -19,3 +19,15 @@ export const rivenEditPath = (mount: ModIntent, saved: readonly SavedRiven[], fa
   saved.some((riven) => riven.id === mount.rivenId)
     ? `/equipment/rivens/${mount.rivenId}`
     : `/equipment/rivens/new?weapon=${encodeURIComponent(family)}`;
+
+const GENERAL_SLOTS = 8;
+
+/** The mods of a weapon with and without a Riven, which takes the slot of the one already there. */
+export function withRiven(mods: SlotMap<ModIntent>, riven: ModIntent): { with: SlotMap<ModIntent>; without: SlotMap<ModIntent> } {
+  const entries = Object.entries(mods) as [string, ModIntent][];
+  const without = Object.fromEntries(entries.filter(([, mod]) => !isRivenMod(mod.uniqueName))) as SlotMap<ModIntent>;
+  const mounted = entries.find(([, mod]) => isRivenMod(mod.uniqueName))?.[0];
+  const free = Array.from({ length: GENERAL_SLOTS }, (_, i) => i).find((i) => !(i in without));
+  const slot = Number(mounted ?? free ?? GENERAL_SLOTS - 1);
+  return { with: { ...without, [slot]: riven }, without };
+}
