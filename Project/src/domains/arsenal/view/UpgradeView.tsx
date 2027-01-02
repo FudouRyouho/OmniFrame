@@ -103,13 +103,6 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
 
   const write = (slot: UpgradeSlot, mount: Mount | null) => {
     if (slot.kind === "mod") {
-      // A weapon takes one Riven: mounting another one removes it.
-      if (mount && isRivenMod(mount.uniqueName)) {
-        for (const other of slots) {
-          const held = mountedIn(other);
-          if (other !== slot && other.kind === "mod" && held && isRivenMod(held.uniqueName)) setMod(channel, other.index, null);
-        }
-      }
       setMod(channel, slot.index, mount as ModIntent | null);
     }
     if (slot.kind === "arcane" && channel !== "companion") {
@@ -167,6 +160,13 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
 
   const mount = (item: Mod | Arcane, slot = targetFor(item)) => {
     if (!slot) return setMessage("No hay un slot libre. Elegí uno para reemplazarlo.");
+    // A weapon takes one Riven: mounting one from the list removes the other. Moving a slot never adds one.
+    if (rivens.mounts.has(item.unique_name)) {
+      for (const other of slots) {
+        const held = mountedIn(other);
+        if (other !== slot && other.kind === "mod" && held && isRivenMod(held.uniqueName)) write(other, null);
+      }
+    }
     write(slot, mountOf(item));
     setPointed(null);
     setMessage(`${item.name} equipado`);

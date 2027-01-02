@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The saved Rivens of a weapon in its mod list, and their way to the editor (#200). */
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ensembleStore } from '@core/intention/ensemble-store';
@@ -15,6 +15,8 @@ import UpgradeView from './UpgradeView';
 
 const catalog = vi.hoisted(() => ({
   mod: [{
+    domain: 'mod', kind: 'mod', name: 'Hornet Strike', unique_name: 'hornet', compat_name: 'Pistol', stats: { base_drain: 4, rank: 10, level_stats: [] },
+  }, {
     domain: 'mod', kind: 'mod', name: 'Pistol Riven Mod', unique_name: '/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare',
     polarity: 'omni', rarity: 'Rare', stats: { base_drain: 0, rank: 0, level_stats: [] },
   }],
@@ -65,7 +67,7 @@ describe('Rivens in Upgrade', () => {
   it('lists those of the weapon family plus the empty one, and mounts one at a time', async () => {
     const user = userEvent.setup();
     open();
-    expect(offers().map((b) => b.getAttribute('aria-label')!.split('.')[0]).sort()).toEqual(['Furis Riven', 'Furis Riven', 'Pistol Riven Mod']);
+    expect(offers().map((b) => b.getAttribute('aria-label')!.split('.')[0]).filter((name) => name.includes('Riven')).sort()).toEqual(['Furis Riven', 'Furis Riven', 'Pistol Riven Mod']);
 
     await user.click(offers().find((b) => b.textContent?.includes('Furis'))!);
     await user.click(offers().find((b) => b.textContent?.includes('Furis'))!);
@@ -93,8 +95,24 @@ describe('Rivens in Upgrade', () => {
     expect(screen.getByTestId('where').textContent).toContain('/equipment/rivens/');
   });
 
+  it('swaps with another mod when dragged onto it', async () => {
+    const user = userEvent.setup();
+    open();
+    await user.click(offers().find((b) => b.textContent?.includes('Furis'))!);
+    await user.click(offers().find((b) => b.textContent?.includes('Hornet'))!);
+    const place = (name: RegExp) => slots().getByRole('button', { name }).closest('.wf-place')!;
+    const target = place(/^Hornet Strike/);
+    document.elementFromPoint = () => target;
+    fireEvent.pointerDown(place(/^Furis Riven/), { button: 0, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(window, { clientX: 50, clientY: 50 });
+    fireEvent.pointerUp(window, { clientX: 50, clientY: 50 });
+
+    const state = bearerAt(ensembleStore.getState(), 'secondary')!.mods!;
+    expect([state[0]?.uniqueName, state[1]?.rivenId !== undefined]).toEqual(['hornet', true]);
+  });
+
   it('takes the saved values of a mounted Riven that changed', () => {
-    ensembleStore.setMod('secondary', 0, { uniqueName: catalog.mod[0].unique_name, level: 8, rivenId: 'a', rolls: [], polarity: 'vazarin' });
+    ensembleStore.setMod('secondary', 0, { uniqueName: catalog.mod[1].unique_name, level: 8, rivenId: 'a', rolls: [], polarity: 'vazarin' });
     open();
     expect(mounted()[0]).toMatchObject({ polarity: 'madurai', rolls: [{ upgrade_type: 'WEAPON_ADD_CRIT_CHANCE', value: 180 }, { upgrade_type: 'WEAPON_ADD_MULTISHOT', value: 142 }] });
   });
