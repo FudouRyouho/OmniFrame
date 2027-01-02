@@ -36,7 +36,7 @@ const POOL_ATTRIBUTES = new Set(['AVATAR_ADD_SHIELD_MAX', 'AVATAR_ADD_ENERGY_MAX
 
 
 /** Bonus attributes no entity has by itself: the node is seeded when something declares them. */
-const BONUS_ONLY_ATTRIBUTES = new Set(['AVATAR_ADD_FOURTH_ABILITY_STRENGTH', 'WEAPON_ADD_HEADSHOT_MULT', 'AVATAR_FLAT_ENERGY_REGEN']);
+const BONUS_ONLY_ATTRIBUTES = new Set(['AVATAR_ADD_FOURTH_ABILITY_STRENGTH', 'WEAPON_ADD_HEADSHOT_MULT', 'AVATAR_FLAT_ENERGY_REGEN', 'AVATAR_FLAT_HEALTH_REGEN']);
 export class StaticHydrator {
   /**
    * Convierte los participantes del espacio —ya con su molde— en entidades listas para el motor.

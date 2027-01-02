@@ -277,6 +277,7 @@ export class ItemRepository {
     // El alcance es del dominio melee y lo publica el raw en metros (gate por presencia, ausencia ≠ 0).
     const meleeNodes: Record<string, number> = {};
     if (isMelee && raw.stats?.range != null) meleeNodes.WEAPON_ADD_RANGE = raw.stats.range;
+    if (isMelee && raw.stats?.combo_duration != null) meleeNodes.WEAPON_ADD_COMBO_DURATION = raw.stats.combo_duration;
     // Metadata cualitativa por perfil (agnóstica al modo estático/dinámico): a qué bucket
     // compone un bonus CO/GunCO en este ataque. Ausencia de entrada = gap (no se asume).
     const co_behavior: Record<string, CoBehavior> = {};

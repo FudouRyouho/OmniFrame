@@ -91,7 +91,7 @@ export function toStatEntries(stats: StatViewModel[]): StatEntry[] {
 export const TOTAL_DAMAGE_KEY = "WEAPON_TOTAL_DAMAGE";
 
 /** Bonos que el arsenal del juego no lista como stat: el desglose está en Advanced. */
-const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD_HEADSHOT_MULT", "AVATAR_FLAT_ENERGY_REGEN", "AVATAR_ADD_SHIELD_RECHARGE_RATE"]);
+const ADVANCED_ONLY = new Set(["AVATAR_ADD_FOURTH_ABILITY_STRENGTH", "WEAPON_ADD_HEADSHOT_MULT", "AVATAR_FLAT_ENERGY_REGEN", "AVATAR_FLAT_HEALTH_REGEN", "AVATAR_ADD_SHIELD_RECHARGE_RATE"]);
 
 /**
  * Las filas de la columna de stats del arsenal. Como en el juego, un arma no muestra su daño base:
