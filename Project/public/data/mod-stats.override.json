@@ -7256,9 +7256,8 @@
             "upgrade_type": "WEAPON_SLASH_PROC_ON_CRIT_CHANCE"
           }
         ],
-        "condition": "on_critical_hit",
         "notes": [
-          "engine:note · valor = probabilidad de aplicar proc de Slash en crítico (WEAPON_SLASH_PROC_ON_CRIT_CHANCE); no es magnitud de stat"
+          "engine:note · probabilidad de forzar Slash en un crítico; la aplica una regla de golpe"
         ]
       }
     ]
@@ -20597,6 +20596,69 @@
         "max_stacks": 3,
         "notes": [
           "engine:note — el daño a la salud consume un stack a los 3s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponBleedOnImpactProcRifleMod": {
+    "name": "Internal Bleeding",
+    "stats": [
+      {
+        "label": "Impact Status Effects have +|val1|% chance to apply Slash (x2 below 2.5 Fire Rate)",
+        "values": [
+          {
+            "base_value": [
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            "upgrade_type": "WEAPON_SLASH_PROC_ON_IMPACT_CHANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponBleedOnImpactPistolMod": {
+    "name": "Hemorrhage",
+    "stats": [
+      {
+        "label": "Impact Status Effects have +|val1|% chance to apply Slash (x2 below 2.5 Fire Rate)",
+        "values": [
+          {
+            "base_value": [
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            "upgrade_type": "WEAPON_SLASH_PROC_ON_IMPACT_CHANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponMagneticOnImpactShotgunMod": {
+    "name": "Magnetic Welt",
+    "stats": [
+      {
+        "label": "Impact Status Effects have +|val1|% chance to apply Magnetic (x2 below 2.5 Fire Rate)",
+        "values": [
+          {
+            "base_value": [
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            "upgrade_type": "WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE"
+          }
         ]
       }
     ]

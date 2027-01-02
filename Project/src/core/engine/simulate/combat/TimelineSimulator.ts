@@ -5,7 +5,7 @@ import { effectiveCadence, finalReloadTime } from "../../formulas/weapon/dps";
 import type { SimulationEntity, SimulationContext } from "../../contracts";
 import type { Layer } from "../../contracts/layers";
 import { CombatSimulator, type EmittedHit } from "./CombatSimulator";
-import { hitsBornFrom } from "./derived-hits";
+import { forcedStatuses, hitsBornFrom } from "./derived-hits";
 import { RngProvider } from "./RngProvider";
 import { EntityState } from "../EntityState";
 import { advanceAndResolve } from "../advance";
@@ -145,7 +145,9 @@ export class TimelineSimulator {
         origin: { source: weapon.id, hit: hitCount++, ...(hit.rule ? { rule: hit.rule } : {}) },
       };
       // Cada golpe tira sus propios estados al SC nominal, sin dividir (post-27.2). Efecto sin modelar = no-op.
-      for (const type of rollProcs(hit.damage, hit.statusChance, () => rng.next())) {
+      const rolled = rollProcs(hit.damage, hit.statusChance, () => rng.next());
+      const forced = forcedStatuses(rules, rolled, hit.crit_tier, () => rng.next(), instance.critChance);
+      for (const type of [...rolled, ...forced]) {
         const effect = effectOfDamageType(type);
         if (effect) state.applyProc(effect, context, 1, t);
       }

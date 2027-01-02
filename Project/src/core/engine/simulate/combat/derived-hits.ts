@@ -2,6 +2,7 @@
  * @domain Simulation-v2 / Logic / Combat
  * @SSoT docs/domains/engine/design/damage-flow-model.md
  */
+import type { DamageType } from '@shared/types';
 import type { HitRule, ShareProduct } from '../../contracts/hit-rules';
 import type { EntityState } from '../EntityState';
 import type { DamageInstance } from './damage-instance';
@@ -32,6 +33,30 @@ export function* hitsBornFrom(
     if (rule.product.kind !== 'repeat' || !fires(rule)) continue;
     yield { ...(first ?? CombatSimulator.emitHit(instance, target, t, rng)), rule: rule.id };
   }
+}
+
+/**
+ * The statuses the rules add to one damage instance, on top of the `rolled` ones.
+ *
+ * An on-status rule never adds a status the instance already has; a critical one stacks with a rolled
+ * status (the wiki pages of both families). `critChance` covers an averaged hit, which has no tier.
+ */
+export function forcedStatuses(
+  rules: readonly HitRule[], rolled: readonly DamageType[], critTier: number | null,
+  next: () => number, critChance = 0,
+): DamageType[] {
+  const forced: DamageType[] = [];
+  for (const { chance, product } of rules) {
+    if (product.kind !== 'status' || forced.includes(product.type)) continue;
+    let odds = chance;
+    if (product.after === 'critical') {
+      odds *= critTier === null ? Math.min(1, critChance / 100) : Number(critTier > 0);
+    } else if (!rolled.includes(product.after) || rolled.includes(product.type)) {
+      continue;
+    }
+    if (odds > 0 && next() < odds) forced.push(product.type);
+  }
+  return forced;
 }
 
 const sharesOf = (rules: readonly HitRule[]) =>

@@ -1,0 +1,74 @@
+{{ModBox}}
+'''Hemorrhage''' is a pistol [[mod]] that gives a chance of every {{D|Impact}} status effect to produce an instance of a {{D|Slash}} proc. This chance is doubled when the weapon's [[fire rate]] is below 2.5.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +10% || 10
+|-
+| 1 || +15% || 11
+|-
+| 2 || +20% || 12
+|-
+| 3 || +25% || 13
+|-
+| 4 || +30% || 14
+|-
+| 5 || +35% || 15
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+* Cannot produce multiple procs in a single instance of damage alongside any other {{D|Slash}} sources such as a weapon's innate {{D|Slash}} or the debuff from {{A|Seeking Talons}}.
+* This mod can proc a maximum of one time per projectile, and its effectiveness is increased with Multishot.
+** Inflicting multiple stacks of {{D|Impact}} in single instance of damage does not allow this mod to proc more than once, nor will it increase the chance of the mod proccing.
+*{{M|Hard Engage}} works with this mod.
+*[[Fire Rate]] buffs such as {{WF|Gauss}}' {{A|Redline}}, [[Wisp|Wisp's]] Haste [[Reservoirs]], and  {{Arcane|Arcane Velocity}} can negatively impact this mod's performance since it may increase the weapon's fire rate past 2.5.
+* If the weapon's fire rate is exactly 2.5, it will '''not''' receive the 2x bonus.
+
+==Tips==
+*Secondary weapons with very high {{D|Impact}} Damage & Status Chance include:
+** {{Weapon|Akarius}} ({{Weapon|Akarius Prime|Prime}})
+**{{Weapon|Akstiletto}} ({{Weapon|Akstiletto Prime|Prime}})
+**{{Weapon|Atomos}} ([[Atomos Incarnon Genesis|Incarnon Form]] only)
+** {{Weapon|Catabolyst}} (on Reload effect direct hit)
+**{{Weapon|Cyanex}}
+**{{Weapon|Marelok}} ({{Weapon|Vaykor Marelok|Vaykor}})
+*Secondary weapons with a '''guaranteed''' {{D|Impact}} Status Effect include:
+**{{Weapon|Catchmoon (Secondary)|Catchmoon}} (within 10 meters of the enemy)
+**{{Weapon|Epitaph}} ({{Weapon|Epitaph Prime|Prime}}) (on direct hit)
+**{{Weapon|Lex}} ({{Weapon|Lex Prime|Prime}}) ([[Lex Incarnon Genesis|Incarnon Form]] only)
+**{{Weapon|Sonicor}}
+**{{Weapon|Tenet Plinx}} (Alt-fire direct hit)
+**{{Weapon|Tenet Spirex}}
+**{{Weapon|Tombfinger (Secondary)|Tombfinger}}
+**{{Weapon|Zakti}} ({{Weapon|Zakti Prime|Prime}}) (on direct hit)
+**{{Weapon|Zymos}}
+*While having a low status chance, {{WF|Mesa}}'s {{Weapon|Regulators}}' extreme fire rate guarantees that the Slash status will proc.
+*{{M|Creeping Bullseye}} has ''potential'' synergy with this mod, due to its [[fire rate]] penalty reducing fire rate below 2.5 on some weapons.
+
+{{Clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|29.10}}
+*Introduced.
+}}
+==See Also==
+*{{M|Internal Bleeding}}, the rifle version.
+{{SecondaryMods}}
+[[ru:Кровоизлияние]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Pistol Mods]]
+[[Category:Madurai Mods]]
+[[Category:Update 29]]
+[[uk:Крововилив]]
+
+<references />

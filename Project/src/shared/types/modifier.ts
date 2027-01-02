@@ -139,6 +139,11 @@ export const UPGRADES = [
   'WEAPON_ADD_AMMO_EFFICIENCY',
   'WEAPON_ADD_RELOAD_SPEED',
   'WEAPON_ADD_STATUS_DAMAGE',
+  // Chance (%) de forzar un estado tras un Impact o un crítico: la leen las reglas de golpe.
+  // Fuente: Internal Bleeding, Hemorrhage, Magnetic Welt, Hunter Munitions.
+  'WEAPON_SLASH_PROC_ON_IMPACT_CHANCE',
+  'WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE',
+  'WEAPON_SLASH_PROC_ON_CRIT_CHANCE',
   'WEAPON_ADD_PROJECTILE_SPEED',
   'WEAPON_ADD_ACCURACY',
   'WEAPON_ADD_RECOIL',
@@ -510,6 +515,9 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   // `resolveToken()` derivaría `ADD`, y un % sobre base 0 da siempre 0 (`contracts/status-damage.ts`).
   WEAPON_ADD_HEADSHOT_MULT:         { attr: 'WEAPON_ADD_HEADSHOT_MULT',         op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DAMAGE:         { attr: 'WEAPON_ADD_STATUS_DAMAGE',         op: 'ADD_FLAT' },
+  WEAPON_SLASH_PROC_ON_IMPACT_CHANCE:{ attr: 'WEAPON_SLASH_PROC_ON_IMPACT_CHANCE', op: 'ADD_FLAT' },
+  WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE:{ attr: 'WEAPON_MAGNETIC_PROC_ON_IMPACT_CHANCE', op: 'ADD_FLAT' },
+  WEAPON_SLASH_PROC_ON_CRIT_CHANCE: { attr: 'WEAPON_SLASH_PROC_ON_CRIT_CHANCE', op: 'ADD_FLAT' },
   WEAPON_ADD_STATUS_DURATION:       { attr: 'WEAPON_ADD_STATUS_DURATION',       op: 'ADD_FLAT' },
   GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE: { attr: 'GAMEPLAY_ADD_TOXIN_STATUS_DAMAGE', op: 'ADD_FLAT' },
 

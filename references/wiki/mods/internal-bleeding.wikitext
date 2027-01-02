@@ -1,0 +1,75 @@
+{{ModBox}}
+'''Internal Bleeding''' is a rifle [[mod]] that gives every {{D|Impact}} status effect a chance to produce an instance of a {{D|Slash}} proc. This chance is doubled when the weapon's [[fire rate]] is below 2.5.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +10% || 10
+|-
+| 1 || +15% || 11
+|-
+| 2 || +20% || 12
+|-
+| 3 || +25% || 13
+|-
+| 4 || +30% || 14
+|-
+| 5 || +35% || 15
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*Cannot produce multiple procs in a single instance of damage alongside any other {{D|Slash}} sources, such as a weapon's innate {{D|Slash}}, {{M|Hunter Munitions}}, or the debuff from {{A|Seeking Talons}}.
+**Procs of {{M|Hunter Munitions}} and '''Internal Bleeding''' are drawn independently, and if both proc at the same time, only 1 slash proc is applied. With both mods, if a shot both crits and applies impact status, the probability of {{D|Slash}} proc is {{Tooltip|54.5%|0.35*0.3 + (1-0.35)*0.3 + 0.35*(1-0.3) {{eql}} Probability of both + Probability of only Hunter Munition + Probability of only Internal Bleeding}} (with attack speed >= 2.5) or {{Tooltip|79%|0.70*0.3 + (1-0.70)*0.3 + 0.70*(1-0.3) {{eql}} Probability of both + Probability of only Hunter Munition + Probability of only Internal Bleeding}} (with attack speed < 2.5).
+*Proccing impact more than once in a single instance of damage will not allow this mod to proc more than once, nor will it increase the chance of the mod proccing.
+*{{M|Hard Engage}} works with this mod.
+*[[Fire Rate]] buffs such as {{WF|Gauss}}' {{A|Redline}}, {{WF|Wisp}}' Haste {{A|Reservoirs}} and {{Arcane|Arcane Acceleration}} can negatively impact this mod's performance since it may increase the weapon's fire rate past 2.5.
+*If the weapon's fire rate is exactly 2.5 it won't count towards the 70% chance.
+*For bows, the threshold is still depending of the Fire Rate, even if it is an hidden stat. Most bows have an unmodded Fire Rate of 1, except : {{Weapon|Cinta}} with 1.5 Fire Rate, and {{Weapon|Kuva Bramma}} and {{Weapon|Nataruk}} with 0.667 Fire Rate.
+
+==Tips==
+*{{M|Critical Delay}} has ''potential'' synergy with this mod, due to its [[fire rate]] penalty reducing fire rate below 2.5 on some weapons.
+*Some primary weapons have ''guaranteed Impact status effects'', so gain the most direct benefit from this mod.
+**{{Weapon|Acceltra}}({{Weapon|Acceltra Prime|Prime}}) (direct hit)
+**{{Weapon|Daikyu}} ({{Weapon|Daikyu Prime|Prime}})
+**{{Weapon|Fulmin}}({{Weapon|Fulmin Prime|Prime}}) (within 9m)
+**{{Weapon|Javlok}} (fully charged alt fire explosion)
+**{{Weapon|Kuva Chakkhurr}}
+**{{Weapon|Kuva Ogris}} (direct hit)
+**{{Weapon|Lenz}} (direct hit)
+**{{Weapon|Nagantaka}}({{Weapon|Nagantaka Prime|Prime}})
+**{{Weapon|Nataruk}} (quick shot)
+**{{Weapon|Purgator 1}} (direct hit)
+**{{Weapon|Quellor}} (within 18m)
+**{{Weapon|Scourge}} ({{Weapon|Scourge Prime|Prime}}) (alt fire explosion)
+**{{Weapon|Shedu}} (upon depleting mag)
+**{{Weapon|Stahlta}} (alt-fire direct hit)
+**{{Weapon|Tombfinger (Primary)}} (direct hit)
+{{Clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|33}}
+*Fixed many mods that previously worked on Exalted Weapons not correctly applying, for example (but not exclusively) Internal Bleeding when installed on Ivara’s Artemis Bow.
+
+{{ver|29.10}}
+*Introduced.
+}}
+
+==See Also==
+*{{M|Hemorrhage}}, the Pistol version.
+{{PrimaryMods}}
+
+[[ru:Внутреннее Кровотечение]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Rifle Mods]]
+[[Category:Madurai Mods]]
+[[Category:Update 29]]
+[[uk:Внутрішня кровотеча]]

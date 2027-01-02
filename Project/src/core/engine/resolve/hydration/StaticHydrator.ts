@@ -3,6 +3,7 @@
  * @status en-desarrollo
  */
 
+import { isStatusRuleToken } from './hit-rules';
 import type { ConditionInput } from "@shared/types/condition";
 import { makeModifier, type MutatedDNA, type SimulationEntity, type AttributeNode, type Modifier } from "../../contracts";
 import { ModRepository } from "./ModRepository";
@@ -475,7 +476,7 @@ export class StaticHydrator {
     // `add` (0 es neutro); el día que un portador declare un `replace` o un techo por nodo, sembrar
     // de más cambia el resultado.
     //
-    // Cuatro predicados hoy — mismo mecanismo, distinto molde de origen:
+    // Predicados de hoy — mismo mecanismo, distinto molde de origen:
     //   - `lawParamOf` — el atributo NUNCA es identidad del portador; sólo lo externo lo declara.
     //   - `isCombinedDamageToken` — el atributo SÍ puede ser identidad del portador (el arma lo
     //     compone por sus propios mods, vía `DamageCombiner`, arriba en este mismo método) — pero
@@ -484,12 +485,13 @@ export class StaticHydrator {
     //     con un segundo productor que los parámetros de ley no tienen — #30.
     //   - `isStatusDamageToken` — un pool que sólo lee el tick: el arma no trae Status Damage propio.
     //   - `isStatusDurationToken` — igual: el arma no trae duración de estado propia.
+    //   - `isStatusRuleToken` — la chance de forzar un estado; la leen las reglas de golpe.
     //   - `WEAPON_ADD_COMBO_INITIAL` — el piso del contador de combo: sólo lo declaran mods y evoluciones.
     //   - `AVATAR_ADD_ABILITY_DAMAGE` — multiplicador que sólo traen los shards (#228). Su neutro es
     //     base 100, como el resto de los stats de habilidad, no 0.
     const isAbilityDamageToken = (attr: string) => attr === 'AVATAR_ADD_ABILITY_DAMAGE';
     const isComboInitialToken = (attr: string) => attr === 'WEAPON_ADD_COMBO_INITIAL';
-    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isComboInitialToken, isAbilityDamageToken];
+    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isComboInitialToken, isAbilityDamageToken, isStatusRuleToken];
     for (const m of routed) {
       if (!LAZY_SEED_PREDICATES.some(p => p(m.target_attribute))) continue;
       const target = entityById.get(m.target_entity);
