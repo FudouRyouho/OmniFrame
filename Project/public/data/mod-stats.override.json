@@ -20848,5 +20848,321 @@
         ]
       }
     ]
+  },
+  "/Lotus/Powersuits/Tengu/TenguDisablePassiveMod": {
+    "name": "Anchored Glide",
+    "stats": [
+      {
+        "label": "+|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10,
+              12.5,
+              15
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Nezha/NezhaDisablePassiveMod": {
+    "name": "Controlled Slide",
+    "stats": [
+      {
+        "label": "+|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10,
+              12.5,
+              15
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/AvatarAuraPowerMaxMod": {
+    "name": "Power Donation",
+    "stats": [
+      {
+        "label": "|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              -5,
+              -10,
+              -15,
+              -20,
+              -25,
+              -30
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ],
+        "notes": [
+          "engine:note — el bono a los aliados no se modela"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerEnergyHealthRegenAuraMod": {
+    "name": "Dreamer's Bond",
+    "stats": [
+      {
+        "label": "Squad receives +|val1| Health Regen/s",
+        "values": [
+          {
+            "base_value": [
+              0.25,
+              0.5,
+              0.75,
+              1,
+              1.25,
+              1.5
+            ],
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN"
+          }
+        ]
+      },
+      {
+        "label": "Squad receives +|val1| Energy Regen/s",
+        "values": [
+          {
+            "base_value": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.3
+            ],
+            "upgrade_type": "AVATAR_FLAT_ENERGY_REGEN"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/WarframeAuraWickedStrikesMod": {
+    "name": "Swift Momentum",
+    "stats": [
+      {
+        "label": "+|val1|% Heavy Attack Wind Up Speed",
+        "values": [
+          {
+            "base_value": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30
+            ],
+            "upgrade_type": null
+          }
+        ]
+      },
+      {
+        "label": "+|val1|s Melee Combo Duration",
+        "values": [
+          {
+            "base_value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "upgrade_type": "WEAPON_MELEE_BASE_COMBO_DURATION"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/WarframeAuraBladedRestraintMod": {
+    "name": "Melee Guidance",
+    "stats": [
+      {
+        "label": "|val1|s Melee Combo Duration",
+        "values": [
+          {
+            "base_value": [
+              -1,
+              -2,
+              -3,
+              -4,
+              -5,
+              -6
+            ],
+            "upgrade_type": "WEAPON_MELEE_BASE_COMBO_DURATION"
+          }
+        ],
+        "notes": [
+          "engine:note — el bono a los aliados no se modela"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod": {
+    "name": "Elemental Focus",
+    "stats": [
+      {
+        "label": "Squad receives +|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_STATUS_CHANCE"
+          },
+          {
+            "base_value": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_STATUS_CHANCE"
+          },
+          {
+            "base_value": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "upgrade_type": "WEAPON_MELEE_ADD_STATUS_CHANCE"
+          }
+        ],
+        "notes": [
+          "engine:note — no alcanza al arma del compañero"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/EnergyPickupGivesStrengthMod": {
+    "name": "Energy Conversion",
+    "stats": [
+      {
+        "label": "Energy Orbs grant +|val1|% Ability Strength to your next cast",
+        "values": [
+          {
+            "base_value": [
+              9,
+              18,
+              26,
+              34,
+              42,
+              50
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_energy_orb_pickup",
+        "notes": [
+          "engine:note — no acumula; vale para un lanzamiento"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Spider/SpiderModB": {
+    "name": "Proton Jet",
+    "stats": [
+      {
+        "label": "During a Wall Latch: +|val1|% Critical and Status Chance",
+        "values": [
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ],
+        "condition": "while_wall_latching"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModB": {
+    "name": "Motus Setup",
+    "stats": [
+      {
+        "label": "After landing from a Double or Bullet Jump: +|val1|% Critical and Status Chance",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ],
+        "condition": "on_parkour",
+        "notes": [
+          "engine:note — duración 1s a 4s según el rango"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Hawk/HawkModB": {
+    "name": "Aero Agility",
+    "stats": [
+      {
+        "label": "+|val1|% Reload Speed while Aim Gliding",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_ADD_RELOAD_SPEED"
+          }
+        ],
+        "condition": "while_aim_gliding"
+      }
+    ]
   }
 }

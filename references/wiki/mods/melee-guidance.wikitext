@@ -1,0 +1,60 @@
+{{ModBox}}
+'''Melee Guidance''' is an [[:Category:Auras|aura mod]] that extends the [[Melee#Combo Counter|Melee Combo Counter]] of allies at the cost of reducing the user's Combo Counter.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Combo Duration
+! Ally Combo Duration
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || -1 sec || +2 sec || -2
+|-
+| 1 || -2 sec || +4 sec || -3
+|-
+| 2 || -3 sec || +6 sec || -4
+|-
+| 3 || -4 sec || +8 sec || -5
+|-
+| 4 || -5 sec || +10 sec || -6
+|-
+| 5 || -6 sec || +12 sec || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Awarded from [[Arbitrations]] missions.
+*Can be purchased from the Arbitrations vendor in the {{Faction|Arbiters of Hexis}} room in [[Relay]]s for 20 {{Resource|Vitus Essence}}.
+{{DropLocations}}
+
+==Notes==
+*If all four players in a squad equip this mod, each player will get +30 seconds.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|38.6}}
+*Arbitration rotation rewards (excluding Omni Forma) have been added to the Arbitration store (Arbiters of Hexis in the Relay) to provide players an easier path to these items via Vitus Essence.
+
+{{ver|35}}
+*Fixed a script error caused by the Melee Guidance Aura Mod.
+
+{{ver|30}}
+*Fixed Melee Guidance not being affected by Aura Strength Mods. This was causing Ash’s Blade Storm clones (also likely Mirage & Equinox clones) to give you temporary Melee Combo Duration buffs from their auras.
+
+{{ver|25.7.6}}
+*Introduced
+}}
+
+==See Also==
+*[[Aura]]
+
+{{AuraNav}}
+
+[[es:Guía de cuerpo a cuerpo]]
+[[ru:Ведомый Удар]]
+[[Category:Update 25]]
+[[Category:Auras]]
+[[Category:Warframe Mods]]
+[[uk:Бойова настанова]]
+[[fr:Assistance en Mêlée]]

@@ -1,0 +1,53 @@
+{{ModBox}}
+{{M|Proton Jet}} is a [[Set Mods|set mod]] mod for [[Rifles]] that grants increased {{Stat|Critical Chance}} and {{Stat|Status Chance}} during a [[Wall Latch]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{Stat|Critical Chance}} and {{Stat|Status Chance}}
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || 30% || 4
+|-
+| 1 || 60% || 5
+|-
+| 2 || 90% || 6
+|-
+| 3 || 120% || 7
+|}
+
+==Set Bonus==
+{{Transclude|Proton Set#Set Bonus}}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*{{Stat|Critical Chance}} and {{Stat|Status Chance}} are only granted to the player's [[Rifle]].
+*Equipping {{M|Proton Jet}} on a [[Sentinel#Robotic Weapons|sentinel rifle]] will grant the [[Proton Set]] bonus to the player, but not the critical chance and status chance bonus.
+**The sentinel rifle will receive the bonus critical chance and status chance if {{M|Proton Jet}} is equipped on it.
+*{{Stat|Critical Chance}} and {{Stat|Status Chance}} adds with other Critical and Status Chance bonuses.
+
+==Trivia==
+*It was first seen on [[Devstream 124]], under the name Spider Bite.
+
+{{Clr}}
+==Patch History==
+{{Scrollbox/Article|
+{{ver|25.0}}
+*Introduced.
+}}
+{{SetModsNav}}
+[[es:Chorro de Protón]]
+[[fr:Jet Proton]]
+[[ru:Суть Протона]]
+[[Category:Set Mods]]
+[[Category:Update 25]]
+[[Category:Naramon Mods]]
+[[Category:Proton Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Mods]]
+[[Category:Untransmutable Mods]]
+[[Category:Rifle Mods]]
+[[uk:Протонний струмінь]]
