@@ -34,4 +34,6 @@ export interface ToolbarTab {
   filters: FilterCategory[];
   /** Sin esto se ordena por nombre o por rango de maestría. */
   orders?: readonly ItemOrder[];
+  /** Only the tab: the view has nothing to filter, sort or search. */
+  isPlain?: boolean;
 }

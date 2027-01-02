@@ -323,7 +323,9 @@
     "category": "Arch-Gun",
     "type": "Arch-Gun",
     "mastery_req": 14,
-    "polarities": [],
+    "polarities": [
+      "madurai"
+    ],
     "tags": [
       "entrati"
     ],

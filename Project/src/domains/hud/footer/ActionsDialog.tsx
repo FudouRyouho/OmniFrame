@@ -14,11 +14,15 @@ const label = (element: string) => element[0].toUpperCase() + element.slice(1);
 
 interface ActionsDialogProps {
   slot: LoadoutWeaponSlot;
+  /** Only adversary weapons carry a valence bonus. */
+  hasValence: boolean;
+  /** Opens the editor of the mounted Riven. */
+  onRiven?: () => void;
   onClose: () => void;
 }
 
 /** El Actions del juego sobre la pantalla atenuada. La columna de stats queda a la vista. */
-const ActionsDialog = ({ slot, onClose }: ActionsDialogProps) => {
+const ActionsDialog = ({ slot, hasValence, onRiven, onClose }: ActionsDialogProps) => {
   const { registerDialog, unregisterDialog } = useMenu();
   const { setValence } = useEnsembleActions();
   const valence = bearerAt(useEnsemble(), slot)?.valence;
@@ -71,10 +75,18 @@ const ActionsDialog = ({ slot, onClose }: ActionsDialogProps) => {
               <button type="button" className="wf-action" disabled>{action}</button>
             </UnavailableHint>
           ))}
-          <button type="button" className="wf-action" autoFocus onClick={() => setShowsValence(true)}>
-            Valence Fusion
-            <small>{valence ? `${label(valence.element)} ${valence.percent}%` : "No bonus"}</small>
-          </button>
+          {hasValence && (
+            <button type="button" className="wf-action" autoFocus onClick={() => setShowsValence(true)}>
+              Valence Fusion
+              <small>{valence ? `${label(valence.element)} ${valence.percent}%` : "No bonus"}</small>
+            </button>
+          )}
+          {onRiven && (
+            <button type="button" className="wf-action" autoFocus={!hasValence} onClick={onRiven}>
+              Riven
+              <small>Edit stats</small>
+            </button>
+          )}
         </div>
       )}
       <div className="wf-actions-dialog__exit"><Button onClick={onClose}>Exit</Button></div>

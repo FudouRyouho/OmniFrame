@@ -18,11 +18,13 @@ interface SlotPlaceProps {
   drop?: "no" | "yes" | "over";
   onSelect: () => void;
   onClear: () => void;
+  /** Only a mounted Riven has an editor. */
+  onEditRiven?: () => void;
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
 }
 
 /** Un slot de la pantalla de Upgrade, vacío o con lo que tiene montado. */
-const SlotPlace = ({ slot, item, polarity, isSelected, isNotImplemented, drop, onSelect, onClear, onPointerDown }: SlotPlaceProps) => {
+const SlotPlace = ({ slot, item, polarity, isSelected, isNotImplemented, drop, onSelect, onClear, onEditRiven, onPointerDown }: SlotPlaceProps) => {
   const clear = (event: MouseEvent | KeyboardEvent) => {
     event.preventDefault();
     if (!item) return;
@@ -45,6 +47,11 @@ const SlotPlace = ({ slot, item, polarity, isSelected, isNotImplemented, drop, o
       onKeyDown={(event) => (event.key === "Delete" || event.key === "Backspace") && clear(event)}
       onPointerDown={onPointerDown}
     >
+      {item && onEditRiven && (
+        <button type="button" className="wf-rivenedit" aria-label="Edit Riven" onPointerDown={(event) => event.stopPropagation()} onClick={onEditRiven}>
+          Edit
+        </button>
+      )}
       {item?.domain === "mod" ? (
         <ModCard item={item as Mod} isMounted isNotImplemented={isNotImplemented} slotPolarity={polarity} isSelected={isSelected} hint={REMOVE_HINT} onClick={onSelect} />
       ) : item ? (

@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
-import { useParams } from "react-router";
+import { useCallback, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import type { ModIntent } from "@shared/types/scene";
+import { isRivenMod } from "@shared/riven/riven-mount";
 import { isWarframe, type Arcane, type BaseItem, type Mod } from "@shared/types";
 import { bearerAt, writeLoadoutBearer, type LoadoutBearers, type LoadoutSlot } from "@shared/types/scene-compose";
 import { acceptsArcane, acceptsMod, onePerName } from "@shared/compat/mod-compat";
@@ -25,13 +27,14 @@ import { Capacity, ConfigTabs, RankBonuses } from "./UpgradeFrame";
 import type { ItemOrder } from "@lib/item-orders";
 import { ALL, arrangeOffers, filtersFor, OFFER_ORDERS, type Offer, type OfferKind } from "./upgrade-offers";
 import { useCardDrag } from "./use-card-drag";
+import { listKey, useRivenOffers } from "./use-riven-offers";
 import { fitsSlot, slotFor, UPGRADE_SLOTS, type UpgradeSlot } from "./upgrade-slots";
 
 /** La zona de la lista, donde se suelta un mod para quitarlo. */
 const OFFERS_ZONE = "offers";
 const CONDITIONAL_HINT = "Condicional: su bono no se suma en el arsenal";
 
-type Mount = { uniqueName: string; level: number } | { uniqueName: string; rank: number };
+type Mount = ModIntent | { uniqueName: string; rank: number };
 
 /** Lo que se guarda al montar un ítem de la lista: siempre a rango máximo. */
 const maxed = (item: Mod | Arcane): Mount =>
@@ -77,19 +80,31 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const choose = (change: Partial<{ filter: string; order: ItemOrder }>) =>
     setChoices((all) => ({ ...all, [listed]: { ...all[listed], ...change } }));
 
+  const navigate = useNavigate();
+  const writeRiven = useCallback((index: number, mod: ModIntent) => setMod(channel, index, mod), [setMod, channel]);
+  const rivens = useRivenOffers(channel, bearerItem, bearer, mods as Mod[], writeRiven);
+  /** What an entry of the list mounts. */
+  const mountOf = (item: Mod | Arcane): Mount => rivens.mounts.get(item.unique_name) ?? maxed(item);
+
   const itemById = useMemo(
-    () => new Map<string, BaseItem>([...mods, ...arcanes].map((item) => [item.unique_name, item])),
-    [mods, arcanes],
+    () => new Map<string, BaseItem>([...mods, ...arcanes, ...rivens.offers.map(({ item }) => item)].map((item) => [item.unique_name, item])),
+    [mods, arcanes, rivens.offers],
   );
 
   const mountedIn = (slot: UpgradeSlot): Mount | undefined => {
     if (slot.kind === "mod") return bearer.mods?.[slot.index];
     if (slot.kind === "arcane") return bearer.arcanes?.[slot.index];
   };
-  const itemIn = (slot: UpgradeSlot) => itemById.get(mountedIn(slot)?.uniqueName ?? "");
+  // A mounted Riven that was deleted keeps its values in the build, and shows as the empty card.
+  const itemIn = (slot: UpgradeSlot) => {
+    const key = listKey(mountedIn(slot));
+    return itemById.get(key ?? "") ?? (key?.startsWith("riven:") ? itemById.get("riven:new") : undefined);
+  };
 
   const write = (slot: UpgradeSlot, mount: Mount | null) => {
-    if (slot.kind === "mod") setMod(channel, slot.index, mount as { uniqueName: string; level: number } | null);
+    if (slot.kind === "mod") {
+      setMod(channel, slot.index, mount as ModIntent | null);
+    }
     if (slot.kind === "arcane" && channel !== "companion") {
       setArcane(channel, slot.index, mount as { uniqueName: string; rank: number } | null);
     }
@@ -99,7 +114,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
   const catalog = useMemo((): Offer[] => {
     if (!bearerItem) return [];
     const offersOf = (items: (Mod | Arcane)[], supportOf: (item: Mod | Arcane) => Offer["support"]) =>
-      onePerName(items, (item) => supportOf(item) !== "none").map((item) => ({ item, support: supportOf(item) }));
+      onePerName(items.filter((item) => !isRivenMod(item.unique_name)), (item) => supportOf(item) !== "none").map((item) => ({ item, support: supportOf(item) }));
 
     if (showsArcanes) {
       if (channel === "companion") return [];
@@ -118,8 +133,8 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
       : { ...offer, missing: missingEffects(bearerItem.unique_name, asMount(offer.item)) });
   }, [channel, bearerItem, showsArcanes, arcanes, mods]);
 
-  const mounted = new Set(slots.map((slot) => mountedIn(slot)?.uniqueName));
-  const offers = catalog.filter(({ item }) =>
+  const mounted = new Set(slots.map((slot) => listKey(mountedIn(slot))));
+  const offers = [...catalog, ...(showsArcanes ? [] : rivens.offers)].filter(({ item }) =>
     !mounted.has(item.unique_name) && (selected ? fitsSlot(selected, item) : slots.some((slot) => fitsSlot(slot, item))));
   const filters = filtersFor(listed, offers);
   // Al cambiar de slot, el filtro elegido puede no aplicar: ahí se ve todo.
@@ -136,13 +151,23 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
       : slot.kind === "arcane" && !bearer.arcanes?.[slot.index]);
     if (!pointed || !target) return undefined;
     const key = target.kind === "mod" ? "mods" : "arcanes";
-    const next = { ...bearer, [key]: { ...bearer[key], [target.index]: maxed(pointed) } };
+    const kept = key === "mods" && rivens.mounts.has(pointed.unique_name)
+      ? Object.fromEntries(Object.entries(bearer.mods ?? {}).filter(([, mod]) => !isRivenMod(mod.uniqueName)))
+      : bearer[key];
+    const next = { ...bearer, [key]: { ...kept, [target.index]: mountOf(pointed) } };
     return resolveScene(writeLoadoutBearer(scene, channel, next)).entities;
-  }, [pointed, selected, slots, bearer, scene, channel]);
+  }, [pointed, selected, slots, bearer, scene, channel, rivens.mounts]);
 
   const mount = (item: Mod | Arcane, slot = targetFor(item)) => {
     if (!slot) return setMessage("No hay un slot libre. Elegí uno para reemplazarlo.");
-    write(slot, maxed(item));
+    // A weapon takes one Riven: mounting one from the list removes the other. Moving a slot never adds one.
+    if (rivens.mounts.has(item.unique_name)) {
+      for (const other of slots) {
+        const held = mountedIn(other);
+        if (other !== slot && other.kind === "mod" && held && isRivenMod(held.uniqueName)) write(other, null);
+      }
+    }
+    write(slot, mountOf(item));
     setPointed(null);
     setMessage(`${item.name} equipado`);
   };
@@ -180,6 +205,13 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
     return zone === slot.uid ? "over" : "yes";
   };
 
+  const editRivenIn = (slot: UpgradeSlot) => {
+    const held = slot.kind === "mod" ? bearer.mods?.[slot.index] : undefined;
+    const path = held && isRivenMod(held.uniqueName) ? rivens.editPath(held) : undefined;
+    if (!path || slot.kind !== "mod") return undefined;
+    return () => navigate(path, { state: { mount: { channel, index: slot.index } } });
+  };
+
   const renderSlot = (slot: UpgradeSlot) => {
     const item = itemIn(slot);
     const isAura = slot.kind === "mod" && slot.accepts === "aura";
@@ -197,6 +229,7 @@ const UpgradeBoard = ({ channel, bearer }: UpgradeBoardProps) => {
         drop={dropStateOf(slot)}
         onSelect={() => setSelectedUid(slot === selected ? null : slot.uid)}
         onClear={() => clear(slot)}
+        onEditRiven={editRivenIn(slot)}
         onPointerDown={(event) => item && startDrag(event, { item, from: slot })}
       />
     );

@@ -20,6 +20,8 @@ import ItemDetailView from "@domains/equipment/detail/ItemDetailView";
 import ArchwingWeaponDetailView from "@shared/components/items/specs/ArchwingWeaponDetailView";
 import ModDetailView from "@shared/components/items/specs/ModDetailView";
 import ArcaneDetailView from "@shared/components/items/specs/ArcaneDetailView";
+import RivenListView from "@domains/equipment/rivens/RivenListView";
+import RivenEditorView from "@domains/equipment/rivens/RivenEditorView";
 import VehicleDetailView from "@shared/components/items/specs/VehicleDetailView";
 import OmniView from "@shared/components/items/views/OmniView";
 import { toRouteSlug } from "@lib/route-id";
@@ -70,6 +72,8 @@ export default function App() {
         <Route path="/equipment" element={<EquipmentLayout />}>
           <Route index element={<Navigate to="warframes" replace />} />
           <Route path=":category" element={<EquipmentBrowser />} />
+          <Route path="rivens" element={<RivenListView />} />
+          <Route path="rivens/:id" element={<RivenEditorView />} />
           {/* Rutas de detalle... */}
           {/* Rutas de detalle */}
           <Route

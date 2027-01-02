@@ -1,0 +1,51 @@
+/* Saved Rivens and their editor (#200). */
+.wf-rivens { display: flex; gap: 40px; height: 100%; min-height: 0; padding-top: 24px; --card: 260px; }
+.wf-rivennew { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 330px; font-size: 22px; }
+.wf-rivens__grid { display: flex; flex: 1; flex-wrap: wrap; align-content: flex-start; gap: 40px; overflow: auto; }
+.wf-rivencard { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 300px; }
+.wf-rivencard > div:last-child { display: flex; gap: 12px; }
+.wf-rivens__none { font-size: 24px; color: var(--ui-primary); }
+
+.wf-riveneditor { display: grid; grid-template-columns: 423px 330px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px 36px; height: 100%; min-height: 0; padding: 12px 0; --card: 260px; }
+.wf-riveneditor__stats { display: flex; flex-direction: column; min-height: 0; }
+.wf-riveneditor__stats > p { margin-bottom: 8px; font-size: 19px; color: var(--ui-primary); }
+.wf-riveneditor__card { display: flex; justify-content: center; align-items: flex-start; padding-top: 40px; }
+.wf-riveneditor__actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; gap: 12px; }
+
+.wf-rivenform { min-height: 0; overflow: auto; font-size: 22px; }
+.wf-rivenform label { display: grid; gap: 4px; font-size: 18px; text-transform: uppercase; color: var(--ui-primary); }
+.wf-rivenform__meta { display: flex; align-items: end; gap: 28px; margin-bottom: 12px; }
+.wf-rivenform__meta input { width: 280px; accent-color: var(--ui-accent); }
+.wf-rivenform :is(select, input[type="number"]) { height: 38px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--line); background: var(--panel); font-size: 22px; text-transform: capitalize; color: var(--ui-secondary); }
+.wf-rivenform__why { font-weight: 700; color: var(--ui-accent); }
+
+.wf-rivenline { display: grid; grid-template-columns: 1fr 16px 130px 20px auto auto 38px; align-items: center; gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.wf-rivenline input { min-width: 0; text-align: right; }
+.wf-rivenline > b { text-align: center; }
+.wf-rivenline.is-curse :is(b, input) { color: var(--ui-accent); }
+.wf-rivenline .wf-button { font-size: 18px; }
+.wf-rivenline [aria-pressed="true"] { border-color: var(--ui-accent); color: var(--ui-accent); }
+.wf-rivenline p { grid-column: 1 / -1; font-size: 17px; color: var(--ui-primary); }
+.wf-rivenline p.is-off { font-weight: 700; color: var(--ui-accent); }
+.wf-rivenline p b { margin-left: 14px; padding: 0 8px; border: 1px solid currentColor; font-weight: 400; }
+.wf-rivenline.is-empty :is(b, span, p),
+.wf-rivenline :is(input, button):disabled { cursor: default; opacity: 0.4; }
+
+.wf-remove { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border: 1px solid var(--line); color: var(--ui-primary); cursor: pointer; }
+.wf-remove:not(:disabled):hover { color: var(--ui-accent); }
+/* The icon is a filled square with the X cut out, so it is subtracted. */
+.wf-remove i { width: 16px; height: 16px; background: currentColor; mask: linear-gradient(#000 0 0), var(--i) center / 100% 100% no-repeat; mask-composite: exclude; }
+
+/* Narrow screens: the form goes under the card and the page scrolls. */
+@media (max-width: 1450px) {
+  .wf-riveneditor { grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: none; align-content: start; overflow: auto; }
+  .wf-riveneditor__stats { grid-row: span 3; max-height: 100%; }
+  .wf-riveneditor__card { padding-top: 12px; }
+  .wf-riveneditor__card, .wf-rivenform, .wf-riveneditor__actions { grid-column: 2; }
+  .wf-rivenform { overflow: visible; }
+  .wf-rivenline { grid-template-columns: minmax(0, 1fr) 16px 90px 20px auto auto 38px; }
+}
+
+/* The way to the editor, over a mounted Riven. */
+.wf-place:has(> .wf-rivenedit) { position: relative; }
+.wf-rivenedit { position: absolute; z-index: 6; top: -14px; right: -6px; padding: 3px 10px; border: 1px solid var(--ui-accent); background: var(--ui-bg); font-size: 18px; text-transform: uppercase; color: var(--ui-accent); cursor: pointer; }

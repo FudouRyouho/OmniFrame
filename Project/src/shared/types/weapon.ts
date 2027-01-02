@@ -19,5 +19,7 @@ export interface Weapon extends BaseItem {
   wikia_url?: string;
   /** Weapon marks a mod can veto through its `incompatibility_tags`. */
   compatibility_tags?: string[];
+  /** Weapon family of the wiki, shared by its variants; a Riven fits all of them. */
+  variant_family?: string;
 }
 

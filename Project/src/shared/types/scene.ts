@@ -262,6 +262,10 @@ export interface ModIntent    {
   level: number;
   /** Stats propias de este mod (un Riven): los valores que muestra la carta, en su rango actual. */
   rolls?: ModRoll[];
+  /** A Riven's polarity is its own: the catalog has none for it. */
+  polarity?: string;
+  /** The saved Riven these values were copied from, so the build can take its edits. */
+  rivenId?: string;
 }
 /** Una línea de la carta: porcentaje o plano, con signo. */
 export interface ModRoll { upgrade_type: string; value: number; }

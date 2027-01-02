@@ -21,9 +21,9 @@ const renderAt = (path: string) =>
 afterEach(cleanup);
 
 describe('EquipmentLayout', () => {
-  it('la colección lleva las siete pestañas y el buscador', () => {
+  it('la colección lleva las ocho pestañas y el buscador', () => {
     renderAt('/equipment/weapons');
-    expect(screen.getAllByRole('link')).toHaveLength(7);
+    expect(screen.getAllByRole('link')).toHaveLength(8);
     expect(screen.getByRole('searchbox')).toBeInTheDocument();
   });
 

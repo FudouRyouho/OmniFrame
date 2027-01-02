@@ -1,7 +1,9 @@
 // WeaponScraper — recupera de Module:Weapons/data lo que Project consume y la cadena
 // Public Export → warframe-items no entrega. Keyed por InternalName (= uniqueName).
 //
-// Tres campos, por razones distintas:
+// Cuatro campos, por razones distintas:
+//   - `variantFamily` (= raw.Family): el export no dice qué armas son variantes de otra, y un Riven
+//     sirve para toda la familia. `family` ya nombra la clase del ítem en nuestro dataset.
 //   - `compatibilityTags`: las marcas del arma que un mod puede vetar (`AOE`, `SINGLESHOT`…).
 //   - `weaponClass` (= raw.Class): pristino dejó de cosecharlo. Resuelve la Restricción 3
 //     (weaponClass → tags). Ver OQ-DATA-16.
@@ -54,6 +56,8 @@ function extractFields(raw) {
   const fields = {}
   const weaponClass = raw.Class || raw.Type
   if (weaponClass) fields.weaponClass = weaponClass
+  // Groups a weapon with its variants (Mk1, Prime…): a Riven fits the whole family (#200).
+  if (raw.Family) fields.variantFamily = raw.Family
   if (raw.CompatibilityTags?.length) fields.compatibilityTags = raw.CompatibilityTags
   const attackSpread = extractSpread(raw.Attacks)
   if (attackSpread) fields.attackSpread = attackSpread

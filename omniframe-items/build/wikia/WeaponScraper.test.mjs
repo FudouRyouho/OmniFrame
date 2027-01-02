@@ -104,3 +104,10 @@ test('a tie with equal values is not reported', async () => {
   })
   assert.deepEqual(warnings, [])
 })
+
+test('a weapon carries the family the wiki files its variants under', async () => {
+  const { weapons } = await scrape({
+    secondary: { 'Mk1-Furis': { ...weapon('/Mk1Furis', 'Secondary', 'Dual Pistols', [1, 2]), Family: 'Furis' } },
+  })
+  assert.equal(weapons['/Mk1Furis'].variantFamily, 'Furis')
+})

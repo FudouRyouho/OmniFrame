@@ -97,3 +97,21 @@ describe('weapon type', () => {
     assert.equal(stats.Unlisted?.stanceless_multiplier, undefined)
   })
 })
+
+describe('weapon variant family', () => {
+  it('is written from the wiki field and left out without it', () => {
+    const { weapons } = buildRuntimeDataArtifacts({
+      sourceItems: [
+        { uniqueName: '/Mk1Furis', name: 'Mk1-Furis', category: 'Secondary', productCategory: 'Pistols', type: 'Pistol', attacks: [], variantFamily: 'Furis' } as SourceItem,
+        { uniqueName: '/Other', name: 'Other', category: 'Secondary', productCategory: 'Pistols', type: 'Pistol', attacks: [] } as SourceItem,
+      ],
+      arcaneNormalizationState: createArcaneNormalizationState(),
+      weaponNormalizationState: createWeaponNormalizationState(),
+      polarityNormalizationState: createPolarityNormalizationState(),
+      enemyBuildState: createEnemyBuildState(),
+    })
+    const byName = Object.fromEntries(weapons.map((weapon) => [weapon.name, weapon]))
+    assert.equal(byName['Mk1-Furis'].variant_family, 'Furis')
+    assert.ok(!('variant_family' in byName.Other))
+  })
+})
