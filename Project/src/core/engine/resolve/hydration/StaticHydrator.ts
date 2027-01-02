@@ -210,9 +210,9 @@ export class StaticHydrator {
 
       // Sniper Shot Combo — hermano del melee combo pero PASIVO (todo shot scoped, sin gate de
       // perfil) y por-arma (`min_combo`, dato del override inyectado en los perfiles). Gate:
-      // family='sniper'. Sin `min_combo` en el dato ⇒ gap (no se sintetiza, no se asume). El
+      // weapon_class='Sniper' (`family` dice `prime` en un Prime). Sin `min_combo` en el dato ⇒ gap (no se sintetiza, no se asume). El
       // parámetro por-arma viaja bakeado en los factores; el producto lo computa `sniperComboMult`.
-      if (dna.family === 'sniper') {
+      if (dna.weapon_class === 'Sniper') {
         const prof = dna.profiles?.[intent.profile_id] ?? dna.profiles?.['base'];
         const minCombo = prof?.min_combo;
         if (minCombo !== undefined) {
@@ -433,9 +433,17 @@ export class StaticHydrator {
         routed.push(m);
         continue;
       }
-      const targetIds = resolveChannelEntities(m.target_channel, entities);
-      if (targetIds.length === 0) {
+      const inChannel = resolveChannelEntities(m.target_channel, entities);
+      if (inChannel.length === 0) {
         discarded.push({ m, reason: `el canal \`${m.target_channel}\` no tiene participante` });
+        continue;
+      }
+      const classes = m.weapon_classes;
+      const targetIds = classes
+        ? inChannel.filter(id => classes.includes(entityById.get(id)?.weapon_class ?? ''))
+        : inChannel;
+      if (targetIds.length === 0) {
+        discarded.push({ m, reason: `el canal \`${m.target_channel}\` no tiene un arma de la clase que lo recibe` });
         continue;
       }
       for (const id of targetIds) {
@@ -614,6 +622,7 @@ export class StaticHydrator {
       domain: dna.domain,
       kind: dna.kind,
       family: dna.family,
+      weapon_class: dna.weapon_class,
       faction: dna.faction,
       unit_class: dna.unit_class,
       // PE = entidad poseída/equipada (arma o warframe); TE = transitoria (proc, proyectil).

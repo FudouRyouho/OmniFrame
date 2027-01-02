@@ -3884,11 +3884,11 @@
               43.8,
               52.5
             ],
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE"
           }
         ],
-        "notes": [
-          "engine:note — gap DECLARADO, no olvido: el destino es la clase \"Sniper Rifle\", más angosta que el slot primaria. Con WEAPON_ADD_DAMAGE el ruteo la baja a las TRES armas del jugador, que mide de más — peor que no aterrizar. El token se repone cuando exista el eje de clase (OQ-DATA-16)."
+        "weapon_classes": [
+          "Sniper"
         ]
       }
     ]
@@ -14211,11 +14211,14 @@
               22.5,
               27
             ],
-            "upgrade_type": null
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE"
           }
         ],
-        "notes": [
-          "engine:note — gap DECLARADO, no olvido: \"Rifle\" no es el slot primaria — una escopeta es primaria y no lo recibe (Shotgun Amp existe aparte). Con WEAPON_ADD_DAMAGE el ruteo lo baja también a la secundaria y la melee. El token se repone cuando exista el eje de clase (OQ-DATA-16)."
+        "weapon_classes": [
+          "Rifle",
+          "Bow",
+          "Sniper",
+          "Launcher"
         ]
       }
     ]
@@ -21162,6 +21165,30 @@
           }
         ],
         "condition": "while_aim_gliding"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerShellDamageAuraMod": {
+    "name": "Shotgun Amp",
+    "stats": [
+      {
+        "label": "Squad receives +|val1|% Shotgun Damage",
+        "values": [
+          {
+            "base_value": [
+              3,
+              6,
+              9,
+              12,
+              15,
+              18
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE"
+          }
+        ],
+        "weapon_classes": [
+          "Shotgun"
+        ]
       }
     ]
   }

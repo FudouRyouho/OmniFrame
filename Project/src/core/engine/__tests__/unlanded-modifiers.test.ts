@@ -138,13 +138,12 @@ describe('Modifiers sin aterrizar — el engine declara lo que no modela', () =>
 //       Arcane Pistoleer, Pistol Amp (secundaria). ✅ **las baja el dato**: el token declara la
 //       sub-familia y el ruteo por canal que ya existía las aterriza. D-6 aplicado.
 //   (c) UNA clase que NO es un slot — Rifle Amp (rifle ⊊ primaria: `Shotgun Amp` existe aparte),
-//       Dead Eye (sniper ⊊ rifle), Arcane Arachne y Vigorous Swap (primaria **+** secundaria).
+//       Shotgun Amp y Dead Eye. ✅ **las baja el dato**: el token declara el slot y
+//       `weapon_classes` lo angosta contra el `type` del arma.
+//   (d) DOS slots — Arcane Arachne y Vigorous Swap (primaria **+** secundaria).
 //       ⏸️ **`upgrade_type: null` — gap declarado.** Con la regla espejo activa, un token liso las
-//       bajaría a las TRES armas: Rifle Amp entraría en la secundaria y la melee. Medir de más es
-//       peor que no medir, porque un número plausible y falso no corrompe código sino una medición.
-//       El eje que las resolvería es la clase de compatibilidad, y no existe sano en el schema —
-//       `compat_name` trae 236 valores mezclando clase (`Rifle`, `Assault Rifle`, `Bow`), entidad
-//       (`WARFRAME`, `AURA`) y warframe individual. Se reabre con `OQ-DATA-16`.
+//       bajaría a las TRES armas: medir de más es peor que no medir, porque un número plausible y
+//       falso no corrompe código sino una medición.
 //
 // ⚠️ Arcane Strike no era ninguno de los tres: **le faltaba el token**. Su efecto es
 // `MELEE_ADD_ATTACK_SPEED` —el nodo que la melee sí materializa— y estaba acuñado
@@ -289,12 +288,8 @@ describe('Ruteo warframe → arma — la baja, su acotación y lo que queda sin 
     expect(iguales.map(e => e.id)).toEqual(['squad.0.primary', 'squad.0.companion_weapon']);
   });
 
-  // ─── Caso (c): el dato declara el gap en vez de dejar que la regla mida de más ────────
-  //
-  // Rifle Amp es el que prueba por qué (c) no se puede "aproximar al slot": con la regla espejo
-  // activa y `WEAPON_ADD_DAMAGE`, un aura de rifle aterriza también en la secundaria y en la melee.
-  // Pasa de morir gritando a componer mal en silencio, que es estrictamente peor.
-  it('un aura de clase no emite mientras el eje de clase no exista', () => {
+  // ─── Caso (c): el token declara el slot y el dato angosta la clase ───────────────────
+  it('un aura de clase llega sólo al arma de esa clase', () => {
     const build = scene({
       kind: 'onfoot',
       warframe: { uniqueName: RHINO, rank: 30, mods: { 0: { uniqueName: RIFLE_AMP, level: 5 } } },
@@ -304,7 +299,7 @@ describe('Ruteo warframe → arma — la baja, su acotación y lo que queda sin 
       },
     });
     const out = consume(build, { flags: {} });
-    expect(out.weapon(BOLTOR_PRIME).node('WEAPON_ADD_DAMAGE').mods_add_pct).toBe(0);
+    expect(out.weapon(BOLTOR_PRIME).node('WEAPON_ADD_DAMAGE').mods_add_pct).toBe(27);
     expect(out.weapon(NIKANA_PRIME).node('WEAPON_ADD_DAMAGE').mods_add_pct).toBe(0);
   });
 

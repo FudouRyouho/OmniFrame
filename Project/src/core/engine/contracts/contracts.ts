@@ -25,6 +25,8 @@ export interface SimulationEntity {
   domain?: ItemDomain;
   kind?: ItemKind;
   family?: ItemFamily;
+  /** What kind of weapon this is (`Rifle`, `Shotgun`, `Sniper`…), the dataset `type`. */
+  weapon_class?: string;
 
   /**
    * Facción canónica (`docs/semantic/factions.md`) — el ESPEJO de `domain`/`kind`/`family` del lado
@@ -121,6 +123,8 @@ export interface MutatedDNA {
   domain?: ItemDomain;
   kind?: ItemKind;
   family?: ItemFamily;
+  /** Ver `SimulationEntity.weapon_class`. */
+  weapon_class?: string;
   /** Ver `SimulationEntity.faction`: el espejo del lado hostil de `domain`/`kind`/`family`. */
   faction?: string;
   /** Ver `SimulationEntity.unit_class`: qué unidad es, cuando eso cambia qué ley recibe. */

@@ -1,0 +1,71 @@
+''Not to be confused with [[Amp]].''
+{{ModBox}}
+'''Shotgun Amp''' is an ''[[:Category:Auras|aura mod]]'' that increases the damage dealt with shotguns by 3% per rank, up to 18% at full rank.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +3% || -2
+|-
+| 1 || +6% || -3
+|-
+| 2 || +9% || -4
+|-
+| 3 || +12% || -5
+|-
+| 4 || +15% || -6
+|-
+| 5 || +18% || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+* Shotgun Amp is a potential drop from the [[Feyarch Specter]], available upon anointing a Silver Grove shrine with the [[Apothic|Sunrise Apothic]].
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+* Increases the '''base damage '''of shotguns similar to the effects of {{M|Primed Point Blank}} and {{M|Point Blank}} allowing for a slightly greater shotgun damage bonus of 183% or 108% respectively.
+* For a short time after {{ver|10.6}}, this mod could have been acquired via [[Transmutation]].<sup>[https://forums.warframe.com/index.php?/topic/126550-psa-unintended-modaura-inclusion/]</sup> This was due to a bug where all mods, including unreleased ones such as this one, became obtainable through transmutation. This has since been fixed, but players who obtained the mod this way were allowed to keep them. It was then made untradable so there was no other way to obtain this mod.
+** As of {{ver|11.0.6|fix}}, all unreleased mods were made untradeable.
+* As of {{ver|The Silver Grove}}, the damage was reduced from 60% at max rank to 6%.
+** As of {{ver|The Silver Grove 3|fix}}, the damage was increased to 18% at max rank.
+
+==Gallery==
+<gallery widths="228">
+Shotty Amp Updated.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|{{ver|The Silver Grove 4|fix}}
+*Fixed new Aura mods being untradable.
+{{ver|The Silver Grove 3|fix}}
+*Buffed the Shotgun Amp Aura Mod to feel more comparable to Rifle Amp. It is now 18% at Max Rank.
+{{ver|The Silver Grove 2|fix}}
+*Fixed The Silver Grove new Aura rewards missing from the Codex.
+{{ver|The Silver Grove}}
+*Introduced via The Silver Grove quest.
+}}
+
+==See also==
+*[[Aura]]
+*{{M|Rifle Amp}}, the rifle counterpart.
+*{{M|Pistol Amp}}, the pistol equivalent.
+
+{{AuraNav}}
+[[de:Schrot-Verbesserung]]
+[[es:Amplificador de escopeta]]
+[[fr:Fusil à Pompe Amplifié]]
+[[ru:Усилитель: Дробовик]]
+[[Category:Mods]]
+[[Category:Warframe Mods]]
+[[Category:Auras]]
+[[Category:Uncommon Mods]]
+[[Category:Update 10]]
+[[Category:Madurai Mods]]
+[[uk:Підсилювач рушниці]]

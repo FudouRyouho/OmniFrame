@@ -82,6 +82,7 @@ export class ModRepository {
       const modifiers: Modifier[] = [];
 
       (override.stats as ModStatRaw[]).forEach((stat: ModStatRaw) => {
+        const first = modifiers.length;
         stat.values.forEach((val: ModStatValueRaw) => {
           // Sin token: el efecto está declarado para avisar que falta, no hay qué computar.
           if (val.upgrade_type === null) return;
@@ -171,6 +172,9 @@ export class ModRepository {
             console.warn(`[Hydration] No se pudo mapear upgrade_type: ${val.upgrade_type} para el mod: ${unique_name}`);
           }
         });
+        if (stat.weapon_classes) {
+          modifiers.slice(first).forEach((m) => { m.weapon_classes = stat.weapon_classes; });
+        }
       });
 
       return modifiers;

@@ -1,0 +1,71 @@
+''Not to be confused with [[Amp]].''
+{{ModBox}}
+'''Rifle Amp''' is an ''[[:Category:Auras|aura mod]]'' that increases the damage dealt with rifles.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +4.5% || -2
+|-
+| 1 || +9% || -3
+|-
+| 2 || +13.5% || -4
+|-
+| 3 || +18% || -5
+|-
+| 4 || +22.5% || -6
+|-
+| 5 || +27% || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Available for {{Nc|20}} creds from the [[Nightwave#Cred Offerings|Nightwave Cred Offerings]] store.
+==Notes==
+* As stated on the mod description Rifle Amp increases rifle damage, but it also affects bows, sniper rifles and launchers ({{Weapon|Ogris}}, {{Weapon|Penta}}, etc.). Shotguns do '''not''' benefit from this mod, {{M|Shotgun Amp|as it has its own aura counterpart}}.
+* Rifle Amp adds to the base damage as {{M|Serration}} and {{M|Heavy Caliber}} do.
+**{{MathText|Rifle Damage {{eql}} Base Damage {{mul}} (1 + Serration + Heavy Caliber + Rifle Amp)}}
+** Therefore, the actual bonus from a maxed rifle amp is only +(27 {{div}} (1 + Damage Bonus ))%, where '''Damage Bonus''' is the damage bonus from Serration and Heavy Caliber as a decimal fraction. That's +12.3% for a 7/10 Serration, +10.2% for a maxed Serration, and +6.3% for a maxed Serration and maxed Heavy Caliber.
+** Assuming a maxed Serration and no Heavy Caliber is equipped on the rifle, without damage type modifiers, against an armored enemy, it will deal more damage with {{M|Corrosive Projection}} than with Rifle Amp if the target's armor is higher than 134. For a damage type that has a +75% bonus against the target's armor type, Corrosive Projection surpasses Rifle Amp if armor is higher than 536.
+* Can be stacked with other members using this aura, for a total of +108% additive damage bonus.
+
+==Gallery==
+<gallery>
+RifleAmpAura.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|19.13}}
+*Rifle Amp and Shotgun Amp Auras now apply to Titania's Dex Pixia weapons.
+{{ver|The Silver Grove 3|fix}}
+*Buffed the Shotgun Amp Aura Mod to feel more comparable to Rifle Amp. It is now 18% at Max Rank.
+{{ver|9.1.1}}
+*Fix for {{M|Rifle Amp}} Aura stacking. A word from the designer: Rifle Amp, 45% damage buff stacking was too much, reduced to 27% (4.5% base). This was a typo on my part.
+{{ver|0}}
+*Introduced
+}}
+
+==See Also==
+* [[Aura]]
+* {{M|Shotgun Amp}}, the shotgun equivalent.
+* {{M|Pistol Amp}}, the pistol equivalent.
+* {{M|Dead Eye}}, a damage increasing Aura specifically for sniper rifles. 
+
+{{AuraNav}}
+[[de:Gewehrverbesserung]]
+[[es:Amplificador de rifle]]
+[[fr:Fusil Amplifié]]
+[[ru:Усилитель: Винтовка]]
+[[Category:Mods]]
+[[Category:Warframe Mods]]
+[[Category:Auras]]
+[[Category:Uncommon Mods]]
+[[Category:Closed Beta]]
+[[Category:Damage Mods]]
+[[Category:Madurai Mods]]
+[[uk:Підсилювач гвинтівки]]
