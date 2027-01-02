@@ -223,6 +223,7 @@ interface GeneratedWeapon extends GeneratedBaseFields {
   wikia_thumbnail: string | null
   wikia_url: string | null
   compatibility_tags?: string[]
+  variant_family?: string
 }
 
 interface GeneratedMod extends GeneratedBaseFields {
@@ -582,6 +583,9 @@ function mapWeapon(
 
   const { compatibilityTags } = raw as { compatibilityTags?: string[] }
   if (compatibilityTags) base.compatibility_tags = compatibilityTags
+
+  const { variantFamily } = raw as { variantFamily?: string }
+  if (variantFamily) base.variant_family = variantFamily
 
   if (raw.category === 'Melee') {
     base.stats.range = raw.range ?? undefined
