@@ -2,6 +2,9 @@
 
 **Advanced Warframe Builder & Combat Simulator.**
 
+Código bajo [AGPL-3.0](LICENSE); proyecto de fans no oficial, ver [NOTICE](NOTICE). Para aportar, ver
+[CONTRIBUTING](CONTRIBUTING.md).
+
 ---
 
 ### v0.7.0 — Archon Shards
