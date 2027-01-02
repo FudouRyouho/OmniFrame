@@ -1,0 +1,46 @@
+{{ModBox}}
+'''Vome Invocation''' is a [[mod]] for [[Tome]]s that increases [[Ability Strength]] on [[Alternate Fire]] hits.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! [[Ability Strength]]
+! Max [[Ability Strength]]
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 1% || 15% || 10
+|-
+| 1 || 2% || 30% || 11
+|-
+| 2 || 3% || 45% || 12
+|-
+| 3 || 4% || 60% || 13
+|}
+
+{{clr}}
+==Acquisition==
+*Available as part of the [[Essential Mod Bundle#Essential Tome Mod Bundle|Essential Tome Mod Bundle]] for {{pc|140}} on the [[Market]].
+{{DropLocations}}
+
+==Notes==
+*All stacks of the buff expire simultaneously at the end of the duration. Applying a new stack refreshes the buff duration.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43}}
+*Fixed Tome Mods’ backing escaping containment when swapping between the Tome Mod category and other Mod categories in the Mods Menu.
+
+{{ver|35}}
+*Introduced
+}}
+
+==See also==
+*[[Mods]]
+*[[Tome]]
+
+{{SecondaryMods}}
+[[Category:Exilus Weapon Mods]]
+[[Category:Invocation Mods]]
+[[fr:Invocation de Vome]]
+[[ru:Призыв Воум]]
