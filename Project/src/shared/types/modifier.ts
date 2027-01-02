@@ -437,6 +437,8 @@ export interface StackDecayFactors {
   // (`base_value/max_stacks`) en hidratación; el resolver solo multiplica por `clamp(stacks,0,cap)`.
   stacks_var: string;
   cap: number;
+  /** Ceiling of the stacked bonus, applied after it scales with an ability stat. */
+  total_cap?: number;
 }
 
 export interface UpgradeMapEntry {

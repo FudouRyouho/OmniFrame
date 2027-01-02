@@ -141,9 +141,11 @@ function resolveStackDecayBuff(
   _entity: SimulationEntity,
   node: AttributeNode,
   context: SimulationContext,
+  scale: number,
 ): { value: number; context_value: number } {
   const stacks = context.variables[mod.stack_decay_factors.stacks_var] ?? 0;
-  const value = stackDecayBonusPct(mod.value, stacks, mod.stack_decay_factors.cap);
+  const { cap, total_cap = Infinity } = mod.stack_decay_factors;
+  const value = Math.min(stackDecayBonusPct(mod.value * scale, stacks, cap), total_cap);
   if (mod.stack_decay_factors.to_base) node.base_flat += value;
   else if (mod.stack_decay_factors.to_flat) node.total_flat += value;
   else node.mods_add_pct += value;
@@ -166,6 +168,8 @@ type FamilyResolver<M extends Modifier = Modifier> = (
   entity: SimulationEntity,
   node: AttributeNode,
   context: SimulationContext,
+  /** final/base of the attribute the modifier scales with, or 1. */
+  scale: number,
 ) => { value: number; context_value: number };
 
 // Cada entrada se chequea contra SU variante de la union (el compilador valida que
@@ -362,29 +366,24 @@ export class SimulationEngine {
       const before = this.trace_enabled ? { ...node } : node;
 
       if (conditionMet) {
+        // Scaling from another attribute (value ∝ final/base de otro nodo). Con `source_entity`
+        // el nodo source vive en OTRA entidad (cross-entity, ej. Roar); sin él, en esta misma.
+        const sourceEntity = mod.source_entity ? this.entities.get(mod.source_entity) : entity;
+        const sourceNode = mod.source_attribute ? sourceEntity?.attributes[mod.source_attribute] : undefined;
+        const scale = sourceNode ? sourceNode.final / (sourceNode.base || 1) : 1;
+
         // Dos clases de modifier (discriminated union `Modifier`, §10): mecánicas de FAMILIA (el
         // efecto lo computa una fórmula desde el contexto, despachadas por FAMILY_RESOLVERS) vs ops
         // de ACUMULADOR (`value` ES el efecto — el switch). El `'value' in mod` re-narrow a las
         // variantes con value (los combos no lo tienen; ya los atrapó el resolver arriba).
         const familyResolver = (FAMILY_RESOLVERS as Record<string, FamilyResolver>)[mod.operation];
         if (familyResolver) {
-          const r = familyResolver(mod, entity, node, context);
+          const r = familyResolver(mod, entity, node, context, scale);
           modValue = r.value;
           context_value = r.context_value;
         } else if ('value' in mod) {
-          modValue = mod.value;
-
-          // Scaling from another attribute (value ∝ final/base de otro nodo). Con `source_entity`
-          // el nodo source vive en OTRA entidad (cross-entity, ej. Roar); sin él, en esta misma.
-          if (mod.source_attribute) {
-            const sourceEntity = mod.source_entity ? this.entities.get(mod.source_entity) : entity;
-            const sourceNode = sourceEntity?.attributes[mod.source_attribute];
-            if (sourceNode) {
-              const scaleFactor = sourceNode.final / (sourceNode.base || 1);
-              modValue = mod.value * scaleFactor;
-              context_value = sourceNode.final;
-            }
-          }
+          modValue = mod.value * scale;
+          context_value = sourceNode?.final;
 
           switch (mod.operation) {
             case 'BASE_FLAT': node.base_flat += modValue; break;

@@ -29,6 +29,8 @@ export interface ModStatRaw {
    * condition evaluado por `evalCondition`, camino genérico sin cambios).
    */
   max_stacks?: number;
+  /** Ceiling of the stacked bonus that `upgrade_by` does not raise. */
+  total_cap?: number;
 }
 
 /** Shape de una entrada completa en mod-stats.override.json, indexada por uniqueName. */

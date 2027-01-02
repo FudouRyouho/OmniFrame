@@ -21992,5 +21992,188 @@
         "condition": "against_tharros_strike_target"
       }
     ]
+  },
+  "/Lotus/Powersuits/Fairy/FairyFlightAugmentCard": {
+    "name": "Razorwing Blitz",
+    "stats": [
+      {
+        "label": "Razorwing Augment: Each ability cast grants 25% Movement Speed, up to |val1|%.",
+        "values": [
+          {
+            "base_value": [
+              100,
+              100,
+              100,
+              100
+            ],
+            "upgrade_type": "AVATAR_ADD_MOVEMENT_SPEED",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "while_razorwing_blitz_active",
+        "max_stacks": 4
+      },
+      {
+        "label": "Razorwing Augment: Each ability cast grants 25% Sprint Speed, up to |val1|%.",
+        "values": [
+          {
+            "base_value": [
+              100,
+              100,
+              100,
+              100
+            ],
+            "upgrade_type": "AVATAR_ADD_SPRINT_SPEED",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "while_razorwing_blitz_active",
+        "max_stacks": 4
+      },
+      {
+        "label": "Razorwing Augment: Each ability cast grants 25% Fire Rate to Dex Pixia and Diwata, up to |val1|%.",
+        "values": [
+          {
+            "base_value": [
+              100,
+              100,
+              100,
+              100
+            ],
+            "upgrade_type": null
+          }
+        ],
+        "condition": "while_razorwing_blitz_active",
+        "max_stacks": 4
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Infestation/InfestLinkAugmentCard": {
+    "name": "Parasitic Vitality",
+    "stats": [
+      {
+        "label": "Parasitic Link Augment: Grants |val1|% Health at 200 Mutation stacks.",
+        "values": [
+          {
+            "base_value": [
+              200,
+              400,
+              600,
+              800
+            ],
+            "upgrade_type": "AVATAR_ADD_HEALTH_MAX",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "while_parasitic_link_active",
+        "max_stacks": 200
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard": {
+    "name": "Thrall Pact",
+    "stats": [
+      {
+        "label": "Enthrall Augment: Grants |val1|% Primary Damage with 7 Thralls.",
+        "values": [
+          {
+            "base_value": [
+              70,
+              105,
+              140,
+              175
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_DAMAGE",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "per_active_thrall",
+        "max_stacks": 7
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Banshee/PushAugmentCard": {
+    "name": "Sonic Siphon",
+    "stats": [
+      {
+        "label": "Sonic Boom Augment: Each enemy hit grants 50 Armor, up to 1500.",
+        "values": [
+          {
+            "base_value": [
+              5000,
+              5000,
+              5000,
+              5000
+            ],
+            "upgrade_type": "AVATAR_FLAT_ARMOUR",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_sonic_boom_hit",
+        "max_stacks": 100,
+        "total_cap": 1500
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Wisp/WispHarnessAugmentCard": {
+    "name": "Critical Surge",
+    "stats": [
+      {
+        "label": "Breach Surge Augment: Grants Primary Critical Chance per meter teleported, up to 250%.",
+        "values": [
+          {
+            "base_value": [
+              250,
+              500,
+              750,
+              1000
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_CHANCE",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "after_reservoir_teleport",
+        "max_stacks": 100,
+        "total_cap": 250
+      },
+      {
+        "label": "Breach Surge Augment: Halves the Energy cost when used on a Reservoir.",
+        "values": [
+          {
+            "base_value": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "upgrade_type": null
+          }
+        ],
+        "condition": null
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Tengu/TenguBurstAugmentCard": {
+    "name": "Airburst Rounds",
+    "stats": [
+      {
+        "label": "Airburst Augment: Each enemy hit grants Secondary Damage, up to 500%.",
+        "values": [
+          {
+            "base_value": [
+              500,
+              1000,
+              1500,
+              2000
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_DAMAGE",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_airburst_hit",
+        "max_stacks": 50,
+        "total_cap": 500
+      }
+    ]
   }
 }
