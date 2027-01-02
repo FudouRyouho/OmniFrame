@@ -51,7 +51,8 @@ describe('rivenText and rivenRolls', () => {
   it('writes a faction trait as a multiplier and a flat one without percent', () => {
     const subject = riven([line('vs-grineer', 50), line('punch-through', 2.5), line('vs-corpus', 40, true)]);
     expect(rivenText(subject, 'rifle')).toEqual(['x1.5 Damage vs. Grineer', '+2.5 Punch Through', 'x0.6 Damage vs. Corpus']);
-    expect(rivenRolls(subject)[0]).toEqual({ upgrade_type: 'GAMEPLAY_MULT_FACTION_DAMAGE', value: 1.5 });
+    // The engine does not tell factions apart yet.
+    expect(rivenRolls(subject).map((roll) => roll.upgrade_type)).toEqual(['WEAPON_FLAT_PUNCH_THROUGH']);
   });
 
   it('names melee traits as the melee card does', () => {

@@ -30,11 +30,11 @@ const OmniToolbar = ({ tabs = [], filters = [] }: OmniToolbarProps) => {
           ))}
         </nav>
       )}
-      <div className="wf-toolbar">
+      {!activeTab?.isPlain && <div className="wf-toolbar">
         <div className="wf-toolbar__filters">{categories.length > 0 && <CategoryFilters categories={categories} />}</div>
         <Select label="Orden" value={order} options={activeTab?.orders ?? ITEM_ORDERS} onChange={setOrder} />
         <SearchField label="Buscar" value={search} onChange={setSearch} />
-      </div>
+      </div>}
     </>
   );
 };

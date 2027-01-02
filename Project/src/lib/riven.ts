@@ -28,8 +28,9 @@ export interface RivenTraitRule {
 const all = (b: number): Coefficients => [b, b, b, b, b];
 const ranged = (b: number): Coefficients => [b, b, b, b, null];
 const melee = (b: number): Coefficients => [null, null, null, null, b];
-const faction = (id: string, label: string, token: string | null, spliced?: boolean): RivenTraitRule =>
-  ({ id, label, coefficients: all(0.005), token, unit: 'multiplier', spliced });
+// No token: the engine does not tell factions apart, so the bonus would count against anyone.
+const faction = (id: string, label: string, spliced?: boolean): RivenTraitRule =>
+  ({ id, label, coefficients: all(0.005), token: null, unit: 'multiplier', spliced });
 const element = (id: string, label: string): RivenTraitRule =>
   ({ id, label, coefficients: [0.01, 0.01, 0.01, 0.0133, 0.01], token: `WEAPON_ADD_${id.toUpperCase()}_DAMAGE`, only: 'positive' });
 const physical = (id: string, label: string, b: readonly [number, number, number, number, number]): RivenTraitRule =>
@@ -55,9 +56,9 @@ export const RIVEN_TRAITS: readonly RivenTraitRule[] = [
   element('cold', 'Cold'),
   element('electricity', 'Electricity'),
   element('toxin', 'Toxin'),
-  faction('vs-grineer', 'Damage vs. Grineer', 'GAMEPLAY_MULT_FACTION_DAMAGE'),
-  faction('vs-corpus', 'Damage vs. Corpus', 'GAMEPLAY_MULT_FACTION_DAMAGE'),
-  faction('vs-infested', 'Damage vs. Infested', 'GAMEPLAY_MULT_FACTION_DAMAGE'),
+  faction('vs-grineer', 'Damage vs. Grineer'),
+  faction('vs-corpus', 'Damage vs. Corpus'),
+  faction('vs-infested', 'Damage vs. Infested'),
   { id: 'punch-through', label: 'Punch Through', coefficients: ranged(0.03), token: 'WEAPON_FLAT_PUNCH_THROUGH', unit: 'flat', only: 'positive' },
   { id: 'range', label: 'Range', coefficients: melee(0.02158), token: 'WEAPON_ADD_RANGE', unit: 'flat' },
   { id: 'initial-combo', label: 'Initial Combo', coefficients: melee(0.27224), token: 'WEAPON_BASE_COMBO_INITIAL', unit: 'flat' },
@@ -77,9 +78,9 @@ export const RIVEN_TRAITS: readonly RivenTraitRule[] = [
   combined('magnetic', 'Magnetic'),
   combined('radiation', 'Radiation'),
   combined('viral', 'Viral'),
-  faction('vs-orokin', 'Damage vs. Orokin', 'GAMEPLAY_MULT_FACTION_DAMAGE', true),
-  faction('vs-scaldra', 'Damage vs. Scaldra', 'GAMEPLAY_MULT_FACTION_DAMAGE', true),
-  faction('vs-techrot', 'Damage vs. Techrot', 'GAMEPLAY_MULT_FACTION_DAMAGE', true),
+  faction('vs-orokin', 'Damage vs. Orokin', true),
+  faction('vs-scaldra', 'Damage vs. Scaldra', true),
+  faction('vs-techrot', 'Damage vs. Techrot', true),
   { id: 'heavy-wind-up', label: 'Heavy Attack Wind Up Speed', coefficients: melee(0.0133), token: 'WEAPON_ADD_HEAVY_CHARGE_SPEED', spliced: true, notComputed: true },
   { id: 'heavy-damage', label: 'Melee Damage On Heavy Attack', coefficients: melee(0.0133), token: null, spliced: true },
   { id: 'parry-angle', label: 'Parry Angle', coefficients: melee(0.009), token: null, spliced: true },

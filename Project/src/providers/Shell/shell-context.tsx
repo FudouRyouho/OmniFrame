@@ -85,6 +85,7 @@ function getTitle(
 ): ShellTitle {
   switch (zone) {
     case "equipment":
+      if (view === "rivens") return { section: "Rivens" };
       return isDetail ? { section: "Item Details" } : { section: "Equipment", item: view ? words(view) : undefined };
     case "arsenal":
       return getArsenalTitle(view, entityId);
@@ -114,7 +115,7 @@ export function resolveShell(pathname: string): ShellContextValue {
     view = second ?? null;
     isDetail = segments.length === 3;
     entityId = isDetail && third ? decodeURIComponent(third) : null;
-    footerKind = isDetail ? "item-details" : "none";
+    footerKind = isDetail && view !== "rivens" ? "item-details" : "none";
   } else if (first === "arsenal") {
     zone = "arsenal";
     view = second ?? null;
