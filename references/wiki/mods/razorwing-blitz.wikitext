@@ -1,0 +1,92 @@
+{{ModBox}}
+<section begin=intro />
+'''Razorwing Blitz''' is a [[Warframe Augment Mod]] for {{WF|Titania}}'s {{A|Razorwing}}, which boosts the speed of some [[Warframes|Warframe]] and [[Weapon|weapon]] actions when an [[Abilities|Ability]] is cast while the former is [[:Category:Channeled_Abilities|channeled]].<section end=intro />
+
+==Stats==
+{| class="emodtable" style="text-align:center; width:40%;"
+|-
+! style="text-align:center; width:5%; | [[Mods#Mod Rank|Rank]]
+! style="text-align:center; width:15%; | {{Stat|Ability Strength|icon=only}}[[Movement Speed]] Bonus<br>{{Stat|Ability Strength|icon=only}}[[Sprint Speed]] Bonus<br>{{Stat|Ability Strength|icon=only}}Fire Rate Bonus
+! style="text-align:center; width:5%; | {{Stat|Ability Duration|icon=only}}Duration 
+! style="text-align:center; width:5%; | [[Mods#Mod Power Cost|Cost]]
+|-  
+| 0 || 25% || 2s || 6
+|-
+| 1 || 25% || 4s || 7
+|-
+| 2 || 25% || 6s || 8
+|-
+| 3 || 25% || 8s || 9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''Flawless''' under {{Faction|New Loka}}, or the rank of '''Exalted''' under {{Faction|Red Veil}}, and spending {{sc|25,000}} to purchase.
+*This mod can periodically be acquired from [[The Circuit]].
+
+==Notes==
+*While in Razorwing, casting any Warframe ability (including those infused via [[Helminth]]) will grant {{Stat|Ability Strength|icon=only}}'''25%''' Flight Speed and {{Stat|Ability Strength|icon=only}}'''25%''' Fire Rate, lasting for {{Stat|Ability Strength|icon=only}}'''8s'''. These effects stack with each cast, up to a max of {{Stat|Ability Strength|icon=only}}'''100%''' Flight Speed and {{Stat|Ability Strength|icon=only}}'''100%''' Fire Rate, lasting for {{Stat|Ability Strength|icon=only}}'''32s'''.
+**Further casts after the '''4th''' will only increase the remaining buff duration, not increase the buff value.
+**The buff does not lose "stacks" over time; in other words, the buff remains at the maximum value that has been reached until the buff ends.
+**When the bonuses are active, an icon showing the percentage of the buff and its remaining duration is visible in the buff HUD, next to the player's Health and Shields bars.
+**The buffs will be removed early if Razorwing is deactivated.
+*Flight Speed buff increases both [[Movement Speed]] and [[Sprint Speed]].
+**Movement Speed bonus stacks additively with similar buffs, such as {{A|Molt}}.
+**Sprint Speed bonus stacks additively with similar buffs, such as {{M|Rush}}.
+**Movement speed and sprint speed bonuses are '''multiplicative''' to each other, quadratically increasing Titania's sprinting flight speed as her ability strength increases.
+:<math>
+{
+\begin{aligned}
+\text{Flight Speed} &= 10 \times (1 + \text{Razorwing Blitz Bonus} + \text{Other Movement Speed Bonuses}) \\
+\text{Sprinting Flight Speed} &= 20 \times (1 + \text{Razorwing Blitz Bonus} + \text{Other Movement Speed Bonuses}) \times (1 + \text{Razorwing Blitz Bonus} + \text{Other Sprint Speed Bonuses})
+\end{aligned}
+}
+</math>
+*Fire Rate buff increases both {{Weapon|Dex Pixia}}'s [[Fire Rate]] and {{Weapon|Diwata}}'s [[Attack Speed]].
+**Bonus stacks additively with similar buffs, such as {{M|Gunslinger}} and ({{M|Primed Fury|Primed}}) {{M|Fury}}, respectively.
+*Visually, the Flight Speed buff is limited to '''1200%''' on the in game HUD.
+*Buff values are affected by {{M|Precision Intensify}}.
+*Buff values are determined by Titania's current Ability Strength value when ''Razorwing'' is cast, '''not''' when the buff itself is triggered by casting an ability.
+**This means that conditional increases like {{M|Growing Power}} and {{A|Empower}} should be activated before using Razorwing. More time-consuming or unpredictable sources (like {{Arcane|Molt Augmented}} or a [[Void Fissure]]'s corruption) will require recasting of Razorwing if the ability was already in use before obtaining the buff.
+*The buff does '''not''' affect the flight speed or attack speed of Razorflies.
+
+==Tips==
+*Building for Ability Strength increases both Dex Pixia's base damage and fire rate, scaling up its DPS very rapidly.
+**High fire rate can lead to ammo issues, which can be mitigated by tap-shooting in short bursts or by using {{Arcane|Arcane Pistoleer}} to gain infinite ammo on weak point kills.
+*Due to Razorwing Blitz increasing both movement speed and sprint speed, Razorwing's sprinting speed can quickly become unmanageable at higher Ability Strength values.
+**Refraining from sprinting and instead using Razorwing's normal flight mode is much more controllable, and still quite fast even with just a moderate amount of Ability Strength.
+
+==Bugs==
+
+==Maximization==
+{{MaximizationCalculator|Razorwing}}
+
+==Media==
+{{VideoGallery
+|{{YouTube|sxPDcoEh_y4|size=300px}}
+}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|39.0.7}}
+*Fixed Titania’s Ironclad Flight preventing Razorwing Blitz from activating.
+
+{{ver|33.5}}
+*Fixed UI swinging wildly around if the “Enable HUD Motion” setting is enabled while zipping around as a turbo mode Titania with high Ability Strength and the Razorwing Blitz Augment Mod equipped.
+
+{{ver|22.10}}
+*Introduced
+}}
+
+{{AugmentNav}}
+
+[[es:Alas afiladas relámpago]]
+[[ru:Блиц Бритвокрыла]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Warframe Mods]]
+[[Category:Augment Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Titania]]
+[[Category:Update 22]]
+[[Category:Zenurik Mods]]
+[[uk:Наступ лезокрилів]]

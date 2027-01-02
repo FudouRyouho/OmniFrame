@@ -127,6 +127,9 @@ export class ModRepository {
             // (slots distintos) no deben colisionar en el mismo `context.variables`.
             // Condition Overload keeps its family: here `base_value` is already per stack, and the cap
             // only says how many the static mode counts.
+            // The source stays on the wearer even when channel routing moves the target to a weapon.
+            const source_attribute = val.upgrade_by ? ABILITY_SCALE_NODE[val.upgrade_by] : undefined;
+
             if (stat.max_stacks && entry.op === 'CONDITION_OVERLOAD') {
               modifiers.push(makeModifier(
                 {
@@ -151,14 +154,12 @@ export class ModRepository {
                 target_attribute: entry.attr,
                 operation: 'STACK_DECAY_BUFF',
                 value: value / stat.max_stacks,
+                ...(source_attribute ? { source_entity: target_id, source_attribute } : {}),
                 // A flat bonus (armor, range) lands on the total, not in the percentage pool.
-                stack_decay_factors: { stacks_var: `stack_decay:${unique_name}`, cap: stat.max_stacks, ...(entry.op === 'ADD_FLAT' ? { to_flat: true } : {}) },
+                stack_decay_factors: { stacks_var: `stack_decay:${unique_name}`, cap: stat.max_stacks, ...(entry.op === 'ADD_FLAT' ? { to_flat: true } : {}), ...(stat.total_cap ? { total_cap: stat.total_cap } : {}) },
               });
               return;
             }
-
-            // The source stays on the wearer even when channel routing moves the target to a weapon.
-            const source_attribute = val.upgrade_by ? ABILITY_SCALE_NODE[val.upgrade_by] : undefined;
 
             modifiers.push(makeModifier(
               {
