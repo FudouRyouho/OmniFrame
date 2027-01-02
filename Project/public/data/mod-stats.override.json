@@ -21571,5 +21571,236 @@
         ]
       }
     ]
+  },
+  "/Lotus/Powersuits/Ninja/NinjaStormAugmentCard": {
+    "name": "Rising Storm",
+    "stats": [
+      {
+        "label": "+|val1|s Combo Duration",
+        "values": [
+          {
+            "base_value": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "upgrade_type": "WEAPON_MELEE_BASE_COMBO_DURATION"
+          }
+        ]
+      },
+      {
+        "label": "Blade Storm attacks increase the Combo Counter by |val1|",
+        "values": [
+          {
+            "base_value": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Excalibur/ExcaliburUmbraPassiveAugmentCard": {
+    "name": "Warrior's Rest",
+    "stats": [
+      {
+        "label": "+|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10,
+              12.5,
+              15
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard": {
+    "name": "Gourmand",
+    "stats": [
+      {
+        "label": "+|val1| Armor from enemies in the stomach",
+        "values": [
+          {
+            "base_value": [
+              375,
+              500,
+              625,
+              750
+            ],
+            "upgrade_type": "AVATAR_FLAT_ARMOUR"
+          }
+        ],
+        "condition": "with_enemies_in_stomach",
+        "max_stacks": 5
+      },
+      {
+        "label": "Feast consumes |val1| Health instead of Energy",
+        "values": [
+          {
+            "base_value": [
+              300,
+              260,
+              240,
+              200
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Powersuits/AntiMatter/WormHoleAugmentCard": {
+    "name": "Escape Velocity",
+    "stats": [
+      {
+        "label": "+|val1|% Movement Speed after crossing Wormhole",
+        "values": [
+          {
+            "base_value": [
+              30,
+              35,
+              40,
+              50
+            ],
+            "upgrade_type": "AVATAR_ADD_MOVEMENT_SPEED"
+          }
+        ],
+        "condition": "on_wormhole_travel"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Berserker/LastStandAugmentCard": {
+    "name": "Hysterical Assault",
+    "stats": [
+      {
+        "label": "+|val1|% Sprint Speed after the leap",
+        "values": [
+          {
+            "base_value": [
+              20,
+              30,
+              40,
+              50
+            ],
+            "upgrade_type": "AVATAR_ADD_SPRINT_SPEED"
+          }
+        ],
+        "condition": "on_hysteria_leap"
+      },
+      {
+        "label": "+|val1|% Parkour Velocity after the leap",
+        "values": [
+          {
+            "base_value": [
+              20,
+              30,
+              40,
+              50
+            ]
+          }
+        ],
+        "condition": "on_hysteria_leap"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Ninja/SmokeScreenAugmentCard": {
+    "name": "Smoke Shadow",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance while invisible from Smoke Shadow",
+        "values": [
+          {
+            "base_value": [
+              60,
+              90,
+              120,
+              150
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              60,
+              90,
+              120,
+              150
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              60,
+              90,
+              120,
+              150
+            ],
+            "upgrade_type": "WEAPON_MELEE_ADD_CRIT_CHANCE"
+          }
+        ],
+        "condition": "while_smoke_shadow_cloaked"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Frost/FrostPassiveAugmentCard": {
+    "name": "Biting Frost",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance against frozen enemies",
+        "values": [
+          {
+            "base_value": [
+              130,
+              150,
+              175,
+              200
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              130,
+              150,
+              175,
+              200
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_CHANCE"
+          },
+          {
+            "base_value": [
+              130,
+              150,
+              175,
+              200
+            ],
+            "upgrade_type": "WEAPON_MELEE_ADD_CRIT_CHANCE"
+          }
+        ],
+        "condition": "while_enemy_frozen"
+      },
+      {
+        "label": "+|val1|% Critical Damage against frozen enemies",
+        "values": [
+          {
+            "base_value": [
+              29,
+              50,
+              75,
+              100
+            ]
+          }
+        ],
+        "condition": "while_enemy_frozen"
+      }
+    ]
   }
 }

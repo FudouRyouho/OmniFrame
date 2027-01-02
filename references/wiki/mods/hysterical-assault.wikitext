@@ -1,0 +1,83 @@
+{{ModBox}}
+<section begin=intro />
+'''Hysterical Assault''' is a [[Warframe Augment Mod|Warframe Augment]]/[[:Category:Exilus Mods|Exilus mod]] for {{WF|Valkyr}} that allows her to pounce onto enemies while in {{A|Hysteria}} by meleeing while [[Zoom|aiming]], dealing damage on contact, then provides a boost to [[Parkour Velocity]] and [[Sprint Speed]]. It also provides brief [[Invulnerability]] when switching off her {{Weapon|Valkyr Talons}} while in Hysteria.
+<section end=intro />
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Range|icon=only}}Leap distance
+! Parkour Velocity/Sprint Speed Buff
+! {{Stat|Ability Duration|icon=only}}Buff Duration
+! Invulnerability duration
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 25m || 20% || 5s || 0.5s || 6
+|-
+| 1 || 30m || 30% || 5s || 0.5s || 7
+|-
+| 2 || 40m || 40% || 5s || 0.5s || 8
+|-
+| 3 || 50m || 50% || 5s || 0.5s || 9
+|}
+
+==Acquisition==
+*Can be acquired by attaining the rank of '''Partner''' under {{Faction|The Perrin Sequence}}, or the rank of '''Flawless''' under {{Faction|New Loka}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*Leap distance is affected by [[Ability Range]].
+*Leaping requires the reticle to be aimed near an enemy.
+*Cannot be equipped at the same time as {{M|Enraged}}.
+*The added invulnerability can allow Valkyr to briefly fire another weapon and switch back to melee without ever losing invulnerability.
+*Can be cast during any melee attack to cancel it, or slam attack to slightly redirect the impact.
+*Can be cast during abilities like [[Rip Line|Rip-Line]], and potentially other non full body animations.
+*The contact damage can not crit, but otherwise acts as a single attack from Valkyr Talons.
+
+==Maximization==
+{{MaximizationCalculator|Hysteria}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|39.0.7}}
+*Reduced the FOV zooming when teleporting to a target using the Hysterical Assault Augment.
+
+{{ver|39}}
+;VALKYR REWORK
+
+*'''Hysterical Assault:''' Attack with Valkyr’s Talons to leap onto targeted enemies up to 50m away. Gain +50% Parkour Velocity and +50% Sprint Speed for 5s. 
+
+{{ver|25.6}}
+;Hysterical Assault - Hysteria Augment - Valkyr
+*Let invulnerability linger for half a second when aiming to prevent getting downed immediately in high-damage areas 
+*Increased Range 
+
+{{ver|24.5.5}}
+*Increased Valkyr's Hysterical Assault Augment Mod max Range from 30m to 40m.
+*Fixed Valkyr's Hysterical Assault Augment Mod having broken functionality with Melee 2.99997 due to the removal of Secondary Fire in Melee mode. Now Aiming + Melee will trigger the leap function while in Hysteria. The Mod description has been updated to reflect this new mechanic.
+
+{{ver|24.4}}
+*Fixed script error with Valkyr's Hysterical Assault Augment.
+
+{{ver|The Silver Grove 1.2}}
+*Valkyr now screams when casting Hysteria with the Hysterical Assault Augment equipped.
+
+{{ver|The Silver Grove}}
+*Introduced.
+}}
+{{ver/Lu|25.3}}
+{{AugmentNav}}
+{{ExilusMods}}
+__NOTOC__
+[[de:Hysterischer Angriff]]
+[[es:Asalto Histérico]]
+[[ru:Истеричное Нападение]]
+[[Category:Rare Mods]]
+[[Category:Warframe Mods]]
+[[Category:Augment Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Valkyr]]
+[[Category:Update 19]]
+[[Category:Zenurik Mods]]
+[[Category:Exilus Mods]]
+[[Category:Invulnerability]]
+[[uk:Істеричний наступ]]

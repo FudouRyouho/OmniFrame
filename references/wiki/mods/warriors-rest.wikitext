@@ -1,0 +1,54 @@
+{{ModBox}}
+<section begin=intro />
+'''Warrior's Rest''' is a [[Warframe Augment Mod]]/[[:Category:Exilus Mods|Exilus Mod]] for {{WF|Excalibur Umbra}} that disables his [[Excalibur/Abilities#Passive|passive autonomy]] during [[Operator]]/[[Drifter]] in exchange for increased {{Stat|Ability Strength}}.
+<section end=intro />
+
+== Stats ==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Strength
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +2.5% || 2
+|-
+| 1 || +5% || 3
+|-
+| 2 || +7.5% || 4
+|-
+| 3 || +10% || 5
+|-
+| 4 || +12.5% || 6
+|-
+|5 || +15% || 7
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''Maxim''' under the {{Faction|Arbiters of Hexis}}, or the rank of '''Exalted''' under the {{Faction|Red Veil}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*Excalibur Umbra will normally turn into a [[Specter (Tenno)|Specter]] and fight independently while the player is using their Operator or Drifter, disabling any active abilities in the process and taking damage. This augment mod prevents this while also boosting Ability Strength slightly as compensation.
+**This allows channeled abilities such as {{A|Gloom}} to remain active instead of being disabled, and prevents damage to the Warframe while in Operator mode (if no abilities are active). 
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|38.0.8}}
+*Fixed Umbra's Warrior's Rest Augment not applying if you entered a 1999 mission from the Höllvania Central Mall.
+
+{{ver|37}}
+*Fixed Client Excalibur Umbra no longer moving independently after Transference if the Host has the Warrior’s Rest Augment Mod equipped.
+
+{{ver|35.5.8}}
+*Fixed Excalibur Umbra with the Warrior's Rest Augment Mod (which makes it so that he no longer fights independently but increases Ability Strength) regaining sentience during Transference after successfully reviving with Last Gasp.
+
+{{ver|35.5}}
+*Introduced.
+}}
+
+==See Also==
+*{{M|Ironclad Flight}}
+*{{M|Controlled Slide}}
+
+{{AugmentNav}}
+[[es:Descanso del guerrero]]
+[[ru:Отдых Воина]]
