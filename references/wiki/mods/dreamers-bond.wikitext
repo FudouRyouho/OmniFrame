@@ -1,0 +1,65 @@
+{{ModBox}}
+'''Dreamer's Bond''' is an ''[[:Category:Auras|aura mod]]'' that regenerates the [[health]] and [[energy]] pools of a given [[squad]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Health Regen/Second
+! Energy Regen/Second
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +0.25 || +0.05 || -2
+|-
+| 1 || +0.5 || +0.1 || -3
+|-
+| 2 || +0.75 || +0.15 || -4
+|-
+| 3 || +1 || +0.2 || -5
+|-
+| 4 || +1.25 || +0.25 || -6
+|-
+| 5 || +1.5 || +0.3 || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Awarded from completing the [[Earth]] to [[Venus]] [[Junction]].
+**Players who have already completed the Junction prior to {{ver|35.1}} will receive the mod in their inbox messages.
+*Available for {{Nc|20}} creds from the [[Nightwave#Cred Offerings|Nightwave Cred Offerings]] store.
+
+==Notes==
+*Dreamer's Bond is a hybrid of two other existing ''[[:Category:Auras|aura mods]]'', {{M|Rejuvenation}} and {{M|Energy Siphon}}, but with half the effectiveness of their effects.
+*Casting an ability will stop the energy generation for '''1''' second.
+**Channeled abilities that drain energy over time, such as {{A|Exalted Blade}} and {{A|Renewal}} will completely prevent energy generation for as long as they are active. Abilities with variable energy drain such as {{A|Artemis Bow}}, {{A|Pacify & Provoke}} and {{A|Desecrate}} do not interrupt the energy generation.
+
+==Trivia==
+*Dreamer's Bond is the first aura mod with a {{Pol|Aura}} polarity.
+**When it was first introduced in {{ver|35.1}} it temporarily had a {{Pol|Madurai}} polarity, matching the aura slots of starter Warframes {{WF|Mag}} and {{WF|Volt}}, until it was changed in {{ver|35.5.3}}.
+**Unfortunately, as {{WF|Excalibur}} begins with no aura polarity, he only gains 7 bonus mod capacity instead of 14 compared to the other starter Warframes.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|39.0.4}}
+*Dreamer's Bond is now unsellable, as it is required to complete Junction Tasks.
+**If you unintentionally sold or dissolved your Dreamer's Bond, please contact our support team to have it returned to you.
+
+{{ver|35.5.3}}
+*Changed the Polarity of the Dreamer’s Bond Aura Mod from Madurai to Universal, as promised in the Whispers in the Walls: 35.1 Update where it was introduced! 
+**What this means is that it will increase Mod capacity regardless of the Polarity of the Aura slot. 
+**Since this Aura Mod is awarded from completing the Earth to Venus Junction, we wanted to make it that much more new player friendly and useful across Warframes. 
+
+{{ver|35.1}}
+*Introduced.
+}}
+{{AuraNav}}
+[[es:Vínculo del soñador]]
+[[fr:Lien du Rêveur]]
+[[ru:Связь Сновидца]]
+[[Category:Mods]]
+[[Category:Warframe Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Auras]]
+[[Category:Universal Mods]]
+[[Category:Health Restoration]]
+[[Category:Energy Restoration]]

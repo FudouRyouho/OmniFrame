@@ -1,0 +1,62 @@
+{{ModBox}}
+{{M|Aero Agility}} is a [[Set Mods|set mod]] that increases [[reload speed]] during [[Aim Glide]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! [[Reload speed]]
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +25% || 4
+|-
+| 1 || +50% || 5
+|-
+| 2 || +75% || 6
+|-
+| 3 || +100% || 7
+|}
+
+==Set Bonus==
+{{Transclude|Aero Set#Set Bonus}}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*Stacks additively with other reload speed mods such as {{M|Fast Hands}}.
+
+==Trivia==
+*It was first seen on [[Devstream 124]], under the name Kestrel Finesse.
+**This version also featured a different set bonus, which allowed the player to deal {{D|Blast}} damage on landing, instead of putting enemies to sleep.
+
+{{clr}}
+==Patch History==
+{{Scrollbox/Article|
+{{ver|35.5.3}}
+*Enemies put to sleep by Aero Set Mods are now open to Melee Finishers.
+
+{{ver|35.1}}
+*Fixed the Aero Set Mods unintentionally increasing the duration of Double Tap’s “20% Bonus Damage on next Shot for 2s” buff.
+
+{{ver|31.5.8}}
+*Fixed the Aero mod set bonus putting to sleep ability immune enemies (Eximus with Overguard, Demolysts, certain bosses, etc.).
+
+{{ver|27.2}}
+*Fixed Aero Agility not working when holding down an additional movement direction at the same time as aim gliding.
+
+{{ver|25.0}}
+*Introduced
+}}
+{{SetModsNav}}
+[[es:Agilidad de Aero]]
+[[ru:Ловкость Аэро]]
+[[Category:Untransmutable Mods]]
+[[Category:Mods]]
+[[Category:Set Mods]]
+[[Category:Update 25]]
+[[Category:Rare Mods]]
+[[Category:Sniper Mods]]
+[[Category:Naramon Mods]]
+[[Category:Aero Mods]]
+[[uk:Повітряна спритність]]

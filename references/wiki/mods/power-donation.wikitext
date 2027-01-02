@@ -1,0 +1,79 @@
+{{ModBox}}
+{{M|Power Donation}} is an [[:Category:Auras|Aura mod]] that grants all allies increased {{Stat|Ability Strength}} at the cost of the user's own {{Stat|Ability Strength}}.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{Stat|Ability Strength}} Decrease
+! Ally {{Stat|Ability Strength}} Bonus
+! [[Mods#Attributes|Cost]] *
+|-
+| 0 || -5% || +5% || -4
+|-
+| 1 || -10% || +10% || -5
+|-
+| 2 || -15% || +15% || -6
+|-
+| 3 || -20% || +20% || -7
+|-
+| 4 || -25% || +25% || -8
+|-
+| 5 || -30% || +30% || -9
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+Obtainable from the [[Arbitrations]] vendor in the {{Faction|Arbiters of Hexis}} room in [[Relay]]s for 20 {{Resource|Vitus Essence}}.
+
+==Notes==
+*If all 4 players in a squad equip this mod, each player will get +60% {{Stat|Ability Strength}}.
+**In comparison, {{M|Growing Power}} will yield +100% but needs [[Status Effect|status effects]] to be activated.
+*Tied with {{M|Steel Charge}} for the highest Aura mod capacity, granting 18 additional capacity at max rank with a matching polarity.
+*Can be combined with {{M|Coaction Drift}} to increase the strength bonus for allies.
+*If this aura is slotted into your Warframe, it will affect it exactly as intended; however, if you summon a [[Necramech]], your mech will be treated as an Ally even while you are piloting it, and it will receive the +30% {{Stat|Ability Strength}} Bonus, rather than the -30% {{Stat|Ability Strength}} decrease. This bonus is additive with {{M|Necramech Intensify}}.
+* Power Donation increases {{WF|Excalibur Umbra}}'s Sentience ability strength by 30%. (This obviously means he will not be affected by its negative strength effect)
+
+==Tips==
+*Can be used in conjunction with {{M|Overextended}} to achieve 10% {{Stat|Ability Strength}}. 
+
+==Trivia==
+*Going into [[Archwing]] used to double the Aura's penalty, causing negative {{Stat|Ability Strength}} values. This was fixed in {{ver|23.10.3}}.
+*Until {{ver|23.10.6}}, it used the outdated terminology of Power Strength instead of {{Stat|Ability Strength}}.
+*This is the first Aura to negatively affect the carrier to offset the gain for allies.
+
+==See Also==
+*{{M|Growing Power}}, another Aura providing {{Stat|Ability Strength}}.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43.0}}
+*Fixed Coaction Drift’s Aura Strength increase not applying to Power Donation.
+
+{{ver|25.7.6}}
+*Price adjusted to 20 Vitus Essence.
+
+{{ver|23.10.6}}
+*Updated terminology for the Power Donation mod to read "Ability Strength" instead of "Power Strength".
+
+{{ver|23.10.3}}
+*Fixed an issue where Power Donation could allow for true <0% Power Strength scenarios. 
+
+{{ver|23.10}}
+*Introduced.
+}}
+{{ver/Lu|24.2.5}}
+{{AuraNav}}
+
+[[de:Kraftspende]]
+[[es:Donación de poder]]
+[[pt:Power Donation]]
+[[ru:Передача Силы]]
+[[Category:Update 23]]
+[[Category:Madurai Mods]]
+[[Category:Auras]]
+[[Category:Rare Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Warframe Mods]]
+[[uk:Енергетична пожертва]]
+[[fr:Don de Puissance]]

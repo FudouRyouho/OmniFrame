@@ -1,0 +1,63 @@
+{{ModBox}}
+'''Swift Momentum''' is an [[:Category:Auras|aura mod]] that increases [[Heavy Attack]] Windup Speed and extends the duration of the [[Melee Combo Counter]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Heavy Attack Windup Speed
+! Combo Duration
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +5% || +1 sec || -2
+|-
+| 1 || +10% || +2 sec || -3
+|-
+| 2 || +15% || +3 sec || -4
+|-
+| 3 || +20% || +4 sec || -5
+|-
+| 4 || +25% || +5 sec || -6
+|-
+| 5 || +30% || +6 sec || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Awarded from [[Arbitrations]] missions.
+*Can be purchased from the Arbitrations vendor in the {{Faction|Arbiters of Hexis}} room in [[Relay]]s for 20 {{Resource|Vitus Essence}}.
+{{DropLocations}}
+
+==Notes==
+*Heavy Attack Wind Up Speed is calculated similarly to [[Reload speed]]{{Cite}}:<br/ />{{MathText|Modified Wind Up Speed {{eql}} Base Wind Up Speed {{div}} (1 + Wind Up Speed Bonus)}}
+*This mod does ''not'' affect the Heavy Attack Wind up Speed of {{A|Exalted Ironbride}}. Whether it affects the Combo Duration is unclear; while Ironbride does have a listed combo duration of 5.0 seconds in the Arsenal's panel, there is no combo counter displayed in the UI while using Ironbride, and thus no way to easily check.
+
+==Trivia==
+*Prior to {{ver|26}}, this mod provided an increase in Charge Attack Speed along with an increase in combo duration.
+**Charge Attack Speed was calculated similarly to [[Reload speed]]{{Cite}}:<br />{{MathText|Modified Charge Attack Speed {{eql}} Base Charge Attack Speed {{div}} (1 + Charge Attack Speed Bonus)}}
+***For example, a typical charge attack requires 1 second, and with 30% bonus, charge attack will take:<br />{{Math|1 {{div}} (1 + 30%)|round|2|mt=y}} seconds{{Cite}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|38.6}}
+*Arbitration rotation rewards (excluding Omni Forma) have been added to the Arbitration store (Arbiters of Hexis in the Relay) to provide players an easier path to these items via Vitus Essence.
+
+{{ver|26.0.5}}
+*Changed Swift Momentum Mods description from Charged Attack Speed to Heavy Attack Windup Speed.
+
+{{ver|25.7.6}}
+*Introduced.
+}}
+
+==See Also==
+*[[Aura]]
+
+{{AuraNav}}
+
+[[es:Ímpetu rápido]]
+[[ru:Проворный Момент]]
+[[Category:Update 25]]
+[[Category:Auras]]
+[[Category:Warframe Mods]]
+[[uk:Швидка миттєвість]]
+[[fr:Élan Rapide]]

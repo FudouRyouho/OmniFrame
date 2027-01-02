@@ -243,6 +243,10 @@ export const UPGRADES = [
   // —donde el nodo nunca podía estar— y lo reporta en la melee/secundaria, que es donde falta.
   'WEAPON_MELEE_BASE_COMBO_INITIAL',
   'WEAPON_MELEE_ADD_COMBO_COUNT_CHANCE',
+  // Swift Momentum, Melee Guidance (auras): duración del combo de la melee, en segundos.
+  'WEAPON_MELEE_BASE_COMBO_DURATION',
+  // Elemental Focus (aura).
+  'WEAPON_MELEE_ADD_STATUS_CHANCE',
   'WEAPON_SECONDARY_ADD_AMMO_EFFICIENCY',
   // ── AVATAR — habilidades ─────────────────────────────────────────────────
   'AVATAR_ADD_ABILITY_STRENGTH',
@@ -558,6 +562,7 @@ export const UPGRADE_MAP: Partial<Record<Upgrade, UpgradeMapEntry>> = {
   // así que el fallback de `resolveToken` acertaría el canal y erraría el atributo. Donde el nombre
   // del nodo sí se deriva, el fallback alcanza y no hay entrada.
   WEAPON_MELEE_BASE_COMBO_INITIAL:  { attr: 'WEAPON_ADD_COMBO_INITIAL',         op: 'BASE_FLAT', target_channel: 'melee' },
+  WEAPON_MELEE_BASE_COMBO_DURATION: { attr: 'WEAPON_ADD_COMBO_DURATION',        op: 'BASE_FLAT', target_channel: 'melee' },
   AVATAR_FLAT_HEALTH_MAX:           { attr: 'AVATAR_ADD_HEALTH_MAX',            op: 'ADD_FLAT' },
   AVATAR_FLAT_SHIELD_MAX:           { attr: 'AVATAR_ADD_SHIELD_MAX',            op: 'ADD_FLAT' },
   AVATAR_FLAT_ENERGY_MAX:           { attr: 'AVATAR_ADD_ENERGY_MAX',            op: 'ADD_FLAT' },

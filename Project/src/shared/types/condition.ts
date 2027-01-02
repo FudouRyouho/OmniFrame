@@ -41,6 +41,7 @@ export const CONDITIONS = [
   'while_aiming',
   'while_aim_gliding',
   'while_airborne',
+  'while_wall_latching',
   'while_sliding',
   'while_crouching',
   'while_blocking',
@@ -50,6 +51,7 @@ export const CONDITIONS = [
   'on_status_proc',
   'on_parkour',
   'on_health_orb_pickup',
+  'on_energy_orb_pickup',
   'on_equip',
   'on_alt_fire_hit',
   // ── Estado — status del target (while_target_affected_by_*) ──────────────

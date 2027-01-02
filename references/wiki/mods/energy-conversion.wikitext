@@ -1,0 +1,88 @@
+{{ModBox}}
+[[File:Engconicon.jpg|thumb|48x48px]]
+{{M|Energy Conversion}} is a [[Warframe Mods|Warframe mod]] that increases {{Stat|Ability Strength}} for the next ability cast after picking up an [[Energy Orb]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Strength}}
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +9% || 10
+|-
+| 1 || +18% || 11
+|-
+| 2 || +26% || 12
+|-
+| 3 || +34% || 13
+|-
+| 4 || +42% || 14
+|-
+| 5 || +50% || 15
+|}
+
+==Acquisition==
+*This mod can be acquired from [[Cephalon Simaris]] for {{sc|100,000}}.
+
+==Notes==
+*Does not stack, only one bonus at a time.
+*Additional {{Stat|Ability Strength}} is additive.
+*{{Stat|Ability Strength}} bonus affects [[Warframe Augment Mods]].
+*Affects Channeled abilities, such as {{A|Exalted Blade}} and {{A|Razorwing}}, for the duration they are active.
+*Affects abilities that have a duration for the whole duration. For example, the shadows summoned by {{A|Shadows of the Dead}} keep the increased {{Stat|Ability Strength}}, even when the shadows are healed/teleported.
+*There is a very small delay between picking up an [[Energy Orb]] and {{M|Energy Conversion}} triggering, often related to host / client ping.
+*Using abilities while standing on an [[Energy Orb]] often will not trigger {{M|Energy Conversion}}.
+*[[Pickups#Health|Health Orbs]] picked up while using {{M|Equilibrium}} do not provide {{Stat|Ability Strength}}.
+*Despite appearing on the player's HUD as a buff (with the same visual and auditory cue as an [[Arcane Enhancement]] triggering), it will not be nullified by [[Nullifier Crewman|Nullifier Crewmen]] nor by passing through Void Portals in [[Orokin Sabotage]].
+*[[Pickups#Universal Orb|Universal Orbs]] trigger this mod's effect upon collection.
+
+==Tips==
+*Most effective on [[Warframe]]s that can reliably spawn [[Energy Orb]]s, such as:
+**{{WF|Citrine}}'s {{A|Fractured Blast}}
+**{{WF|Ember}}'s {{M|Exothermic}}
+**{{WF|Follie}}'s [[Follie/Abilities/Passive|Passive]]
+**{{WF|Gara}}'s {{M|Spectrosiphon}}
+**{{WF|Hildryn}}'s {{A|Aegis Storm}}
+**{{WF|Nova}}'s [[Nova/Abilities/Passive|Passive]] and {{A|Molecular Prime}}
+**{{WF|Oraxia}}'s {{A|Mercy's Kiss}}
+**{{WF|Protea}}'s {{A|Dispensary}}
+**{{WF|Trinity}}'s {{M|Pool of Life}}
+**{{WF|Uriel}}'s [[Uriel/Abilities/Passive|Passive]]
+**{{WF|Voruna}}'s {{A|Lycath's Hunt}}
+**{{Companion|Dethcube}}'s {{M|Energy Generator}}
+**{{Weapon|Broken Scepter}} interacting with robotic corpses
+**{{Weapon|Glaxion}}'s {{M|Photon Overcharge}}
+**{{M|Duplex Bond}}
+
+==See Also==
+*{{M|Health Conversion}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|34}}
+*Health and Energy conversion will now enable picking up Orbs at max capacity.
+*Buffs or mechanics that are triggered upon Health or Energy Orb pickup can now be triggered if your Health or Energy pools are at max.
+**''If your buffs are fully stacked, you will no longer pick up these Orbs at max Health/Energy.''
+
+{{ver|27.3.15}}
+*Fixed a harmless script error that could occur if you aborted a mission while Energy Conversion was active.
+
+{{ver|18.9}}
+*Fixed the Energy Conversion Mod buff displaying in Archwing missions.
+
+{{ver|18.5}}
+*Introduced.
+}}
+{{WarframeMods}}
+
+[[es:Conversión de energía]]
+[[de:Energieumwandlung]]
+[[fr:Conversion d'Énergie]]
+[[ru:Преобразование Энергии]]
+[[Category:Update 18]]
+[[Category:Madurai Mods]]
+[[Category:Warframe Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Cephalon Simaris]]
+[[uk:Перетворення енергії]]

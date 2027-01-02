@@ -1,0 +1,52 @@
+{{ModBox}}
+{{M|Motus Setup}} is a [[Set Mods|set mod]] that briefly increases {{Stat|Critical Chance}} and {{Stat|Status Chance}} after landing from a [[Double Jump]] or [[Bullet Jump]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{Stat|Status Chance}} and {{Stat|Critical Chance}}
+! Duration
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +25% || 1s || 6
+|-
+| 1 || +50% || 2s || 7
+|-
+| 2 || +75% || 3s || 8
+|-
+| 3 || +100% || 4s || 9
+|}
+
+==Set Bonus==
+{{Transclude|Motus Set#Set Bonus}}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*{{M|Motus Setup}} is additive with similar mods. For example, a {{Weapon|Strun}} with a max rank Motus Setup and {{M|Shotgun Savvy}} and {{M|Blunderbuss}} will have a {{Math|5% {{mul}} (1 + 100% + 90%)|t=y|p=y}} {{Stat|Status Chance}} and {{Math|7.5% {{mul}} (1 + 100% + 90%)|t=y|p=y}} {{Stat|Critical Chance}}.
+*Performing a [[Double Jump]] or [[Bullet Jump]] while the buff is active will refresh its duration.
+*{{WF|Garuda}} triggers this mod's buff when landing from {{A|Dread Mirror}}'s lunge or {{A|Bloodletting}}'s jump.
+
+==Trivia==
+*It was first seen on [[Devstream 124]], under the name Raptor Ambush.
+
+{{Clr}}
+==Patch History==
+{{Scrollbox/Article|
+{{ver|25}}
+*Introduced.
+}}
+{{SetModsNav}}
+[[es:Ajuste de Motus]]
+[[fr:Configuration Motus]]
+[[ru:Западня Мотуса]]
+[[Category:Untransmutable Mods]]
+[[Category:Rare Mods]]
+[[Category:Mods]]
+[[Category:Set Mods]]
+[[Category:Update 25]]
+[[Category:Motus Mods]]
+[[Category:Shotgun Mods]]
+[[uk:План хижака]]

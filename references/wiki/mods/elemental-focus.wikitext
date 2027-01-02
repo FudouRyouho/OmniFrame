@@ -1,0 +1,41 @@
+{{ModBox}}
+'''Elemental Focus''' is an [[Aura|Aura Mod]] that increases [[Status Chance]] for the squad.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! [[Status chance]]
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +2% || -2
+|-
+| 1 || +4% || -3
+|-
+| 2 || +6% || -4
+|-
+| 3 || +8% || -5
+|-
+| 4 || +10% || -6
+|-
+| 5 || +12% || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+{{DropLocations}}
+
+==Notes==
+* Bonus is additive with other status chance mods.
+* Is a [[Universal Weapon Bonuses|Universal Weapon Bonus]], allowing it to affect all weapon types and certain [[Universal Weapon Bonuses#List of Weapon Damage Abilities|weapon damage abilities]], such as {{A|Jade Stars}}, so long as they have status chance rather than only forced procs.
+** For weapon damage abilities like Jade Stars and {{A|Breach Surge}} whose status chance scales with ability strength, the status bonus from Elemental Focus will be a 12% multiplicative increase to the total status chance, rather than scaling with the ability's base status chance at 100% strength.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45}}
+*Introduced.
+}}
+{{AuraNav}}
+[[Category:Update 45]]
+[[Category:Madurai Mods]]
+[[Category:Warframe Mods]]
