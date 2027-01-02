@@ -17,7 +17,8 @@ const catalog = vi.hoisted(() => ({
 }));
 
 vi.mock('@shared/hooks/data/use-items', () => ({ useItems: (source: string | string[]) => ({ data: catalog[source === 'mod' ? 'mod' : 'weapon'], isLoading: false }) }));
-vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => ({}) }));
+vi.mock('@providers/Ensemble/EnsembleProvider', () => ({ useEnsemble: () => ({}), useEnsembleActions: () => ({ setMod }) }));
+const setMod = vi.hoisted(() => vi.fn());
 vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () => ({}) }));
 vi.mock('@core/intention/ensemble-store', () => ({ EnsembleStore: class { setItem() {} getState() { return { squad: [{ kind: 'onfoot' }], hostile: [] }; } } }));
 vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => ({ entities: [] }) }));
@@ -25,7 +26,7 @@ vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => ({
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 afterEach(() => { cleanup(); localStorage.clear(); });
 
-const open = (path: string) => render(
+const open = (path: string | object) => render(
   <MemoryRouter initialEntries={[path]}>
     <Routes>
       <Route path="/equipment/rivens" element={<RivenListView />} />
@@ -59,6 +60,15 @@ describe('Riven editor', () => {
 
     expect(loadRivens()).toMatchObject([{ weapon: 'Furis', rank: 8, traits: [{ trait: 'critical-chance', value: 180 }, { trait: 'multishot' }] }]);
     expect(button('Save')).toHaveProperty('disabled', true);
+  });
+
+  it('links the slot it was opened from when the new Riven is first saved', async () => {
+    const user = userEvent.setup();
+    open({ pathname: '/equipment/rivens/new', search: '?weapon=Furis', state: { mount: { channel: 'secondary', index: 3 } } });
+    await user.selectOptions(line('Positive stat 1'), 'critical-chance');
+    await user.selectOptions(line('Positive stat 2'), 'multishot');
+    await user.click(button('Save'));
+    expect(setMod).toHaveBeenCalledWith('secondary', 3, expect.objectContaining({ rivenId: loadRivens()[0].id, level: 8 }));
   });
 
   it('lists a saved Riven and deletes it after a second click', async () => {

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Mod, Weapon } from '@shared/types';
 import { useItems } from '@shared/hooks/data/use-items';
-import { rivenFamilies } from './riven-weapons';
+import { rivenFamilies } from '@shared/riven/riven-weapons';
 
 /** The families that take a Riven and the catalog mods that draw their cards. */
 export function useRivenCatalog() {

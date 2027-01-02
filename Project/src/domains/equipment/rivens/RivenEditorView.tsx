@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { EnsembleStore } from "@core/intention/ensemble-store";
-import { bearerAt, writeLoadoutBearer } from "@shared/types/scene-compose";
+import { bearerAt, writeLoadoutBearer, type LoadoutSlot } from "@shared/types/scene-compose";
 import type { RivenClass, SavedRiven } from "@shared/types/riven";
 import type { Weapon } from "@shared/types";
 import { ModCardFace } from "@shared/components/items/cards/ModCard";
@@ -10,12 +10,13 @@ import { NOT_IMPLEMENTED } from "@shared/components/UnavailableHint";
 import { toArsenalEntries } from "@lib/format/stat-entry";
 import { atRank, fromRank, RIVEN_TRAITS, rivenRolls, traitFits, traitRange, traitRule } from "@lib/riven";
 import { deleteRiven, loadRivens, saveRiven } from "@lib/riven-storage";
-import { useEnsemble } from "@providers/Ensemble/EnsembleProvider";
+import { useEnsemble, useEnsembleActions } from "@providers/Ensemble/EnsembleProvider";
+import { rivenMount } from "@shared/riven/riven-mount";
 import { useEquippedItems } from "@providers/Ensemble/use-equipped-items";
 import { resolveScene } from "@providers/Ensemble/view-model-source";
-import { rivenCard } from "./riven-card";
+import { rivenCard } from "@shared/riven/riven-card";
 import { draftLines, draftProblem, draftRiven, emptyLine, emptyRiven, fieldText, withRiven, type DraftLine } from "./riven-draft";
-import { RIVEN_MODS, type RivenFamily } from "./riven-weapons";
+import { RIVEN_MODS, type RivenFamily } from "@shared/riven/riven-weapons";
 import { useRivenCatalog } from "./use-riven-catalog";
 
 const POLARITIES = ["madurai", "vazarin", "naramon"];
@@ -142,6 +143,9 @@ const LineRow = ({ line, index, riven, rivenClass, isBow, onChange }: LineRowPro
 
 const Editor = ({ entry, initial, card }: { entry: RivenFamily; initial: SavedRiven; card: Parameters<typeof rivenCard>[0] }) => {
   const navigate = useNavigate();
+  const { setMod } = useEnsembleActions();
+  // Opened from an empty card of a build: the first save links that slot to the Riven.
+  const slot = (useLocation().state as { mount?: { channel: LoadoutSlot; index: number } } | null)?.mount;
   const [stored, setStored] = useState(initial);
   const [base, setBase] = useState(initial);
   const [lines, setLines] = useState(() => draftLines(initial));
@@ -157,6 +161,7 @@ const Editor = ({ entry, initial, card }: { entry: RivenFamily; initial: SavedRi
     saveRiven(saved);
     setStored(saved);
     setBase(saved);
+    if (!initial.id && slot) setMod(slot.channel, slot.index, rivenMount(saved, entry.rivenClass));
     if (!initial.id) navigate(`/equipment/rivens/${saved.id}`, { replace: true });
   };
 

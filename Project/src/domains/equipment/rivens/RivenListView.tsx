@@ -3,8 +3,8 @@ import { useNavigate } from "react-router";
 import Select from "@shared/components/controls/Select";
 import { ModCardFace } from "@shared/components/items/cards/ModCard";
 import { deleteRiven, loadRivens } from "@lib/riven-storage";
-import { rivenCard } from "./riven-card";
-import { RIVEN_MODS } from "./riven-weapons";
+import { rivenCard } from "@shared/riven/riven-card";
+import { RIVEN_MODS } from "@shared/riven/riven-weapons";
 import { useRivenCatalog } from "./use-riven-catalog";
 
 /** The saved Rivens, and where a new one starts. */
