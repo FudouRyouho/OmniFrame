@@ -20712,5 +20712,102 @@
         ]
       }
     ]
+  },
+  "/Lotus/Upgrades/Grimoire/VomeStrikeMod": {
+    "name": "Vome Invocation",
+    "stats": [
+      {
+        "label": "On Alternate Fire hit: up to +|val1|% Ability Strength for 20s. Stacks up to 15x.",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_alt_fire_hit",
+        "max_stacks": 15,
+        "notes": [
+          "engine:note — duration:20s; todas las acumulaciones vencen juntas"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Grimoire/RisStrikeMod": {
+    "name": "Ris Invocation",
+    "stats": [
+      {
+        "label": "On Alternate Fire hit: up to +|val1|% Ability Duration for 20s. Stacks up to 15x.",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_DURATION"
+          }
+        ],
+        "condition": "on_alt_fire_hit",
+        "max_stacks": 15,
+        "notes": [
+          "engine:note — duration:20s; todas las acumulaciones vencen juntas"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Grimoire/NetraStrikeMod": {
+    "name": "Netra Invocation",
+    "stats": [
+      {
+        "label": "On Alternate Fire hit: up to +|val1|% Ability Efficiency for 20s. Stacks up to 15x.",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_EFFICIENCY"
+          }
+        ],
+        "condition": "on_alt_fire_hit",
+        "max_stacks": 15,
+        "notes": [
+          "engine:note — duration:20s; todas las acumulaciones vencen juntas",
+          "engine:note — la wiki marca como bug que no afecta habilidades canalizadas; sin medir, no se modela"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Grimoire/XataStrikeMod": {
+    "name": "Xata Invocation",
+    "stats": [
+      {
+        "label": "On Alternate Fire hit: up to +|val1| Energy Regen/s for 20s. Stacks up to 10x.",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10
+            ],
+            "upgrade_type": "AVATAR_FLAT_ENERGY_REGEN"
+          }
+        ],
+        "condition": "on_alt_fire_hit",
+        "max_stacks": 10,
+        "notes": [
+          "engine:note — duration:20s; todas las acumulaciones vencen juntas"
+        ]
+      }
+    ]
   }
 }

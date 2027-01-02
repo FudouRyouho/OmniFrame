@@ -1,0 +1,49 @@
+{{ModBox}}
+'''Xata Invocation''' is a [[mod]] for [[Tome]]s that grants Energy Regen on Alternate Fire hits.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Energy Regen
+! Max Energy Regen
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 0.25 || 2.5 || 10
+|-
+| 1 || 0.5 || 5 || 11
+|-
+| 2 || 0.75 || 7.5 || 12
+|-
+| 3 || 1 || 10 || 13
+|}
+
+{{clr}}
+==Acquisition==
+*Available as part of the [[Essential Mod Bundle#Essential Tome Mod Bundle|Essential Tome Mod Bundle]] for {{pc|140}} on the [[Market]].
+{{DropLocations}}
+
+==Notes==
+*Casting an ability will stop the energy generation for '''1''' second.
+**Channeled abilities that drain energy over time, such as {{A|Immolation}}, {{A|Sound Quake}}, and {{A|Renewal}} will completely prevent energy generation for as long as they are active and for '''1''' second afterwards. Abilities with variable energy drain such as {{A|Artemis Bow}}, {{A|Pacify & Provoke}} and {{A|Desecrate}} do not interrupt the energy generation.
+*All stacks of the buff expire simultaneously at the end of the duration. Applying a new stack refreshes the buff duration.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43}}
+*Fixed Tome Mods’ backing escaping containment when swapping between the Tome Mod category and other Mod categories in the Mods Menu.
+
+{{ver|35}}
+*Introduced
+}}
+
+==See also==
+*[[Mods]]
+*[[Tome]]
+
+{{SecondaryMods}}
+[[Category:Exilus Weapon Mods]]
+[[Category:Invocation Mods]]
+[[Category:Energy Restoration]]
+[[fr:Invocation de Xata]]
+[[ru:Призыв Ксеты]]

@@ -1,0 +1,47 @@
+{{ModBox}}
+'''Ris Invocation''' is a [[Tome Mods|Tome Mod]] that increases {{Stat|Ability Duration}} on Alternate Fire hits.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Duration}} per hit
+! Max {{Stat|Ability Duration}}
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 1% || 15% || 10
+|-
+| 1 || 2% || 30% || 11
+|-
+| 2 || 3% || 45% || 12
+|-
+| 3 || 4% || 60% || 13
+|}
+
+==Acquisition==
+*Available as part of the [[Essential Mod Bundle#Essential Tome Mod Bundle|Essential Tome Mod Bundle]] for {{pc|140}} on the [[Market]].
+{{DropLocations}}
+{{clr}}
+
+==Notes==
+*All stacks of the buff expire simultaneously at the end of the duration. Applying a new stack refreshes the buff duration.
+*Like with all {{Stat|Ability Duration}} bonuses, the bonus from Ris Invocation will not [[Snapshotting|snapshot]] for the {{Stat|Energy}} drain of a [[Channeled Ability]].
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43}}
+*Fixed Tome Mods’ backing escaping containment when swapping between the Tome Mod category and other Mod categories in the Mods Menu.
+
+{{ver|35}}
+*Introduced
+}}
+
+==See also==
+*[[Tome]]
+*[[Tome Mods]]
+
+{{SecondaryMods}}
+[[Category:Exilus Weapon Mods]]
+[[Category:Invocation Mods]]
+[[fr:Invocation de Ris]]
+[[ru:Призыв Риз]]

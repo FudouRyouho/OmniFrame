@@ -492,8 +492,10 @@ export class StaticHydrator {
     //     base 100, como el resto de los stats de habilidad, no 0.
     const isAbilityDamageToken = (attr: string) => attr === 'AVATAR_ADD_ABILITY_DAMAGE';
     const isFirstShotToken = (attr: string) => attr === 'WEAPON_INIT_DAMAGE_MOD';
+    // Sembrados otra vez tras el ruteo: un mod de arma recién acá apunta al warframe (Xata Invocation).
+    const isBonusOnlyAttribute = (attr: string) => BONUS_ONLY_ATTRIBUTES.has(attr);
     const isComboInitialToken = (attr: string) => attr === 'WEAPON_ADD_COMBO_INITIAL';
-    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isComboInitialToken, isAbilityDamageToken, isStatusRuleToken, isFirstShotToken];
+    const LAZY_SEED_PREDICATES: ReadonlyArray<(attr: string) => unknown> = [lawParamOf, isCombinedDamageToken, isStatusDamageToken, isStatusDurationToken, isComboInitialToken, isAbilityDamageToken, isStatusRuleToken, isFirstShotToken, isBonusOnlyAttribute];
     for (const m of routed) {
       if (!LAZY_SEED_PREDICATES.some(p => p(m.target_attribute))) continue;
       const target = entityById.get(m.target_entity);
