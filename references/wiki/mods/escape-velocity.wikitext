@@ -1,0 +1,60 @@
+{{ModBox}}<section begin=intro />'''Escape Velocity''' is a {{WF|Nova}} ''[[Warframe Augment Mod|Warframe Augment]]/[[:Category:Exilus Mods|Exilus mod]]'' for {{A|Wormhole}} that grants Nova and her allies increased [[Movement Speed]] after teleporting.<section end=intro />
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! [[Movement Speed]]
+! {{Stat|Ability Duration|icon=only}}Duration
+! [[Mods#Mod Power Cost|Cost]]
+|-  
+| 0 || 30% || 4s || 6
+|-
+| 1 || 35% || 5s || 7
+|-
+| 2 || 40% || 6s || 8
+|-
+| 3 || 50% || 7s || 9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''General''' under {{Faction|Steel Meridian}}, or the rank of '''Genius''' under {{Faction|Cephalon Suda}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*Movement speed boost is '''not''' affected by [[Ability Strength]].
+**Stacks with {{A|Speed}} and affects archwing.
+*Duration is affected by [[Ability Duration]].
+*Speed boost duration is refreshed when affected players teleport through an active Wormhole again.
+*Despite Escape Velocity's description that it affects allies, it will only apply its speed effect to [[Warframes]] and not to allies such as [[Specter (Tenno)|Specters]], invasion allies, or allies created with abilities such as {{WF|Loki}}'s {{A|Decoy}}.
+*Unlike most other Augment mods, Escape Velocity is also classified as an [[:category:Exilus Mods|Exilus]] mod, and thus can be inserted into a Warframe's Exilus slot.
+
+==Media==
+{{VideoGallery
+|{{YouTube|UWKi3rtGFe8|size=300px}}
+}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|35}}
+*Updated buff description for Nova’s Escape Velocity Augment Mod to specify “Movement Speed” instead of just “Speed”. Now reads:
+**“Increased Movement Speed after traveling through Worm Hole.” 
+
+{{ver|16.2}}
+*Introduced.
+}}
+
+{{AugmentNav}}
+{{ExilusMods}}
+[[de:Fluchtgeschwindigkeit]]
+[[es:Velocidad de escape]]
+[[ru:Бегство]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Warframe Mods]]
+[[Category:Augment Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Nova]]
+[[Category:Update 16]]
+[[Category:Zenurik Mods]]
+[[Category:Exilus Mods]]
+[[uk:Швидкість утечі]]

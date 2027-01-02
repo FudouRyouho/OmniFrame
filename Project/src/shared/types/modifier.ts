@@ -247,6 +247,9 @@ export const UPGRADES = [
   'WEAPON_MELEE_BASE_COMBO_DURATION',
   // Elemental Focus (aura).
   'WEAPON_MELEE_ADD_STATUS_CHANCE',
+  // Smoke Shadow, Biting Frost: crit chance a Warframe augment gives each weapon class.
+  'WEAPON_PRIMARY_ADD_CRIT_CHANCE',
+  'WEAPON_MELEE_ADD_CRIT_CHANCE',
   'WEAPON_SECONDARY_ADD_AMMO_EFFICIENCY',
   // ── AVATAR — habilidades ─────────────────────────────────────────────────
   'AVATAR_ADD_ABILITY_STRENGTH',

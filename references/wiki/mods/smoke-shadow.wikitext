@@ -1,0 +1,98 @@
+{{ModBox}}
+<section begin=intro />
+'''Smoke Shadow''' is a [[Warframe Augment Mod]] for {{WF|Ash}}'s {{A|Smoke Screen}} that allows {{WF|Ash}} to temporarily cloak nearby allies along with himself, while also increasing affected player's [[critical chance]].
+<section end=intro />
+== Stats ==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Range|icon=only}}Range
+! {{Stat|Ability Duration|icon=only}}Duration
+! Critical Chance Bonus While Invisible
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 8m || 3s || +60% || 6
+|-
+| 1 || 10m || 6s || +90% || 7
+|-
+| 2 || 12m || 9s || +120% || 8
+|-
+| 3 || 15m || 12s || +150% || 9
+|}
+
+==Acquisition==
+*This mod can be acquired by attaining the rank of '''Maxim''' under the {{Faction|Arbiters of Hexis}}, or the rank of '''Exalted''' under the {{Faction|Red Veil}}, and spending {{sc|25,000}} to purchase.
+
+==Notes==
+*Allied cloak duration is affected by [[Ability Duration]].
+*Allied cloak radius is affected by [[Ability Range]].
+*Teammates must be within range to receive the cast, after receiving the cast they can move away and still be cloaked.
+*The increased [[Critical Hit]] chance is additive to mods like {{M|Point Strike}}, {{M|Pistol Gambit}}, and {{M|Blood Rush}}.
+**Example: A {{Weapon|Vectis}} with {{M|Point Strike}} and cloaked by Smoke Shadow will have <br/>{{MathText|25% * (1 + {{M|Point Strike|1.5}} + {{M|Smoke Shadow|1.5}}) {{eql}} 100%}} critical chance.
+**Affects '''all''' weapon types including [[Archgun]]s and [[Exalted Weapon]]s, as long as the cloak buff remains.
+**Critical chance is '''not''' affected by mods.
+**Critical chance bonus is only applied when invisible from Smoke Shadow. Other forms of [[invisibility]] with this augment equipped will not grant the bonus.
+*The increased critical chance bonus from different players stacks, up to 600% bonus critical chance from 4 players.
+*Allied cloak duration is independent of Smoke Screen's rank. If Ash's Smoke Screen is of a lower rank than Smoke Shadow, it will be recastable before Smoke Shadow wears off, and thus allied cloak can be refreshed before its initial duration ends.
+*Allied cloak duration can be increased by Ash getting teleport finisher kills while using the [[Teleport Rush]] augment, allowing Ash to refresh allied smoke shadow duration without needing to regroup.
+*Allied cloak can be dispelled by [[Nullifier Crewman|Nullifier]] bubbles, but '''not''' by [[Dispel]] {{Template:Cite}}.
+*Allies benefit from [[Stealth#Damage_Multipliers|Stealth Damage Multipliers]] on melee attacks while cloaked.
+*Allies affected by Smoke Shadow include some NPCs such as [[Syndicate]] [[Operative]]s and Rescue Targets, however Defense Operatives and Kavor Defectors are '''not''' included.
+
+{{clr}}
+
+==Maximization==
+''See: [[Smoke Screen#Maximization]]''
+
+==Media==
+{{VideoGallery
+|{{YouTube|8hXO6-SV4a8|size=300px}}
+|{{YouTube|Kzb3GKbkHLY|size=300px}}
+}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|36}}
+*Fixed Ash’s Smoke Shadow Augment missing its HUD buff indicator.
+
+{{ver|31.2}}
+;WARFRAME AUGMENT BUFFS
+As mentioned in our last Devstream, we set out to buff a selection of Augments that were underused according to our statistics. Our goal is to bring these Augments up to speed, and align them with our more popular Augments. The buffs below are merely additions onto what already exists in the game. This won’t be our only batch, so expect to see more Augment changes in the future!
+
+'''Ash: Smoke Shadow:'''<br/>
+''Before: Conceals allies within 15m for 8s.''<br/>
+New: Added +150% Critical Hit Chance buff while the player is in stealth.
+
+{{ver|25.6}}
+;Smoke Shadow - Smoke Screen Augment - Ash
+*Increased Range (from 5m to 15m).
+
+{{ver|22.17}}
+*Fixed persisting muffled sound when casting Ash’s Smoke Shadow Augment.
+
+{{ver|18.3}}
+*Ash’s Smoke Shadow  Augment Mod now affects ally NPCs.
+
+{{ver|15.1.2}}
+*Fixed an issue with Ash’s Smoke Shadow Augment lasting forever if cast by a client who subsequently quits the mission.
+*Fixed an issue with Ash’s Smoke Shadow affecting Defense targets.
+
+{{ver|Archwing}}
+*Introduced
+
+}}<div align="right">''Last update: {{ver|23.0.3}}''</div>
+{{AugmentNav}}
+[[de:Rauchschatten]]
+[[es:Sombra de humo]]
+[[fr:Ombre de Fumée]]
+[[ru:Дымная Тень]]
+__NOTOC__
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Warframe Mods]]
+[[Category:Augment Mods]]
+[[Category:Syndicate Offerings]]
+[[Category:Ash]]
+[[Category:Update 15]]
+[[Category:Zenurik Mods]]
+[[uk:Димова тінь]]
