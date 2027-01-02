@@ -5,7 +5,7 @@
 import type { DamageType } from '@shared/types';
 import type { SimulationEntity } from '../contracts';
 import type { BuildInstance } from '../contracts/build-instance';
-import { deriveInstance, type DamageInstance } from '../simulate/combat/damage-instance';
+import { deriveInstance, scaleInstance, type DamageInstance } from '../simulate/combat/damage-instance';
 import { shareOf } from '../simulate/combat/derived-hits';
 import type { EmittedHit } from '../simulate/combat/CombatSimulator';
 import { expectedProcEvents } from '../formulas/status/proc-population';
@@ -148,10 +148,14 @@ function ticksOf({ instance, dotBase }: Born, weapon: DamageInstance): BuildInst
 
 // The arsenal shows the hit unmultiplied: the class multiplier applies when the hit is dealt. Stances
 // cannot be equipped yet, so every melee hit listed here is a stanceless one.
-function stanceless(weapon: DamageInstance, multiplier = 1): DamageInstance {
-  if (multiplier === 1) return weapon;
-  const scaled = Object.entries(weapon.damageByType).map(([type, value]) => [type, value! * multiplier]);
-  return { ...weapon, damageByType: Object.fromEntries(scaled), dotModdedBase: weapon.dotModdedBase * multiplier };
+const stanceless = (weapon: DamageInstance, multiplier = 1) => scaleInstance(weapon, multiplier);
+
+/** The buffed hit of a fresh magazine and its ticks, listed apart because only one shot gets it. */
+function firstShotOf(entity: SimulationEntity, weapon: DamageInstance): BuildInstance[] {
+  if (!weapon.firstShotBonusPct) return [];
+  const [born] = hitsOf(entity, scaleInstance(weapon, 1 + weapon.firstShotBonusPct / 100));
+  const instance: BuildInstance = { ...born.instance, id: `${entity.id}:first-shot`, condition: 'on_first_shot_in_magazine' };
+  return [instance, ...ticksOf({ ...born, instance }, weapon)];
 }
 
 export function listInstances(entities: readonly SimulationEntity[]): BuildInstance[] {
@@ -161,7 +165,7 @@ export function listInstances(entities: readonly SimulationEntity[]): BuildInsta
       const weapon = stanceless(deriveInstance(entity), entity.stanceless_multiplier);
       if (weapon.moddedBase <= 0) return [];
       const hits = hitsOf(entity, weapon);
-      return [...hits.map((born) => born.instance), ...hits.flatMap((born) => ticksOf(born, weapon))];
+      return [...hits.map((born) => born.instance), ...hits.flatMap((born) => ticksOf(born, weapon)), ...firstShotOf(entity, weapon)];
     });
 }
 

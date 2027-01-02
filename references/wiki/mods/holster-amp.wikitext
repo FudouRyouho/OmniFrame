@@ -1,0 +1,95 @@
+{{ModBox}}
+'''Holster Amp''' is an ''[[:Category:Auras|aura mod]]'' that increases weapon damage for 3 seconds upon [[holster]]ing a weapon.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +10% || -2
+|-
+| 1 || +20% || -3
+|-
+| 2 || +30% || -4
+|-
+| 3 || +40% || -5
+|-
+| 4 || +50% || -6
+|-
+| 5 || +60% || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Available for {{Nc|20}} creds from the [[Nightwave#Cred Offerings|Nightwave Cred Offerings]] store.
+
+==Notes==
+*Stacks additively with mods like {{M|Serration}} and {{M|Hornet Strike}}, as well as {{M|Vigorous Swap}} and {{Arcane|Arcane Arachne}}
+*If a weapon is swapped while the buff is active, duration will be refreshed.
+*Triggers on manual and automatic weapon swaps.
+**Manual
+***Switching between guns or melee (default {{Keybind|F}})
+***Quick swap by:
+****holding a gun, then using a light melee attack (default {{Keybind|E}})
+****holding a melee, then firing a gun (default {{Keybind|LMB}}) or aiming (default {{Keybind|RMB}})
+**Automatic
+***By enabling the "Auto Swap Weapon On Empty" toggle in the Keyboard/Mouse tab.
+***Also triggered after a [[Mercy]] kill.
+*The buff is applied at the end of the swapping animation.
+**Archwing weapons can trigger the mod, and are affected by its buff.
+
+===Special Interactions===
+{{Transclude|Arcane Arachne#Special Interactions}}
+**{{A|Peacemaker}} cannot trigger Holster Amp, but can benefit from its buff.
+*After swapping to melee to trigger Holster Amp, Titania can refresh it while it's active by activating Razorwing.
+*Swapping between Dex Pixia and Diwata in Razorwing does not trigger Holster Amp.
+
+==Gallery==
+<gallery hideaddbutton="true">
+Speed_Holster.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32.2}}
+*Fixed the Holster Amp Aura Mod not working if you load into an Open Landscape from a town (Cetus to Plains of Eidolon). 
+*Fixed the Holster Amp Aura Mod not stacking with other squadmates that have it equipped.
+
+{{ver|32}}
+;Holster Speed Buffs & Mod Changes
+
+These changes to Ammo encourage swapping between weapons, so we’ve taken the opportunity to dramatically increase the swapping speed between Primary and Secondary. The real purpose of your Secondary weapon is for it to be a backup to your Primary, but with the holster speeds the way they were before that vision was not realized - until now! 
+
+In light of the overall speed buff to holster speed, we have made the following changes to the mods and Arcanes that offered holster speed stat increases: 
+
+'''''(All stats below are shown at max rank)'''''
+
+Speed Holster Aura Mod: 
+
+*Renamed to Holster Amp.
+*Removed its +120% Holster Rate bonus.
+*It now deals +60% Damage for 3s on equip.
+
+{{ver|20.4.0}}
+*Buffed from 3 rank mod to 5 rank mod.
+
+{{ver|10.6}}
+*Holster Speed Aura moved to alerts, removed from enemy drop table for consistency.
+
+{{ver|10}}
+*Introduced.
+}}
+{{AuraNav}}
+[[de:Schnelles Holster]]
+[[es:Amplificador de enfundado]]
+[[fr:Étui Rapide]]
+[[ru:Быстрое Переключение Оружия]]
+[[uk:Швидка кобура]]
+[[Category:Mods]]
+[[Category:Warframe Mods]]
+[[Category:Auras]]
+[[Category:Uncommon Mods]]
+[[Category:Update 10]]
+[[Category:Naramon Mods]]

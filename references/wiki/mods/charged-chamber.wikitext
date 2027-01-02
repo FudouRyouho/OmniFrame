@@ -1,0 +1,68 @@
+{{ModBox}}
+{{For|the rare version|Primed Chamber}}
+'''Charged Chamber''' is a [[:Category:Sniper Mods|sniper rifle mod]] that increases the [[damage]] from the first shot fired from a fresh magazine.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Effect
+! [[Mods#Attributes|Cost]]
+|-
+| 0 || +10% || 6
+|-
+| 1 || +20% || 7
+|-
+| 2 || +30% || 8
+|-
+| 3 || +40% || 9
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*'''Charged Chamber''' is multiplicative with other damage mods. For example, a {{Weapon|Vectis}} installed with a max ranked '''Charged Chamber''' and {{M|Serration}} will deal {{Math|225 {{mul}} (1 + 165%) {{mul}} (1 + 40%)|t=y}} damage.
+*Stacks additively with {{M|Primed Chamber}} for up to 140% bonus damage.
+*'''Charged Chamber''' does not work with [[Sentinel]] weapons (you can fit it but there is no bonus damage).
+*If used with [[Ammo Efficiency]] bonuses, it will provide bonus damage to a shot as long as the magazine counter is at <math>\text{Max Magazine} - 1</math> <u>after</u> a shot is fired.
+**For example, a {{Weapon|Vulkar}} with {{A|Energized Munitions}} will have the 4th, 5th, 6th, and 7th shots buffed by Charged Chamber as the magazine counter is at {{Math|6 - 1|bf=y}} during those shots.
+**When used alongside 100% ammo efficiency, make sure one shot is missing from the magazine, since the buff doesn't apply on a completely full one.
+
+==Tips==
+*This mod goes particularly well with the {{Weapon|Vectis}} as it has a one shot magazine, giving the bonus to all shots fired.
+
+==Trivia==
+*This is an Uncommon mod from a relatively rare enemy type, regularly drops on T3 [[Corpus]] [[Survival]]s. However, it is found occasionally in treasure rooms in [[Orokin Void]] missions.
+
+==Bugs==
+*Does not work on the {{Weapon|Vulklok}}.
+*Does not work on lightning strikes of the {{Weapon|Vadarya Prime}}.
+
+==Gallery==
+<gallery hideaddbutton="true">
+ChargedChamberModOld.png|Old appearance
+</gallery>
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|8.0}}
+*Introduced.
+}}
+
+==See Also==
+*{{M|Primed Chamber}}
+*[[Mods]]
+
+{{PrimaryMods}}
+[[es:Cámara cargada]]
+[[de:Aufgeladene Kammer]]
+[[fr:Chambre Chargée]]
+[[ru:Заряженный Патронник]]
+[[Category:Mods]]
+[[Category:Uncommon Mods]]
+[[Category:Damage Mods]]
+[[Category:Sniper Mods]]
+[[Category:Update 8]]
+[[Category:Madurai Mods]]
+[[uk:Повний зарядник]]
