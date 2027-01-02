@@ -1,7 +1,8 @@
 /** The four lines of the editor and the Riven they make (#200). */
 import { describe, expect, it } from 'vitest';
 import type { SavedRiven } from '@shared/types/riven';
-import { draftLines, draftProblem, draftRiven, emptyRiven, withRiven } from './riven-draft';
+import { draftLines, draftProblem, draftRiven, emptyRiven } from './riven-draft';
+import { withRiven } from '@shared/riven/riven-mount';
 
 const saved: SavedRiven = {
   id: 'a', weapon: 'Furis', polarity: 'madurai', rank: 8,

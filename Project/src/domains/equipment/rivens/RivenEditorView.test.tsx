@@ -23,6 +23,18 @@ vi.mock('@providers/Ensemble/use-equipped-items', () => ({ useEquippedItems: () 
 vi.mock('@core/intention/ensemble-store', () => ({ EnsembleStore: class { setItem() {} getState() { return { squad: [{ kind: 'onfoot' }], hostile: [] }; } } }));
 vi.mock('@providers/Ensemble/view-model-source', () => ({ resolveScene: () => ({ entities: [] }) }));
 
+vi.mock('@providers/Ensemble/riven-best-stats', () => ({
+  bestRivenStats: () => ({
+    baseline: 100,
+    results: [{
+      output: 250, negatives: ['zoom', 'status-chance'], ties: [['damage', 'multishot']],
+      riven: { id: '', weapon: 'Furis', polarity: 'madurai', rank: 8, traits: [
+        { trait: 'damage', value: 250, curse: false }, { trait: 'multishot', value: 130, curse: false },
+      ] },
+    }],
+  }),
+}));
+
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 afterEach(() => { cleanup(); localStorage.clear(); });
 
@@ -60,6 +72,20 @@ describe('Riven editor', () => {
 
     expect(loadRivens()).toMatchObject([{ weapon: 'Furis', rank: 8, traits: [{ trait: 'critical-chance', value: 180 }, { trait: 'multishot' }] }]);
     expect(button('Save')).toHaveProperty('disabled', true);
+  });
+
+  it('loads a best result into the form without saving it, and undoes it', async () => {
+    const user = userEvent.setup();
+    open('/equipment/rivens/new?weapon=Furis');
+    await user.selectOptions(line('Positive stat 1'), 'critical-chance');
+    await user.click(button('Best stats'));
+    await user.click(await screen.findByRole('button', { name: /^\+150%/ }));
+    expect([line('Positive stat 1'), line('Positive stat 2')].map((s) => (s as HTMLSelectElement).value)).toEqual(['damage', 'multishot']);
+    expect(loadRivens()).toEqual([]);
+
+    await user.click(button('Undo'));
+    expect((line('Positive stat 1') as HTMLSelectElement).value).toBe('critical-chance');
+    expect((line('Positive stat 2') as HTMLSelectElement).value).toBe('');
   });
 
   it('links the slot it was opened from when the new Riven is first saved', async () => {

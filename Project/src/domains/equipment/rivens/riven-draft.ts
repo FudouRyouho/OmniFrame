@@ -1,6 +1,5 @@
-/** What the editor holds while a Riven is typed in, and the build slot its stats use (#200). */
+/** What the editor holds while a Riven is typed in, before it is saved (#200). */
 import type { RivenClass, SavedRiven } from '@shared/types/riven';
-import type { ModIntent, SlotMap } from '@shared/types/scene';
 import { atRank, rivenProblems, traitRange } from '@lib/riven';
 
 export interface DraftLine {
@@ -50,16 +49,3 @@ export function draftProblem(base: SavedRiven, lines: readonly DraftLine[], rive
 /** What the field of a line shows. */
 export const fieldText = (line: DraftLine, value: number | undefined, rank: number): string =>
   line.text ?? (value === undefined || (line.value === null && !line.preset) ? '' : String(Math.round(atRank(value, rank) * 10) / 10));
-
-const isRivenMod = (mod: ModIntent) => mod.uniqueName.includes('/Mods/Randomized/');
-const GENERAL_SLOTS = 8;
-
-/** The mods of a weapon with and without the Riven. */
-export function withRiven(mods: SlotMap<ModIntent>, riven: ModIntent): { with: SlotMap<ModIntent>; without: SlotMap<ModIntent> } {
-  const entries = Object.entries(mods) as [string, ModIntent][];
-  const without = Object.fromEntries(entries.filter(([, mod]) => !isRivenMod(mod))) as SlotMap<ModIntent>;
-  const mounted = entries.find(([, mod]) => isRivenMod(mod))?.[0];
-  const free = Array.from({ length: GENERAL_SLOTS }, (_, i) => i).find((i) => !(i in without));
-  const slot = Number(mounted ?? free ?? GENERAL_SLOTS - 1);
-  return { with: { ...without, [slot]: riven }, without };
-}
