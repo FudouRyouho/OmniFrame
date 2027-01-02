@@ -1,0 +1,54 @@
+{{ModBox|}}
+'''Unseen Dread''' is an [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for the {{Weapon|Dread}} that grants [[Invisible|Invisibility]] for 5 seconds when a single projectile strikes 3 or more enemies, and additional [[Critical Damage]] during invisibility.
+
+==Stats==
+{| class="emodtable"
+|-
+![[Mods#Mod Rank|Rank]]
+!Critical Damage Increase
+![[Mods#Mod Power Cost|Cost]]
+|- 
+|0|| +50%||2
+|-
+|1|| +75%||3
+|-
+|2|| +100%||4
+|-
+|3|| +125%||5
+|-
+|4|| +150%||6
+|-
+|5|| +175%||7
+|}
+
+==Acquisition==
+'''Unseen Dread''' could be obtained by reaching Rank 25 with [[Nightwave]] during [[Nightwave/Nora's Mix Volume 7|Nora's Mix Volume 7]].
+
+==Notes==
+*[[Critical Damage]] bonus can come from any source of [[Invisible#Sources of Invisibility|Invisibility]], not just from this augment.
+*Critical Damage bonus is additive with other crit damage mods (e.g. {{M|Vital Sense}}).
+*As of {{ver|37.0.4}}, [[Multishot]] cannot bypass the hit requirements (i.e. attaining '''200%''' multishot and hitting a single enemy).
+*The augment description is misleading - "single projectile" means "same shot".
+**[[Punch Through]] hitting '''>2''' enemies will trigger invisibility. {{M|Primed Shred}}, and {{A|Seek}} are especially useful as they provide a lot of body/terrain punch through.
+**Multishot hitting '''>2''' enemies will trigger invisibility. {{M|Split Flights}}, {{M|Heavy Caliber}}, and {{Arcane|Primary Overcharge}} are especially useful as they increase the amount of arrows and/or their spread.
+
+== Patch History ==
+{{Scrollbox/Article|
+{{ver|39.1}}
+*Fixed the Unseen Dread augment increasing Critical Chance instead of the intended Critical Damage while invisible.
+
+{{ver|37.0.4}}
+*Fixed Dread’s Unseen Dread Augment applying its invisibility when modded with multishot but hitting only one enemy. 
+**It’s intended only to trigger when three or more enemies are hit with a single projectile.
+
+{{ver|36.1.5}}
+*Introduced.
+}}
+
+{{AugmentedMods}}
+[[es:Pavor invisible]]
+[[Category:Mods]]
+[[Category:Dread Mods]]
+[[Category:Madurai Mods]]
+[[Category:Nightwave]]
+[[fr:Terreur Invisible]]

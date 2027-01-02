@@ -1,0 +1,59 @@
+{{ModBox}}
+'''Exposing Harpoon''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Harpak}} that grants increased [[critical chance]] for 15 seconds upon pulling an enemy with [[Alternate Fire]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Critical Chance
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +100% || 4
+|-
+| 1 || +130% || 5
+|-
+| 2 || +160% || 6
+|-
+| 3 || +200% || 7
+|-
+| 4 || +250% || 8
+|-
+| 5 || +300% || 9
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Exposing Harpoon was originally acquired by reaching Rank 20 in [[Nightwave]] during [[Nightwave/Series 2|Series 2: The Emissary]] or Rank 20 during [[Nightwave/Nora's Choice|Nora's Choice]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 5|Nora’s Mix: Vol. 5]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*'''Exposing Harpoon''' is additive with similar mods. For example, with a max rank '''Exposing Harpoon''' and {{M|Point Strike}}, {{Weapon|Harpak}}'s primary fire will have a {{Math|20% {{mul}} (1 + 300% + 150%)|t=y|p=y}} critical chance.
+*Duration is fixed at 15 seconds and can be refreshed.
+*Although the mod description specifies ''pulling'' an enemy, activation only requires ''hitting'' an enemy with the secondary fire. This works against enemies that cannot be pulled (such as bosses) and will trigger even if the target point is invulnerable at the time of the attack.
+**Does not activate when hitting the [[Condrix]].
+
+==Media==
+<gallery widths="300" position="center">
+</gallery>
+
+==Trivia==
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|26}}
+*Increased the Exposing Harpoon duration from 10 seconds to 15 seconds.
+
+{{ver|25.3}}
+*Introduced.
+}}
+{{AugmentedMods}}
+__NOTOC__
+[[es:Arpón Revelador]]
+[[ru:Ослабляющий Гарпун]]
+[[Category:Update 25]]
+[[Category:Augment Mods]]
+[[Category:Rifle Mods]]
+[[Category:Untransmutable Mods]]
+[[Category:Rare Mods]]
+[[uk:Виявний гарпун]]
+[[fr:Harpon Inquisiteur]]

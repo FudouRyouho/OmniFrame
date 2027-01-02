@@ -1,0 +1,58 @@
+{{ModBox}}
+'''Precision Strike''' is an [[Weapon Augments|weapon augment]] mod for {{Weapon|Tonkor}} and {{Weapon|Kuva Tonkor}} that increases reload speed for 5 seconds upon hitting an enemy directly with the grenade projectile.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Reload speed bonus
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 37% || 4
+|-
+| 1 || 75% || 5
+|-
+| 2 || 110% || 6
+|-
+| 3 || 150% || 7
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Precision Strike was originally acquired by reaching Rank 23 in [[Nightwave]] during [[Nightwave/Series 3|Series 3]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 7|Nora’s Mix: Vol. 7]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*Modded reload time is calculated as {{MathText|Weapon Base Reload Time {{div}} (1 + Mod Reload Bonus)}}, so with this mod at rank 3 and no other bonuses to reload speed, the reload time is '''0.68s''' for the {{Weapon|Tonkor}} and '''0.6s''' for the {{Weapon|Kuva Tonkor}}.
+*The reload speed is granted even if the projectile doesn't explode, as long as it hit an enemy.
+*The buff can be refreshed while active.
+*The buff is only received while you actively hold the Tonkor.
+*The shots fired by the holograms from {{WF|Mirage}}'s {{A|Hall of Mirrors}} hitting a target will trigger the buff, even if the player's own shot misses.
+
+==Bugs==
+*Certain abilities can trigger the buff.
+**{{WF|Nova|}}'s {{A|Null Star}}, {{WF|Ash}}'s {{A|Shuriken}}, {{WF|Dagath}}'s {{A|Wyrd Scythes}} projectiles refresh and activate the buff each time they hit an enemy.
+**Direct hits from {{WF|Gyre}}'s {{A|Arcsphere}}, any thrown {{WF|Vauban}} mine/drone (all 4 abilities), {{WF|Nidus}}'s {{A|Larva}}, {{WF|Ember}}'s {{A|Fireball}}, {{WF|Frost}}'s {{A|Freeze}}, {{WF|Garuda}}'s {{A|Dread Mirror}} will activate or refresh the buff.
+**Casting {{A|Soul Punch}} to throw an enemy into another enemy will activate or refresh the buff.
+***This also works for other ways of an enemies body to hit other enemies.
+**Casting {{WF|Oberon}}'s {{A|Smite}} will activate or refresh the buff.
+*It is not possible to gain the buff by any means on incapacitated enemies from abilities like {{A|Bastille}}(Vortex), {{A|Divine Spears}} or ragdolled (includes {{A|Pull}} or {{A|Rhino Charge}} and Slam Attacks) enemies before they attempt to stand up again.
+*You can also gain the buff if you fire a projectile secondary weapon and switch to your Tonkor before the projectiles hit the enemy.
+**This does work with projectile type weapons like {{Weapon|Kulstar}}, {{Weapon|Mara Detron}}, {{Weapon|Staticor}}, {{Weapon|Seer}}, {{Weapon|Akarius}} or [[Tombfinger]]/[[Catchmoon]] secondary.
+**This does '''not''' work with projectile type weapons like {{Weapon|Prisma Twin Gremlins}}, {{Weapon|Spira Prime}}, {{Weapon|Rakta Ballistica}} or {{Weapon|Tysis}}.
+*Hitting the Cyropod in a [[Defense]] mission or your teammates during any mission with the projectile will activate the buff.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|28.0.6}}
+*Fixed Precision Strike buff granting buffs to explosive Secondary weapons (Kuva Seer, Tombfinger Secondary, etc).
+
+{{ver|27.5}}
+*Introduced.
+}}
+{{AugmentedMods}}
+[[es:Golpe de Precisión]]
+[[ru:Выверенное Попадание]]
+[[Category:Update 27]]
+[[uk:Точний удар]]
+[[fr:Frappe de Précision]]

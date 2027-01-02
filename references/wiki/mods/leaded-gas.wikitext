@@ -1,0 +1,57 @@
+{{ModBox|}}
+'''Leaded Gas''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Vesper 77}} that grants {{D|Gas}} damage and [[Status Chance]] on [[Enemy Body Parts|weak point]] hits.
+
+==Stats==
+{| class="emodtable"
+|-
+![[Mods#Mod Rank|Rank]]
+!{{D|Gas}} Damage & [[Status Chance]] Increase
+!Duration (in seconds)
+![[Mods#Mod Power Cost|Cost]]
+|- 
+| 0 || +50% || 1 || 2
+|-
+| 1 || +100% || 2 || 3
+|-
+| 2 || +150% || 3 || 4
+|-
+| 3 || +200% || 4 || 5
+|-
+| 4 || +250% || 5 || 6
+|-
+| 5 || +300% || 6 || 7
+|}
+
+==Acquisition==
+
+* Available for {{Nc|20}} from the [[Nightwave#Cred Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+* '''Leaded Gas''' was originally acquired by reaching Rank 13 with [[Nightwave]] during [[Nightwave/Nora's Mix Volume 8|Nora's Mix Volume 8]].
+**Beginning with [[Nightwave/Amir's Shockwave|Amir's Shockwave]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*The {{D|Gas}} damage bonus will increase the damage of gas status effects from the Vesper 77 while the buff is active.
+**This applies retroactively to gas clouds created before the buff was activated, and will no longer apply to lingering gas clouds after it expires.
+*A Weakpoint hit that triggers the buff will simultaneously have a chance to trigger {{D|Gas}} status effect provided through the buff on multishot.
+**This does not require {{D|Gas}} modded directly onto Vesper 77 to work and makes multishot very powerful in comparison to an acuity build.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43.5}}
+*Added into Cred Offerings store rotation.
+
+{{ver|43}}
+*Fixed Vesper 77’s Gas cloud bonus damage from Leaded Gas disappearing when the enemy that triggered the Augment dies.
+
+{{Ver|39.0.7}}
+*Fixed the Biotic Rounds and Leaded Gas Mods not having their drop sources listed in the Codex.
+
+{{Ver|38.0.8}}
+*Introduced
+}}
+
+{{AugmentedMods}}
+[[ru:Свинцовый Газ]]
+[[Category:Mods]]
+[[Category:Vesper 77 Mods]]
+[[Category:Madurai Mods]]
+[[Category:Nightwave]]

@@ -21191,5 +21191,385 @@
         ]
       }
     ]
+  },
+  "/Lotus/Upgrades/Mods/Nightwave/NightwaveTC2024AK47AugmentMod": {
+    "name": "Biotic Rounds",
+    "stats": [
+      {
+        "label": "+|val1|% Viral Damage",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100,
+              125,
+              150
+            ],
+            "upgrade_type": "WEAPON_ADD_VIRAL_DAMAGE"
+          }
+        ],
+        "condition": "on_weakpoint_kill",
+        "notes": [
+          "engine:note — duration: 15s"
+        ]
+      },
+      {
+        "label": "+|val1|% Magnetic Damage",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100,
+              125,
+              150
+            ],
+            "upgrade_type": "WEAPON_ADD_MAGNETIC_DAMAGE"
+          }
+        ],
+        "condition": "on_weakpoint_kill",
+        "notes": [
+          "engine:note — duration: 15s"
+        ]
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100,
+              125,
+              150
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ],
+        "condition": "on_weakpoint_kill",
+        "notes": [
+          "engine:note — duration: 15s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Nightwave/NightwaveLasSilencedPistolAugmentMod": {
+    "name": "Leaded Gas",
+    "stats": [
+      {
+        "label": "+|val1|% Gas Damage",
+        "values": [
+          {
+            "base_value": [
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ],
+            "upgrade_type": "WEAPON_ADD_GAS_DAMAGE"
+          }
+        ],
+        "condition": "on_weakpoint_hit"
+      },
+      {
+        "label": "+|val1|% Status Chance",
+        "values": [
+          {
+            "base_value": [
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ],
+            "upgrade_type": "WEAPON_ADD_STATUS_CHANCE"
+          }
+        ],
+        "condition": "on_weakpoint_hit"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod": {
+    "name": "Eximus Advantage",
+    "stats": [
+      {
+        "label": "+|val1|% Secondary Damage on Eximus headshots",
+        "values": [
+          {
+            "base_value": [
+              100,
+              200,
+              300,
+              400,
+              500,
+              600
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ],
+        "condition": "on_eximus_headshot",
+        "notes": [
+          "engine:note — duration: 10s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Bows/Event/Nightwave/NightwaveStalkerBowAugmentMod": {
+    "name": "Unseen Dread",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Damage while invisible",
+        "values": [
+          {
+            "base_value": [
+              50,
+              75,
+              100,
+              125,
+              150,
+              175
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_MULT"
+          }
+        ],
+        "condition": "while_invisible"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod": {
+    "name": "Range Advantage",
+    "stats": [
+      {
+        "label": "+|val1|% Damage if no enemies are within 10m",
+        "values": [
+          {
+            "base_value": [
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ],
+            "upgrade_type": "WEAPON_ADD_DAMAGE"
+          }
+        ],
+        "condition": "while_no_enemies_within_10m"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnHarpoonGunArbitrationMod": {
+    "name": "Exposing Harpoon",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance after pulling an enemy",
+        "values": [
+          {
+            "base_value": [
+              100,
+              130,
+              160,
+              200,
+              250,
+              300
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          }
+        ],
+        "condition": "on_alt_fire_hit",
+        "notes": [
+          "engine:note — duration: 15s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/SomaCritChanceOnHitMod": {
+    "name": "Hata-Satya",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance from consecutive hits",
+        "values": [
+          {
+            "base_value": [
+              500,
+              500,
+              500,
+              500,
+              500,
+              500
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          }
+        ],
+        "condition": "on_hit",
+        "max_stacks": 417
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTiberonAugmentMod": {
+    "name": "Critical Precision",
+    "stats": [
+      {
+        "label": "+|val1|% Critical Chance from headshots",
+        "values": [
+          {
+            "base_value": [
+              500,
+              500,
+              500,
+              500,
+              500,
+              500
+            ],
+            "upgrade_type": "WEAPON_ADD_CRIT_CHANCE"
+          }
+        ],
+        "condition": "on_headshot",
+        "max_stacks": 50
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod": {
+    "name": "Combat Reload",
+    "stats": [
+      {
+        "label": "+|val1|% Reload Speed",
+        "values": [
+          {
+            "base_value": [
+              20,
+              40,
+              60,
+              80,
+              100,
+              120
+            ],
+            "upgrade_type": "WEAPON_ADD_RELOAD_SPEED"
+          }
+        ],
+        "condition": "on_headshot",
+        "notes": [
+          "engine:note — 5 pellets a la cabeza; duration: 3s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnGrenadeLauncherArbitrationMod": {
+    "name": "Precision Strike",
+    "stats": [
+      {
+        "label": "+|val1|% Reload Speed",
+        "values": [
+          {
+            "base_value": [
+              37,
+              75,
+              110,
+              150
+            ],
+            "upgrade_type": "WEAPON_ADD_RELOAD_SPEED"
+          }
+        ],
+        "condition": "on_hit",
+        "notes": [
+          "engine:note — impacto directo de granada; duration: 5s"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/DualSource/Melee/FuraxLauncherMod": {
+    "name": "Amalgam Furax Body Count",
+    "stats": [
+      {
+        "label": "+|val1|s Combo Duration",
+        "values": [
+          {
+            "base_value": [
+              2.5,
+              5,
+              7.5,
+              10,
+              12.5,
+              15
+            ],
+            "upgrade_type": "WEAPON_MELEE_BASE_COMBO_DURATION"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% Fire Rate for Secondary Weapons",
+        "values": [
+          {
+            "base_value": [
+              8,
+              15,
+              23,
+              30,
+              38,
+              45
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_FIRE_RATE"
+          }
+        ]
+      },
+      {
+        "label": "Melee kills apply Blast Status Effect and stagger enemies in |val1|m",
+        "values": [
+          {
+            "base_value": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveLasGooPistolAugmentMod": {
+    "name": "Prototype Shock Coils",
+    "stats": [
+      {
+        "label": "+|val1|% Electricity Damage",
+        "values": [
+          {
+            "base_value": [
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
+            "upgrade_type": "WEAPON_ADD_ELECTRICITY_DAMAGE"
+          }
+        ]
+      },
+      {
+        "label": "+|val1|% chance to apply an extra Electricity Status",
+        "values": [
+          {
+            "base_value": [
+              20,
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

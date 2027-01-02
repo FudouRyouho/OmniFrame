@@ -1,0 +1,43 @@
+{{ModBox|}}
+'''Prototype Shock Coils''' is an [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|EFV-8 Mars}} that grants {{D|Electricity}} damage and provides a moderate base chance to proc an extra Electricity status effect independent of modded damage types.
+
+==Stats==
+{| class="emodtable"
+|-
+![[Mods#Mod Rank|Rank]]
+!{{D|Electricity}} Damage
+!Extra {{D|Electricity}} Proc Chance
+![[Mods#Mod Power Cost|Cost]]
+|- 
+| 0 || +15% || 20% || 2
+|-
+| 1 || +30% || 20% || 3
+|-
+| 2 || +45% || 20% || 4
+|-
+| 3 || +60% || 20% || 5
+|-
+| 4 || +75% || 20% || 6
+|-
+| 5 || +90% || 20% || 7
+|}
+
+==Acquisition==
+* '''Prototype Shock Coils''' can be obtained by reaching Rank 10 with [[Nightwave]] during [[Nightwave/Amir's Shockwave|Amir's Shockwave]].
+
+==Notes==
+* The status chance added by this augment is an independent second roll which also scales with all sources of improved Status Chance.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43.5}}
+*Introduced.
+}}
+
+{{AugmentedMods}}
+[[Category:Mods]]
+[[Category:Nightwave]]
+[[Category:Augment Mods]]
+[[Category:Update 43]]
+
+[[ru:Прототипные Электрокатушки]]
