@@ -1,0 +1,46 @@
+{{ModBox|}}
+'''Evasive Recovery''' is a [[Warframe Mod]] that grants 5 seconds of {{Stat|Armor}} and {{Stat|Health}} Regen after some [[Maneuver|parkour maneuvers]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! {{Stat|Armor}}
+! {{Stat|Health}} Regen/s
+! [[Mods#Mod Power Cost|Cost]]
+|- 
+| 0 || +75 || +5 || 2
+|-
+| 1 || +150 || +10 || 3
+|-
+| 2 || +225 || +15 || 4
+|-
+| 3 || +300 || +20 || 5
+|-
+| 4 || +375 || +25 || 6
+|-
+| 5 || +450 || +30 || 7
+|}
+
+== Acquisition ==
+{{DropLocations}}
+
+==Notes==
+* The buff is granted on the following [[maneuver]]s:
+** [[Bullet Jump]]ing
+** [[Double Jump]]ing
+** [[Roll]]ing
+** Releasing a [[Wall Latch]]
+* All maneuvers refresh the buff but do not stack it.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|45.0.5}}
+* Fixed Evasive Recovery's effect being tripled due to it earning stacks for each separate parkour maneouvre, meaning three separate stacks could apply from Rolling, Bullet Jumping, and Double Jumping.
+** Now, all parkour maneouvres contribute to the same stack, returning it to its intended cap of 30 health per second.
+
+{{ver|45}}
+* Introduced.
+}}
+
+{{WarframeModsNav}}

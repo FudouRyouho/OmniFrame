@@ -149,7 +149,8 @@ export class ModRepository {
                 target_attribute: entry.attr,
                 operation: 'STACK_DECAY_BUFF',
                 value: value / stat.max_stacks,
-                stack_decay_factors: { stacks_var: `stack_decay:${unique_name}`, cap: stat.max_stacks },
+                // A flat bonus (armor, range) lands on the total, not in the percentage pool.
+                stack_decay_factors: { stacks_var: `stack_decay:${unique_name}`, cap: stat.max_stacks, ...(entry.op === 'ADD_FLAT' ? { to_flat: true } : {}) },
               });
               return;
             }

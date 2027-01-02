@@ -20480,5 +20480,125 @@
         ]
       }
     ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod": {
+    "name": "Spring-Loaded Blade",
+    "stats": [
+      {
+        "label": "On Status Effect: up to +|val1| Range (2 stacks)",
+        "values": [
+          {
+            "base_value": [
+              0.4,
+              0.6,
+              1,
+              1.4,
+              1.6,
+              2
+            ],
+            "upgrade_type": "WEAPON_ADD_RANGE"
+          }
+        ],
+        "condition": "on_status_proc",
+        "max_stacks": 2,
+        "notes": [
+          "engine:note — duration:4s a 24s según el rango; cada stack decae por separado"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Aura/FairyQuest/FairyQuestCritToAbilityAuraMod": {
+    "name": "Growing Power",
+    "stats": [
+      {
+        "label": "On Status Effect with Weapon: +|val1|% Ability Strength",
+        "values": [
+          {
+            "base_value": [
+              4,
+              8,
+              13,
+              17,
+              21,
+              25
+            ],
+            "upgrade_type": "AVATAR_ADD_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_status_proc",
+        "notes": [
+          "engine:note — duration:1s a 6s según el rango",
+          "engine:note — la disparan las armas equipadas y las de compañero, no las habilidades (wiki; las de compañero, confirmado por el usuario)"
+        ]
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod": {
+    "name": "Evasive Recovery",
+    "stats": [
+      {
+        "label": "+|val1| Armor after a parkour move",
+        "values": [
+          {
+            "base_value": [
+              75,
+              150,
+              225,
+              300,
+              375,
+              450
+            ],
+            "upgrade_type": "AVATAR_FLAT_ARMOUR"
+          }
+        ],
+        "condition": "on_parkour",
+        "notes": [
+          "engine:note — duration:5s; bullet jump, double jump, roll o soltar un wall latch"
+        ]
+      },
+      {
+        "label": "+|val1| Health Regen/s after a parkour move",
+        "values": [
+          {
+            "base_value": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30
+            ],
+            "upgrade_type": "AVATAR_HEAL_RATE"
+          }
+        ],
+        "condition": "on_parkour"
+      }
+    ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/HealthPickupGivesArmourMod": {
+    "name": "Health Conversion",
+    "stats": [
+      {
+        "label": "Health Orbs grant up to +|val1| Armor (3 stacks)",
+        "values": [
+          {
+            "base_value": [
+              225,
+              450,
+              675,
+              900,
+              1125,
+              1350
+            ],
+            "upgrade_type": "AVATAR_FLAT_ARMOUR"
+          }
+        ],
+        "condition": "on_health_orb_pickup",
+        "max_stacks": 3,
+        "notes": [
+          "engine:note — el daño a la salud consume un stack a los 3s"
+        ]
+      }
+    ]
   }
 }

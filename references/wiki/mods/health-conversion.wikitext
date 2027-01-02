@@ -1,0 +1,108 @@
+{{ModBox}}
+'''Health Conversion''' is a Warframe [[mod]] that grants additional [[Armor]] for every [[Health Orb]] picked up, up to a maximum of 3 stacks of bonus armor. Taking health damage when a stack is present will consume 1 stack after a 3 second delay.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Armor Bonus
+! [[Mods#Attributes|Cost]]
+|-
+| 0 || 75 || 10
+|-
+| 1 || 150 || 11
+|-
+| 2 || 225 || 12
+|-
+| 3 || 300 || 13
+|-
+| 4 || 375 || 14
+|-
+| 5 || 450 || 15
+|}
+
+==Acquisition==
+*This mod can be acquired from [[Cephalon Simaris]] for {{sc|100,000}}.
+
+==Notes==
+*Picking up Health Orbs will grant '''450''' armor, stacking up to '''3''' times, for a maximum Armor bonus of '''1350'''.
+**The Armor bonus is added to the Warframe's total armor and does not increase the Warframe's base armor.
+***Mods like {{M|Steel Fiber}} that multiply a Warframe's base armor do not increase the effects of Health Conversion, while those that multiply total armor, like {{M|Ironclad Charge}}, do.
+**The stacks are shown as glowing orange blocks orbiting the player's Warframe.
+***{{Focus|Tempered Benison}} shares its stack limit with Health Conversion, allowing up to '''5''' motes between the two buffs.
+*[[Pickups#Universal Orb|Universal Orbs]] will also add an armor stack upon collection.
+**[[Pickups#Energy|Energy Orbs]] picked up while using {{M|Equilibrium}} do not provide armor stacks.
+*This mod allows Health Orbs to be picked up while at maximum Health and less than 3 stacks are present.
+*Taking [[Health]] damage will consume a stack after '''3''' seconds.
+**Only damage dealt to health will consume a stack.
+**The 3 second stack consume timer is '''not''' affected by {{Stat|Ability Duration}}.
+**Only one stack can be consumed at a time. If additional health damage is taken within the 3-second consume time, no additional stacks will be consumed.
+**Health damage from using {{WF|Garuda}}'s {{A|Bloodletting}}, {{Weapon|Hema}}'s reload mechanism, or {{WF|Nekros}}' {{A|Desecrate}} with {{M|Despoil}} augment will not consume a stack.
+**Health damage from {{M|Combat Discipline}}, however, ''will'' consume a stack.
+
+==Tips==
+*Most effective on Warframes that can reliably spawn Health Orbs, such as:
+**{{WF|Citrine}}'s {{A|Fractured Blast}}
+**{{WF|Dagath}}'s {{A|Grave Spirit}}
+**{{WF|Follie}}'s [[Follie/Abilities/Passive|Passive]]
+**{{WF|Nekros}}' {{A|Desecrate}}
+**{{WF|Nezha}}'s {{A|Blazing Chakram}} and {{M|Reaping Chakram}}
+**{{WF|Nova}}'s [[Nova/Abilities/Passive|Passive]] and {{A|Molecular Prime}}
+**{{WF|Oberon}}'s {{A|Reckoning}}
+***The bonus armor from Health Conversion is increased by {{WF|Oberon}}'s {{A|Renewal}} armor buff, and the damage invulnerability provided by his [[Oberon/Abilities/Passive|Righteous Negation Passive]] helps to preserve stacks.
+**{{WF|Oraxia}}'s {{A|Mercy's Kiss}}
+**{{WF|Protea}}'s {{A|Dispensary}} – refills '''100''' Health
+**{{WF|Trinity}}'s {{M|Pool of Life}}
+**{{WF|Uriel}}'s [[Uriel/Abilities/Passive|Passive]]
+**{{WF|Voruna}}'s {{A|Lycath's Hunt}}
+**A [[Sentinel]]/[[MOA (Companion)]] equipped with {{M|Synth Deconstruct}}
+**{{Weapon|Broken Scepter}} interacting with organic corpses
+*Effective on Warframes with {{Arcane|Arcane Battery}}, with the mod granting an additional 405 energy maximum at max stacks with the Arcane.
+**However, losing a stack after health damage will also deplete energy overflow from Arcane Battery. Warframes with reliable shield gate or reliable health orb generation (or [[Overguard]] generation to avoid health damage entirely) are recommended for this synergy.
+*Also effective with Primary Weapons using {{Arcane|Primary Bulwark}}, allowing Warframes with low base Armor to easily achieve the maximum 500% damage buff.
+**Similar to Arcane Battery, losing a stack after health damage will cause a significant loss in primary damage output, so Warframes with similar orb generating ability or Overguard generation are recommended.
+
+==Media==
+<gallery position="center" widths="300" spacing="small">
+Health_conversion.jpg|Stacks of Health Conversion are represented by orange blocks orbiting the player.
+</gallery>
+
+== Bugs ==
+
+* Following actions reset the armor buff while retaining stacks of the mod, leaving the player unable to gain any armor from the mod without [[Death#Revives|becoming downed and using one of their self-revives]]. Notably, this can unexpectedly nullify the effect of arcanes such as {{Arcane|Arcane Battery}}, {{Arcane|Arcane Persistence}} and {{Arcane|Primary Bulwark}}.
+** Using the [[Archwing Launcher]]
+** Modifying the active loadout in the [[Arsenal]] within the [[Simulacrum]]
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|42}}
+*Fixed the Health Conversion mod not functioning in the Circuit.
+
+{{ver|34}}
+*Health and Energy conversion will now enable picking up Orbs at max capacity.
+*Buffs or mechanics that are triggered upon Health or Energy Orb pickup can now be triggered if your Health or Energy pools are at max.
+**''If your buffs are fully stacked, you will no longer pick up these Orbs at max Health/Energy.''
+
+{{ver|19.6}}
+*Fixed Health Conversion and Energy Conversion Mod FX not appearing on Clients.
+
+{{ver|18.5}}
+*Introduced.
+}}
+{{ver/Lu|19.6}}
+
+==See Also==
+*{{M|Energy Conversion}}
+
+{{WarframeMods}}
+[[es:Conversión de salud]]
+[[de:Gesundheits-Umwandlung]]
+[[ru:Преобразование Здоровья]]
+[[Category:Update 18]]
+[[Category:Warframe Mods]]
+[[Category:Cephalon Simaris]]
+[[Category:Syndicate Offerings]]
+[[Category:Rare Mods]]
+[[Category:Vazarin Mods]]
+[[uk:Перетворення здоров’я]]
+[[fr:Conversion de Santé]]
