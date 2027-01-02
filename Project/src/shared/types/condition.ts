@@ -45,6 +45,11 @@ export const CONDITIONS = [
   'while_crouching',
   'while_blocking',
   'while_invisible',
+  // ── Evento — disparadores de mods condicionales (on_*) ───────────────────
+  // on_parkour cubre bullet jump, double jump, roll y soltar un wall latch.
+  'on_status_proc',
+  'on_parkour',
+  'on_health_orb_pickup',
   // ── Estado — status del target (while_target_affected_by_*) ──────────────
   // Scope target (ortogonal a la naturaleza estado — ver condition-nature.md).
   'while_target_affected_by_cold',

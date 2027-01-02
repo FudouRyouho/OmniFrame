@@ -1,0 +1,86 @@
+{{ModBox}}
+{{M|Growing Power}} is an ''[[:Category:Auras|aura mod]]'' that temporarily increases {{Stat|Ability Strength}} after inflicting a [[Status Effect]] with weapons on enemies.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! {{Stat|Ability Strength}}
+! Duration (seconds)
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +4% || 1s || -2
+|-
+| 1 || +8% || 2s || -3
+|-
+| 2 || +13% || 3s || -4
+|-
+| 3 || +17% || 4s || -5
+|-
+| 4 || +21% || 5s || -6
+|-
+| 5 || +25% || 6s || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+{{M|Growing Power}} is dropped by the [[Knave Specter]], available upon anointing a [[Silver Grove Shrine|Silver Grove shrine]] with the [[Apothic|Nightfall Apothic]].
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+*[[Companion]] weapons that inflict a [[Status Effect]] trigger {{M|Growing Power}}.
+*Does '''not''' trigger when other players inflict a [[Status Effect]].
+*Does '''not''' trigger when dealing a [[Status Effect]] with Warframe abilities, '''only''' with equipped weapons.
+**[[Syndicate Radial Effects]] do not trigger {{M|Growing Power}}.
+**{{D|Slash}} procs from {{M|Hunter Munitions}} will trigger this mod.
+**Warframe abilities that add status effects to weapons will trigger this mod (e.g. {{A|Toxic Lash}})
+*[[:Category:Channeled Abilities|Channeled Abilities]] (e.g., {{A|Exalted Blade}}) which are activated while the {{Stat|Ability Strength}} buff is active will keep the bonus as long as they're kept active, even if the buff duration is finished.
+*Multiple instances of this Aura will increase the {{Stat|Ability Strength}} bonus only, '''not ''' the buff duration.
+*Multiple instances of this Aura do increase the bonus additively, but currently do not show the increase on the HUD.
+*Ability Duration does '''not''' increase the duration of the buff. 
+*The {{Stat|Ability Strength}} gained is '''additive''' with other {{Stat|Ability Strength}} mods. For example, a Warframe equipped with maxed {{M|Intensify}} and an active {{M|Growing Power}} buff would have +55% {{Stat|Ability Strength}}.
+
+==Tips==
+*[[:Category:Robotic_Weapons|Robotic Weapons]] or Beast Claws with high status chance can easily proc {{M|Growing Power}}, thus removing the need to use specific Primary, Secondary or Melee Weapons.
+
+==Bugs==
+*Does '''not''' trigger when dealing a [[Status Effect]] with archguns in atmosphere mode. <!-- last tested U39 -->
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32.3}}
+*Fixed the Growing Power Aura Mod not applying in Archwing Missions.
+
+{{ver|31.1.2}}
+*Fixed the rounding of the Growing Power Mod % display incorrectly at 25% in the Mod screen and 26% in the HUD. They now both correctly show 25%.
+
+{{ver|29.10}}
+*Fixed cases where Growing Power could scale indefinitely for Clients when switching to Archwing.
+
+{{ver|25.7.6}}
+*Fixed Growing Power Aura effects not triggering when equipped on Excalibur Umbra after transferring to and from Operator.
+
+{{ver|25.3.2}}
+*Fixed Growing Power buff not removing itself properly when casting Limbo’s Cataclysm, resulting in an indefinite stacking of Strength.
+
+{{ver|The Silver Grove 4|fix}}
+*Fixed new Aura mods being untradable.
+
+{{ver|The Silver Grove 2|fix}}
+*Fixed The Silver Grove new Aura rewards missing from the Codex.
+
+{{ver|The Silver Grove}}
+*Introduced via The Silver Grove quest.
+}}
+{{AuraNav}}
+[[de:Wachsende Macht]]
+[[es:Poder ascendente]]
+[[fr:Pouvoir Grandissant]]
+[[ru:Растущая Мощь]]
+[[Category:Update 19]]
+[[Category:Madurai Mods]]
+[[Category:Auras]]
+[[Category:Warframe Mods]]
+[[uk:Зростальна потужність]]
