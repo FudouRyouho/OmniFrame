@@ -210,9 +210,9 @@ export class StaticHydrator {
 
       // Sniper Shot Combo — hermano del melee combo pero PASIVO (todo shot scoped, sin gate de
       // perfil) y por-arma (`min_combo`, dato del override inyectado en los perfiles). Gate:
-      // family='sniper'. Sin `min_combo` en el dato ⇒ gap (no se sintetiza, no se asume). El
+      // weapon_class='Sniper' (`family` dice `prime` en un Prime). Sin `min_combo` en el dato ⇒ gap (no se sintetiza, no se asume). El
       // parámetro por-arma viaja bakeado en los factores; el producto lo computa `sniperComboMult`.
-      if (dna.family === 'sniper') {
+      if (dna.weapon_class === 'Sniper') {
         const prof = dna.profiles?.[intent.profile_id] ?? dna.profiles?.['base'];
         const minCombo = prof?.min_combo;
         if (minCombo !== undefined) {

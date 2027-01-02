@@ -148,7 +148,7 @@ export type Modifier =
  *   acumuladores          token (`resolveToken`)                       factory
  *   CONDITION_OVERLOAD    token (`WEAPON_ADD_DAMAGE_PER_STATUS_TYPE`)  factory
  *   MELEE_COMBO_MULT      intrínseco (`kind=melee` + perfil heavy)     StaticHydrator
- *   SNIPER_COMBO_MULT     intrínseco (`family=sniper`)                 StaticHydrator
+ *   SNIPER_COMBO_MULT     intrínseco (`weapon_class=Sniper`)               StaticHydrator
  *   COMBO_SCALED_ADD      `stat.condition` del dato                    ModRepository
  *   STACK_DECAY_BUFF      `stat.max_stacks` del dato                   ModRepository, ArcaneRepository
  *
