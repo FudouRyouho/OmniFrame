@@ -21802,5 +21802,195 @@
         "condition": "while_enemy_frozen"
       }
     ]
+  },
+  "/Lotus/Powersuits/Saryn/ShedAugmentCard": {
+    "name": "Regenerative Molt",
+    "stats": [
+      {
+        "label": "Molt Augment: After casting Molt, Saryn regenerates |val1| Health/s for 10s.",
+        "values": [
+          {
+            "base_value": [
+              20,
+              30,
+              40,
+              50
+            ],
+            "upgrade_type": "AVATAR_FLAT_HEALTH_REGEN",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "after_casting_molt"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Tengu/TurbulenceAugmentCard": {
+    "name": "Jet Stream",
+    "stats": [
+      {
+        "label": "Turbulence Augment: Turbulence increases Movement Speed by |val1|% for Zephyr and her allies.",
+        "values": [
+          {
+            "base_value": [
+              20,
+              25,
+              30,
+              40
+            ],
+            "upgrade_type": "AVATAR_ADD_MOVEMENT_SPEED",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "while_turbulence_active"
+      },
+      {
+        "label": "Turbulence Augment: Turbulence increases Projectile Speed by |val1|% for Zephyr and her allies.",
+        "values": [
+          {
+            "base_value": [
+              50,
+              65,
+              80,
+              100
+            ],
+            "upgrade_type": null
+          }
+        ],
+        "condition": "while_turbulence_active"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard": {
+    "name": "Teeming Virulence",
+    "stats": [
+      {
+        "label": "Virulence Augment: Hitting 4 enemies with Virulence grants |val1|% Primary Weapon Critical Chance.",
+        "values": [
+          {
+            "base_value": [
+              125,
+              150,
+              175,
+              200
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_CHANCE",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_virulence_multi_hit"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Ranger/RangerQuiverAugmentCard": {
+    "name": "Empowered Quiver",
+    "stats": [
+      {
+        "label": "Quiver Augment: Dashwire grants allies |val1|% Critical Damage.",
+        "values": [
+          {
+            "base_value": [
+              75,
+              80,
+              90,
+              100
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "base_value": [
+              75,
+              80,
+              90,
+              100
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "base_value": [
+              75,
+              80,
+              90,
+              100
+            ],
+            "upgrade_type": "WEAPON_MELEE_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "on_dashwire"
+      },
+      {
+        "label": "Quiver Augment: Cloak arrow has a |val1|% chance to prevent Status Effects.",
+        "values": [
+          {
+            "base_value": [
+              50,
+              65,
+              80,
+              100
+            ],
+            "upgrade_type": null
+          }
+        ],
+        "condition": "inside_cloak_arrow"
+      }
+    ]
+  },
+  "/Lotus/Powersuits/Hoplite/HopliteBashAugmentCard": {
+    "name": "Tharros Lethality",
+    "stats": [
+      {
+        "label": "Tharros Strike Augment: Increases Critical Damage by |val1|% on enemies you hit.",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_PRIMARY_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_SECONDARY_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          },
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": "WEAPON_MELEE_ADD_CRIT_MULT",
+            "upgrade_by": "AVATAR_ABILITY_STRENGTH"
+          }
+        ],
+        "condition": "against_tharros_strike_target"
+      },
+      {
+        "label": "Tharros Strike Augment: Critical Damage bonus is doubled for Spearguns.",
+        "values": [
+          {
+            "base_value": [
+              25,
+              50,
+              75,
+              100
+            ],
+            "upgrade_type": null
+          }
+        ],
+        "condition": "against_tharros_strike_target"
+      }
+    ]
   }
 }

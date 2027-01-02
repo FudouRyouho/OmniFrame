@@ -10,6 +10,8 @@ import type { ConditionInput } from '@shared/types/condition';
 export interface ModStatValueRaw {
   base_value: number[];
   upgrade_type: string;
+  /** The ability stat of the wearer that multiplies `base_value`, named as on ability stats. */
+  upgrade_by?: string;
 }
 
 /** Shape de un stat individual de mod en mod-stats.override.json. */

@@ -48,7 +48,7 @@ import { globalDamageBucketFactor } from "../../formulas/weapon/stat-accumulator
 // explícito del set cerrado de ejes. Vive acá (no en `resolveToken`) porque es
 // vocabulario del consumidor de habilidad, no del engine — hermano de `UPGRADE_BY_ALIASES`
 // en el parser. `semantic/upgrade-tokens.md` lo documenta como alias de entrada.
-const ABILITY_SCALE_NODE: Record<string, string> = {
+export const ABILITY_SCALE_NODE: Record<string, string> = {
   AVATAR_ABILITY_STRENGTH: 'AVATAR_ADD_ABILITY_STRENGTH',
   AVATAR_ABILITY_RANGE:    'AVATAR_ADD_ABILITY_RANGE',
   AVATAR_ABILITY_DURATION: 'AVATAR_ADD_ABILITY_DURATION',
