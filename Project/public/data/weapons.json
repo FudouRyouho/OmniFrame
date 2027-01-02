@@ -133,7 +133,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Corufell_Prime",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Corufell"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
@@ -292,7 +293,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ack_%26_Brunt",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Ack & Brunt"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon",
@@ -404,7 +406,8 @@
     },
     "introduced": "Update 37.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Amanata.png?75649",
-    "wikia_url": "https://wiki.warframe.com/w/Amanata"
+    "wikia_url": "https://wiki.warframe.com/w/Amanata",
+    "variant_family": "Amanata"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff",
@@ -521,7 +524,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Amphis",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Amphis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe",
@@ -638,7 +642,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Anku",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Anku"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
@@ -753,7 +758,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ankyros",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Ankyros"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gauntlet/PrimeAnkyros/PrimeAnkyros",
@@ -872,7 +878,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ankyros_Prime",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Ankyros"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
@@ -988,7 +995,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Arca_Titron",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Arca Titron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon",
@@ -1049,10 +1057,10 @@
         {
           "name": "Heavy Attack Glaive",
           "damage": {
-            "impact": 40,
-            "slash": 160
+            "impact": 120,
+            "slash": 480
           },
-          "total_damage": 200,
+          "total_damage": 600,
           "crit_chance": 0.32,
           "crit_mult": 2.4,
           "status_chance": 0.24,
@@ -1069,10 +1077,10 @@
         {
           "name": "Heavy Attack Glaive AoE",
           "damage": {
-            "impact": 20,
-            "slash": 80
+            "impact": 60,
+            "slash": 240
           },
-          "total_damage": 100,
+          "total_damage": 300,
           "crit_chance": 0.32,
           "crit_mult": 2.4,
           "status_chance": 0.24,
@@ -1149,7 +1157,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Argo_%26_Vel",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Argo & Vel"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/InfWarfan/InfWarfanWeapon",
@@ -1310,7 +1319,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Arum_Spinosa",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Arum Spinosa"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
@@ -1425,7 +1435,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Atterax",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Atterax"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon",
@@ -1543,7 +1554,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Azothane",
     "compatibility_tags": [
       "LONG_KATANA_STANCE"
-    ]
+    ],
+    "variant_family": "Azothane"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipOne",
@@ -1655,7 +1667,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Balla.png?3df29",
-    "wikia_url": "https://wiki.warframe.com/w/Balla"
+    "wikia_url": "https://wiki.warframe.com/w/Balla",
+    "variant_family": "Balla"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/Staff",
@@ -1770,7 +1783,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Bo",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Bo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/PrimeBo/PrimeBoWeapon",
@@ -1887,7 +1901,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Bo_Prime",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Bo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
@@ -2001,7 +2016,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Boltace",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Boltace"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnQueenSceptre/GrnQueenSceptreWeapon",
@@ -2117,7 +2133,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Broken_Scepter",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Broken Scepter"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword",
@@ -2235,7 +2252,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Broken_War",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Broken War"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/SingleStaff",
@@ -2350,7 +2368,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cadus",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Cadus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon",
@@ -2468,7 +2487,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cassowar",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Cassowar"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
@@ -2629,7 +2649,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Caustacyst",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Caustacyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Dagger/CeramicDagger",
@@ -2788,7 +2809,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ceramic_Dagger",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Ceramic Dagger"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
@@ -3044,7 +3066,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cerata",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Cerata"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/OperationsLacera",
@@ -3163,7 +3186,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ceti_Lacera",
     "compatibility_tags": [
       "BLADE_AND_WHIP_STANCE"
-    ]
+    ],
+    "variant_family": "Lacera"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
@@ -3275,7 +3299,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cobra_%26_Crane",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Cobra & Crane"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PrimeCobraAndCrane/PrimeCobraAndCraneWeapon",
@@ -3391,7 +3416,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cobra_%26_Crane_Prime",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Cobra & Crane"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaCaustacyst/CodaCaustacyst",
@@ -3553,7 +3579,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Caustacyst",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Caustacyst"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaHirudo",
@@ -3671,7 +3698,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Hirudo",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Hirudo"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaMire",
@@ -3791,7 +3819,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Mire",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Mire"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Melee/InfestedHammer/InfLichHammerWeapon",
@@ -3913,7 +3942,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Motovore",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Motovore"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaPathocyst/CodaPathocyst",
@@ -4026,7 +4056,7 @@
             "viral": 810
           },
           "total_damage": 810,
-          "crit_chance": 0.12,
+          "crit_chance": 0.22,
           "crit_mult": 2.4,
           "status_chance": 0.36,
           "speed": 0.667,
@@ -4170,7 +4200,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Pathocyst",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Pathocyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
@@ -4310,7 +4341,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Corufell",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Corufell"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/CronusSword/CronusLongSword",
@@ -4428,7 +4460,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cronus",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Cronus"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFour",
@@ -4539,7 +4572,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Cyath.png?02b17",
-    "wikia_url": "https://wiki.warframe.com/w/Cyath"
+    "wikia_url": "https://wiki.warframe.com/w/Cyath",
+    "variant_family": "Cyath"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
@@ -4768,7 +4802,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dakra_Prime",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dakra Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Dagger/DarkDagger",
@@ -4883,7 +4918,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dark_Dagger",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Dark Dagger"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/DarkSword/DarkSwordDaggerHybridWeapon",
@@ -5035,7 +5071,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dark_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dark Sword"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFive",
@@ -5147,7 +5184,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Dehtat.png?4999e",
-    "wikia_url": "https://wiki.warframe.com/w/Dehtat"
+    "wikia_url": "https://wiki.warframe.com/w/Dehtat",
+    "variant_family": "Dehtat"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier",
@@ -5264,7 +5302,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Destreza",
     "compatibility_tags": [
       "RAPIER_STANCE"
-    ]
+    ],
+    "variant_family": "Destreza"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PRapier/DestrezaPrime",
@@ -5383,7 +5422,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Destreza_Prime",
     "compatibility_tags": [
       "RAPIER_STANCE"
-    ]
+    ],
+    "variant_family": "Destreza"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/DexTheSecond/DexTheSecond",
@@ -5500,7 +5540,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dex_Dakra",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dex Dakra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Dex2023Nikana/Dex2023Nikana",
@@ -5618,7 +5659,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dex_Nikana",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Nikana"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipEleven",
@@ -5675,7 +5717,8 @@
     },
     "introduced": "Update 22.18",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Dokrahm.png?ca7fa",
-    "wikia_url": "https://wiki.warframe.com/w/Dokrahm"
+    "wikia_url": "https://wiki.warframe.com/w/Dokrahm",
+    "variant_family": "Dokrahm"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip",
@@ -5789,7 +5832,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dorrclave",
     "compatibility_tags": [
       "BLADE_AND_WHIP_STANCE"
-    ]
+    ],
+    "variant_family": "Dorrclave"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana",
@@ -5907,7 +5951,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dragon_Nikana",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Dragon Nikana"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
@@ -6024,7 +6069,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Cleavers",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Cleavers"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
@@ -6139,7 +6185,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Ether",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Ether"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
@@ -6256,7 +6303,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Heat_Swords",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Heat Swords"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/DualInfestedAxesWeapon",
@@ -6375,7 +6423,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Ichor",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Ichor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
@@ -6490,7 +6539,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Kamas",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Kamas"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeDualKamas/PrimeDualKamas",
@@ -6608,7 +6658,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Kamas_Prime",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Kamas"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords",
@@ -6722,7 +6773,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Keres",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Keres"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeDualKeres/PrimeDualKeresWeapon",
@@ -6840,7 +6892,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Keres_Prime",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Keres"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas",
@@ -6955,7 +7008,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Raza",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Raza"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
@@ -7070,7 +7124,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Skana",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Skana"
   },
   {
     "id": "/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
@@ -7083,7 +7138,9 @@
     "category": "Melee",
     "type": "Dual Swords",
     "mastery_req": 14,
-    "polarities": [],
+    "polarities": [
+      "madurai"
+    ],
     "tags": [
       "scaldra",
       "sword"
@@ -7185,7 +7242,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Viciss",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Viciss"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
@@ -7302,7 +7360,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Zoren",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Zoren"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeZoren/PrimeZorenAxeWeapon",
@@ -7421,7 +7480,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Zoren_Prime",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Zoren"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon",
@@ -7584,7 +7644,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Edun",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Edun"
   },
   {
     "id": "/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer",
@@ -7697,7 +7758,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ekhein",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Ekhein"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusII",
@@ -7994,7 +8056,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Endura",
     "compatibility_tags": [
       "RAPIER_STANCE"
-    ]
+    ],
+    "variant_family": "Endura"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualEtherDagger",
@@ -8111,7 +8174,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ether_Daggers",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Ether Daggers"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon",
@@ -8228,7 +8292,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ether_Reaper",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Ether Reaper"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
@@ -8342,7 +8407,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ether_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Ether Sword"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
@@ -8595,7 +8661,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Falcor",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Falcor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
@@ -8712,7 +8779,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Fang",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Fang"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/DualDagger/FangPrimeDagger",
@@ -8830,7 +8898,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Fang_Prime",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Fang"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
@@ -8945,7 +9014,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Fragor",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Fragor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeFragor/PrimeFragor",
@@ -9062,7 +9132,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Fragor_Prime",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Fragor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
@@ -9177,7 +9248,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Furax",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Furax"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Fist/FuraxWraith",
@@ -9291,7 +9363,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Furax_Wraith",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Furax"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/Scythe/GrnDrillScythe/GrnDrillScythe",
@@ -9409,7 +9482,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Galariak_Prime",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Galariak Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword",
@@ -9526,7 +9600,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Galatine",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Galatine"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeGalatine/PrimeGalatine",
@@ -9645,7 +9720,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Galatine_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Galatine"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
@@ -9761,7 +9837,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Galvacord",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Galvacord"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete",
@@ -9878,7 +9955,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gazal_Machete",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Gazal Machete"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer",
@@ -9992,7 +10070,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ghoulsaw",
     "compatibility_tags": [
       "BLADESAW_STANCE"
-    ]
+    ],
+    "variant_family": "Ghoulsaw"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -10244,7 +10323,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Glaive",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Glaive"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
@@ -10497,7 +10577,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Glaive_Prime",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Glaive"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
@@ -10612,7 +10693,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gram",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Gram"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeGram/PrimeGram",
@@ -10730,7 +10812,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gram_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Gram"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon",
@@ -10848,7 +10931,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Guandao",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Guandao"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/PrimeGuandao/PrimeGuandaoWeapon",
@@ -10967,7 +11051,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Guandao_Prime",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Guandao"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon",
@@ -11078,12 +11163,13 @@
       "stanceless_multiplier": 1,
       "heavy_attack_damage": 640
     },
-    "introduced": "Update 22.0",
+    "introduced": "Update 22.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Gunsen.png?31e8a",
     "wikia_url": "https://wiki.warframe.com/w/Gunsen",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Gunsen"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Warfan/PrimeGunsen/PrimeGunsenWeapon",
@@ -11201,7 +11287,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gunsen_Prime",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Gunsen"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
@@ -11453,7 +11540,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Halikar",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Halikar"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/HalikarWraithWeapon",
@@ -11708,7 +11796,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Halikar_Wraith",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Halikar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe",
@@ -11824,7 +11913,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Harmony",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Harmony"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/StalkerScytheWeapon",
@@ -11983,7 +12073,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Hate",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Hate"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
@@ -12102,7 +12193,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Heat_Dagger",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Heat Dagger"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/HeatSword/HeatLongSword",
@@ -12219,7 +12311,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Heat_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Heat Sword"
   },
   {
     "id": "/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
@@ -12334,7 +12427,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Heliocor",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Heliocor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon",
@@ -12451,7 +12545,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Hespar",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Hespar"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
@@ -12568,7 +12663,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Hirudo",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Hirudo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/Melee/Dagger/ZarimanDaggerWeapon",
@@ -12710,7 +12806,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Innodem",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Innodem"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedI",
@@ -12888,7 +12985,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Jat_Kittag",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Jat Kittag"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon",
@@ -13008,7 +13106,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Jat_Kusar",
     "compatibility_tags": [
       "BLADE_AND_WHIP_STANCE"
-    ]
+    ],
+    "variant_family": "Jat Kusar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/JawSword/JawLongSword",
@@ -13125,7 +13224,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Jaw_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Jaw Sword"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFive",
@@ -13272,7 +13372,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kama",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Kama"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger",
@@ -13391,7 +13492,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Karyst",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Karyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeKaryst/PrimeKrisDagger",
@@ -13511,7 +13613,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Karyst_Prime",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Karyst"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon",
@@ -13627,7 +13730,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Keratinos",
     "compatibility_tags": [
       "CLAWS_STANCE_STANCE"
-    ]
+    ],
+    "variant_family": "Keratinos"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd",
@@ -13744,7 +13848,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kesheg",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Kesheg"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
@@ -13996,7 +14101,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kestrel",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Kestrel"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeKestrel/PrimeKestrel",
@@ -14010,6 +14116,7 @@
     "type": "Glaive",
     "mastery_req": 11,
     "polarities": [
+      "madurai",
       "madurai",
       "naramon"
     ],
@@ -14219,8 +14326,8 @@
             "magnetic": 630
           },
           "total_damage": 630,
-          "crit_chance": 0.1,
-          "crit_mult": 2,
+          "crit_chance": 0.2,
+          "crit_mult": 2.2,
           "status_chance": 0.4,
           "speed": 1.25,
           "shot_type": "AoE",
@@ -14249,7 +14356,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kestrel_Prime",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Kestrel"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
@@ -14364,7 +14472,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kogake",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Kogake"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeKogake/KogakePrimeKnuckles",
@@ -14484,7 +14593,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kogake_Prime",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Kogake"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleNine",
@@ -14630,7 +14740,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Korrudo",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Korrudo"
   },
   {
     "id": "/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep",
@@ -14770,7 +14881,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Korumm",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Korumm"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet",
@@ -14888,7 +15000,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kreska",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Kreska"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
@@ -15003,7 +15116,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Krohkur",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Krohkur"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa",
@@ -15117,7 +15231,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kronen",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Kronen"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinnerPrime/TonfaContestWinnerPrimeWeapon",
@@ -15235,7 +15350,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kronen_Prime",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Kronen"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipSix",
@@ -15344,7 +15460,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kronsh.png?8a416",
-    "wikia_url": "https://wiki.warframe.com/w/Kronsh"
+    "wikia_url": "https://wiki.warframe.com/w/Kronsh",
+    "variant_family": "Kronsh"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleSix",
@@ -15492,7 +15609,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Ghoulsaw",
     "compatibility_tags": [
       "BLADESAW_STANCE"
-    ]
+    ],
+    "variant_family": "Ghoulsaw"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
@@ -15610,7 +15728,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Shildeg",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Kuva Shildeg"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleThree",
@@ -15759,7 +15878,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Lacera",
     "compatibility_tags": [
       "BLADE_AND_WHIP_STANCE"
-    ]
+    ],
+    "variant_family": "Lacera"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwo",
@@ -15904,7 +16024,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Lecta",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Lecta"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
@@ -16021,7 +16142,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Lesion",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Lesion"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
@@ -16136,7 +16258,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Machete",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Machete"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/WraithMacheteWeapon",
@@ -16255,7 +16378,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Machete_Wraith",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Machete"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon",
@@ -16370,7 +16494,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Magistar",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Magistar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo",
@@ -16483,7 +16608,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Masseter",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Masseter"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeMasseter/PrimeMasseter",
@@ -16600,7 +16726,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Masseter_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Masseter"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipThree",
@@ -16712,7 +16839,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Mewan.png?c84ff",
-    "wikia_url": "https://wiki.warframe.com/w/Mewan"
+    "wikia_url": "https://wiki.warframe.com/w/Mewan",
+    "variant_family": "Mewan"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
@@ -16829,7 +16957,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mios",
     "compatibility_tags": [
       "BLADE_AND_WHIP_STANCE"
-    ]
+    ],
+    "variant_family": "Mios"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
@@ -16946,7 +17075,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mire",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Mire"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Bo",
@@ -17061,7 +17191,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mk1-Bo",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Bo"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Furax",
@@ -17176,7 +17307,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mk1-Furax",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Furax"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
@@ -17291,7 +17423,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nami_Skyla",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Nami Skyla"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeNamiSkyla/PrimeNamiSkyla",
@@ -17411,7 +17544,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nami_Skyla_Prime",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Nami Skyla"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass",
@@ -17528,7 +17662,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nami_Solo",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Nami Solo"
   },
   {
     "id": "/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
@@ -17666,7 +17801,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nepheri",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Nepheri"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
@@ -17784,7 +17920,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nikana",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Nikana"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeKatana/PrimeNikana",
@@ -17903,7 +18040,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nikana_Prime",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Nikana"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku",
@@ -18016,7 +18154,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ninkondi",
     "compatibility_tags": [
       "NUNCHAKU_STANCE"
-    ]
+    ],
+    "variant_family": "Ninkondi"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeNinkondi/PrimeNikondi",
@@ -18137,7 +18276,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ninkondi_Prime",
     "compatibility_tags": [
       "NUNCHAKU_STANCE"
-    ]
+    ],
+    "variant_family": "Ninkondi"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
@@ -18252,7 +18392,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Obex",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Obex"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
@@ -18366,7 +18507,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ohma",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Ohma"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TennoSai/TennoSais",
@@ -18527,7 +18669,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Okina",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Okina"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeOkina/PrimeOkina",
@@ -18689,7 +18832,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Okina_Prime",
     "compatibility_tags": [
       "DUAL_DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Okina"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipTwo",
@@ -18801,7 +18945,8 @@
     },
     "introduced": "Update 22.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Ooltha.png?2d710",
-    "wikia_url": "https://wiki.warframe.com/w/Ooltha"
+    "wikia_url": "https://wiki.warframe.com/w/Ooltha",
+    "variant_family": "Ooltha"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon",
@@ -18916,7 +19061,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Orthos",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Orthos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/PrimePolearmWeapon",
@@ -19032,7 +19178,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Orthos_Prime",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Orthos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Glaives/TeshinGlaive/TnTeshinGlaiveWep",
@@ -19114,7 +19261,7 @@
         {
           "name": "Throw Bounce Explosion",
           "damage": {
-            "blast": 293
+            "cold": 293
           },
           "total_damage": 293,
           "crit_chance": 0.2,
@@ -19137,7 +19284,7 @@
         {
           "name": "Throw Recall Explosion",
           "damage": {
-            "blast": 586
+            "cold": 586
           },
           "total_damage": 586,
           "crit_chance": 0.2,
@@ -19302,7 +19449,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Orvius",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Orvius"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimePangolinSword/PrimePangolinSword",
@@ -19421,7 +19569,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pangolin_Prime",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Pangolin Sword"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PangolinSword/PangolinLongSword",
@@ -19538,7 +19687,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pangolin_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Pangolin Sword"
   },
   {
     "id": "/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon",
@@ -19653,7 +19803,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Paracesis",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Paracesis"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/InfBoomerang/InfBoomerangWeapon",
@@ -19909,7 +20060,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pathocyst",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Pathocyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon",
@@ -20024,7 +20176,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pennant",
     "compatibility_tags": [
       "LONG_KATANA_STANCE"
-    ]
+    ],
+    "variant_family": "Pennant"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleOne",
@@ -20172,7 +20325,8 @@
     },
     "introduced": "Update 22.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PlagueKeewar.png?9d7ee",
-    "wikia_url": "https://wiki.warframe.com/w/Plague_Keewar"
+    "wikia_url": "https://wiki.warframe.com/w/Plague_Keewar",
+    "variant_family": "Plague Keewar"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipTwo",
@@ -20288,7 +20442,8 @@
     },
     "introduced": "Update 22.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PlagueKripath.png?3949e",
-    "wikia_url": "https://wiki.warframe.com/w/Plague_Kripath"
+    "wikia_url": "https://wiki.warframe.com/w/Plague_Kripath",
+    "variant_family": "Plague Kripath"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipOne",
@@ -20462,7 +20617,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Plasma_Sword",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Plasma Sword"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/Melee/Tonfas/ZarimanTonfaWeapon",
@@ -20580,7 +20736,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Praedos",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Praedos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnSiriusScytheWeapon",
@@ -20695,7 +20852,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pride",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Pride"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaDualCleavers",
@@ -20813,7 +20971,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Dual_Cleavers",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Dual Cleavers"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaMachete",
@@ -20927,7 +21086,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Machete",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Machete"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex",
@@ -21043,7 +21203,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Obex",
     "compatibility_tags": [
       "SPARRING_STANCE"
-    ]
+    ],
+    "variant_family": "Obex"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpPrismaTonfa",
@@ -21161,7 +21322,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Ohma",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Ohma"
   },
   {
     "id": "/Lotus/Weapons/VoidTrader/PrismaSkana",
@@ -21277,7 +21439,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Skana",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Skana"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/ElectroProd",
@@ -21389,7 +21552,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prova",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Prova"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/VandalElectroProd",
@@ -21502,7 +21666,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prova_Vandal",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Prova"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
@@ -21618,7 +21783,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pulmonars",
     "compatibility_tags": [
       "NUNCHAKU_STANCE"
-    ]
+    ],
+    "variant_family": "Pulmonars"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff",
@@ -21735,7 +21901,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pupacyst",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Pupacyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon",
@@ -21889,7 +22056,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Quassus",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Quassus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Warfan/PrimeQuassus/PrimeQuassusWeapon",
@@ -22047,7 +22215,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Quassus_Prime",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Quassus"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipTen",
@@ -22103,7 +22272,8 @@
     },
     "introduced": "Update 22.18",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rabvee.png?de34e",
-    "wikia_url": "https://wiki.warframe.com/w/Rabvee"
+    "wikia_url": "https://wiki.warframe.com/w/Rabvee",
+    "variant_family": "Rabvee"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
@@ -22335,7 +22505,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rakta_Dark_Dagger",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Dark Dagger"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/ReaperWeapon",
@@ -22451,7 +22622,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Reaper_Prime",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Reaper Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
@@ -22589,7 +22761,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Redeemer",
     "compatibility_tags": [
       "GUNBLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Redeemer"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gunblade/RedeemerPrime/RedeemerPrimeWep",
@@ -22731,7 +22904,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Redeemer_Prime",
     "compatibility_tags": [
       "GUNBLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Redeemer"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
@@ -22847,7 +23021,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ripkas",
     "compatibility_tags": [
       "CLAWS_STANCE_STANCE"
-    ]
+    ],
+    "variant_family": "Ripkas"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageI",
@@ -22920,7 +23095,10 @@
     "category": "Melee",
     "type": "Dagger",
     "mastery_req": 8,
-    "polarities": [],
+    "polarities": [
+      "madurai",
+      "madurai"
+    ],
     "tags": [
       "tenno",
       "dagger"
@@ -23020,7 +23198,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rumblejack",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Rumblejack"
   },
   {
     "id": "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
@@ -23134,7 +23313,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ruvox",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Ruvox"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon",
@@ -23252,7 +23432,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sampotes",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Sampotes"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/NewLoka/Melee/NLMagistar",
@@ -23370,7 +23551,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sancti_Magistar",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Magistar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon",
@@ -23487,7 +23669,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sarofang",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Sarofang"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeVorunaAxeWeapon",
@@ -23604,7 +23787,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sarofang_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Sarofang"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
@@ -23746,7 +23930,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sarpa",
     "compatibility_tags": [
       "GUNBLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Sarpa"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
@@ -23861,7 +24046,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Scindo",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Scindo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeScindo/PrimeScindoWeapon",
@@ -23979,7 +24165,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Scindo_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Scindo"
   },
   {
     "id": "/Lotus/Weapons/Infested/Melee/Whip/InfestedWhip/InfestedWhipWeapon",
@@ -24096,7 +24283,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Scoliac",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Scoliac"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/PerrinSequence/Melee/PSLecta",
@@ -24214,7 +24402,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Secura_Lecta",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Lecta"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFour",
@@ -24300,7 +24489,8 @@
     },
     "introduced": "Update 22.18",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sepfahn.png?cc3e1",
-    "wikia_url": "https://wiki.warframe.com/w/Sepfahn"
+    "wikia_url": "https://wiki.warframe.com/w/Sepfahn",
+    "variant_family": "Sepfahn"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon",
@@ -24415,7 +24605,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Serro",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Serro"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku",
@@ -24526,7 +24717,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Shaku",
     "compatibility_tags": [
       "NUNCHAKU_STANCE"
-    ]
+    ],
+    "variant_family": "Shaku"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrineerCombatKnife/GrineerCombatKnife",
@@ -24643,7 +24835,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sheev",
     "compatibility_tags": [
       "DAGGERS_STANCE"
-    ]
+    ],
+    "variant_family": "Sheev"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleTen",
@@ -24792,7 +24985,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sibear",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Sibear"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/SundialSwordBoard/SundialBoardSword",
@@ -24951,7 +25145,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sigma_%26_Octantis",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Sigma & Octantis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield",
@@ -25062,7 +25257,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Silva_%26_Aegis",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Silva & Aegis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeSilvaAegis/PrimeSilvaAegis",
@@ -25178,7 +25374,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Silva_%26_Aegis_Prime",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Silva & Aegis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
@@ -25293,7 +25490,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Skana",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Skana"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
@@ -25413,7 +25611,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Skana_Prime",
     "compatibility_tags": [
       "SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Skana"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
@@ -25531,7 +25730,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Skiajati",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Skiajati"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
@@ -25648,7 +25848,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Slaytra",
     "compatibility_tags": [
       "MACHETES_STANCE"
-    ]
+    ],
+    "variant_family": "Slaytra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Whips/SpiderWhip/SpiderWhipWeapon",
@@ -25760,7 +25961,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Spinnerex",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Spinnerex"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon",
@@ -25898,7 +26100,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Stropha",
     "compatibility_tags": [
       "GUNBLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Stropha"
   },
   {
     "id": "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon",
@@ -26015,7 +26218,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sun_%26_Moon",
     "compatibility_tags": [
       "DUAL_KATANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Sun & Moon"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon",
@@ -26171,7 +26375,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Syam",
     "compatibility_tags": [
       "NIKANAS_STANCE"
-    ]
+    ],
+    "variant_family": "Syam"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
@@ -26284,7 +26489,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sydon",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Sydon"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/CephalonSuda/Melee/CSHeliocor",
@@ -26400,7 +26606,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Synoid_Heliocor",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Heliocor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MortiforShieldAndSword/MortiforShieldAndSword",
@@ -26515,7 +26722,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tak_%26_Lug",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Tak & Lug"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
@@ -26651,7 +26859,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tatsu",
     "compatibility_tags": [
       "LONG_KATANA_STANCE"
-    ]
+    ],
+    "variant_family": "Tatsu"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeTatsu/PrimeTatsuWeapon",
@@ -26790,7 +26999,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tatsu_Prime",
     "compatibility_tags": [
       "LONG_KATANA_STANCE"
-    ]
+    ],
+    "variant_family": "Tatsu"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
@@ -26907,7 +27117,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tekko",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Tekko"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeTekko/PrimeTekko",
@@ -27025,7 +27236,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tekko_Prime",
     "compatibility_tags": [
       "FIST_STANCE"
-    ]
+    ],
+    "variant_family": "Tekko"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/ArbitersOfHexis/Melee/AHBoltace",
@@ -27163,7 +27375,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Telos_Boltace",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Boltace"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
@@ -27300,7 +27513,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Agendus",
     "compatibility_tags": [
       "SWORDS_AND_SHIELD_STANCE"
-    ]
+    ],
+    "variant_family": "Tenet Agendus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
@@ -27414,7 +27628,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Exec",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Tenet Exec"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
@@ -27553,7 +27768,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Grigori",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Tenet Grigori"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
@@ -27669,7 +27885,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Livia",
     "compatibility_tags": [
       "LONG_KATANA_STANCE"
-    ]
+    ],
+    "variant_family": "Tenet Livia"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/Melee/HeavyScythe/ZarimanHeavyScythe/ZarimanHeavyScytheWeapon",
@@ -27682,7 +27899,9 @@
     "category": "Melee",
     "type": "Heavy Scythe",
     "mastery_req": 12,
-    "polarities": [],
+    "polarities": [
+      "madurai"
+    ],
     "tags": [
       "duviri",
       "incarnon",
@@ -27783,7 +28002,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Thalys",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Thalys"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
@@ -27900,7 +28120,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tipedo",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Tipedo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Staff/TipedoPrime/TipedoPrimeWeapon",
@@ -28019,7 +28240,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tipedo_Prime",
     "compatibility_tags": [
       "STAVES_STANCE"
-    ]
+    ],
+    "variant_family": "Tipedo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep",
@@ -28136,7 +28358,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tonbo",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Tonbo"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/Tonfa/GrnChainSawTonfa/GrnChainSawTonfaWeapon",
@@ -28250,7 +28473,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tonkkatt",
     "compatibility_tags": [
       "TONFA_STANCE"
-    ]
+    ],
+    "variant_family": "Tonkkatt"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
@@ -28369,7 +28593,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Twin_Basolk",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Twin Basolk"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/DualGrnEgyptSwdWeapon",
@@ -28484,7 +28709,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Twin_Krohkur",
     "compatibility_tags": [
       "DUAL_SWORDS_STANCE"
-    ]
+    ],
+    "variant_family": "Twin Krohkur"
   },
   {
     "id": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritII",
@@ -28735,7 +28961,7 @@
           "shot_type": "Hit-Scan",
           "flight": null,
           "falloff": {
-            "start": 24,
+            "start": 23,
             "end": 49,
             "reduction": 0.9565
           },
@@ -28804,7 +29030,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vastilok",
     "compatibility_tags": [
       "GUNBLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Vastilok"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/SteelMeridian/Melee/SMSydon",
@@ -28920,7 +29147,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vaykor_Sydon",
     "compatibility_tags": [
       "POLEARMS_STANCE"
-    ]
+    ],
+    "variant_family": "Sydon"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
@@ -29036,7 +29264,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Venato",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Venato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Scythe/PrimeVento/PrimeVentoScythe",
@@ -29155,7 +29384,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Venato_Prime",
     "compatibility_tags": [
       "SCYTHES_STANCE"
-    ]
+    ],
+    "variant_family": "Venato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
@@ -29269,7 +29499,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Venka",
     "compatibility_tags": [
       "CLAWS_STANCE_STANCE"
-    ]
+    ],
+    "variant_family": "Venka"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeVenKa/PrimeVenkaClaws",
@@ -29387,7 +29618,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Venka_Prime",
     "compatibility_tags": [
       "CLAWS_STANCE_STANCE"
-    ]
+    ],
+    "variant_family": "Venka"
   },
   {
     "id": "/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep",
@@ -29540,7 +29772,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Verdilac",
     "compatibility_tags": [
       "WHIPS_STANCE"
-    ]
+    ],
+    "variant_family": "Verdilac"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Warfan/TnMoonWarfan/MoonWarfanWeapon",
@@ -29657,7 +29890,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vericres",
     "compatibility_tags": [
       "WARFAN_STANCE"
-    ]
+    ],
+    "variant_family": "Vericres"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/NWIIIOrokinSword/NWOrokinSword",
@@ -29744,7 +29978,7 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "impact": 666
+            "blast": 666
           },
           "total_damage": 666,
           "crit_chance": 0.23,
@@ -29767,7 +30001,7 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "impact": 999
+            "blast": 999
           },
           "total_damage": 999,
           "crit_chance": 0.23,
@@ -29800,7 +30034,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vitrica",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Vitrica"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
@@ -29889,7 +30124,7 @@
         {
           "name": "Slam Attack",
           "damage": {
-            "impact": 726
+            "blast": 726
           },
           "total_damage": 726,
           "crit_chance": 0.23,
@@ -29912,7 +30147,7 @@
         {
           "name": "Heavy Slam Attack",
           "damage": {
-            "impact": 1089
+            "blast": 1089
           },
           "total_damage": 1089,
           "crit_chance": 0.23,
@@ -29945,7 +30180,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vitrica_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Vitrica"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
@@ -30062,7 +30298,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Volnus",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Volnus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/PrimeVolnus/VolnusPrimeWeapon",
@@ -30180,7 +30417,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Volnus_Prime",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Volnus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoGreatSword",
@@ -30297,7 +30535,8 @@
     "wikia_url": "https://wiki.warframe.com/w/War",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "War"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon",
@@ -30415,7 +30654,8 @@
     "wikia_url": "https://wiki.warframe.com/w/War_Prime",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "War"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/Hammer/ThrowingHammer",
@@ -30596,7 +30836,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Wolf_Sledge",
     "compatibility_tags": [
       "HAMMERS_STANCE"
-    ]
+    ],
+    "variant_family": "Wolf Sledge"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnOrionScytheWeapon",
@@ -30711,7 +30952,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Wrath",
     "compatibility_tags": [
       "HEAVY SCYTHE_STANCE"
-    ]
+    ],
+    "variant_family": "Wrath"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
@@ -30960,7 +31202,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Xoris",
     "compatibility_tags": [
       "GLAIVES_STANCE"
-    ]
+    ],
+    "variant_family": "Xoris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Melee/SunDialAxe/SundialAxeWeapon",
@@ -31163,7 +31406,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Zenistar",
     "compatibility_tags": [
       "HEAVY_BLADE_STANCE"
-    ]
+    ],
+    "variant_family": "Zenistar"
   },
   {
     "id": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Grip/SentAmpSet2GripPartA",
@@ -31490,7 +31734,8 @@
     "compatibility_tags": [
       "MODULAR_GUN",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Catchmoon"
   },
   {
     "id": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartC",
@@ -31923,7 +32168,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gaze_(Primary)",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Gaze"
   },
   {
     "id": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleDPart",
@@ -32932,7 +33178,8 @@
     },
     "introduced": "Update 28.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rattleguts.png?be70d",
-    "wikia_url": "https://wiki.warframe.com/w/Rattleguts_(Primary)"
+    "wikia_url": "https://wiki.warframe.com/w/Rattleguts_(Primary)",
+    "variant_family": "Rattleguts"
   },
   {
     "id": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeck",
@@ -33236,7 +33483,8 @@
     "compatibility_tags": [
       "MODULAR_GUN",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Sporelacer"
   },
   {
     "id": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleCPart",
@@ -33603,7 +33851,8 @@
       "AOE",
       "MODULAR_GUN",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Tombfinger"
   },
   {
     "id": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleDPart",
@@ -33756,7 +34005,8 @@
     "wikia_url": null,
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Vermisplicer"
   },
   {
     "id": "/Lotus/Types/Items/Deimos/WoundedInfestedPredatorCommonRewardItem",
@@ -34000,7 +34250,8 @@
       "PROJECTILE",
       "AOE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Acceltra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeAcceltra/PrimeAcceltraWeapon",
@@ -34096,7 +34347,8 @@
       "PROJECTILE",
       "AOE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Acceltra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon",
@@ -34215,7 +34467,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Aeolak"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnHopliteSpear/TnHopliteSpearGunWeapon",
@@ -34332,7 +34585,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "IMPACTEXPLODE"
-    ]
+    ],
+    "variant_family": "Afentis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeAfentis/PrimeAfentisWeapon",
@@ -34451,7 +34705,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "IMPACTEXPLODE"
-    ]
+    ],
+    "variant_family": "Afentis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon",
@@ -34586,7 +34841,8 @@
       "PROJECTILE",
       "ASSAULT_AMMO",
       "AOE"
-    ]
+    ],
+    "variant_family": "Alternox"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeAlternox/PrimeAlternoxWeapon",
@@ -34600,7 +34856,9 @@
     "type": "Rifle",
     "mastery_req": 13,
     "polarities": [
-      "madurai"
+      "madurai",
+      "madurai",
+      "naramon"
     ],
     "tags": [
       "tenno",
@@ -34722,7 +34980,8 @@
       "PROJECTILE",
       "ASSAULT_AMMO",
       "AOE"
-    ]
+    ],
+    "variant_family": "Alternox"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpArSniper/CrpArSniperRifle",
@@ -34828,7 +35087,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ambassador",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Ambassador"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
@@ -34894,7 +35154,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "AOE"
-    ]
+    ],
+    "variant_family": "Amprex"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
@@ -34963,7 +35224,8 @@
     },
     "introduced": "Update 21.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ArcaPlasmor.png?a77f1",
-    "wikia_url": "https://wiki.warframe.com/w/Arca_Plasmor"
+    "wikia_url": "https://wiki.warframe.com/w/Arca_Plasmor",
+    "variant_family": "Arca Plasmor"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/LaserAimRifle/LaserAimRifle",
@@ -35055,7 +35317,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Argonak",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Argonak"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
@@ -35153,7 +35416,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Astilla",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Astilla"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeAstilla/AstillaPrimeWeapon",
@@ -35252,7 +35516,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Astilla_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Astilla"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon",
@@ -35325,7 +35590,8 @@
       "PROJECTILE",
       "ATTICA",
       "CROSSBOW"
-    ]
+    ],
+    "variant_family": "Attica"
   },
   {
     "id": "/Lotus/Weapons/Lasria/AK47/TC2024AK47Weapon",
@@ -35390,7 +35656,8 @@
     "wikia_url": "https://wiki.warframe.com/w/AX-52",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "AX-52"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentRifleNewWar/SentRifleNewWarGun",
@@ -35502,7 +35769,8 @@
       "PROJECTILE",
       "AOE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Basmu"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle",
@@ -35611,7 +35879,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Battacor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon",
@@ -35685,7 +35954,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Baza",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Baza"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeBaza/PrimeBazaGun",
@@ -35760,7 +36030,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Baza_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Baza"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun",
@@ -35849,7 +36120,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Boar.png?f5d59",
-    "wikia_url": "https://wiki.warframe.com/w/Boar"
+    "wikia_url": "https://wiki.warframe.com/w/Boar",
+    "variant_family": "Boar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar",
@@ -35939,7 +36211,8 @@
     },
     "introduced": "Update 10.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/BoarPrime.png?a4f85",
-    "wikia_url": "https://wiki.warframe.com/w/Boar_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Boar_Prime",
+    "variant_family": "Boar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
@@ -36031,7 +36304,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Boltor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeBoltor/PrimeBoltor",
@@ -36123,7 +36397,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Boltor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/Rifle",
@@ -36235,7 +36510,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Braton",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Braton"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/BratonPrime",
@@ -36348,7 +36624,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Braton_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Braton"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/VIPRifle",
@@ -36463,7 +36740,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Braton_Vandal",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Braton"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon",
@@ -36584,7 +36862,8 @@
       "PROJECTILE",
       "AOE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Bubonico"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/BurstRifle",
@@ -36696,7 +36975,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Burston",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Burston"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeBurston/PrimeBurston",
@@ -36809,7 +37089,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Burston_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Burston"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnGorgSniperRifle/GrnGorgSniperRifle",
@@ -36897,7 +37178,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Buzlok"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta",
@@ -36945,7 +37227,7 @@
           "crit_chance": 0.1,
           "crit_mult": 2,
           "status_chance": 0.1,
-          "speed": 2.7,
+          "speed": 2.67,
           "shot_type": "Projectile",
           "flight": 20,
           "falloff": null,
@@ -36964,7 +37246,7 @@
           "crit_chance": 0.1,
           "crit_mult": 2,
           "status_chance": 0.1,
-          "speed": 2.7,
+          "speed": 2.67,
           "shot_type": "AoE",
           "flight": null,
           "falloff": {
@@ -36987,7 +37269,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Penta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun",
@@ -37101,7 +37384,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cedo",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cedo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeCedo/PrimeCedoWeapon",
@@ -37216,7 +37500,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cedo_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cedo"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
@@ -37308,7 +37593,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cernos",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cernos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/PrimeCernos/PrimeCernos",
@@ -37402,7 +37688,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cernos_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cernos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon",
@@ -37510,7 +37797,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cinta",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cinta"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/1999InfShotgun/1999InfShotgunWeapon",
@@ -37600,7 +37888,8 @@
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/CodaBassocyst.png?2407f",
-    "wikia_url": "https://wiki.warframe.com/w/Coda_Bassocyst"
+    "wikia_url": "https://wiki.warframe.com/w/Coda_Bassocyst",
+    "variant_family": "Bassocyst"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaBubonico/CodaBubonicoCannon",
@@ -37724,7 +38013,8 @@
       "PROJECTILE",
       "AOE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Bubonico"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaHema",
@@ -37793,7 +38083,8 @@
     "compatibility_tags": [
       "ASSAULT_AMMO",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Hema"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSporothrix",
@@ -37894,7 +38185,8 @@
     "compatibility_tags": [
       "SNIPER_AMMO",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Sporothrix"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSynapse",
@@ -37962,7 +38254,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Synapse"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser",
@@ -38053,7 +38346,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Convectrix",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Convectrix"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
@@ -38171,7 +38465,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Corinth",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Corinth"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeCorinth/PrimeCorinth",
@@ -38290,7 +38585,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Corinth_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Corinth"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow",
@@ -38362,7 +38658,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "DAIKYU"
-    ]
+    ],
+    "variant_family": "Daikyu"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/PrimeDaikyu/PrimeDaikyuBow",
@@ -38456,7 +38753,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "DAIKYU"
-    ]
+    ],
+    "variant_family": "Daikyu"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/EnergyRifle",
@@ -38547,7 +38845,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Dera"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/DeraVandal",
@@ -38639,7 +38938,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Dera"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird",
@@ -38728,7 +39028,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dex_Sybaris",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Sybaris"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon",
@@ -38818,7 +39119,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Drakgoon",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Drakgoon"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/StalkerBow",
@@ -38932,7 +39234,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dread",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Dread"
   },
   {
     "id": "/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon",
@@ -39028,7 +39331,8 @@
     "wikia_url": "https://wiki.warframe.com/w/EFV-5_Jupiter",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "EFV-5 Jupiter"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon",
@@ -39042,7 +39346,7 @@
     "type": "Rifle",
     "mastery_req": 12,
     "polarities": [
-      "naramon"
+      "madurai"
     ],
     "tags": [
       "tenno"
@@ -39140,7 +39444,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Enkaus",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Enkaus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow",
@@ -39237,9 +39542,9 @@
           "shot_type": "AoE",
           "flight": null,
           "falloff": {
-            "start": 0.9,
+            "start": 0,
             "end": 4,
-            "reduction": 0.7
+            "reduction": 0.9
           },
           "slide": null,
           "charge_time": 1.2,
@@ -39254,7 +39559,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Evensong",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Evensong"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
@@ -39331,7 +39637,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Exergis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
@@ -39427,7 +39734,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Felarx",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Felarx"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/Spears/Railgun/CorpusRailgun",
@@ -39561,7 +39869,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ferrox",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Ferrox"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/CrpLaserRifle",
@@ -39629,7 +39938,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Flux Rifle"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
@@ -39719,7 +40029,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Fulmin"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeFulmin/PrimeFulmin",
@@ -39813,7 +40124,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Fulmin"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
@@ -39878,7 +40190,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Glaxion"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/Vandal/CrpFreezeRayVandalRifle",
@@ -39944,7 +40257,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Glaxion"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/HeavyRifle",
@@ -40056,7 +40370,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gorgon",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Gorgon"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/WraithGorgon/WraithGorgon",
@@ -40169,7 +40484,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gorgon_Wraith",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Gorgon"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnOrokinRifle/GrnOrokinRifleWeapon",
@@ -40237,7 +40553,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gotva_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Gotva"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle",
@@ -40305,7 +40622,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Grakata",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Grakata"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle",
@@ -40375,7 +40693,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Grinlok",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Grinlok"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
@@ -40457,8 +40776,10 @@
     "wikia_url": "https://wiki.warframe.com/w/Haalvu",
     "compatibility_tags": [
       "PROJECTILE",
-      "ASSAULT_AMMO"
-    ]
+      "ASSAULT_AMMO",
+      "BATTERY"
+    ],
+    "variant_family": "Haalvu"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
@@ -40550,7 +40871,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Harpak"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
@@ -40620,7 +40942,8 @@
     },
     "introduced": "Update 5.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Hek.png?6e042",
-    "wikia_url": "https://wiki.warframe.com/w/Hek"
+    "wikia_url": "https://wiki.warframe.com/w/Hek",
+    "variant_family": "Hek"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle",
@@ -40687,7 +41010,8 @@
     "compatibility_tags": [
       "ASSAULT_AMMO",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Hema"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon",
@@ -40771,7 +41095,8 @@
     },
     "introduced": "Update 37.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Higasa.png?40efb",
-    "wikia_url": "https://wiki.warframe.com/w/Higasa"
+    "wikia_url": "https://wiki.warframe.com/w/Higasa",
+    "variant_family": "Higasa"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle",
@@ -40862,7 +41187,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Hind",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Hind"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Chemical/FlameThrower",
@@ -40928,7 +41254,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "AOE"
-    ]
+    ],
+    "variant_family": "Ignis"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerWraith",
@@ -40995,7 +41322,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "AOE"
-    ]
+    ],
+    "variant_family": "Ignis"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear",
@@ -41047,7 +41375,7 @@
           "status_chance": 0.25,
           "speed": 3.33,
           "shot_type": "Projectile",
-          "flight": 150,
+          "flight": 130,
           "falloff": null,
           "slide": null,
           "charge_time": 0.3,
@@ -41131,7 +41459,8 @@
       "PROJECTILE",
       "AOE",
       "IMPACTEXPLODE"
-    ]
+    ],
+    "variant_family": "Javlok"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",
@@ -41201,7 +41530,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Karak",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Karak"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/KarakWraith",
@@ -41273,7 +41603,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Karak_Wraith",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Karak"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
@@ -41370,7 +41701,8 @@
     },
     "introduced": "Update 15.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kohm.png?45fe3",
-    "wikia_url": "https://wiki.warframe.com/w/Kohm"
+    "wikia_url": "https://wiki.warframe.com/w/Kohm",
+    "variant_family": "Kohm"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper",
@@ -41467,7 +41799,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Komorex",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Komorex"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
@@ -41604,7 +41937,8 @@
       "AOE",
       "SINGLESHOT",
       "GRNBOW"
-    ]
+    ],
+    "variant_family": "Kuva Bramma"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
@@ -41701,7 +42035,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Kuva Chakkhurr"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon",
@@ -41792,7 +42127,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Drakgoon",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Drakgoon"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
@@ -41891,7 +42227,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Hek",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Hek"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
@@ -42004,7 +42341,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Hind",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Hind"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
@@ -42075,7 +42413,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Karak",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Karak"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
@@ -42173,7 +42512,8 @@
     },
     "introduced": "Update 26.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaKohm.png?a9f0f",
-    "wikia_url": "https://wiki.warframe.com/w/Kuva_Kohm"
+    "wikia_url": "https://wiki.warframe.com/w/Kuva_Kohm",
+    "variant_family": "Kohm"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris",
@@ -42269,7 +42609,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Ogris"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
@@ -42362,7 +42703,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Quartakk",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quartakk"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
@@ -42433,7 +42775,8 @@
     },
     "introduced": "Update 35.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaSobek.png?94bd0",
-    "wikia_url": "https://wiki.warframe.com/w/Kuva_Sobek"
+    "wikia_url": "https://wiki.warframe.com/w/Kuva_Sobek",
+    "variant_family": "Sobek"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
@@ -42526,7 +42869,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Tonkor"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr",
@@ -42689,7 +43033,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Zarr"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/Railgun",
@@ -42782,7 +43127,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Lanka"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
@@ -42895,7 +43241,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Latron",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Latron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/LatronPrime",
@@ -43010,7 +43357,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Latron_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Latron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron",
@@ -43125,7 +43473,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Latron_Wraith",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Latron"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
@@ -43244,7 +43593,8 @@
       "AOE",
       "SINGLESHOT",
       "CRPBOW"
-    ]
+    ],
+    "variant_family": "Lenz"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun",
@@ -43383,7 +43733,8 @@
       "SNIPER_AMMO",
       "AOE",
       "MITER"
-    ]
+    ],
+    "variant_family": "Miter"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/StartingRifle",
@@ -43495,7 +43846,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mk1-Braton",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Braton"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Paris",
@@ -43607,7 +43959,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Mk1-Paris",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Paris"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Strun",
@@ -43723,7 +44076,8 @@
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Strun.png?c7981",
-    "wikia_url": "https://wiki.warframe.com/w/Mk1-Strun"
+    "wikia_url": "https://wiki.warframe.com/w/Mk1-Strun",
+    "variant_family": "Strun"
   },
   {
     "id": "/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos",
@@ -43840,7 +44194,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "INFCERNOS"
-    ]
+    ],
+    "variant_family": "Mutalist Cernos"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/InfCrpShockSwarm/InfCrpShockSwarmRifle",
@@ -43957,7 +44312,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Mutalist Quanta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow",
@@ -44051,7 +44407,8 @@
       "PROJECTILE",
       "ZHUGE",
       "CROSSBOW"
-    ]
+    ],
+    "variant_family": "Nagantaka"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeNagantaka/PrimeNagantakaWeapon",
@@ -44146,7 +44503,8 @@
       "PROJECTILE",
       "ZHUGE",
       "CROSSBOW"
-    ]
+    ],
+    "variant_family": "Nagantaka"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep",
@@ -44259,7 +44617,8 @@
       "PROJECTILE",
       "OMICRUS",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Nataruk"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
@@ -44440,7 +44799,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Ogris"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG",
@@ -44579,7 +44939,8 @@
       "ASSAULT_AMMO",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Opticor"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpBFG/Vandal/VandalCrpBFG",
@@ -44719,7 +45080,8 @@
       "ASSAULT_AMMO",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Opticor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter",
@@ -44812,7 +45174,8 @@
       "PROJECTILE",
       "ASSAULT_AMMO",
       "BEAM"
-    ]
+    ],
+    "variant_family": "Panthera"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimePanthera/PrimePanthera",
@@ -44927,7 +45290,8 @@
       "PROJECTILE",
       "ASSAULT_AMMO",
       "BEAM"
-    ]
+    ],
+    "variant_family": "Panthera"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle",
@@ -45032,7 +45396,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Paracyst"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/HuntingBow",
@@ -45144,7 +45509,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Paris",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Paris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow",
@@ -45258,7 +45624,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Paris_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Paris"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher",
@@ -45348,7 +45715,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Penta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper",
@@ -45424,7 +45792,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Perigale",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Perigale"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimePerigale/PrimePerigaleSniper",
@@ -45501,7 +45870,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Perigale_Prime",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Perigale"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
@@ -45568,7 +45938,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Phage",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Phage"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
@@ -45718,7 +46089,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Phantasma",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Phantasma"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimePhantasma/PhantasmaPrimeShotgun",
@@ -45870,7 +46242,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Phantasma_Prime",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Phantasma"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle",
@@ -45961,7 +46334,8 @@
     "compatibility_tags": [
       "ASSAULT_AMMO",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Phenmor"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/VoidTraderGorgon/VTGorgon",
@@ -46074,7 +46448,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Gorgon",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Gorgon"
   },
   {
     "id": "/Lotus/Weapons/VoidTrader/PrismaGrakata",
@@ -46143,7 +46518,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Grakata",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Grakata"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/PrismaGrinlokWeapon",
@@ -46214,7 +46590,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Grinlok",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Grinlok"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Bow/Longbow/PrismaLenz/PrismaLenzWeapon",
@@ -46273,7 +46650,7 @@
           "flight": 80,
           "falloff": null,
           "slide": null,
-          "charge_time": 1.2,
+          "charge_time": 0.8,
           "punch_through": 0,
           "min_spread": 0,
           "max_spread": 0
@@ -46296,7 +46673,7 @@
             "reduction": 0.7
           },
           "slide": null,
-          "charge_time": 1.2,
+          "charge_time": 0.8,
           "punch_through": 0,
           "min_spread": null,
           "max_spread": null
@@ -46319,7 +46696,7 @@
             "reduction": 0.7
           },
           "slide": null,
-          "charge_time": 1.2,
+          "charge_time": 0.8,
           "punch_through": 0,
           "min_spread": null,
           "max_spread": null
@@ -46335,7 +46712,8 @@
       "AOE",
       "SINGLESHOT",
       "CRPBOW"
-    ]
+    ],
+    "variant_family": "Lenz"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/PrismaCorpusUMP",
@@ -46403,7 +46781,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tetra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos",
@@ -46523,7 +46902,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "INFBOW"
-    ]
+    ],
+    "variant_family": "Proboscis Cernos"
   },
   {
     "id": "/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon",
@@ -46590,7 +46970,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Purgator 1"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/CrpShockRifle",
@@ -46723,7 +47104,8 @@
       "PROJECTILE",
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quanta"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/QuantaVandal",
@@ -46857,7 +47239,8 @@
       "PROJECTILE",
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quanta"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon",
@@ -46923,12 +47306,13 @@
         }
       ]
     },
-    "introduced": "Update 22.0",
+    "introduced": "Update 22.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Quartakk.png?9817c",
     "wikia_url": "https://wiki.warframe.com/w/Quartakk",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quartakk"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnRailjackRifle/RailjackRifleGun",
@@ -47026,7 +47410,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quellor"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/RedVeil/Bows/RVCernos",
@@ -47121,7 +47506,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rakta_Cernos",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cernos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
@@ -47192,7 +47578,8 @@
     },
     "introduced": "Update 33.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Rauta.png?84303",
-    "wikia_url": "https://wiki.warframe.com/w/Rauta"
+    "wikia_url": "https://wiki.warframe.com/w/Rauta",
+    "variant_family": "Rauta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
@@ -47264,7 +47651,8 @@
     },
     "introduced": "Update 45",
     "wikia_thumbnail": "https://wiki.warframe.com/images/RautaPrime.png?8def1",
-    "wikia_url": "https://wiki.warframe.com/w/Rauta_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Rauta_Prime",
+    "variant_family": "Rauta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
@@ -47333,7 +47721,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Reconifex",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Reconifex"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper",
@@ -47406,7 +47795,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rubico",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Rubico"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/RubicoPrime/RubicoPrimeWeapon",
@@ -47482,7 +47872,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rubico_Prime",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Rubico"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/NewLoka/LongGuns/NLTigris",
@@ -47560,7 +47951,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sancti_Tigris",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Tigris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnPriestSpear/TnPriestSpearGun",
@@ -47695,7 +48087,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "IMPACTEXPLODE"
-    ]
+    ],
+    "variant_family": "Scourge"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeScourge/PrimeScourgeWeapon",
@@ -47833,7 +48226,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "IMPACTEXPLODE"
-    ]
+    ],
+    "variant_family": "Scourge"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/PerrinSequence/LongGuns/PSPenta",
@@ -47928,7 +48322,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Penta"
   },
   {
     "id": "/Lotus/Weapons/Sentients/Shedu/SheduHeavyWeapon",
@@ -48022,7 +48417,8 @@
       "PROJECTILE",
       "AOE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Shedu"
   },
   {
     "id": "/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary",
@@ -48131,7 +48527,8 @@
       "ASSAULT_AMMO",
       "AOE",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Simulor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/SniperRifle",
@@ -48206,7 +48603,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Snipetron",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Snipetron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/VandalSniperRifle",
@@ -48283,7 +48681,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Snipetron_Vandal",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Snipetron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
@@ -48353,7 +48752,8 @@
     },
     "introduced": "Update 9.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sobek.png?753a8",
-    "wikia_url": "https://wiki.warframe.com/w/Sobek"
+    "wikia_url": "https://wiki.warframe.com/w/Sobek",
+    "variant_family": "Sobek"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/TennoAR",
@@ -48449,7 +48849,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Soma",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Soma"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
@@ -48546,7 +48947,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Soma_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Soma"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/InfSniperRifle/InfSniperRifle",
@@ -48646,7 +49048,8 @@
     "compatibility_tags": [
       "SNIPER_AMMO",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Sporothrix"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpRubanRifle/CrpRubanRifle",
@@ -48762,7 +49165,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Stahlta"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
@@ -48836,7 +49240,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Steflos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeSteflos/PrimeSteflosShotgun",
@@ -48911,7 +49316,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Steflos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
@@ -49003,7 +49409,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Stradavar",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Stradavar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeStradavar/PrimeStradavarGun",
@@ -49097,7 +49504,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Stradavar_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Stradavar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/Shotgun",
@@ -49213,7 +49621,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Strun.png?c7981",
-    "wikia_url": "https://wiki.warframe.com/w/Strun"
+    "wikia_url": "https://wiki.warframe.com/w/Strun",
+    "variant_family": "Strun"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon",
@@ -49331,7 +49740,8 @@
     },
     "introduced": "Update 30.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/StrunPrime.png?85980",
-    "wikia_url": "https://wiki.warframe.com/w/Strun_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Strun_Prime",
+    "variant_family": "Strun"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Shotgun/ShotgunVandal",
@@ -49449,7 +49859,8 @@
     },
     "introduced": "Hotfix 9.7.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/StrunWraith.png?d9d6d",
-    "wikia_url": "https://wiki.warframe.com/w/Strun_Wraith"
+    "wikia_url": "https://wiki.warframe.com/w/Strun_Wraith",
+    "variant_family": "Strun"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/CrpHeavyRifle",
@@ -49518,7 +49929,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Supra"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/Machinegun/SupraVandal",
@@ -49591,7 +50003,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Supra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle",
@@ -49680,7 +50093,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sybaris",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Sybaris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle",
@@ -49774,7 +50188,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sybaris_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Sybaris"
   },
   {
     "id": "/Lotus/Weapons/Infested/LongGuns/InfestedRifle",
@@ -49839,7 +50254,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Synapse"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/CephalonSuda/LongGuns/CSSimulor",
@@ -49978,7 +50394,8 @@
       "ASSAULT_AMMO",
       "AOE",
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Simulor"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/ArbitersOfHexis/LongGuns/AHBoltor",
@@ -50070,7 +50487,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Boltor"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
@@ -50140,7 +50558,8 @@
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetArcaPlasmor.png?a6d9a",
-    "wikia_url": "https://wiki.warframe.com/w/Tenet_Arca_Plasmor"
+    "wikia_url": "https://wiki.warframe.com/w/Tenet_Arca_Plasmor",
+    "variant_family": "Arca Plasmor"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
@@ -50230,7 +50649,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Tenet Envoy"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
@@ -50368,7 +50788,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenet_Ferrox",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Ferrox"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle",
@@ -50436,7 +50857,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Flux Rifle"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
@@ -50502,7 +50924,8 @@
     "compatibility_tags": [
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Glaxion"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
@@ -50638,7 +51061,8 @@
       "PROJECTILE",
       "BEAM",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Quanta"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra",
@@ -50750,7 +51174,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tetra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle",
@@ -50839,7 +51264,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenora",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tenora"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeTenora/TenoraPrimeWeapon",
@@ -50932,7 +51358,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tenora_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tenora"
   },
   {
     "id": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
@@ -50999,7 +51426,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tetra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon",
@@ -51069,7 +51497,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Thornbak",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Thornbak"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
@@ -51139,7 +51568,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tiberon",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tiberon"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeTiberon/PrimeTiberonRifle",
@@ -51254,7 +51684,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tiberon_Prime",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Tiberon"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
@@ -51327,7 +51758,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tigris",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Tigris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeTigris/PrimeTigris",
@@ -51404,7 +51836,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tigris_Prime",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Tigris"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher",
@@ -51493,7 +51926,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Tonkor"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Bio/BioWeapon",
@@ -51601,7 +52035,8 @@
       "PROJECTILE",
       "SINGLESHOT",
       "AOE"
-    ]
+    ],
+    "variant_family": "Torid"
   },
   {
     "id": "/Lotus/Weapons/Thanotech/ThanoRifle/ThanotechRifle",
@@ -51734,7 +52169,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Trumna"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeTrumna/PrimeTrumnaWeapon",
@@ -51870,7 +52306,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Trumna"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeLightningGun/PrimeLightningGun",
@@ -51937,7 +52374,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vadarya_Prime",
     "compatibility_tags": [
       ""
-    ]
+    ],
+    "variant_family": "Vadarya Prime"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek",
@@ -52015,7 +52453,8 @@
     "compatibility_tags": [
       "SYNDICATEMODBLOCKED",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Hek"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
@@ -52157,7 +52596,8 @@
       "SNIPER_AMMO",
       "Vectis",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Vectis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle",
@@ -52299,7 +52739,8 @@
     "compatibility_tags": [
       "SNIPER_AMMO",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Vectis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun",
@@ -52368,7 +52809,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Veldt"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Bayonet/TnBayonetRifleWeapon",
@@ -52435,7 +52877,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vinquibus_(Primary)",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Vinquibus"
   },
   {
     "id": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
@@ -52595,7 +53038,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vulkar",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Vulkar"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/VulkarWraith",
@@ -52670,7 +53114,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Vulkar_Wraith",
     "compatibility_tags": [
       "SNIPER_AMMO"
-    ]
+    ],
+    "variant_family": "Vulkar"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
@@ -52826,7 +53271,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Zarr"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/LoginPrimary/SundialRifle",
@@ -52918,7 +53364,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Zenith",
     "compatibility_tags": [
       "ASSAULT_AMMO"
-    ]
+    ],
+    "variant_family": "Zenith"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
@@ -52990,7 +53437,8 @@
       "PROJECTILE",
       "ZHUGE",
       "CROSSBOW"
-    ]
+    ],
+    "variant_family": "Zhuge"
   },
   {
     "id": "/Lotus/Weapons/Tenno/LongGuns/PrimeZhuge/PrimeZhugeCrossbow",
@@ -53090,7 +53538,8 @@
       "PROJECTILE",
       "ZHUGE",
       "CROSSBOW"
-    ]
+    ],
+    "variant_family": "Zhuge"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Bio/AcidDartPistol",
@@ -53154,7 +53603,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Acrid",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Acrid"
   },
   {
     "id": "/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
@@ -53253,7 +53703,8 @@
       "PROJECTILE",
       "THROWN",
       "AOE"
-    ]
+    ],
+    "variant_family": "Aegrit"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
@@ -53320,7 +53771,8 @@
     },
     "introduced": "Update 5.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Afuris.png?adcc0",
-    "wikia_url": "https://wiki.warframe.com/w/Afuris"
+    "wikia_url": "https://wiki.warframe.com/w/Afuris",
+    "variant_family": "Afuris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAfuris/PrimeAFurisWeapon",
@@ -53389,7 +53841,8 @@
     },
     "introduced": "Hotfix 32.2.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AfurisPrime.png?06de8",
-    "wikia_url": "https://wiki.warframe.com/w/Afuris_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Afuris_Prime",
+    "variant_family": "Afuris"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol",
@@ -53458,7 +53911,7 @@
           "total_damage": 419,
           "crit_chance": 0.06,
           "crit_mult": 1.8,
-          "status_chance": 0.28,
+          "status_chance": 0.1,
           "speed": 4.33,
           "shot_type": "AoE",
           "flight": null,
@@ -53480,7 +53933,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akarius",
     "compatibility_tags": [
       "AOE"
-    ]
+    ],
+    "variant_family": "Akarius"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAkarius/PrimeAkariusWeapon",
@@ -53573,7 +54027,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akarius_Prime",
     "compatibility_tags": [
       "AOE"
-    ]
+    ],
+    "variant_family": "Akarius"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
@@ -53641,7 +54096,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akbolto",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Akbolto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAkbolto/PrimeAkBoltoWeapon",
@@ -53715,7 +54171,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akbolto_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Akbolto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun",
@@ -53775,7 +54232,7 @@
           "falloff": {
             "start": 7,
             "end": 14,
-            "reduction": 0.75
+            "reduction": 0.7619
           },
           "slide": null,
           "charge_time": null,
@@ -53790,7 +54247,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akbronco",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Akbronco"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/PrimeAkimboShotGun",
@@ -53852,7 +54310,7 @@
           "falloff": {
             "start": 9,
             "end": 18,
-            "reduction": 0.75
+            "reduction": 0.74
           },
           "slide": null,
           "charge_time": null,
@@ -53867,7 +54325,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akbronco_Prime",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Akbronco"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
@@ -53935,7 +54394,8 @@
     },
     "introduced": "Update 15.13",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Akjagara.png?00e91",
-    "wikia_url": "https://wiki.warframe.com/w/Akjagara"
+    "wikia_url": "https://wiki.warframe.com/w/Akjagara",
+    "variant_family": "Akjagara"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAkjagara/AkJagaraPrime",
@@ -54004,7 +54464,8 @@
     },
     "introduced": "Hotfix 24.2.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AkjagaraPrime.png?3821b",
-    "wikia_url": "https://wiki.warframe.com/w/Akjagara_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Akjagara_Prime",
+    "variant_family": "Akjagara"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkimboPistol",
@@ -54067,7 +54528,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Aklato.png?8d913",
-    "wikia_url": "https://wiki.warframe.com/w/Aklato"
+    "wikia_url": "https://wiki.warframe.com/w/Aklato",
+    "variant_family": "Aklato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
@@ -54132,7 +54594,8 @@
     },
     "introduced": "Update 11.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Aklex.png?57eb2",
-    "wikia_url": "https://wiki.warframe.com/w/Aklex"
+    "wikia_url": "https://wiki.warframe.com/w/Aklex",
+    "variant_family": "Aklex"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkLexPrimePistols",
@@ -54198,7 +54661,8 @@
     },
     "introduced": "Hotfix 19.8.1",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AklexPrime.png?37975",
-    "wikia_url": "https://wiki.warframe.com/w/Aklex_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Aklex_Prime",
+    "variant_family": "Aklex"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/DualMagnus",
@@ -54263,7 +54727,8 @@
     },
     "introduced": "Update 11.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Akmagnus.png?74a24",
-    "wikia_url": "https://wiki.warframe.com/w/Akmagnus"
+    "wikia_url": "https://wiki.warframe.com/w/Akmagnus",
+    "variant_family": "Akmagnus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/DualMagnusPrime",
@@ -54332,7 +54797,8 @@
     },
     "introduced": "Hotfix 36.0.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AkmagnusPrime.png?c2bbb",
-    "wikia_url": "https://wiki.warframe.com/w/Akmagnus_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Akmagnus_Prime",
+    "variant_family": "Akmagnus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols",
@@ -54399,7 +54865,8 @@
     },
     "introduced": "Update 16.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Aksomati.png?d8360",
-    "wikia_url": "https://wiki.warframe.com/w/Aksomati"
+    "wikia_url": "https://wiki.warframe.com/w/Aksomati",
+    "variant_family": "Aksomati"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAksomati/PrimeAksomati",
@@ -54468,7 +54935,8 @@
     },
     "introduced": "Hotfix 27.0.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AksomatiPrime.png?ce035",
-    "wikia_url": "https://wiki.warframe.com/w/Aksomati_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Aksomati_Prime",
+    "variant_family": "Aksomati"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/DuelistPistols/DuelistPistols",
@@ -54604,7 +55072,8 @@
     },
     "introduced": "Update 12.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Akstiletto.png?e644d",
-    "wikia_url": "https://wiki.warframe.com/w/Akstiletto"
+    "wikia_url": "https://wiki.warframe.com/w/Akstiletto",
+    "variant_family": "Akstiletto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAkstiletto/PrimeAkstiletto",
@@ -54672,7 +55141,8 @@
     },
     "introduced": "Update 18.12",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AkstilettoPrime.png?b2b01",
-    "wikia_url": "https://wiki.warframe.com/w/Akstiletto_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Akstiletto_Prime",
+    "variant_family": "Akstiletto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/DualVastos",
@@ -54737,7 +55207,8 @@
     },
     "introduced": "Update 9.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Akvasto.png?9ba62",
-    "wikia_url": "https://wiki.warframe.com/w/Akvasto"
+    "wikia_url": "https://wiki.warframe.com/w/Akvasto",
+    "variant_family": "Akvasto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeVasto/AkPrimeVasto/AkPrimeVastoPistol",
@@ -54806,7 +55277,8 @@
     },
     "introduced": "Hotfix 24.0.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/AkvastoPrime.png?d97f1",
-    "wikia_url": "https://wiki.warframe.com/w/Akvasto_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Akvasto_Prime",
+    "variant_family": "Akvasto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
@@ -54873,7 +55345,8 @@
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Akzani.png?22127",
-    "wikia_url": "https://wiki.warframe.com/w/Akzani"
+    "wikia_url": "https://wiki.warframe.com/w/Akzani",
+    "variant_family": "Akzani"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
@@ -54983,7 +55456,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Angstrum"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun",
@@ -55049,7 +55523,8 @@
     },
     "introduced": "Update 21.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ArcaScisco.png?8e4dd",
-    "wikia_url": "https://wiki.warframe.com/w/Arca_Scisco"
+    "wikia_url": "https://wiki.warframe.com/w/Arca_Scisco",
+    "variant_family": "Arca Scisco"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnJetTurbine/TnJetTurbinePistolWeapon",
@@ -55136,7 +55611,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Athodai",
     "compatibility_tags": [
       "TNJETTURBINEPISTOL"
-    ]
+    ],
+    "variant_family": "Athodai"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeAthodai/PrimeAthodaiPistolWeapon",
@@ -55226,7 +55702,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Athodai_Prime",
     "compatibility_tags": [
       "TNJETTURBINEPISTOL"
-    ]
+    ],
+    "variant_family": "Athodai"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
@@ -55334,7 +55811,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Atomos",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Atomos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/SundialGun/SundialPistol",
@@ -55421,7 +55899,8 @@
     },
     "introduced": "Update 18.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Azima.png?ab365",
-    "wikia_url": "https://wiki.warframe.com/w/Azima"
+    "wikia_url": "https://wiki.warframe.com/w/Azima",
+    "variant_family": "Azima"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
@@ -55532,7 +56011,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ballistica",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Ballistica"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeBallistica/PrimeBallistica",
@@ -55646,7 +56126,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Ballistica_Prime",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Ballistica"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/CrossBow",
@@ -55714,7 +56195,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Bolto",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Bolto"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrineerHandShotgun/GrineerHandCannon",
@@ -55791,7 +56273,8 @@
     "compatibility_tags": [
       "SECONDARYSHOTGUN",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Brakk"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/HandShotGun",
@@ -55849,7 +56332,7 @@
           "falloff": {
             "start": 7,
             "end": 14,
-            "reduction": 0.75
+            "reduction": 0.7619
           },
           "slide": null,
           "charge_time": null,
@@ -55890,7 +56373,8 @@
     "compatibility_tags": [
       "SINGLESHOT",
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Bronco"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/BroncoPrime",
@@ -55990,7 +56474,8 @@
     "compatibility_tags": [
       "SINGLESHOT",
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Bronco"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai",
@@ -56061,7 +56546,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Cantare"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs",
@@ -56159,7 +56645,8 @@
       "DEPLOYABLE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Castanas"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
@@ -56314,7 +56801,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "BEAM"
-    ]
+    ],
+    "variant_family": "Catabolyst"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun",
@@ -56400,7 +56888,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cestra",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cestra"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaCatabolyst",
@@ -56556,7 +57045,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "BEAM"
-    ]
+    ],
+    "variant_family": "Catabolyst"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox",
@@ -56650,7 +57140,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Pox"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaTysis",
@@ -56741,7 +57232,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Coda_Tysis",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Tysis"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
@@ -56851,7 +57343,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Cyanex",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Cyanex"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
@@ -56923,7 +57416,8 @@
     "compatibility_tags": [
       "BEAM",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Cycron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai",
@@ -57040,7 +57534,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Despair"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CorpusHandShotgun/CorpusHandCannon",
@@ -57093,8 +57588,8 @@
           "flight": 150,
           "falloff": {
             "start": 13,
-            "end": 22,
-            "reduction": 0.6231
+            "end": 26,
+            "reduction": 0.65
           },
           "slide": null,
           "charge_time": null,
@@ -57112,7 +57607,8 @@
       "SECONDARYSHOTGUN",
       "SINGLESHOT",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Detron"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/DexFuris/DexFuris",
@@ -57179,7 +57675,8 @@
     },
     "introduced": "Update 12.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DexFuris.png?77f85",
-    "wikia_url": "https://wiki.warframe.com/w/Dex_Furis"
+    "wikia_url": "https://wiki.warframe.com/w/Dex_Furis",
+    "variant_family": "Afuris"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun",
@@ -57247,7 +57744,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Dual_Cestra",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Dual Cestra"
   },
   {
     "id": "/Lotus/Weapons/Infested/InfestedLich/Pistols/1999InfSporePistol/1999InfSporePistolWeapon",
@@ -57313,7 +57811,8 @@
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualCodaTorxica.png?56d53",
-    "wikia_url": "https://wiki.warframe.com/w/Dual_Coda_Torxica"
+    "wikia_url": "https://wiki.warframe.com/w/Dual_Coda_Torxica",
+    "variant_family": "Dual Torxica"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep",
@@ -57402,7 +57901,8 @@
     },
     "introduced": "Update 18.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/DualToxocyst.png?13be4",
-    "wikia_url": "https://wiki.warframe.com/w/Dual_Toxocyst"
+    "wikia_url": "https://wiki.warframe.com/w/Dual_Toxocyst",
+    "variant_family": "Dual Toxocyst"
   },
   {
     "id": "/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon",
@@ -57514,7 +58014,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "EFV-8 Mars"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfestedPistol",
@@ -57581,7 +58082,8 @@
     "compatibility_tags": [
       "BEAM",
       "AOE"
-    ]
+    ],
+    "variant_family": "Embolist"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
@@ -57696,7 +58198,8 @@
       "PROJECTILE",
       "SINGLESHOT",
       "AOE"
-    ]
+    ],
+    "variant_family": "Epitaph"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeEpitaph/PrimeEpitaphSidearmWeapon",
@@ -57811,7 +58314,8 @@
       "PROJECTILE",
       "SINGLESHOT",
       "AOE"
-    ]
+    ],
+    "variant_family": "Epitaph"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/AllNew1hSG/AllNew1hSG",
@@ -57912,7 +58416,8 @@
       "PROJECTILE",
       "SECONDARYSHOTGUN",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Euphona Prime"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/AutoPistol",
@@ -58002,7 +58507,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Furis.png?a1a15",
-    "wikia_url": "https://wiki.warframe.com/w/Furis"
+    "wikia_url": "https://wiki.warframe.com/w/Furis",
+    "variant_family": "Furis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
@@ -58092,7 +58598,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Fusilai"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray",
@@ -58200,7 +58707,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Gammacor",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Gammacor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire",
@@ -58461,7 +58969,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Grimoire"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
@@ -58534,7 +59043,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Hikou"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/PrimeThrowingStar/PrimeHikou",
@@ -58608,7 +59118,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Hikou"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
@@ -58738,7 +59249,8 @@
     },
     "introduced": "Update 22.18",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Hystrix.png?f96d3",
-    "wikia_url": "https://wiki.warframe.com/w/Hystrix"
+    "wikia_url": "https://wiki.warframe.com/w/Hystrix",
+    "variant_family": "Hystrix"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeHystrix/PrimeHystrixWeapon",
@@ -58869,7 +59381,8 @@
     },
     "introduced": "Update 31.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/HystrixPrime.png?51199",
-    "wikia_url": "https://wiki.warframe.com/w/Hystrix_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Hystrix_Prime",
+    "variant_family": "Hystrix"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon",
@@ -58937,7 +59450,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Knell",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Knell"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeKnell/PrimeKnellWeapon",
@@ -59009,7 +59523,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Knell_Prime",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Knell"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol",
@@ -59110,7 +59625,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Kohmak"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon",
@@ -59200,7 +59716,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Kompressa"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeKompressa/PrimeKompressa",
@@ -59291,7 +59808,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Kompressa"
   },
   {
     "id": "/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
@@ -59356,7 +59874,8 @@
     },
     "introduced": "Update 6.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Kraken.png?619e6",
-    "wikia_url": "https://wiki.warframe.com/w/Kraken"
+    "wikia_url": "https://wiki.warframe.com/w/Kraken",
+    "variant_family": "Kraken"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol",
@@ -59489,7 +60008,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Kulstar"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai",
@@ -59583,7 +60103,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Kunai"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk",
@@ -59660,7 +60181,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Brakk",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Brakk"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
@@ -59747,7 +60269,8 @@
     },
     "introduced": "Update 26.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaKraken.png?6fa90",
-    "wikia_url": "https://wiki.warframe.com/w/Kuva_Kraken"
+    "wikia_url": "https://wiki.warframe.com/w/Kuva_Kraken",
+    "variant_family": "Kraken"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor",
@@ -59812,7 +60335,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Nukor",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Nukor"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer",
@@ -59905,7 +60429,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Kuva_Seer",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Seer"
   },
   {
     "id": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba",
@@ -59973,7 +60498,8 @@
     },
     "introduced": "Update 26.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/KuvaTwinStubbas.png?93b2f",
-    "wikia_url": "https://wiki.warframe.com/w/Kuva_Twin_Stubbas"
+    "wikia_url": "https://wiki.warframe.com/w/Kuva_Twin_Stubbas",
+    "variant_family": "Kuva Twin Stubbas"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol",
@@ -60085,7 +60611,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Laetum"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/Pistol",
@@ -60171,7 +60698,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Lato.png?4f4b6",
-    "wikia_url": "https://wiki.warframe.com/w/Lato"
+    "wikia_url": "https://wiki.warframe.com/w/Lato",
+    "variant_family": "Lato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/LatoPrime",
@@ -60262,7 +60790,8 @@
     },
     "introduced": "Update 5.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/LatoPrime.png?ec016",
-    "wikia_url": "https://wiki.warframe.com/w/Lato_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Lato_Prime",
+    "variant_family": "Lato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/LatoVandal",
@@ -60351,7 +60880,8 @@
     },
     "introduced": "Update 7.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/LatoVandal.png?6fc4a",
-    "wikia_url": "https://wiki.warframe.com/w/Lato_Vandal"
+    "wikia_url": "https://wiki.warframe.com/w/Lato_Vandal",
+    "variant_family": "Lato"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/HeavyPistol",
@@ -60438,7 +60968,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Lex.png?8c63b",
-    "wikia_url": "https://wiki.warframe.com/w/Lex"
+    "wikia_url": "https://wiki.warframe.com/w/Lex",
+    "variant_family": "Lex"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex",
@@ -60530,7 +61061,8 @@
     },
     "introduced": "Update 13.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/LexPrime.png?422f9",
-    "wikia_url": "https://wiki.warframe.com/w/Lex_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Lex_Prime",
+    "variant_family": "Lex"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
@@ -60597,7 +61129,8 @@
     },
     "introduced": "Update 11.2",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Magnus.png?ea7d4",
-    "wikia_url": "https://wiki.warframe.com/w/Magnus"
+    "wikia_url": "https://wiki.warframe.com/w/Magnus",
+    "variant_family": "Magnus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeMagnus/PrimeMagnusWeapon",
@@ -60664,7 +61197,8 @@
     },
     "introduced": "Update 30.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/MagnusPrime.png?fe7c8",
-    "wikia_url": "https://wiki.warframe.com/w/Magnus_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Magnus_Prime",
+    "variant_family": "Magnus"
   },
   {
     "id": "/Lotus/Weapons/VoidTrader/VTDetron",
@@ -60717,7 +61251,7 @@
           "flight": 150,
           "falloff": {
             "start": 16,
-            "end": 30,
+            "end": 32,
             "reduction": 0.625
           },
           "slide": null,
@@ -60735,7 +61269,8 @@
       "PROJECTILE",
       "SECONDARYSHOTGUN",
       "SEMI_AUTO"
-    ]
+    ],
+    "variant_family": "Detron"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol",
@@ -60802,7 +61337,8 @@
     },
     "introduced": "Update 12.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Marelok.png?4bb88",
-    "wikia_url": "https://wiki.warframe.com/w/Marelok"
+    "wikia_url": "https://wiki.warframe.com/w/Marelok",
+    "variant_family": "Marelok"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Furis",
@@ -60892,7 +61428,8 @@
     },
     "introduced": "Update 14.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Furis.png?a1a15",
-    "wikia_url": "https://wiki.warframe.com/w/Mk1-Furis"
+    "wikia_url": "https://wiki.warframe.com/w/Mk1-Furis",
+    "variant_family": "Furis"
   },
   {
     "id": "/Lotus/Weapons/MK1Series/MK1Kunai",
@@ -60986,7 +61523,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Kunai"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
@@ -61050,7 +61588,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Nukor",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Nukor"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol",
@@ -61117,7 +61656,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "BEAM"
-    ]
+    ],
+    "variant_family": "Ocucor"
   },
   {
     "id": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon",
@@ -61246,7 +61786,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Onos"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
@@ -61332,7 +61873,8 @@
     },
     "introduced": "Update 20.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Pandero.png?73540",
-    "wikia_url": "https://wiki.warframe.com/w/Pandero"
+    "wikia_url": "https://wiki.warframe.com/w/Pandero",
+    "variant_family": "Pandero"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimePandero/PanderoPrimeWeapon",
@@ -61421,7 +61963,8 @@
     },
     "introduced": "Update 29.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/PanderoPrime.png?a28a1",
-    "wikia_url": "https://wiki.warframe.com/w/Pandero_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Pandero_Prime",
+    "variant_family": "Pandero"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
@@ -61488,7 +62031,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Plinx"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
@@ -61581,7 +62125,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Pox"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum",
@@ -61692,7 +62237,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Angstrum"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrineerBulbousSMG/Prisma/PrismaTwinGremlinsWeapon",
@@ -61762,7 +62308,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Twin_Gremlins",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Twin Gremlins"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun",
@@ -61835,7 +62382,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pyrana",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Pyrana"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimePyrana/PrimePyranaPistol",
@@ -61912,7 +62460,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Pyrana_Prime",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Pyrana"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
@@ -62003,7 +62552,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Quatz"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/RedVeil/Pistols/RVBallistica",
@@ -62116,7 +62666,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Rakta_Ballistica",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Ballistica"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon",
@@ -62204,7 +62755,8 @@
     },
     "introduced": "Update 38.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Riot-848.png?eee6b",
-    "wikia_url": "https://wiki.warframe.com/w/Riot-848"
+    "wikia_url": "https://wiki.warframe.com/w/Riot-848",
+    "variant_family": "Riot-848"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnOrokinPistol/GrnOrokinPistol",
@@ -62372,7 +62924,8 @@
       "DEPLOYABLE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Castanas"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/TnOraxiaFlechette/TnOraxiaFlechette",
@@ -62459,7 +63012,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Scyotid",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Scyotid"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/PerrinSequence/Pistols/PSDualCestra",
@@ -62529,7 +63083,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Secura_Dual_Cestra",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Dual Cestra"
   },
   {
     "id": "/Lotus/Weapons/Grineer/GrineerPistol/GrnScopedPistolPlayer",
@@ -62597,7 +63152,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Seer",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Seer"
   },
   {
     "id": "/Lotus/Weapons/Thanotech/ThanoPistol/ThanotechPistol",
@@ -62733,7 +63289,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sepulcrum",
     "compatibility_tags": [
       "AOE"
-    ]
+    ],
+    "variant_family": "Sepulcrum"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/BurstPistol",
@@ -62821,7 +63378,8 @@
     },
     "introduced": "Vanilla",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Sicarus.png?017e9",
-    "wikia_url": "https://wiki.warframe.com/w/Sicarus"
+    "wikia_url": "https://wiki.warframe.com/w/Sicarus",
+    "variant_family": "Sicarus"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeSicarus/PrimeSicarusPistol",
@@ -62910,7 +63468,8 @@
     },
     "introduced": "Update 11.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/SicarusPrime.png?b6255",
-    "wikia_url": "https://wiki.warframe.com/w/Sicarus_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Sicarus_Prime",
+    "variant_family": "Sicarus"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
@@ -62999,7 +63558,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sonicor",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Sonicor"
   },
   {
     "id": "/Lotus/Weapons/ClanTech/Energy/CrpLaserPistol",
@@ -63065,7 +63625,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Spectra",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Spectra"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CorpusModularPistol/Vandal/CrpLaserPistolVandal",
@@ -63132,7 +63693,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Spectra_Vandal",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Spectra"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
@@ -63205,7 +63767,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Spira"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/PrimeLiDagger/PrimeLiDagger",
@@ -63279,7 +63842,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "THROWN"
-    ]
+    ],
+    "variant_family": "Spira"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag",
@@ -63412,7 +63976,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Staticor"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon",
@@ -63475,9 +64040,10 @@
         }
       ]
     },
-    "introduced": "Update 22.0",
+    "introduced": "Update 22.8",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Stubba.png?61d87",
-    "wikia_url": "https://wiki.warframe.com/w/Stubba"
+    "wikia_url": "https://wiki.warframe.com/w/Stubba",
+    "variant_family": "Stubba"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun",
@@ -63640,7 +64206,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Stug"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor",
@@ -63750,7 +64317,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Synoid_Gammacor",
     "compatibility_tags": [
       "BEAM"
-    ]
+    ],
+    "variant_family": "Gammacor"
   },
   {
     "id": "/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives",
@@ -63848,7 +64416,8 @@
       "DEPLOYABLE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Talons"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/ArbitersOfHexis/Pistols/AHAkbolto",
@@ -63918,7 +64487,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Telos_Akbolto",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Akbolto"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
@@ -63987,7 +64557,8 @@
     "compatibility_tags": [
       "BEAM",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Cycron"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron",
@@ -64081,7 +64652,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Detron"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
@@ -64170,7 +64742,8 @@
     },
     "introduced": "Update 30.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TenetDiplos.png?b553c",
-    "wikia_url": "https://wiki.warframe.com/w/Tenet_Diplos"
+    "wikia_url": "https://wiki.warframe.com/w/Tenet_Diplos",
+    "variant_family": "Tenet Diplos"
   },
   {
     "id": "/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
@@ -64284,7 +64857,8 @@
       "PROJECTILE",
       "AOE",
       "BATTERY"
-    ]
+    ],
+    "variant_family": "Plinx"
   },
   {
     "id": "/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
@@ -64380,7 +64954,8 @@
     "compatibility_tags": [
       "BEAM",
       "AOE"
-    ]
+    ],
+    "variant_family": "Tenet Spirex"
   },
   {
     "id": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
@@ -64447,7 +65022,8 @@
     },
     "introduced": "Update 17.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinGrakatas.png?60e22",
-    "wikia_url": "https://wiki.warframe.com/w/Twin_Grakatas"
+    "wikia_url": "https://wiki.warframe.com/w/Twin_Grakatas",
+    "variant_family": "Twin Grakatas"
   },
   {
     "id": "/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
@@ -64517,7 +65093,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Twin_Gremlins",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Twin Gremlins"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks",
@@ -64612,12 +65189,13 @@
         }
       ]
     },
-    "introduced": "Update 16.0",
+    "introduced": "Update 18.10",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinKohmak.png?77ae6",
     "wikia_url": "https://wiki.warframe.com/w/Twin_Kohmak",
     "compatibility_tags": [
       "SECONDARYSHOTGUN"
-    ]
+    ],
+    "variant_family": "Twin Kohmak"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
@@ -64693,7 +65271,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Twin_Rogga",
     "compatibility_tags": [
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Twin Rogga"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols",
@@ -64760,7 +65339,8 @@
     },
     "introduced": "Hotfix 7.7.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinVipers.png?7ce4e",
-    "wikia_url": "https://wiki.warframe.com/w/Twin_Vipers"
+    "wikia_url": "https://wiki.warframe.com/w/Twin_Vipers",
+    "variant_family": "Twin Vipers"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/WraithTwinVipers/WraithTwinVipers",
@@ -64829,7 +65409,8 @@
     },
     "introduced": "Update 11.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/TwinVipersWraith.png?d8de2",
-    "wikia_url": "https://wiki.warframe.com/w/Twin_Vipers_Wraith"
+    "wikia_url": "https://wiki.warframe.com/w/Twin_Vipers_Wraith",
+    "variant_family": "Twin Vipers"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
@@ -64917,7 +65498,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Tysis",
     "compatibility_tags": [
       "PROJECTILE"
-    ]
+    ],
+    "variant_family": "Tysis"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
@@ -65009,7 +65591,8 @@
     },
     "introduced": "Update 9.3",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vasto.png?98c12",
-    "wikia_url": "https://wiki.warframe.com/w/Vasto"
+    "wikia_url": "https://wiki.warframe.com/w/Vasto",
+    "variant_family": "Vasto"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeVasto/PrimeVastoPistol",
@@ -65103,7 +65686,8 @@
     },
     "introduced": "Update 15.7",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VastoPrime.png?2b77c",
-    "wikia_url": "https://wiki.warframe.com/w/Vasto_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Vasto_Prime",
+    "variant_family": "Vasto"
   },
   {
     "id": "/Lotus/Weapons/Syndicates/SteelMeridian/Pistols/SMMarelok",
@@ -65172,7 +65756,8 @@
     },
     "introduced": "Update 15.5",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VaykorMarelok.png?1c135",
-    "wikia_url": "https://wiki.warframe.com/w/Vaykor_Marelok"
+    "wikia_url": "https://wiki.warframe.com/w/Vaykor_Marelok",
+    "variant_family": "Marelok"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
@@ -65240,7 +65825,8 @@
     },
     "introduced": "Update 28.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Velox.png?3690a",
-    "wikia_url": "https://wiki.warframe.com/w/Velox"
+    "wikia_url": "https://wiki.warframe.com/w/Velox",
+    "variant_family": "Velox"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeVelox/PrimeVeloxPistol",
@@ -65309,7 +65895,8 @@
     },
     "introduced": "Hotfix 35.5.9",
     "wikia_thumbnail": "https://wiki.warframe.com/images/VeloxPrime.png?261a8",
-    "wikia_url": "https://wiki.warframe.com/w/Velox_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Velox_Prime",
+    "variant_family": "Velox"
   },
   {
     "id": "/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon",
@@ -65373,7 +65960,8 @@
     },
     "introduced": "Update 38.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Vesper77.png?d4c30",
-    "wikia_url": "https://wiki.warframe.com/w/Vesper_77"
+    "wikia_url": "https://wiki.warframe.com/w/Vesper_77",
+    "variant_family": "Vesper 77"
   },
   {
     "id": "/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol",
@@ -65440,7 +66028,8 @@
     },
     "introduced": "Update 7.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Viper.png?52862",
-    "wikia_url": "https://wiki.warframe.com/w/Viper"
+    "wikia_url": "https://wiki.warframe.com/w/Viper",
+    "variant_family": "Viper"
   },
   {
     "id": "/Lotus/Weapons/Grineer/Pistols/WraithSingleViper/WraithSingleViper",
@@ -65509,7 +66098,8 @@
     },
     "introduced": "Hotfix 22.8.4",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ViperWraith.png?e61ac",
-    "wikia_url": "https://wiki.warframe.com/w/Viper_Wraith"
+    "wikia_url": "https://wiki.warframe.com/w/Viper_Wraith",
+    "variant_family": "Viper"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun",
@@ -65603,7 +66193,8 @@
       "PROJECTILE",
       "AOE",
       "SINGLESHOT"
-    ]
+    ],
+    "variant_family": "Zakti"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeZakti/PrimeZaktiPistol",
@@ -65697,7 +66288,8 @@
     "compatibility_tags": [
       "PROJECTILE",
       "AOE"
-    ]
+    ],
+    "variant_family": "Zakti"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
@@ -65805,7 +66397,8 @@
     },
     "introduced": "Update 23.6",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Zylok.png?9a401",
-    "wikia_url": "https://wiki.warframe.com/w/Zylok"
+    "wikia_url": "https://wiki.warframe.com/w/Zylok",
+    "variant_family": "Zylok"
   },
   {
     "id": "/Lotus/Weapons/Tenno/Pistols/PrimeZylok/ZylokPrimePistol",
@@ -65917,7 +66510,8 @@
     },
     "introduced": "Update 34.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/ZylokPrime.png?9c426",
-    "wikia_url": "https://wiki.warframe.com/w/Zylok_Prime"
+    "wikia_url": "https://wiki.warframe.com/w/Zylok_Prime",
+    "variant_family": "Zylok"
   },
   {
     "id": "/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon",
@@ -66035,7 +66629,7 @@
           "total_damage": 23,
           "crit_chance": 0.05,
           "crit_mult": 2.3,
-          "status_chance": 0.3,
+          "status_chance": 0,
           "speed": 1.33,
           "shot_type": "Projectile",
           "flight": null,
@@ -66073,7 +66667,8 @@
     },
     "introduced": "Update 29.0",
     "wikia_thumbnail": "https://wiki.warframe.com/images/Zymos.png?6e643",
-    "wikia_url": "https://wiki.warframe.com/w/Zymos"
+    "wikia_url": "https://wiki.warframe.com/w/Zymos",
+    "variant_family": "Zymos"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetMeleeWeaponPS",
@@ -66131,7 +66726,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Akaten",
     "compatibility_tags": [
       "HOUND_WEAPON"
-    ]
+    ],
+    "variant_family": "Akaten"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/Gremlin",
@@ -66197,7 +66793,8 @@
       "ASSAULT_AMMO",
       "BEAM",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Artax"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetMeleeWeaponIP",
@@ -66255,7 +66852,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Batoten",
     "compatibility_tags": [
       "HOUND_WEAPON"
-    ]
+    ],
+    "variant_family": "Batoten"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/BurstLaserPistol",
@@ -66323,7 +66921,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Burst_Laser",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Burst Laser"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/PrimeBurstLaserPistol",
@@ -66391,7 +66990,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Burst_Laser_Prime",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Burst Laser"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/CryoxionWeapon",
@@ -66483,7 +67083,8 @@
       "PROJECTILE",
       "AOE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Cryotra"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentGlaiveWeapon",
@@ -66581,7 +67182,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Deconstructor",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Deconstructor"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/DeconstructorPrime/PrimeHeliosGlaiveWeapon",
@@ -66680,7 +67282,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Deconstructor_Prime",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Deconstructor"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/DethMachineRifle",
@@ -66749,7 +67352,8 @@
     "compatibility_tags": [
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Deth Machine Rifle"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/PrimeDethMachineRifle",
@@ -66818,7 +67422,8 @@
     "compatibility_tags": [
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Deth Machine Rifle"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/SwarmerWeapon",
@@ -66909,7 +67514,8 @@
       "SNIPER_AMMO",
       "AOE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Helstrum"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetMeleeWeaponIS",
@@ -66967,7 +67573,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Lacerten",
     "compatibility_tags": [
       "HOUND_WEAPON"
-    ]
+    ],
+    "variant_family": "Lacerten"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/LaserRifle",
@@ -67037,7 +67644,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Laser Rifle"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/HextraWeapon",
@@ -67128,7 +67736,8 @@
       "PROJECTILE",
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Multron"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/PrimeLaserRifle",
@@ -67199,7 +67808,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Laser Rifle"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/PrismaBurstLaserPistol",
@@ -67268,7 +67878,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Prisma_Burst_Laser",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Burst Laser"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentBioWeapon",
@@ -67353,7 +67964,8 @@
       "ASSAULT_AMMO",
       "PROJECTILE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Stinger"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentShotgun",
@@ -67429,7 +68041,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sweeper",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Sweeper"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/PrimeSentShotgun",
@@ -67506,7 +68119,8 @@
     "wikia_url": "https://wiki.warframe.com/w/Sweeper_Prime",
     "compatibility_tags": [
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Sweeper"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/TazronWeapon",
@@ -67572,7 +68186,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Tazicor"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentinelFreezeRayRifle",
@@ -67638,7 +68253,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Verglas"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentinelFreezeRayPrimeRifle",
@@ -67707,7 +68323,8 @@
       "BEAM",
       "ASSAULT_AMMO",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Verglas"
   },
   {
     "id": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/ThermocorMoaWeapon",
@@ -67797,7 +68414,8 @@
       "AOE",
       "SINGLESHOT",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Vulcax"
   },
   {
     "id": "/Lotus/Types/Sentinels/SentinelWeapons/SentElecRailgun",
@@ -67863,6 +68481,7 @@
     "compatibility_tags": [
       "PROJECTILE",
       "SENTINEL_WEAPON"
-    ]
+    ],
+    "variant_family": "Vulklok"
   }
 ]
