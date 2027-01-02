@@ -1,0 +1,71 @@
+{{ModBox}}
+'''Combo Fury''' is a [[mod]] for [[Glaive (Weapon Type)|Glaives]] that increases the [[Reload|reload speed]] and [[Ammo|magazine capacity]] of secondary weapons for 12 seconds upon melee kills.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Reload Speed
+! Magazine Capacity
+! [[Mods#Mod Power Cost|Cost]]
+|-   
+| 0 || +16.7% || +16.7% || 4
+|-
+| 1 || +33.3% || +33.3% || 5
+|-
+| 2 || +50% || +50% || 6
+|-
+| 3 || +66.7% || +66.7% || 7
+|-
+| 4 || +83.3% || +83.3% || 8
+|-
+| 5 || +100% || +100% || 9
+|}
+
+==Acquisition==
+*This mod can be purchased <u>unranked</u> from the Void Trader [[Baro Ki'Teer]] for {{cc|115,000}} and {{dc|300}}. Remember however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.
+
+==Notes==
+*Once the buff triggers, the secondary weapon must be reloaded to gain the double magazine bonus; it does not automatically double the current magazine.
+*Upon reloading, the extra magazine capacity is pulled from the player's secondary weapon ammo pool. If a player does not have enough reserve ammo to fully double the magazine, the magazine will use as much ammo as the player has.
+* When the ability ends, the surplus ammo in the magazine (above its normal capacity) is returned to the player's secondary ammo pool.
+*The timer for the buff is '''not''' reset if another melee kill is performed while it is active.
+*Although they are considered Thrown Melee weapons, this mod cannot be equipped on {{Weapon|Deconstructor}} or {{Weapon|Deconstructor Prime}} due to these weapons having no direct synergy with the player's secondary weapon.
+
+==Tips==
+*This mod works well with secondaries with an alt-fire that empties the magazine into a single torrent (such as the {{Weapon|Kuva Kraken}} and {{Weapon|Tenet Detron}}) to charge up {{WF|Mag}}'s short-tap {{A|Magnetize}} bubble, causing it to deal extensive damage against pulled targets and resulting in a high-damage explosion at the end of its duration.
+*This mod synergizes with the {{Weapon|Cycron}} and its {{Weapon|Tenet Cycron|Tenet}} counterpart, as the increased magazine capacity allows it to sustain its beam longer and at the same time quickly recharge its ammo due to the increased reload speed. (Reload speed will not reduce the delay before recharge starts on Battery Weapons)
+*This mod also synergizes with the arcane, [[Secondary Dexterity]], due to both needing melee kills to apply their buffs onto the secondary weapon.
+
+==Trivia==
+*For a short time after {{ver|22}}, this mod could have been acquired via [[Transmutation]] with [PH] (standing for placeholder) in the title.
+**{{ver|22.0.1|fix}} made this mod untradable.
+**Prior to {{ver|29.2.3}}, the buff duration increased with each rank, and the mod card image was identical to {{M|Whirlwind}}.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|29.2.3}}
+*(Undocumented) Introduced to Baro Ki'Teer's rotation.
+
+{{ver|22.0.1}}
+*Removed a few unreleased Mods from the Transmutation table and set them as Untradable. If you were able to acquire one you get to keep it for now!
+
+{{ver|22}}
+*(Undocumented) Introduced.
+}}
+
+==See Also==
+*{{M|Combo Killer}}
+*{{M|Mark of the Beast}}
+
+{{MeleeMods}}
+__NOTOC__
+[[es:Combo de furia]]
+[[ru:Комбо Ярость]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Update 29]]
+[[Category:Naramon Mods]]
+[[Category:Melee Mods]]
+[[Category:Glaive Exclusive Mods]]
+[[uk:Серійна лють]]

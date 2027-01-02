@@ -1,0 +1,76 @@
+{{ModBox}}
+The '''Mark of the Beast''' mod increases [[Status_Chance|status]] and [[Critical_Hit|critical chance]] by 20.0% per rank for a maximum of 120% for secondary weapons on 6 melee kills within 6 seconds.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mods#Mod Rank|Rank]]
+! Status Chance
+! Critical Chance
+! Buff Duration
+! [[Mods#Mod Power Cost|Cost]]
+|-
+| 0 || +20% || +20% || 4s || 6
+|-
+| 1 || +40% || +40% || 8s || 7
+|-
+| 2 || +60% || +60% || 12s || 8
+|-
+| 3 || +80% || +80% || 16s || 9
+|-
+| 4 || +100% || +100% || 20s || 10
+|-
+| 5 || +120% || +120% || 24s || 11
+|}
+
+==Acquisition==
+*This mod can be purchased '''unranked''' from [[Baro Ki'Teer]] for {{cc|115,000}} and {{dc|300}}. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.
+
+== Notes ==
+The status and critical chance stacks additively with mods like {{M|Primed Pistol Gambit}} and {{M|Sure Shot}}.
+
+==Trivia==
+*This mod was initially obtainable during {{ver|22}} through transmutation with [PH] (standing for placeholder) in the title. As of {{ver|29.6.9}}, it is now available through [[Baro Ki'Teer]]'s rotation.
+*Named after the [[wikipedia:Number of the Beast|Number of the Beast]] 666, this mod is sporting a requirement of '''6''' Melee kills within '''6''' seconds to trigger the buff, and an initial mod capacity cost of '''6''' as well.
+**Additionally, on max rank, if installed on a slot with matching polarity, the capacity will be reduced by half, then ''rounded'' to '''6'''.
+{{clr}}
+==Patch History==
+{{Scrollbox/Article|
+{{ver|31.1}}
+*Fixed broken loc tag on the Mark of the Beast Mod.
+
+{{ver|31.0.8}}
+*Fixed inability to Chat Link the Mark of the Beast Mod.
+
+{{ver|29.6.9}}
+*Reintroduced to Baro Ki'Teer's rotation.
+
+{{ver|29.2.3}}
+*(Undocumented) Mod capacity reduced from 15 to 11.
+
+{{ver|28}}
+*(Undocumented) Removed [PH] tag.
+*(Undocumented) Status chance and critical chance effects increased from 60% to 120%.
+
+{{ver|22.0.1}}
+*Removed a few unreleased Mods from the Transmutation table and set them as Untradable. If you were able to acquire one you get to keep it for now!
+
+{{ver|22}}
+*(Undocumented) Introduced.
+}}
+
+==See Also==
+*{{M|Combo Fury}}
+*{{M|Combo Killer}}
+
+{{MeleeMods}}
+__NOTOC__
+[[es:Marca de la bestia]]
+[[ru:Метка Зверя]]
+[[uk:Відмітка звіра]]
+[[Category:Mods]]
+[[Category:Rare Mods]]
+[[Category:Update 22]]
+[[Category:Naramon Mods]]
+[[Category:Melee Mods]]
+[[Category:Glaive Exclusive Mods]]

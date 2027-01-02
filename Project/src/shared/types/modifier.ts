@@ -229,6 +229,10 @@ export const UPGRADES = [
   // El hermano cruzado `Arcane Primary Charger` (on_melee_kill) usa WEAPON_PRIMARY_ADD_DAMAGE.
   // Los tres ejes viven separados en el dato: destino = token · cuál = canal · cuándo = condition.
   'WEAPON_MELEE_ADD_DAMAGE',
+  // Combo Fury, Mark Of The Beast (on_melee_kill): la melee bufa la secundaria.
+  'WEAPON_SECONDARY_ADD_STATUS_CHANCE',
+  'WEAPON_SECONDARY_ADD_RELOAD_SPEED',
+  'WEAPON_SECONDARY_ADD_MAGAZINE_MAX',
   // Auras y mods de warframe cuyo destino es UNA clase de arma. Antes emitían el token liso
   // (`WEAPON_ADD_DAMAGE` desde el warframe) y morían montados en él: el warframe no materializa
   // nodos de arma y el ruteo sólo baja con sub-familia. Portadores: Ready Steel (aura),
