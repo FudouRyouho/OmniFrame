@@ -18,6 +18,8 @@ export interface ModStatRaw {
   values: ModStatValueRaw[];
   condition: ConditionInput | null;
   note?: string | null;
+  /** The only weapon classes that receive this stat, when it is narrower than the slot of its token. */
+  weapon_classes?: string[];
   /**
    * Presente SOLO en stats de la familia `STACK_DECAY_BUFF` (D-15 evolución, 2026-07-10):
    * cap de stacks. `base_value` sigue siendo total-a-máximo (D-15 §2, sin tocar) — el motor

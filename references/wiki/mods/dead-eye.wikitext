@@ -1,0 +1,66 @@
+{{ModBox}}
+'''Dead Eye''' is an ''[[:Category:Auras|aura mod]]'' that increases the damage dealt with sniper rifles by 8.75% per rank, up to 52.5% at maximum.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Effect
+! [[Mod#Attributes|Cost]] *
+|-
+| 0 || +8.8% || -2
+|-
+| 1 || +17.5% || -3
+|-
+| 2 || +26.2% || -4
+|-
+| 3 || +35.0% || -5
+|-
+| 4 || +43.8% || -6
+|-
+| 5 || +52.5% || -7
+|}
+<small>''* Aura mods increase the amount of Mod Capacity''</small>
+
+==Acquisition==
+*Available for {{Nc|20}} creds from the [[Nightwave#Cred Offerings|Nightwave Cred Offerings]] store.
+
+==Notes==
+* The damage provided by this mod stacks additively with other damage mods, e.g. {{M|Serration}}.
+* When first released by mistake, it gave 10% bonus damage per rank for a total of 60% damage at max rank. This was balanced to 5% per level for a total of 20% at max rank for its official release and changed to its current stats in {{ver|14.9}}.
+* The values displayed are rounded to one decimal place, making the increase per rank look inconsistent. A similar case is seen in all the normal [[punch through]] mods which increase by 0.35 per rank.
+* This mod '''only''' affects actual sniper rifles and no other weapon type. Even though bows and launchers draw from the sniper ammo pool, they are '''not''' affected by this mod.
+
+==Gallery==
+<gallery hideaddbutton="true">
+DeadEyeModOld.png|Old appearance
+</gallery>
+
+==Trivia==
+* For a short time after {{ver|10.6}} [https://forums.warframe.com/index.php?/topic/126550-psa-unintended-modaura-inclusion/ this mod could have been acquired] via [[Transmutation]]. This was due to a bug where all mods, including unreleased ones such as this one, became obtainable through transmutation. This has since been fixed, but players who obtained the mod this way were allowed to keep it.
+* Dead Eye mods obtained through [[transmutation]] before its release in {{ver|12}} cannot be [[Trading|traded]].
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|20.4.0}}
+*Buffed from 3 rank mod to 5 rank.
+
+{{ver|14.9}}
+*Damage boost increased from 20% to 52.5%.
+
+{{ver|12.0}}
+*Mod now obtainable from alerts.
+}}
+{{AuraNav}}
+[[de:Meisterschütze]]
+[[es:Tirador certero]]
+[[fr:Tireur d'Élite]]
+[[ru:Меткий Стрелок]]
+[[Category:Mods]]
+[[Category:Warframe Mods]]
+[[Category:Auras]]
+[[Category:Uncommon Mods]]
+[[Category:Update 12]]
+[[Category:Damage Mods]]
+[[Category:Madurai Mods]]
+[[uk:Винятковий стрілець]]

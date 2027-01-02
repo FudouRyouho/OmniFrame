@@ -338,8 +338,8 @@ export const AMALGAM_SERRATION = '/Lotus/Upgrades/Mods/DualSource/Rifle/Serrated
  * - `PROVOKED` — destino **todas las armas**: token liso, lo baja la regla por familia. Es el
  *   ejercicio del eje de propiedad, porque su alcance es propio y no debe alcanzar al compañero.
  * - `RIFLE_AMP` — destino **una clase que NO es un slot**: "Rifle" no es primaria (una escopeta lo
- *   es y no lo recibe; `Shotgun Amp` existe aparte). Lleva `upgrade_type: null` —gap declarado—
- *   porque con un token liso la regla lo bajaría también a la secundaria y la melee.
+ *   es y no lo recibe; `Shotgun Amp` existe aparte). El token declara el slot y `weapon_classes`
+ *   en el dato lo angosta.
  */
 export const STEEL_CHARGE = '/Lotus/Upgrades/Mods/Aura/PlayerMeleeAuraMod';
 export const PISTOL_AMP   = '/Lotus/Upgrades/Mods/Aura/PlayerPistolDamageAuraMod';

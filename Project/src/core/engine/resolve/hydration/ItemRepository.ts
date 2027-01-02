@@ -105,6 +105,7 @@ export class ItemRepository {
       ...(raw.domain ? { domain: raw.domain } : {}),
       ...(raw.kind   ? { kind:   raw.kind   } : {}),
       ...(raw.family ? { family: raw.family } : {}),
+      ...(raw.domain === 'weapon' && raw.type ? { weapon_class: raw.type } : {}),
       tags: [raw.domain, raw.kind, raw.family, ...(raw.tags || [])].filter(Boolean),
       profiles,
       ...extra,

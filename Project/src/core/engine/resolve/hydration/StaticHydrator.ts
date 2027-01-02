@@ -433,9 +433,17 @@ export class StaticHydrator {
         routed.push(m);
         continue;
       }
-      const targetIds = resolveChannelEntities(m.target_channel, entities);
-      if (targetIds.length === 0) {
+      const inChannel = resolveChannelEntities(m.target_channel, entities);
+      if (inChannel.length === 0) {
         discarded.push({ m, reason: `el canal \`${m.target_channel}\` no tiene participante` });
+        continue;
+      }
+      const classes = m.weapon_classes;
+      const targetIds = classes
+        ? inChannel.filter(id => classes.includes(entityById.get(id)?.weapon_class ?? ''))
+        : inChannel;
+      if (targetIds.length === 0) {
+        discarded.push({ m, reason: `el canal \`${m.target_channel}\` no tiene un arma de la clase que lo recibe` });
         continue;
       }
       for (const id of targetIds) {
@@ -614,6 +622,7 @@ export class StaticHydrator {
       domain: dna.domain,
       kind: dna.kind,
       family: dna.family,
+      weapon_class: dna.weapon_class,
       faction: dna.faction,
       unit_class: dna.unit_class,
       // PE = entidad poseída/equipada (arma o warframe); TE = transitoria (proc, proyectil).

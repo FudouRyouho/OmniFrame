@@ -46,6 +46,8 @@ export interface ModifierBase {
   // mira este campo. Un modifier que llegue al motor con `target_channel` sin resolver no se rutea
   // — se pierde en silencio. Por eso la pasada lo deja en `undefined` al consumirlo.
   target_channel?: string;
+  /** Narrows `target_channel` to these weapon classes. Consumed by the same routing pass. */
+  weapon_classes?: string[];
   target_attribute: AttributeId;
   source_attribute?: AttributeId; // For cross-attribute scaling (misma entidad)
   // Cross-ENTITY scaling: el `source_attribute` se lee de OTRA entidad, no de `target_entity`
