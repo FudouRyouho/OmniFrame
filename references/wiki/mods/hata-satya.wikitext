@@ -1,0 +1,60 @@
+{{ModBox}}
+'''Hata-Satya''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Soma Prime}} that increases [[Critical Chance]] on every hit, until Soma Prime is [[reload]]ed or [[holster]]ed. The critical chance bonus is capped at '''500%''' at all mod ranks.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Critical chance
+! Hits required to reach 500% critical chance
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || 0.2% || 2,500 || 2
+|-
+| 1 || 0.4% || 1,250 || 3
+|-
+| 2 || 0.6% || 834 || 4
+|-
+| 3 || 0.8% || 625 || 5
+|-
+| 4 || 1% || 500 || 6
+|-
+| 5 || 1.2% || 417 || 7
+|}
+
+==Acquisition==
+Hata-Satya can be obtained by reaching '''Rank 4 - Friend''' with the [[Entrati]] and purchased for {{Sc| 20,000}} from [[Father]].
+
+==Notes==
+*Hata-Satya is additive with similar mods. For example, a max rank, max bonus Hata-Satya and {{M|Point Strike}} will have a {{Math|30% {{mul}} (1 + 500% + 150%)|t=y|p=y}} critical chance.
+*Additional hits from [[Multishot]] and [[Punch Through]] also count towards the bonus.
+*Bonus damage instances from {{A|Toxic Lash}} and {{A|Xata's Whisper}} count as one extra hit.
+*Swapping to [[Soma Incarnon Genesis|Incarnon Form]] counts as reloading the Soma Prime and will therefore end the bonus.
+*Using [[melee]], [[Parazon]] mercy finishers, or activating an [[Exalted Weapon]] ability are counted as holstering the Soma Prime and will therefore end the bonus.
+*Bonus ends as soon as the reload animation begins or when using {{M|Blood Forge}}.
+*Hits against invulnerable enemies, including {{A|Blood Altar}} and {{A|The Lost|Gaze}}, do count toward the bonus.
+*Hits against [[Damage/Object|Object]]-class health, barrier-like entities (Arctic [[Eximus]] snow globes and [[Nullifier Crewman|Nullifier]] bubbles), and enemies "converted" into allies ({{A|The Lost|Accuse}}, {{A|Mind Control}}, {{A|Enthrall}}, and {{A|Parasitic Link}}), do '''not''' count toward the bonus.
+
+==Trivia==
+*The name of this mod might come from Sanskrit. '''Hata''' means ''killed'', '''Satya''' means ''truth''.{{cite}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|33.5}}
+*Soma Prime’s Incarnon Form fire now triggers the “Hata-Satya” Augment Mod’s Critical Chance buff.
+
+{{ver|29.1}}
+*Fixed the Soma Prime's Hata-Satya Mod not respecting Multishot for Clients.
+
+{{ver|29.0.8}}
+*Fixed certain Warframe abilities (Mesa's Shattered Shield, Mag's Magnetize) that create reflecting bullets counting towards hits that increase the Hata-Satya Critical Chance buff. Only hits performed by Soma Prime should increase the Hata-Satya Critical Chance buff.
+*Fixed cases where the Hata-Satya Mod HUD buff may remain on screen, and not resetting if you enter bleedout in the middle of a casting animation.
+
+{{Ver|29.0}}
+*Introduced
+}}
+{{AugmentedMods}}
+[[es:Hata-Satya]]
+[[uk:Хата-Сат’я]]
+[[ru:Хата-Сатья]]
+[[fr:Hata-Satya]]

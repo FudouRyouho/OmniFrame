@@ -1,0 +1,55 @@
+{{ModBox}}
+'''Critical Precision''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Tiberon}} and {{Weapon|Tiberon Prime}} that increases [[Critical Chance]] upon a [[headshot]] in burst-fire mode. Loses 100% of Critical Chance bonus when missing with all shots in a burst.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Critical Chance per Headshot
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +2.5% || 2
+|-
+| 1 || +4% || 3
+|-
+| 2 || +5.5% || 4
+|-
+| 3 || +7% || 5
+|-
+| 4 || +8.5% || 6
+|-
+| 5 || +10% || 7
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Critical Precision was originally acquired by reaching Rank 13 in [[Nightwave]] during [[Nightwave/Nora's Mix Volume 2|Nora's Mix Volume 2]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 7|Nora’s Mix: Vol. 7]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*Bonus is additive with similar buff such as {{M|Point Strike}} and {{M|Critical Delay}}.
+*Body shots do not deduct the critical bonus, and only one bullet from a single burst has to strike an enemy in order to keep the critical bonus. Only missing every shot will decrease the bonus by 100%.
+**For example, Missing a single burst while at a 500% bonus reduce it to 400%.
+**Bullets that hit enemy corpses are not considered missed shots, however shooting the heads of corpses will not increase the critical bonus.
+**The bonus is added individually for each projectile which strikes the target's head. Equipping multishot mods can therefore allow the bonus to climb significantly more quickly. 
+*If using the {{Weapon|Tiberon Prime}}, switching fire mode to either Semi or Automatic will immediately remove the bonus in its entirety.
+**The bonus is NOT lost when switching to or attacking with any other weapon or equipment, such as secondary or melee weapons, archguns, fishing spears, tranquilizer rifles, mining lasers or codex scanners.
+
+==Tips==
+*Critical Precision provides a significantly higher potential bonus to the Tiberon's Critical Chance than any other non-[[Riven Mods|Riven]] mod. However, as this bonus is dependent upon consistent headshots, it is recommended to pair it with a Warframe whose abilities can make it easier to land headshots.
+
+==Media==
+{{YouTube|https://www.youtube.com/watch?v{{=}}OeIsBbuFl2k|300x300|center}}
+
+{{clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|31.6.4}}
+*Introduced.
+}}
+{{AugmentedMods}}
+[[es:Precisión crítica]]
+[[fr:Précision Critique]]
+[[ru:Критическая Точность]]
+[[uk:Критична влучність]]

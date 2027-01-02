@@ -1,0 +1,53 @@
+{{ModBox}}
+'''Range Advantage''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Akjagara}} and {{Weapon|Akjagara Prime}} that increases [[Damage]] if no enemy is within 10m of the player.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Damage
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +50% || 4
+|-
+| 1 || +100% || 5
+|-
+| 2 || +150% || 6
+|-
+| 3 || +200% || 7
+|-
+| 4 || +250% || 8
+|-
+| 5 || +300% || 9
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Range Advantage was originally acquired by reaching Rank 20 in [[Nightwave]] during [[Nightwave/Nora's Mix Volume 1|Nora's Mix Volume 1]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 7|Nora’s Mix: Vol. 7]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*Damage increase is additive with other damage mods like {{M|Hornet Strike}}.
+
+==Tips==
+*Synergizes well with an [[Ability Range]]-focused {{WF|Sevagoth}}'s {{A|Gloom}}, as it helps in keeping enemies well outside the minimum distance requirement for the mod to trigger its damage bonus for the akimbo pistols.
+
+{{clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|31.5.5}}
+*Fixed Range Advantage’s buff only applying when enemies are within 15 meters instead of 10 meters and only increases damage by 250% instead of 300% (at max Rank) as intended. As reported here: https://forums.warframe.com/topic/1305004-range-advantage-mod-requires-higher-enemy-distance-than-listed/
+
+{{ver|31.5}}
+*Fixed the Range Advantage Mod buffs not working for Clients.
+
+{{ver|31.2}}
+*Introduced.
+}}
+{{AugmentedMods}}
+__NOTOC__
+[[es:Ventaja de rango]]
+[[fr: Avantage de Portée]]
+[[ru:Преимущество Дистанции]]
+[[uk:Перевага відстані]]

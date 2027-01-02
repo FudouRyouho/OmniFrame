@@ -1,0 +1,85 @@
+{{ModBox}}
+'''Amalgam Furax Body Count''' is an Amalgam mod exclusive to the {{weapon|Furax}}, {{weapon|Mk1-Furax}} and {{Weapon|Furax Wraith}}. It provides increased combo duration, increases secondary [[fire rate]], and causes melee kills to inflict {{D|Blast}} and {{D|Stagger}} procs to nearby enemies.
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Combo Duration
+! Fire Rate
+! {{D|Blast}} Proc and [[Stagger]] Radius
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +2.5s || +7.5% || 15m || 6
+|-
+| 1 || +5s || +15% || 15m || 7
+|-
+| 2 || +7.5s || +22.5% || 15m || 8
+|-
+| 3 || +10s || +30% || 15m || 9
+|-
+| 4 || +12.5s || +37.5% || 15m || 10
+|-
+| 5 || +15s || +45% || 15m || 11
+|}
+
+==Drop Locations==
+{{DropLocations}}
+
+==Notes==
+
+* Melee kills tend to apply ~ 6 {{D|Blast}} and {{D|Impact}} procs, though amount varies up to the limit of 10 stacks.
+** {{D|Blast}} procs only deal 1 damage per stack.
+* Does trigger the armor reduction from {{M|Shattering Impact}}.
+* The effect has line of sight and does not go through walls.
+* Kills from melee status damage-over-time trigger this effect.
+*Kills by [[Exalted Weapon]]s or pseudo-exalted abilities like {{A|Landslide}} do not trigger this effect.
+*Range mods such as {{M|Reach}} do not affect the 15m radius.
+*This effect alerts affected enemies, making this mod unsuitable for stealth play. 
+*The +45% Fire Rate to Secondary Weapons applies to {{WF|Mesa}}’s {{Weapon|Regulators}}, {{WF|Hildryn}}’s {{Weapon|Balefire Charger}}, {{WF|Dante}}'s {{Weapon|Noctua}}, {{WF|Brysko}}'s {{Weapon|Corecracker}} and {{WF|Jade}}'s {{Weapon|Glory}}, when equipped.
+*The +45% Fire Rate to Secondary Weapons does '''not''' apply to {{WF|Titania}}'s {{Weapon|Dex Pixia}}, when equipped.
+
+==Trivia== 
+*Prior to {{ver|31.1}}, the "knockdown" term written on the mod is an effect of the old pre-{{ver|27.2}} {{D|Blast}} proc, where enemies in a radius would be knocked down. The term was replaced by a stagger effect to restore the mod's original functionality.
+
+==See also==
+* {{M|Body Count}}, the normal version of this mod.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44.1.4}}
+*Fixed a script error related to "explode on kill" effects.
+
+{{ver|44.1.3}}
+;Recursive “Explode on Death” Changes
+Acid Shells has been a hot topic of late — for those unaware, it’s a Sobek Augment that causes enemies to explode on death and deals radial damage that scales with enemy health. Alone, it’s powerful, but it was made even more so via a niche interaction with Elemental Ammo, most commonly used with Cyte-09 (but also seen with Grendel, Oraxia, and Saryn, among others). These Elemental Ammo upgrades could cause Acid Shells to recursively trigger — meaning the one-time death explosion from a shot could instead be triggered infinitely if there were enough enemies to sustain it.
+
+This build type has been on our radar for a while, but we didn’t feel it was the right time to address it. As developers, we’ve been pretty transparent about our threshold to “nerf” content; the Cyte-09 and Acid Shells build never felt dominant or disruptive enough to warrant a closer look, but over the past few weeks that has changed. Arbitrations, discussions about Ammo Efficiency, and the introduction of the Epoch Operation: Taubound have rapidly increased the popularity of this build, to the point where we feel we need to address it.
+
+For the sake of consistency, we have reviewed all death detonation effects as part of the following changes, since this mechanic is not unique to Acid Shells: 
+
+*Fixed status effects caused by Elemental Ammo on “enemies explode on death” effects being able to retrigger the death explosion effects for the following Mods:
+**''Note: these Mods will '''still benefit from increased damage and status effects gained from Elemental Ammo —''' they just won’t retrigger the death effects infinitely.''
+**Amalgam Furax Body Count
+
+{{ver|32}}
+;Mod Rebalancing and Changes
+
+We were also seeing an influx of players using the Furax with the '''Amalgam Furax Body Count''' mod as AoE weapons have become more and more prevalent. So we removed its +20% Blast Radius on Specialized Launchers and replaced it with +45% Fire Rate for Secondary Weapons.
+
+{{ver|31.1}}
+*The Amalgam Furax Body Count Mod now applies a Blast proc and Stagger on Melee kills.
+**''The original Mod description stated that “Melee kills knockdown enemies within 15m” but that functionality has been missing in-mission since Blast Status was changed in Update 27.2 to no longer knockdown enemies. In addition to the Blast Status, we have also added the stagger to restore its original function pre-Status overhaul. We have also updated the description to be more accurate to the Mod’s function.''
+
+{{ver|25.0}}
+*Introduced.
+}}
+{{AugmentedMods}}
+[[es:Conteo de bajas de Furax Amalgama]]
+[[fr:Décompte des Morts Furax Amalgame]]
+[[ru:Счётчик Тел Фуракса Амальгама]]
+[[Category:Update 25]]
+[[Category:Amalgam Mods]]
+[[Category:Augment Mods]]
+[[uk:Амальгамний список жертв для Фуракса]]
+<references />

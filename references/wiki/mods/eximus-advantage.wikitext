@@ -1,0 +1,48 @@
+{{ModBox}}
+'''Eximus Advantage''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Zylok}} or {{Weapon|Zylok Prime}} that briefly increases [[:Category:Secondary Weapons|Secondary Damage]] for 10 seconds upon hitting [[Eximus]] [[Enemy Body Parts#Weak Spot Bonuses|weak points]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Damage Increase
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +100% || 2
+|-
+| 1 || +200% || 3
+|-
+| 2 || +300% || 4
+|-
+| 3 || +400% || 5
+|-
+| 4 || +500% || 6
+|-
+| 5 || +600% || 7
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Eximus Advantage was originally acquired by reaching Rank 13 in [[Nightwave]] during [[Nightwave/Nora's Mix Volume 3|Nora's Mix Volume 3]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 8|Nora’s Mix: Vol. 8]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*Damage bonus will '''not''' be applied to [[Exalted Weapon]]s like {{Weapon|Dex Pixia}} or {{Weapon|Regulators}}.
+*Stacks additively with base damage bonuses like {{M|Hornet Strike}}.
+*Despite the description specifying headshots, the effect can be triggered on weak-point hits.
+*The effect can be refreshed with subsequent Eximus headshot/weak-point hits.
+
+==Media==
+{{YouTube|https://www.youtube.com/watch?v=YOxLmKl0tMQ}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|32.2}}
+*Introduced.
+}}
+{{AugmentedMods}}
+
+[[es:Ventaja Eximus]]
+[[fr:Avantage Eximus]]
+[[ru:Преимущество Эксимуса]]
+[[uk:Ексімова перевага]]

@@ -1,0 +1,48 @@
+{{ModBox}}
+'''Combat Reload''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|Tigris}}, {{Weapon|Tigris Prime}}, and {{Weapon|Sancti Tigris}} that increases [[Reload Speed]] upon having 5 pellets being a [[headshot]].
+
+==Stats==
+{| class="emodtable"
+|-
+! [[Mod#Mod Rank|Rank]]
+! Reload Speed
+! Duration
+! [[Mod#Attributes|Cost]]
+|-
+| 0 || +20% || 3s || 4
+|-
+| 1 || +40% || 3s || 5
+|-
+| 2 || +60% || 3s || 6
+|-
+| 3 || +80% || 3s || 7
+|-
+| 4 || +100% || 3s || 8
+|-
+| 5 || +120% || 3s || 9
+|}
+
+==Acquisition==
+*Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+*Combat Reload was originally acquired by reaching Rank 23 in [[Nightwave]] during [[Nightwave/Nora's Mix Volume 1|Nora's Mix Volume 1]].
+**Beginning with [[Nightwave]] [[Nightwave/Nora's Mix Volume 7|Nora’s Mix: Vol. 7]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+
+{{clr}}
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|31.5}}
+*Fixed the Combat Reload Mod buffs not working for Clients.
+*Fixed Combat Reload not always triggering when head-shotting enemies.
+
+{{ver|31.2}}
+*Introduced.
+}}
+{{AugmentedMods}}
+__NOTOC__
+[[es:Recarga de combate]]
+[[fr: Rechargement de Combat]]
+[[ru:Боевая Перезарядка]]
+[[uk:Бойове перезаряджання]]

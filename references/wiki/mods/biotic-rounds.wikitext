@@ -1,0 +1,51 @@
+{{ModBox|}}
+'''Biotic Rounds''' is a [[Weapon Augments#Weapon Augment Mods|Weapon Augment Mod]] for {{Weapon|AX-52}} that grants {{D|Viral}} and {{D|Magnetic}} damage and [[Status Chance]] for 15 seconds on [[Enemy Body Parts|weak point]] kills.
+
+==Stats==
+{| class="emodtable"
+|-
+![[Mods#Mod Rank|Rank]]
+!{{D|Viral}}/{{D|Magnetic}} Damage & [[Status Chance]] Increase
+![[Mods#Mod Power Cost|Cost]]
+|- 
+| 0 || +25% || 2
+|-
+|1 || +50% || 3
+|-
+| 2 || +75% || 4
+|-
+| 3 || +100% || 5
+|-
+| 4 || +125% || 6
+|-
+| 5 || +150% || 7
+|}
+
+==Acquisition==
+* Available for {{Nc|20}} from the [[Nightwave#Cred%20Offerings|Nightwave Cred Offerings]] store on a rotational basis.
+* '''Biotic Rounds''' was originally acquired by reaching Rank 25 with [[Nightwave]] during [[Nightwave/Nora's Mix Volume 8|Nora's Mix Volume 8]]
+** Beginning with [[Nightwave/Amir's Shockwave|Amir's Shockwave]], it was added to the Nightwave Cred Offerings.
+
+==Notes==
+*At max rank, '''Biotic Rounds''' grants +150% {{D|Viral}} damage, +150% {{D|Magnetic}} damage, and +150% status chance. In other words, the bonus shown on the mod is the bonus for each effect, not the total.
+**{{D|Viral}} and {{D|Magnetic}} bonuses are additive to similar mods like {{M|Cryo Rounds}} and {{M|Magnetic Capacity}}.
+**Status chance bonus is additive to similar mods like {{M|Rifle Aptitude}}.
+*Additional [[Enemy Body Parts|weak point]] kills will refresh the effect duration.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|43.5}}
+*Added into Cred Offerings store rotation.
+
+{{ver|39.0.7}}
+*Fixed the Biotic Rounds Mods not having their drop sources listed in the Codex. 
+
+{{Ver|38.0.8}}
+*Introduced
+}}
+
+{{AugmentedMods}}
+[[Category:Mods]]
+[[Category:AX-52 Mods]]
+[[Category:Madurai Mods]]
+[[Category:Nightwave]]
