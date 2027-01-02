@@ -36,3 +36,4 @@ src/styles/*.css
 !src/styles/shards.css
 !src/styles/incarnon.css
 !src/styles/detail.css
+!src/styles/rivens.css
