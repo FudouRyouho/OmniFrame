@@ -8,6 +8,7 @@ await loadEngineData(new NodeAdapter());
 
 const SOMA_PRIME = '/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle';
 const VOLT = '/Lotus/Powersuits/Volt/Volt';
+const SKANA = '/Lotus/Weapons/Tenno/Melee/LongSword/LongSword';
 const INAROS = '/Lotus/Powersuits/Sandman/Sandman';
 const mod = (slot: 'warframe' | 'primary' | 'melee', path: string, level = 10): Mountable =>
   ({ kind: 'mod', slot, uniqueName: `/Lotus/Upgrades/Mods/${path}`, level });
@@ -34,6 +35,20 @@ describe('createMountSupport', () => {
   it('un aura que cae en el arma está computada', () => {
     expect(supportOf(VOLT, mod('warframe', 'Aura/PlayerMeleeAuraMod', 5))).toBe('computed');
   });
+
+  it.each(['PlayerShellDamageAuraMod', 'PlayerSniperDamageAuraMod', 'PlayerRifleDamageAuraMod'])(
+    'un aura de clase se prueba contra un arma de su clase: %s',
+    (aura) => {
+      expect(supportOf(VOLT, mod('warframe', `Aura/${aura}`, 5))).toBe('computed');
+    },
+  );
+
+  it.each(['WeaponGlaiveOnKillBuffSecondary', 'WeaponGlaiveOnSixKillsBuffSecondary'])(
+    'un mod de melee que bufa la secundaria es condicional: %s',
+    (path) => {
+      expect(supportOf(SKANA, mod('melee', `Melee/${path}`, 5))).toBe('conditional');
+    },
+  );
 
   it('un efecto sobre el enemigo es condicional: no cambia los números propios', () => {
     expect(supportOf(VOLT, mod('warframe', 'Aura/EnemyArmorReductionAuraMod', 5))).toBe('conditional');
