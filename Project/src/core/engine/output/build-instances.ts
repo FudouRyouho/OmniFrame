@@ -15,6 +15,8 @@ import { DOT_COEF, dotTickValue, type DotType } from '../formulas/status/dot-tic
 interface Born {
   instance: BuildInstance;
   dotBase: number;
+  /** The status chance this hit rolls with, before any forced status. */
+  chance: number;
 }
 
 const statusesOf = (damage: BuildInstance['damage'], chance: number): BuildInstance['statuses'] =>
@@ -62,6 +64,7 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
       statuses: forced(weapon.damageByType, weapon.statusChance),
     },
     dotBase: weapon.dotModdedBase * weapon.emitterFactor,
+    chance: weapon.statusChance,
   };
   const emitted: EmittedHit = {
     damage: weapon.damageByType, dotBase: hit.dotBase, statusChance: weapon.statusChance, crit_tier: 0,
@@ -79,6 +82,7 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
       statuses: forced(damage, chance),
     },
     dotBase,
+    chance,
   });
 
   const shares: Born[] = [];
@@ -92,8 +96,7 @@ function hitsOf(entity: SimulationEntity, weapon: DamageInstance): Born[] {
     if (rule.product.kind !== 'repeat') continue;
     const first = shares[0] ?? hit;
     // What it repeats is what that hit rolls; forced statuses are drawn again.
-    const chance = expectedProcEvents(first.instance.damage!, weapon.statusChance, 0).reduce((sum, e) => sum + e.expected, 0);
-    const repeated = derived(rule.id, hit, first.instance.damage, chance, first.dotBase);
+    const repeated = derived(rule.id, hit, first.instance.damage, first.chance, first.dotBase);
     if (rule.crit_tier !== undefined) repeated.instance.condition = 'on_critical_hit';
     repeats.push(repeated);
   }

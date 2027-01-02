@@ -122,3 +122,22 @@ describe('in the timeline', () => {
     expect(ticks([onImpact])).toBeGreaterThan(0);
   });
 });
+
+describe('a repeated hit keeps the status chance of what it repeats', () => {
+  const node = (value: number): AttributeNode => ({
+    base: value, base_flat: 0, mods_add_pct: 0, total_flat: 0, multiplicative: 1, final: value,
+  });
+
+  it('a share with a guaranteed status is repeated with it', () => {
+    const entity = {
+      id: 'gun', unique_name: 'gun', domain: 'weapon', persistence: 'PE', tags: [],
+      attributes: { WEAPON_ADD_IMPACT_DAMAGE: node(100), WEAPON_ADD_STATUS_CHANCE: node(20) },
+      hit_rules: [
+        { id: 'Ability:share', chance: 1, product: { kind: 'share', type: 'toxin', share: 0.5, status: 'guaranteed' } },
+        { id: 'Arcane:repeat', chance: 1, product: { kind: 'repeat' } },
+      ],
+    } as unknown as SimulationEntity;
+    const repeated = listInstances([entity]).find((i) => i.id === 'gun:hit/Arcane:repeat')!;
+    expect(repeated.statuses).toEqual([{ type: 'toxin', perHit: 1 }]);
+  });
+});
